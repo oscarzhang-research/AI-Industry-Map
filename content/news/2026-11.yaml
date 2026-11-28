@@ -1,5 +1,16 @@
 month: 2026-11
 items:
+  - id: 2026-11-27-trendforce-dram-price-outlook
+    date: 2026-11-27
+    title: "TrendForce sees DRAM contract price rises fading through 2027 and declines in 2028"
+    summary: "TrendForce expects conventional DRAM contract price increases to narrow through 2027, level off in the second half and turn to declines in 2028, while DRAM stays undersupplied through 2027. In its bear case, slowing server demand and tighter export controls could start declines as early as the fourth quarter of 2027."
+    source: { name: "TrendForce", url: "https://www.trendforce.com/presscenter/news/20261127-13327.html" }
+    companies: [samsung-electronics, sk-hynix, micron]
+    nodes: [chips/memory/dram-hbm]
+    themes: [memory-cycle]
+    impact: negative
+    importance: 2
+
   - id: 2026-11-26-nvidia-pauses-southeast-asia-shipments
     date: 2026-11-26
     title: "Nvidia tells partners to pause server shipments to four Southeast Asian countries"
