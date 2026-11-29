@@ -1,5 +1,16 @@
 month: 2026-11
 items:
+  - id: 2026-11-25-fcc-approves-spacex-starmind
+    date: 2026-11-25
+    title: "FCC conditionally approves SpaceX's plan for up to 1 million data center satellites"
+    summary: "The FCC conditionally authorized SpaceX's Starmind constellation of up to 1 million optically linked compute satellites at 500 km to 1,002 km, over petitions from Amazon, Viasat and astronomers. SpaceX must launch a first satellite by Nov. 25, 2033 and reach 100,000 by 2035; it plans to start launches in 2027, and its debris plan above 600 km still needs review."
+    source: { name: "Via Satellite", url: "https://www.satellitetoday.com/connectivity/2026/11/25/fcc-approves-spacexs-1-million-satellite-orbital-data-center-constellation/" }
+    companies: [xai]
+    nodes: [infrastructure/data-centers/ai-campuses]
+    themes: [data-centers]
+    impact: positive
+    importance: 2
+
   - id: 2026-11-27-trendforce-dram-price-outlook
     date: 2026-11-27
     title: "TrendForce sees DRAM contract price rises fading through 2027 and declines in 2028"
