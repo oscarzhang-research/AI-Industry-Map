@@ -4200,7 +4200,7 @@
   "updatedAt": "2026-11-29"
  },
  "3690.HK": {
-  "checkedAt": "2026-11-30T11:53+00:00",
+  "checkedAt": "2026-11-30T21:42+00:00",
   "dates": "local",
   "history": [
    {
@@ -4254,11 +4254,11 @@
   "next": {
    "asOf": "2026-11-30",
    "date": "2027-03-25",
-   "epsEst": 0.34,
-   "epsN": 1,
+   "epsEst": 0.18,
+   "epsN": 10,
    "estimated": true,
-   "revEst": 108357821290.0,
-   "revN": 11
+   "revEst": 109792501170.0,
+   "revN": 16
   },
   "pending": {
    "asOf": "2026-11-27",
@@ -4352,7 +4352,7 @@
   "updatedAt": "2026-11-22"
  },
  "4004.T": {
-  "checkedAt": "2026-11-30T11:53+00:00",
+  "checkedAt": "2026-11-30T21:42+00:00",
   "dates": "local",
   "history": [
    {
@@ -5711,7 +5711,7 @@
   "updatedAt": "2026-11-13"
  },
  "6324.T": {
-  "checkedAt": "2026-11-30T11:53+00:00",
+  "checkedAt": "2026-11-30T21:42+00:00",
   "dates": "local",
   "history": [
    {
@@ -7759,7 +7759,7 @@
   "updatedAt": "2026-11-06"
  },
  "ADBE": {
-  "checkedAt": "2026-11-30T11:53+00:00",
+  "checkedAt": "2026-11-30T21:42+00:00",
   "dates": "local",
   "history": [
    {
@@ -9027,7 +9027,7 @@
   "updatedAt": "2026-11-25"
  },
  "AVGO": {
-  "checkedAt": "2026-11-30T11:53+00:00",
+  "checkedAt": "2026-11-30T21:42+00:00",
   "dates": "local",
   "history": [
    {
@@ -9920,7 +9920,7 @@
   "updatedAt": "2026-11-10"
  },
  "CIEN": {
-  "checkedAt": "2026-11-30T11:53+00:00",
+  "checkedAt": "2026-11-30T21:42+00:00",
   "dates": "local",
   "history": [
    {
@@ -10371,7 +10371,7 @@
   "updatedAt": "2026-11-06"
  },
  "CRDO": {
-  "checkedAt": "2026-11-30T11:53+00:00",
+  "checkedAt": "2026-11-30T21:42+00:00",
   "dates": "local",
   "history": [
    {
@@ -10454,7 +10454,7 @@
   "updatedAt": "2026-11-30"
  },
  "CRM": {
-  "checkedAt": "2026-11-30T11:53+00:00",
+  "checkedAt": "2026-11-30T21:42+00:00",
   "dates": "local",
   "history": [
    {
@@ -13032,7 +13032,7 @@
   "updatedAt": "2026-10-29"
  },
  "GTLB": {
-  "checkedAt": "2026-11-30T11:53+00:00",
+  "checkedAt": "2026-11-30T21:42+00:00",
   "dates": "local",
   "history": [
    {
@@ -13106,9 +13106,9 @@
    "asOf": "2026-11-30",
    "date": "2026-12-01",
    "epsEst": 0.2,
-   "epsN": 26,
+   "epsN": 27,
    "estimated": false,
-   "revEst": 282813150.0,
+   "revEst": 282812910.0,
    "revN": 25,
    "time": "amc"
   },
@@ -13863,7 +13863,7 @@
   "updatedAt": "2026-11-06"
  },
  "JBL": {
-  "checkedAt": "2026-11-30T11:53+00:00",
+  "checkedAt": "2026-11-30T21:42+00:00",
   "dates": "local",
   "history": [
    {
@@ -14648,7 +14648,7 @@
   "updatedAt": "2026-10-30"
  },
  "MDB": {
-  "checkedAt": "2026-11-30T11:53+00:00",
+  "checkedAt": "2026-11-30T21:42+00:00",
   "dates": "local",
   "history": [
    {
@@ -15057,7 +15057,7 @@
   "updatedAt": "2026-11-10"
  },
  "MRVL": {
-  "checkedAt": "2026-11-30T11:53+00:00",
+  "checkedAt": "2026-11-30T21:42+00:00",
   "dates": "local",
   "history": [
    {
@@ -15300,7 +15300,7 @@
   "updatedAt": "2026-11-11"
  },
  "MU": {
-  "checkedAt": "2026-11-30T11:53+00:00",
+  "checkedAt": "2026-11-30T21:42+00:00",
   "dates": "local",
   "history": [
    {
@@ -15374,10 +15374,10 @@
    "asOf": "2026-11-30",
    "date": "2026-12-17",
    "epsEst": 38.25,
-   "epsN": 29,
+   "epsN": 28,
    "estimated": false,
-   "revEst": 61756168190.0,
-   "revN": 34,
+   "revEst": 61757870260.0,
+   "revN": 33,
    "time": "amc"
   },
   "updatedAt": "2026-11-30"
@@ -16018,7 +16018,7 @@
   "updatedAt": "2026-11-10"
  },
  "NTAP": {
-  "checkedAt": "2026-11-30T11:53+00:00",
+  "checkedAt": "2026-11-30T21:42+00:00",
   "dates": "local",
   "history": [
    {
@@ -16648,7 +16648,7 @@
   "updatedAt": "2026-11-17"
  },
  "ORCL": {
-  "checkedAt": "2026-11-30T11:53+00:00",
+  "checkedAt": "2026-11-30T21:42+00:00",
   "dates": "local",
   "history": [
    {
@@ -16883,7 +16883,7 @@
   "updatedAt": "2026-11-19"
  },
  "PATH": {
-  "checkedAt": "2026-11-30T11:53+00:00",
+  "checkedAt": "2026-11-30T21:42+00:00",
   "dates": "local",
   "history": [
    {
@@ -18444,7 +18444,7 @@
   "updatedAt": "2026-10-30"
  },
  "SNOW": {
-  "checkedAt": "2026-11-30T11:53+00:00",
+  "checkedAt": "2026-11-30T21:42+00:00",
   "dates": "local",
   "history": [
    {
@@ -18527,7 +18527,7 @@
   "updatedAt": "2026-11-30"
  },
  "SNPS": {
-  "checkedAt": "2026-11-30T11:53+00:00",
+  "checkedAt": "2026-11-30T21:42+00:00",
   "dates": "local",
   "history": [
    {
