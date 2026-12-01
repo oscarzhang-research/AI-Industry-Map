@@ -1,5 +1,27 @@
 month: 2026-11
 items:
+  - id: 2026-11-30-nvidia-export-compliance-programs
+    date: 2026-11-30
+    title: "NVIDIA expands export-control compliance and chip tracking"
+    summary: "NVIDIA created chief compliance officer and chief security officer roles and a vice president for global intelligence and national security who will lead a team reviewing product, service and customer risks. It will require cloud providers outside the US to use its Fleet Intelligence software to help verify the identity and location of its chips."
+    source: { name: "NVIDIA", url: "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs" }
+    companies: [nvidia]
+    nodes: [chips/compute/gpus]
+    themes: [export-controls]
+    impact: neutral
+    importance: 2
+
+  - id: 2026-11-30-nvidia-israel-ai-infrastructure
+    date: 2026-11-30
+    title: "NVIDIA and partners plan more than 200,000 GPUs for Israel"
+    summary: "NVIDIA said Crusoe, Highrise AI, Nebius and SDS AI will deploy more than 200,000 of its GPUs in Israel, coming online in phases through 2030."
+    source: { name: "NVIDIA", url: "https://nvidianews.nvidia.com/news/nvidia-and-partners-power-israels-ai-infrastructure-buildout" }
+    companies: [nvidia, nebius, crusoe]
+    nodes: [infrastructure/data-centers/ai-campuses]
+    themes: [sovereign-ai, data-centers]
+    impact: positive
+    importance: 2
+
   - id: 2026-11-25-fcc-approves-spacex-starmind
     date: 2026-11-25
     title: "FCC conditionally approves SpaceX's plan for up to 1 million data center satellites"
