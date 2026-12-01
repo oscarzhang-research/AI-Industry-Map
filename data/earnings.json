@@ -4200,7 +4200,7 @@
   "updatedAt": "2026-11-29"
  },
  "3690.HK": {
-  "checkedAt": "2026-12-01T10:13+00:00",
+  "checkedAt": "2026-12-01T19:10+00:00",
   "dates": "local",
   "history": [
    {
@@ -4254,10 +4254,10 @@
   "next": {
    "asOf": "2026-12-01",
    "date": "2027-03-25",
-   "epsEst": 0.18,
+   "epsEst": 0.17,
    "epsN": 10,
    "estimated": false,
-   "revEst": 109792501170.0,
+   "revEst": 110027051170.0,
    "revN": 16
   },
   "pending": {
@@ -4352,7 +4352,7 @@
   "updatedAt": "2026-11-22"
  },
  "4004.T": {
-  "checkedAt": "2026-12-01T10:13+00:00",
+  "checkedAt": "2026-12-01T19:10+00:00",
   "dates": "local",
   "history": [
    {
@@ -5711,7 +5711,7 @@
   "updatedAt": "2026-11-13"
  },
  "6324.T": {
-  "checkedAt": "2026-12-01T10:13+00:00",
+  "checkedAt": "2026-12-01T19:10+00:00",
   "dates": "local",
   "history": [
    {
@@ -7759,7 +7759,7 @@
   "updatedAt": "2026-11-06"
  },
  "ADBE": {
-  "checkedAt": "2026-12-01T10:13+00:00",
+  "checkedAt": "2026-12-01T19:10+00:00",
   "dates": "local",
   "history": [
    {
@@ -7835,7 +7835,7 @@
    "epsEst": 6.33,
    "epsN": 29,
    "estimated": false,
-   "revEst": 6830593430.0,
+   "revEst": 6830578620.0,
    "revN": 27,
    "time": "amc"
   },
@@ -9027,7 +9027,7 @@
   "updatedAt": "2026-11-25"
  },
  "AVGO": {
-  "checkedAt": "2026-12-01T10:13+00:00",
+  "checkedAt": "2026-12-01T19:10+00:00",
   "dates": "local",
   "history": [
    {
@@ -9920,7 +9920,7 @@
   "updatedAt": "2026-11-10"
  },
  "CIEN": {
-  "checkedAt": "2026-12-01T10:13+00:00",
+  "checkedAt": "2026-12-01T19:10+00:00",
   "dates": "local",
   "history": [
    {
@@ -10371,7 +10371,7 @@
   "updatedAt": "2026-11-06"
  },
  "CRDO": {
-  "checkedAt": "2026-12-01T11:59+00:00",
+  "checkedAt": "2026-12-01T19:10+00:00",
   "dates": "local",
   "history": [
    {
@@ -10454,7 +10454,7 @@
   "updatedAt": "2026-12-01"
  },
  "CRM": {
-  "checkedAt": "2026-12-01T11:59+00:00",
+  "checkedAt": "2026-12-01T19:10+00:00",
   "dates": "local",
   "history": [
    {
@@ -13032,7 +13032,7 @@
   "updatedAt": "2026-10-29"
  },
  "GTLB": {
-  "checkedAt": "2026-12-01T11:59+00:00",
+  "checkedAt": "2026-12-01T19:10+00:00",
   "dates": "local",
   "history": [
    {
@@ -13863,7 +13863,7 @@
   "updatedAt": "2026-11-06"
  },
  "JBL": {
-  "checkedAt": "2026-12-01T10:13+00:00",
+  "checkedAt": "2026-12-01T19:10+00:00",
   "dates": "local",
   "history": [
    {
@@ -14648,7 +14648,7 @@
   "updatedAt": "2026-10-30"
  },
  "MDB": {
-  "checkedAt": "2026-12-01T11:59+00:00",
+  "checkedAt": "2026-12-01T19:10+00:00",
   "dates": "local",
   "history": [
    {
@@ -15057,7 +15057,7 @@
   "updatedAt": "2026-11-10"
  },
  "MRVL": {
-  "checkedAt": "2026-12-01T11:59+00:00",
+  "checkedAt": "2026-12-01T19:10+00:00",
   "dates": "local",
   "history": [
    {
@@ -15300,7 +15300,7 @@
   "updatedAt": "2026-11-11"
  },
  "MU": {
-  "checkedAt": "2026-12-01T10:13+00:00",
+  "checkedAt": "2026-12-01T19:10+00:00",
   "dates": "local",
   "history": [
    {
@@ -16018,7 +16018,7 @@
   "updatedAt": "2026-11-10"
  },
  "NTAP": {
-  "checkedAt": "2026-12-01T11:59+00:00",
+  "checkedAt": "2026-12-01T19:10+00:00",
   "dates": "local",
   "history": [
    {
@@ -16648,7 +16648,7 @@
   "updatedAt": "2026-11-17"
  },
  "ORCL": {
-  "checkedAt": "2026-12-01T10:13+00:00",
+  "checkedAt": "2026-12-01T19:10+00:00",
   "dates": "local",
   "history": [
    {
@@ -16883,7 +16883,7 @@
   "updatedAt": "2026-11-19"
  },
  "PATH": {
-  "checkedAt": "2026-12-01T10:13+00:00",
+  "checkedAt": "2026-12-01T19:10+00:00",
   "dates": "local",
   "history": [
    {
@@ -18444,7 +18444,7 @@
   "updatedAt": "2026-10-30"
  },
  "SNOW": {
-  "checkedAt": "2026-12-01T11:59+00:00",
+  "checkedAt": "2026-12-01T19:10+00:00",
   "dates": "local",
   "history": [
    {
@@ -18520,14 +18520,14 @@
    "epsEst": 0.6,
    "epsN": 41,
    "estimated": false,
-   "revEst": 1654470430.0,
+   "revEst": 1654649920.0,
    "revN": 39,
    "time": "amc"
   },
   "updatedAt": "2026-12-01"
  },
  "SNPS": {
-  "checkedAt": "2026-12-01T10:13+00:00",
+  "checkedAt": "2026-12-01T19:10+00:00",
   "dates": "local",
   "history": [
    {
