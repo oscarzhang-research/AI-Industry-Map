@@ -1,9 +1,9 @@
 {
  "symbol": "APLD",
  "cik": "0001144879",
- "name": "APPLIED DIGITAL CORPORATION",
+ "name": "Applied Digital Corp.",
  "company": "applied-digital",
- "updatedAt": "2026-10-14T06:41:33+00:00",
+ "updatedAt": "2026-12-01T10:13:48+00:00",
  "revenue": [
   {"start": "2020-12-01", "end": "2021-02-28", "value": 0, "fy": 2021, "fp": "Q3", "form": "10-Q", "filed": "2022-05-13", "derived": false, "concept": "RevenueFromContractWithCustomerExcludingAssessedTax"},
   {"start": "2021-03-01", "end": "2021-05-31", "value": 0, "fy": 2021, "fp": "Q4", "form": "10-K", "filed": "2022-08-29", "derived": true, "concept": "RevenueFromContractWithCustomerExcludingAssessedTax"},
