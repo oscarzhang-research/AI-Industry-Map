@@ -14,7 +14,7 @@ items:
   - id: 2026-12-01-aws-trainium3sr-inference-chip
     date: 2026-12-01
     title: "AWS launches Trainium3SR, an SRAM-based inference chip"
-    summary: "AWS introduced Trainium3SR, an inference chip built around SRAM that works alongside Trainium3, at re:Invent. It is aimed at fast token generation for agents."
+    summary: "AWS introduced Trainium3SR, an inference chip built around SRAM that works alongside Trainium3, at re:Invent. AWS describes it as optimized for inference."
     source: { name: "Amazon", url: "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates" }
     companies: [amazon]
     nodes: [chips/compute/hyperscaler-silicon]
