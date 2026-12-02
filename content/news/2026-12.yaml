@@ -1,0 +1,68 @@
+month: 2026-12
+items:
+  - id: 2026-12-01-aws-vera-rubin-ga-two-million-gpus
+    date: 2026-12-01
+    title: "AWS makes Vera Rubin generally available and plans 2 million more Nvidia GPUs"
+    summary: "AWS made EC2 P7-VeraRubin UltraServers, with 72 Rubin GPUs in one NVLink domain, and 8-GPU P7-Rubin instances generally available. CEO Matt Garman said AWS will add two million more Nvidia GPUs by the end of 2028."
+    source: { name: "AWS", url: "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-p7-verarubin-rubin-available/" }
+    companies: [amazon, nvidia]
+    nodes: [infrastructure/cloud/hyperscalers]
+    themes: [capex, data-centers]
+    impact: positive
+    importance: 3
+
+  - id: 2026-12-01-aws-trainium3sr-inference-chip
+    date: 2026-12-01
+    title: "AWS launches Trainium3SR, an SRAM-based inference chip"
+    summary: "AWS introduced Trainium3SR, an inference chip built around SRAM that works alongside Trainium3, at re:Invent. It is aimed at fast token generation for agents."
+    source: { name: "Amazon", url: "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates" }
+    companies: [amazon]
+    nodes: [chips/compute/hyperscaler-silicon]
+    themes: [custom-asic, inference]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-01-cerebras-nvidia-disaggregated-inference
+    date: 2026-12-01
+    title: "Cerebras and Nvidia agree a multiyear inference collaboration"
+    summary: "Cerebras and Nvidia will pair Nvidia GB300 NVL72 racks for prompt processing with Cerebras CS-3 systems for token generation, coordinated by Nvidia Dynamo, starting in Cerebras Cloud. The 2027 plan extends the design to Vera Rubin NVL72 and Cerebras CS-4 and CS-5 systems."
+    source: { name: "NVIDIA", url: "https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference" }
+    companies: [cerebras, nvidia]
+    nodes: [chips/compute/ai-chip-challengers]
+    themes: [inference, agents]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-01-amazon-ergo-open-weight-model
+    date: 2026-12-01
+    title: "Amazon releases Ergo, its first open-weight model"
+    summary: "Amazon released Ergo, a 1.1 trillion parameter open-weight reasoning model for coding and agent work, with weights on Hugging Face and access through Bedrock. AWS prices it at $1 per million input tokens and $3 per million output tokens."
+    source: { name: "AWS", url: "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/" }
+    companies: [amazon]
+    nodes: [models/frontier-labs/open-labs]
+    themes: [coding, agents]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-01-openai-aws-expand-partnership
+    date: 2026-12-01
+    title: "OpenAI and AWS expand their partnership around cyber defense"
+    summary: "OpenAI's GPT-6 cyber models are now available to eligible AWS customers through Bedrock, and Bedrock Managed Agents for OpenAI entered public preview. OpenAI will fund up to $25 million of AWS credits for essential-services customers, and the two will jointly place engineers with customers."
+    source: { name: "OpenAI", url: "https://openai.com/index/openai-aws-reinvent-2026/" }
+    companies: [openai, amazon]
+    nodes: [models/frontier-labs/closed-frontier]
+    themes: [agents]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-01-china-humanoid-robot-export-controls
+    date: 2026-12-01
+    title: "China adds export controls on high-performance humanoid robots"
+    summary: "China's Commerce Ministry and customs agency said exports of certain humanoid and legged robots, key parts such as dexterous hands and joints, and robot software will need a license from Dec. 29, citing national security, CNBC reported. The move follows a US FCC restriction on foreign-made humanoids in July."
+    source: { name: "CNBC", url: "https://www.cnbc.com/2026/12/01/china-humanoid-robot-export-controls.html" }
+    companies: [unitree]
+    nodes: [applications/physical-ai/humanoids]
+    themes: [export-controls, robotics, china-ai]
+    impact: negative
+    importance: 3
+

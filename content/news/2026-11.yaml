@@ -1,5 +1,27 @@
 month: 2026-11
 items:
+  - id: 2026-11-30-nrc-licenses-gle-paducah-laser-enrichment
+    date: 2026-11-30
+    title: "NRC licenses GLE's laser uranium enrichment plant in Kentucky"
+    summary: "The NRC licensed Global Laser Enrichment, owned 51% by Silex Systems and 49% by Cameco, to build and operate a laser enrichment plant in Paducah, Kentucky. It is the first new commercial enrichment license in more than a decade; the plant will re-enrich DOE's depleted uranium tails and may enrich up to 8% U-235."
+    source: { name: "NRC", url: "https://www.nrc.gov/about-nrc/news-releases/2026/26-085" }
+    companies: [cameco]
+    nodes: [energy/fuel/enrichment-fuel]
+    themes: [nuclear]
+    impact: positive
+    importance: 2
+
+  - id: 2026-11-30-doe-orders-orlando-coal-unit-kept-available
+    date: 2026-11-30
+    title: "DOE orders Orlando coal unit kept available through February"
+    summary: "The Energy Department ordered the Orlando Utilities Commission to keep Stanton Energy Center Unit 1 available to run from Dec. 1, 2026 to Feb. 28, 2027, extending emergency orders issued since June. DOE cited winter reliability; the unit was due to enter an extended cold shutdown."
+    source: { name: "US Department of Energy", url: "https://www.energy.gov/articles/energy-secretary-prevents-shutdown-coal-fired-power-generation-florida" }
+    companies: []
+    nodes: [energy/power-producers/utilities]
+    themes: [power-bottleneck]
+    impact: neutral
+    importance: 1
+
   - id: 2026-11-30-nvidia-export-compliance-programs
     date: 2026-11-30
     title: "NVIDIA expands export-control compliance and chip tracking"
