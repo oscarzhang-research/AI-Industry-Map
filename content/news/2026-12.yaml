@@ -1,5 +1,81 @@
 month: 2026-12
 items:
+  - id: 2026-12-02-salesforce-q3-fy2027-results
+    date: 2026-12-02
+    title: "Salesforce beats on third quarter but guides fourth quarter below forecasts"
+    summary: "Salesforce's third-quarter revenue rose 13.4% to $11.63 billion, including $470 million from Informatica, against $11.47 billion expected, and adjusted EPS of $4.14 beat the $3.44 consensus. It guided fourth-quarter revenue to $12.14 to $12.29 billion, which CNBC said was below expectations, and the shares fell about 10%."
+    source: { name: "Salesforce", url: "https://www.salesforce.com/news/press-releases/2026/12/02/fy27-q3-earnings/" }
+    companies: [salesforce]
+    nodes: [applications/enterprise/workflow-agents]
+    themes: [agents]
+    impact: mixed
+    importance: 2
+
+  - id: 2026-12-02-aws-ai-factories-claude-on-premises
+    date: 2026-12-02
+    title: "AWS AI Factories bring Claude and OpenAI models into customers' data centers"
+    summary: "AWS will run Anthropic's Claude and OpenAI models on AWS-operated Trainium and Nvidia hardware inside customers' own facilities through AWS AI Factories, reached through Bedrock APIs. The customer supplies space and power, and prompts stay inside its security perimeter."
+    source: { name: "AWS", url: "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/" }
+    companies: [amazon, anthropic, openai]
+    nodes: [infrastructure/cloud/hyperscalers]
+    themes: [sovereign-ai, inference]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-02-google-columbia-county-georgia-campus
+    date: 2026-12-02
+    title: "Google plans a $17 billion data center campus in Columbia County, Georgia"
+    summary: "Google announced a $17 billion data center campus in Columbia County, Georgia, with about 450 permanent jobs. It also raised its Georgia energy impact funding to $15 million for weatherization and efficiency programs that lower household bills."
+    source: { name: "Google", url: "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/columbia-county-georgia/" }
+    companies: [alphabet]
+    nodes: [infrastructure/data-centers/ai-campuses]
+    themes: [capex, data-centers]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-02-vistra-diamondback-helix-west-texas-power
+    date: 2026-12-02
+    title: "Vistra, Diamondback and Helix plan 486 MW of gas power for a West Texas data center"
+    summary: "Vistra, Diamondback Energy and Helix Digital Infrastructure formed a partnership to power a data center campus near Midland, Texas, with 486 MW of modular gas generation and storage before a grid link. Commercial operation is targeted for the fourth quarter of 2027, and a grid connection of up to 800 MW could follow from 2029, subject to ERCOT studies."
+    source: { name: "Vistra", url: "https://investor.vistracorp.com/2026-12-02-Vistra,-Diamondback-Energy,-and-Helix-Digital-Infrastructure-Announce-Partnership-and-Multi-Technology-Power-Agreement-for-a-Data-Center-Campus-in-West-Texas" }
+    companies: [vistra]
+    nodes: [energy/power-producers/to-data-centers]
+    themes: [power-bottleneck, data-centers]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-02-trendforce-3q26-nand-revenue
+    date: 2026-12-02
+    title: "Top five NAND makers' revenue rises 25% in the third quarter, TrendForce says"
+    summary: "TrendForce estimates the top five NAND suppliers' combined third-quarter revenue rose 25.2% from the second quarter to about $86.25 billion on broad price increases. Kioxia grew fastest, about 40% to over $15 billion, retaking third place from Micron; Samsung led with about $28 billion."
+    source: { name: "TrendForce", url: "https://www.trendforce.com/presscenter/news/20261202-13336.html" }
+    companies: [samsung-electronics, sk-hynix, kioxia, micron, sandisk]
+    nodes: [chips/memory/nand-ssd]
+    themes: [memory-cycle]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-02-google-gemini-4-live
+    date: 2026-12-02
+    title: "Google launches Gemini 4 Live and Gemini 4 Live Translate"
+    summary: "Google released Gemini 4 Live, its real-time voice model, which it says cuts time to first audio to 0.39 seconds, more than three times faster than its predecessor. Gemini 4 Live Translate handles live speech translation in more than 70 languages and is rolling out in Google Translate and Meet."
+    source: { name: "Google", url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" }
+    companies: [alphabet]
+    nodes: [models/multimodal/voice-audio]
+    impact: positive
+    importance: 1
+
+  - id: 2026-12-01-house-passes-baaja-permitting-bill
+    date: 2026-12-01
+    title: "Congress passes permitting bill that makes data centers pay their grid costs"
+    summary: "The House passed the Bipartisan American Affordability and Jobs Act 249-176, sending it to the president. It sets a 150-day limit on lawsuits over federal approvals, narrows environmental reviews, and directs FERC and utilities to charge data centers for the transmission and incremental costs of serving them, Utility Dive reported."
+    source: { name: "Utility Dive", url: "https://www.utilitydive.com/news/permitting-bill-heads-to-trumps-desk-as-democrats-eye-additional-reforms/876143/" }
+    companies: []
+    nodes: [energy/grid/grid-epc]
+    themes: [power-bottleneck, data-centers]
+    impact: mixed
+    importance: 3
+
   - id: 2026-12-01-aws-vera-rubin-ga-two-million-gpus
     date: 2026-12-01
     title: "AWS makes Vera Rubin generally available and plans 2 million more Nvidia GPUs"
