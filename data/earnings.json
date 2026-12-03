@@ -4202,7 +4202,7 @@
   "updatedAt": "2026-11-29"
  },
  "3690.HK": {
-  "checkedAt": "2026-12-03T11:54+00:00",
+  "checkedAt": "2026-12-03T21:13+00:00",
   "dates": "local",
   "history": [
    {
@@ -4355,7 +4355,7 @@
   "updatedAt": "2026-11-22"
  },
  "4004.T": {
-  "checkedAt": "2026-12-03T11:54+00:00",
+  "checkedAt": "2026-12-03T21:13+00:00",
   "dates": "local",
   "history": [
    {
@@ -5715,7 +5715,7 @@
   "updatedAt": "2026-11-13"
  },
  "6324.T": {
-  "checkedAt": "2026-12-03T11:54+00:00",
+  "checkedAt": "2026-12-03T21:13+00:00",
   "dates": "local",
   "history": [
    {
@@ -7764,7 +7764,7 @@
   "updatedAt": "2026-11-06"
  },
  "ADBE": {
-  "checkedAt": "2026-12-03T11:54+00:00",
+  "checkedAt": "2026-12-03T21:13+00:00",
   "dates": "local",
   "history": [
    {
@@ -9033,7 +9033,7 @@
   "updatedAt": "2026-12-02"
  },
  "AVGO": {
-  "checkedAt": "2026-12-03T11:54+00:00",
+  "checkedAt": "2026-12-03T21:13+00:00",
   "dates": "local",
   "history": [
    {
@@ -9109,7 +9109,7 @@
    "epsEst": 3.83,
    "epsN": 40,
    "estimated": false,
-   "revEst": 34906205760.0,
+   "revEst": 34892389970.0,
    "revN": 38,
    "time": "amc"
   },
@@ -9926,7 +9926,7 @@
   "updatedAt": "2026-11-10"
  },
  "CIEN": {
-  "checkedAt": "2026-12-03T11:54+00:00",
+  "checkedAt": "2026-12-03T21:13+00:00",
   "dates": "local",
   "history": [
    {
@@ -13872,7 +13872,7 @@
   "updatedAt": "2026-11-06"
  },
  "JBL": {
-  "checkedAt": "2026-12-03T11:54+00:00",
+  "checkedAt": "2026-12-03T21:13+00:00",
   "dates": "local",
   "history": [
    {
@@ -15311,7 +15311,7 @@
   "updatedAt": "2026-11-11"
  },
  "MU": {
-  "checkedAt": "2026-12-03T11:54+00:00",
+  "checkedAt": "2026-12-03T21:13+00:00",
   "dates": "local",
   "history": [
    {
@@ -15387,7 +15387,7 @@
    "epsEst": 38.25,
    "epsN": 29,
    "estimated": false,
-   "revEst": 61756168190.0,
+   "revEst": 61685378370.0,
    "revN": 34,
    "time": "amc"
   },
@@ -16660,7 +16660,7 @@
   "updatedAt": "2026-11-17"
  },
  "ORCL": {
-  "checkedAt": "2026-12-03T11:54+00:00",
+  "checkedAt": "2026-12-03T21:13+00:00",
   "dates": "local",
   "history": [
    {
@@ -16895,7 +16895,7 @@
   "updatedAt": "2026-11-19"
  },
  "PATH": {
-  "checkedAt": "2026-12-03T11:54+00:00",
+  "checkedAt": "2026-12-03T21:13+00:00",
   "dates": "local",
   "history": [
    {
@@ -18540,7 +18540,7 @@
   "updatedAt": "2026-12-03"
  },
  "SNPS": {
-  "checkedAt": "2026-12-03T11:54+00:00",
+  "checkedAt": "2026-12-03T21:13+00:00",
   "dates": "local",
   "history": [
    {
