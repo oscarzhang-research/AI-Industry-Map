@@ -1,5 +1,69 @@
 month: 2026-12
 items:
+  - id: 2026-12-04-wsj-openai-q4-revenue-below-target
+    date: 2026-12-04
+    title: "OpenAI falls behind its fourth-quarter revenue target, WSJ reports"
+    summary: "OpenAI ended November with about $50 billion of annualized revenue, roughly flat over two months and almost 20% below its internal target, the Wall Street Journal reported, citing people familiar with the matter. In premarket trading CoreWeave fell about 7.5%, Nebius 7% and Iren 6%, and SoftBank dropped about 7% in Tokyo."
+    source: { name: "CNBC", url: "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html" }
+    companies: [openai, coreweave, nebius, iren, softbank]
+    nodes: [models/frontier-labs/closed-frontier, infrastructure/cloud/neoclouds]
+    themes: [capex]
+    impact: negative
+    importance: 3
+
+  - id: 2026-12-04-minimax-m4-chinese-chips
+    date: 2026-12-04
+    title: "MiniMax releases M4, a model built to run on Chinese chips"
+    summary: "MiniMax released M4, a 2.74 trillion parameter model it says runs efficiently on Huawei's Ascend 950DT and T-Head's Zhenwu M890 SuperNode and relies less on high-bandwidth memory. Its Hong Kong shares rose as much as 42% on Friday, the South China Morning Post reported."
+    source: { name: "South China Morning Post", url: "https://www.scmp.com/tech/big-tech/article/3376802/minimax-shares-soar-after-debut-ai-model-built-huawei-alibaba-other-chinese-chips" }
+    companies: [minimax, huawei, alibaba]
+    nodes: [models/china-models/china-startups]
+    themes: [china-ai, export-controls]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-04-sweden-pauses-large-load-connections
+    date: 2026-12-04
+    title: "Sweden's grid operator pauses decisions on new large power connections"
+    summary: "Svenska kraftnät paused new connection decisions for loads of 50 MW or more until June 30, 2027, citing rising demand driven largely by data centers. About 2.75 GW of requests are directly affected; capacity already reserved and projects with preliminary approval can continue."
+    source: { name: "Svenska kraftnät", url: "https://www.svk.se/press-och-nyheter/nyheter/allmanna-nyheter/2026/besked-om-nya-stora-elanslutningar-pausas-for-att-varna-elforsorjningen" }
+    companies: []
+    nodes: [energy/power-producers/to-data-centers]
+    themes: [power-bottleneck, data-centers]
+    impact: negative
+    importance: 2
+
+  - id: 2026-12-03-uk-endorses-x-energy-centrica-hartlepool
+    date: 2026-12-03
+    title: "UK endorses X-energy and Centrica's 12-reactor Hartlepool plan"
+    summary: "The UK government accepted X-energy and Centrica's plan for up to 12 Xe-100 reactors, about 960 MWe, at Hartlepool as the first project in its Advanced Nuclear Pipeline. The endorsement is not a funding commitment; financing talks come next, and first power is expected in the mid-2030s."
+    source: { name: "GOV.UK", url: "https://www.gov.uk/government/news/next-generation-nuclear-project-endorsed" }
+    companies: []
+    nodes: [energy/generation-equipment/nuclear-smr]
+    themes: [nuclear]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-03-anthropic-joins-nasdaq-100
+    date: 2026-12-03
+    title: "Anthropic to join the Nasdaq-100 on Dec. 21"
+    summary: "Nasdaq said Anthropic will join the Nasdaq-100 before the open on Dec. 21 under its fast-entry rules for new listings, as part of the annual reconstitution. Anthropic shares closed up 8% at $121.04 on Thursday, above their $111.50 debut price."
+    source: { name: "Nasdaq", url: "https://ir.nasdaq.com/news-releases/news-release-details/anthropic-pbc-join-nasdaq-100-indexr-inclusion-coincide-annual" }
+    companies: [anthropic]
+    nodes: [models/frontier-labs/closed-frontier]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-02-snowflake-q3-fy2027-results
+    date: 2026-12-02
+    title: "Snowflake raises its product revenue outlook as growth accelerates to 45%"
+    summary: "Snowflake's third-quarter revenue rose 43% to $1.74 billion, ahead of the $1.65 billion expected, with product revenue up 45% to $1.68 billion. Adjusted EPS of $0.57 missed the $0.60 consensus. It raised its fiscal 2027 product revenue outlook to $6.232 billion from $6.07 billion."
+    source: { name: "Snowflake (SEC 8-K)", url: "https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000046/fy2027q3earnings.htm" }
+    companies: [snowflake]
+    nodes: [applications/enterprise/data-platforms]
+    impact: positive
+    importance: 2
+
   - id: 2026-12-02-salesforce-q3-fy2027-results
     date: 2026-12-02
     title: "Salesforce beats on third quarter but guides fourth quarter below forecasts"
