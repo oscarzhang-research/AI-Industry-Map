@@ -1,5 +1,60 @@
 month: 2026-12
 items:
+  - id: 2026-12-04-nvidia-delays-10-q
+    date: 2026-12-04
+    title: "Nvidia delays its quarterly report and discloses control weaknesses"
+    summary: "Nvidia filed a notice that it needs more time to file its 10-Q for the quarter ended Oct. 25, while an independent board investigation begun Nov. 8 reviews possible export-control violations. It disclosed material weaknesses in internal control over financial reporting and is re-evaluating certain shipments of controlled products in Taiwan; the shares fell about 8% on Friday."
+    source: { name: "Nvidia (SEC 12b-25)", url: "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm" }
+    companies: [nvidia]
+    nodes: [chips/compute/gpus]
+    themes: [export-controls]
+    impact: negative
+    importance: 3
+
+  - id: 2026-12-04-tsmc-arizona-fifth-fab-groundbreaking
+    date: 2026-12-04
+    title: "TSMC breaks ground on its fifth Arizona fab"
+    summary: "TSMC broke ground on a fifth factory at its Phoenix campus, part of the additional $100 billion it announced in July, which brings its planned Arizona investment to about $265 billion. The site has grown from an initial $12 billion plan six years ago, CNBC reported."
+    source: { name: "CNBC", url: "https://www.cnbc.com/2026/12/04/tsmc-arizona-groundbreaking-trump-su.html" }
+    companies: [tsmc]
+    nodes: [chips/foundry-packaging/leading-edge]
+    themes: [capex]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-04-aws-data-center-build-time-12-months
+    date: 2026-12-04
+    title: "AWS says it now brings data center capacity online in about 12 months"
+    summary: "AWS said at re:Invent that it has cut the time to build and energize data center capacity from 30 months to about 12, by securing land and long-lead items early and doing about half of electrical and mechanical work in factories. It also said power routing and denser servers free up about 750 MW of capacity a year."
+    source: { name: "DCD", url: "https://www.datacenterdynamics.com/en/news/aws-reduces-data-center-development-timeline-to-12-months/" }
+    companies: [amazon]
+    nodes: [infrastructure/data-centers/construction]
+    themes: [data-centers, capex]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-03-texas-puc-approves-el-paso-electric-meta-gas-plant
+    date: 2026-12-03
+    title: "Texas regulators approve a $500 million gas plant for Meta's El Paso data center"
+    summary: "The Texas PUC approved El Paso Electric's 366 MW McCloud gas plant, about $500 million, to serve Meta's El Paso data center, with Meta covering its costs under a hold-harmless provision. The plant is due in 2027 and will run islanded from the grid for up to five years while transmission is expanded."
+    source: { name: "Utility Dive", url: "https://www.utilitydive.com/news/texas-puc-approves-el-paso-electrics-500m-gas-plant-to-serve-meta-data-ce/876401/" }
+    companies: [meta]
+    nodes: [energy/power-producers/to-data-centers]
+    themes: [power-bottleneck, data-centers]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-04-amazon-malaysia-solar-storage-ppa
+    date: 2026-12-04
+    title: "Amazon signs a 20-year solar and storage PPA in Malaysia"
+    summary: "Amazon Data Services agreed to a 20-year power purchase agreement for a 114 MWac solar and battery project in Negeri Sembilan developed by a Solarvest and Brookfield joint venture. Supply is expected to start at the end of 2029 under Malaysia's corporate renewable supply scheme."
+    source: { name: "DCD", url: "https://www.datacenterdynamics.com/en/news/amazon-inks-20-year-malaysian-solar-and-storage-ppa-with-solarvest-and-brookfield/" }
+    companies: [amazon]
+    nodes: [energy/power-producers/to-data-centers]
+    themes: [data-centers]
+    impact: positive
+    importance: 1
+
   - id: 2026-12-04-wsj-openai-q4-revenue-below-target
     date: 2026-12-04
     title: "OpenAI falls behind its fourth-quarter revenue target, WSJ reports"
