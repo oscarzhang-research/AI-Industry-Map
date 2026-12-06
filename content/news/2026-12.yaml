@@ -1,5 +1,15 @@
 month: 2026-12
 items:
+  - id: 2026-12-05-openai-anthropic-cryptography-statement
+    date: 2026-12-05
+    title: "OpenAI and Anthropic report finding weaknesses in widely used cryptography"
+    summary: "OpenAI and Anthropic said researchers testing unreleased models separately found weaknesses in some cryptography that protects the internet, reported them to the US government, and are withholding the methods. They said the findings do not affect NIST's post-quantum standards and are not an immediate public threat, and they are moving their own post-quantum migration up to the first half of 2027."
+    source: { name: "OpenAI", url: "https://openai.com/index/joint-statement-recent-advances-cryptography/" }
+    companies: [openai, anthropic]
+    nodes: [models/frontier-labs/closed-frontier]
+    impact: neutral
+    importance: 2
+
   - id: 2026-12-04-nvidia-delays-10-q
     date: 2026-12-04
     title: "Nvidia delays its quarterly report and discloses control weaknesses"
