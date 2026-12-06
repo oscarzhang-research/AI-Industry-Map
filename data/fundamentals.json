@@ -1,7 +1,7 @@
 {
  "000660.KS": {
   "analysts": 39,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "KRW",
   "dividendYield": 1.81,
   "earningsEstimated": true,
@@ -21,7 +21,7 @@
  },
  "000938.SZ": {
   "analysts": 5,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.25,
   "evToEbitda": 19.895,
@@ -40,7 +40,7 @@
  },
  "000977.SZ": {
   "analysts": 9,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.08,
   "evToEbitda": 12.39,
@@ -59,7 +59,7 @@
  },
  "002028.SZ": {
   "analysts": 10,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.62,
   "evToEbitda": 18.718,
@@ -78,7 +78,7 @@
  },
  "002050.SZ": {
   "analysts": 17,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 1.23,
   "evToEbitda": 19.856,
@@ -97,7 +97,7 @@
  },
  "002156.SZ": {
   "analysts": 3,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.19,
   "evToEbitda": 13.365,
@@ -116,7 +116,7 @@
  },
  "002230.SZ": {
   "analysts": 11,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.27,
   "evToEbitda": -157.287,
@@ -135,7 +135,7 @@
  },
  "002241.SZ": {
   "analysts": 5,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 2.32,
   "evToEbitda": 13.756,
@@ -154,7 +154,7 @@
  },
  "002281.SZ": {
   "analysts": 6,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.33,
   "evToEbitda": 39.492,
@@ -173,7 +173,7 @@
  },
  "002371.SZ": {
   "analysts": 21,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.14,
   "evToEbitda": 49.92,
@@ -192,7 +192,7 @@
  },
  "002463.SZ": {
   "analysts": 8,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.59,
   "evToEbitda": 19.213,
@@ -211,7 +211,7 @@
  },
  "002475.SZ": {
   "analysts": 18,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.85,
   "evToEbitda": 16.429,
@@ -230,7 +230,7 @@
  },
  "002837.SZ": {
   "analysts": 11,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.36,
   "evToEbitda": 58.543,
@@ -249,7 +249,7 @@
  },
  "002851.SZ": {
   "analysts": 6,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.04,
   "evToEbitda": 74.291,
@@ -268,7 +268,7 @@
  },
  "002916.SZ": {
   "analysts": 14,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 1.0,
   "evToEbitda": 22.312,
@@ -287,7 +287,7 @@
  },
  "005930.KS": {
   "analysts": 36,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "KRW",
   "dividendYield": 9.75,
   "earningsEstimated": true,
@@ -307,7 +307,7 @@
  },
  "007660.KS": {
   "analysts": 15,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "KRW",
   "dividendYield": 0.3,
   "evToEbitda": 16.92,
@@ -325,7 +325,7 @@
  },
  "0100.HK": {
   "analysts": 27,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "HKD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -345,7 +345,7 @@
  },
  "010120.KS": {
   "analysts": 25,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "KRW",
   "dividendYield": 0.39,
   "earningsEstimated": true,
@@ -365,7 +365,7 @@
  },
  "034020.KS": {
   "analysts": 22,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "KRW",
   "dividendYield": 0.0,
   "evToEbitda": 25.401,
@@ -383,7 +383,7 @@
  },
  "042700.KS": {
   "analysts": 7,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "KRW",
   "dividendYield": 0.47,
   "earningsEstimated": true,
@@ -403,7 +403,7 @@
  },
  "0522.HK": {
   "analysts": 18,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "HKD",
   "dividendYield": 2.21,
   "earningsEstimated": true,
@@ -424,7 +424,7 @@
  },
  "0700.HK": {
   "analysts": 41,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "HKD",
   "dividendYield": 1.58,
   "earningsEstimated": true,
@@ -438,14 +438,14 @@
   "priceToSales": 3.7500973,
   "recommendation": "strong_buy",
   "sharesOutstanding": 9004607601,
-  "targetHigh": 782.37213,
-  "targetLow": 366.98608,
-  "targetMean": 608.64703,
+  "targetHigh": 782.5054,
+  "targetLow": 367.04858,
+  "targetMean": 608.7507,
   "trailingPE": 11.770503
  },
  "0981.HK": {
   "analysts": 21,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "HKD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -466,7 +466,7 @@
  },
  "0992.HK": {
   "analysts": 18,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "HKD",
   "dividendYield": 2.22,
   "earningsEstimated": true,
@@ -487,7 +487,7 @@
  },
  "1024.HK": {
   "analysts": 29,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "HKD",
   "dividendYield": 3.31,
   "earningsEstimated": true,
@@ -501,14 +501,14 @@
   "priceToSales": 0.6341496,
   "recommendation": "buy",
   "sharesOutstanding": 3617984625,
-  "targetHigh": 61.134216,
-  "targetLow": 9.983373,
-  "targetMean": 32.03411,
+  "targetHigh": 61.144623,
+  "targetLow": 9.985073,
+  "targetMean": 32.039566,
   "trailingPE": 5.218045
  },
  "1347.HK": {
   "analysts": 17,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "HKD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -524,12 +524,12 @@
   "sharesOutstanding": 1329976402,
   "targetHigh": 279.71088,
   "targetLow": 46.968426,
-  "targetMean": 129.5705,
+  "targetMean": 129.57182,
   "trailingPE": 135.71428
  },
  "1810.HK": {
   "analysts": 27,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "HKD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -543,14 +543,14 @@
   "priceToSales": 1.42942,
   "recommendation": "buy",
   "sharesOutstanding": 21301988891,
-  "targetHigh": 48.91418,
-  "targetLow": 22.594381,
-  "targetMean": 33.484818,
+  "targetHigh": 48.92251,
+  "targetLow": 22.598228,
+  "targetMean": 33.490517,
   "trailingPE": 17.661764
  },
  "2059.TW": {
   "analysts": 14,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "TWD",
   "dividendYield": 0.71,
   "earningsEstimated": true,
@@ -571,7 +571,7 @@
  },
  "2228.HK": {
   "analysts": 6,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "HKD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -591,7 +591,7 @@
  },
  "2301.TW": {
   "analysts": 12,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "TWD",
   "dividendYield": 4.59,
   "earningsEstimated": true,
@@ -600,25 +600,25 @@
   "forwardPE": 14.184859,
   "high52": 328.0,
   "low52": 139.5,
-  "marketCap": 494664581120,
+  "marketCap": 494810300416,
   "nextEarnings": "2027-02-24",
   "priceToSales": 2.4999452,
   "recommendation": "none",
-  "sharesOutstanding": 2269103542,
+  "sharesOutstanding": 2269772000,
   "targetHigh": 400.0,
   "targetLow": 242.0,
   "targetMean": 313.08334,
-  "trailingPE": 20.431114
+  "trailingPE": 22.427982
  },
  "2308.TW": {
   "analysts": 22,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "TWD",
   "dividendYield": 0.97,
   "earningsEstimated": true,
   "evToEbitda": 20.607,
   "financialCurrency": "TWD",
-  "forwardPE": 19.876143,
+  "forwardPE": 19.901257,
   "high52": 2585.0,
   "low52": 864.0,
   "marketCap": 3117052067840,
@@ -633,7 +633,7 @@
  },
  "2317.TW": {
   "analysts": 20,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "TWD",
   "dividendYield": 3.22,
   "earningsEstimated": true,
@@ -654,7 +654,7 @@
  },
  "2345.TW": {
   "analysts": 14,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "TWD",
   "dividendYield": 0.95,
   "earningsEstimated": true,
@@ -663,11 +663,11 @@
   "forwardPE": 13.3367195,
   "high52": 2825.0,
   "low52": 977.0,
-  "marketCap": 874691100672,
+  "marketCap": 878078001152,
   "nextEarnings": "2027-03-11",
-  "priceToSales": 2.4404087,
+  "priceToSales": 2.4498582,
   "recommendation": "strong_buy",
-  "sharesOutstanding": 558908000,
+  "sharesOutstanding": 561072208,
   "targetHigh": 3700.0,
   "targetLow": 2000.0,
   "targetMean": 2949.2913,
@@ -675,7 +675,7 @@
  },
  "2368.TW": {
   "analysts": 9,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "TWD",
   "dividendYield": 1.13,
   "earningsEstimated": true,
@@ -696,7 +696,7 @@
  },
  "2382.TW": {
   "analysts": 20,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "TWD",
   "dividendYield": 5.78,
   "earningsEstimated": true,
@@ -717,7 +717,7 @@
  },
  "2383.TW": {
   "analysts": 19,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "TWD",
   "dividendYield": 0.56,
   "earningsEstimated": true,
@@ -738,7 +738,7 @@
  },
  "2408.TW": {
   "analysts": 14,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "TWD",
   "dividendYield": 0.38,
   "earningsEstimated": false,
@@ -759,7 +759,7 @@
  },
  "2449.TW": {
   "analysts": 17,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "TWD",
   "dividendYield": 0.5,
   "earningsEstimated": true,
@@ -780,7 +780,7 @@
  },
  "2454.TW": {
   "analysts": 26,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "TWD",
   "dividendYield": 1.39,
   "earningsEstimated": true,
@@ -801,7 +801,7 @@
  },
  "2513.HK": {
   "analysts": 28,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "HKD",
   "dividendYield": 0.0,
   "evToEbitda": -40.127,
@@ -813,13 +813,13 @@
   "priceToSales": 118.86884,
   "recommendation": "buy",
   "sharesOutstanding": 263059605,
-  "targetHigh": 2214.2434,
-  "targetLow": 234.60985,
-  "targetMean": 1199.537
+  "targetHigh": 2214.6206,
+  "targetLow": 234.6498,
+  "targetMean": 1199.7413
  },
  "267260.KS": {
   "analysts": 24,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "KRW",
   "dividendYield": 1.72,
   "earningsEstimated": true,
@@ -839,7 +839,7 @@
  },
  "2802.T": {
   "analysts": 14,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "JPY",
   "dividendYield": 1.2,
   "earningsEstimated": true,
@@ -860,7 +860,7 @@
  },
  "285A.T": {
   "analysts": 16,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "JPY",
   "dividendYield": 0.62,
   "earningsEstimated": true,
@@ -880,7 +880,7 @@
  },
  "298040.KS": {
   "analysts": 23,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "KRW",
   "dividendYield": 0.35,
   "evToEbitda": 21.27,
@@ -898,7 +898,7 @@
  },
  "300124.SZ": {
   "analysts": 20,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.91,
   "evToEbitda": 21.327,
@@ -917,7 +917,7 @@
  },
  "300274.SZ": {
   "analysts": 16,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 1.91,
   "evToEbitda": 11.419,
@@ -936,7 +936,7 @@
  },
  "300308.SZ": {
   "analysts": 18,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.5,
   "evToEbitda": 13.612,
@@ -955,7 +955,7 @@
  },
  "300364.SZ": {
   "analysts": 1,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.0,
   "evToEbitda": -137.155,
@@ -973,7 +973,7 @@
  },
  "300394.SZ": {
   "analysts": 9,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.71,
   "evToEbitda": 45.651,
@@ -992,7 +992,7 @@
  },
  "300418.SZ": {
   "analysts": 4,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.0,
   "evToEbitda": -21.414,
@@ -1010,7 +1010,7 @@
  },
  "300476.SZ": {
   "analysts": 8,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 1.51,
   "evToEbitda": 16.544,
@@ -1029,7 +1029,7 @@
  },
  "300502.SZ": {
   "analysts": 6,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.36,
   "evToEbitda": 14.682,
@@ -1048,7 +1048,7 @@
  },
  "300750.SZ": {
   "analysts": 22,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.69,
   "evToEbitda": 6.027,
@@ -1067,7 +1067,7 @@
  },
  "3017.TW": {
   "analysts": 19,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "TWD",
   "dividendYield": 0.63,
   "earningsEstimated": true,
@@ -1088,7 +1088,7 @@
  },
  "3037.TW": {
   "analysts": 18,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "TWD",
   "dividendYield": 0.25,
   "earningsEstimated": true,
@@ -1109,7 +1109,7 @@
  },
  "3110.T": {
   "analysts": 9,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "JPY",
   "dividendYield": 1.45,
   "earningsEstimated": true,
@@ -1130,7 +1130,7 @@
  },
  "3231.TW": {
   "analysts": 16,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "TWD",
   "dividendYield": 3.35,
   "evToEbitda": 6.899,
@@ -1149,7 +1149,7 @@
  },
  "3324.TWO": {
   "analysts": 16,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "TWD",
   "dividendYield": 1.29,
   "evToEbitda": 15.071,
@@ -1168,7 +1168,7 @@
  },
  "3436.T": {
   "analysts": 15,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "JPY",
   "dividendYield": 0.89,
   "earningsEstimated": true,
@@ -1188,7 +1188,7 @@
  },
  "3443.TW": {
   "analysts": 19,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "TWD",
   "dividendYield": 0.3,
   "earningsEstimated": true,
@@ -1209,7 +1209,7 @@
  },
  "3661.TW": {
   "analysts": 17,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "TWD",
   "dividendYield": 0.77,
   "earningsEstimated": true,
@@ -1230,7 +1230,7 @@
  },
  "3690.HK": {
   "analysts": 36,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "HKD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -1244,13 +1244,13 @@
   "priceToSales": 0.97856605,
   "recommendation": "buy",
   "sharesOutstanding": 5592688176,
-  "targetHigh": 151.75597,
-  "targetLow": 62.537266,
-  "targetMean": 103.90325
+  "targetHigh": 151.7818,
+  "targetLow": 62.547913,
+  "targetMean": 103.920944
  },
  "373220.KS": {
   "analysts": 29,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "KRW",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -1270,7 +1270,7 @@
  },
  "4004.T": {
   "analysts": 12,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "JPY",
   "dividendYield": 0.46,
   "earningsEstimated": false,
@@ -1291,7 +1291,7 @@
  },
  "4062.T": {
   "analysts": 17,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "JPY",
   "dividendYield": 0.33,
   "earningsEstimated": true,
@@ -1307,12 +1307,12 @@
   "sharesOutstanding": 570655095,
   "targetHigh": 15000.0,
   "targetLow": 5250.0,
-  "targetMean": 11935.294,
+  "targetMean": 11788.235,
   "trailingPE": 41.114132
  },
  "4063.T": {
   "analysts": 16,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "JPY",
   "dividendYield": 1.94,
   "earningsEstimated": true,
@@ -1321,11 +1321,11 @@
   "forwardPE": 18.133017,
   "high52": 7930.0,
   "low52": 4610.0,
-  "marketCap": 10856385478656,
+  "marketCap": 10859327782912,
   "nextEarnings": "2027-01-26",
-  "priceToSales": 4.0058527,
+  "priceToSales": 4.0069385,
   "recommendation": "strong_buy",
-  "sharesOutstanding": 1815752718,
+  "sharesOutstanding": 1816244908,
   "targetHigh": 9700.0,
   "targetLow": 6200.0,
   "targetMean": 7475.0,
@@ -1333,7 +1333,7 @@
  },
  "4186.T": {
   "analysts": 11,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "JPY",
   "dividendYield": 1.08,
   "earningsEstimated": false,
@@ -1350,11 +1350,11 @@
   "targetHigh": 13700.0,
   "targetLow": 6000.0,
   "targetMean": 9863.637,
-  "trailingPE": 19.036373
+  "trailingPE": 20.49015
  },
  "5016.T": {
   "analysts": 12,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "JPY",
   "dividendYield": 1.72,
   "earningsEstimated": false,
@@ -1374,7 +1374,7 @@
  },
  "5274.TWO": {
   "analysts": 17,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "TWD",
   "dividendYield": 0.6,
   "earningsEstimated": true,
@@ -1395,7 +1395,7 @@
  },
  "5706.T": {
   "analysts": 10,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "JPY",
   "dividendYield": 2.81,
   "earningsEstimated": false,
@@ -1416,7 +1416,7 @@
  },
  "5801.T": {
   "analysts": 10,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "JPY",
   "dividendYield": 1.04,
   "earningsEstimated": false,
@@ -1437,7 +1437,7 @@
  },
  "5802.T": {
   "analysts": 11,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "JPY",
   "dividendYield": 2.92,
   "earningsEstimated": true,
@@ -1458,7 +1458,7 @@
  },
  "5803.T": {
   "analysts": 13,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "JPY",
   "dividendYield": 2.5,
   "earningsEstimated": true,
@@ -1479,7 +1479,7 @@
  },
  "600089.SS": {
   "analysts": 4,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 1.98,
   "evToEbitda": 9.993,
@@ -1498,7 +1498,7 @@
  },
  "600183.SS": {
   "analysts": 12,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 1.14,
   "evToEbitda": 16.749,
@@ -1517,7 +1517,7 @@
  },
  "600584.SS": {
   "analysts": 12,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.26,
   "evToEbitda": 16.285,
@@ -1536,7 +1536,7 @@
  },
  "601138.SS": {
   "analysts": 10,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 2.37,
   "evToEbitda": 11.981,
@@ -1555,7 +1555,7 @@
  },
  "601689.SS": {
   "analysts": 16,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 1.05,
   "evToEbitda": 16.032,
@@ -1565,7 +1565,7 @@
   "low52": 37.76,
   "marketCap": 80913620992,
   "priceToSales": 2.587705,
-  "recommendation": "buy",
+  "recommendation": "none",
   "sharesOutstanding": 1737835580,
   "targetHigh": 82.0,
   "targetLow": 40.0,
@@ -1574,7 +1574,7 @@
  },
  "601869.SS": {
   "analysts": 6,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.41,
   "evToEbitda": 22.998,
@@ -1593,7 +1593,7 @@
  },
  "603019.SS": {
   "analysts": 3,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.56,
   "evToEbitda": 36.413,
@@ -1612,7 +1612,7 @@
  },
  "6082.HK": {
   "analysts": 8,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "HKD",
   "dividendYield": 0.0,
   "evToEbitda": -58.027,
@@ -1624,13 +1624,13 @@
   "priceToSales": 21.778822,
   "recommendation": "buy",
   "sharesOutstanding": 1492062574,
-  "targetHigh": 139.87993,
-  "targetLow": 7.9862285,
-  "targetMean": 76.76898
+  "targetHigh": 139.90375,
+  "targetLow": 7.9875884,
+  "targetMean": 76.78205
  },
  "6146.T": {
   "analysts": 20,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "JPY",
   "dividendYield": 1.23,
   "earningsEstimated": false,
@@ -1651,7 +1651,7 @@
  },
  "6268.T": {
   "analysts": 11,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "JPY",
   "dividendYield": 2.29,
   "earningsEstimated": true,
@@ -1672,7 +1672,7 @@
  },
  "6324.T": {
   "analysts": 10,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "JPY",
   "dividendYield": 0.74,
   "earningsEstimated": false,
@@ -1693,7 +1693,7 @@
  },
  "6488.TWO": {
   "analysts": 15,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "TWD",
   "dividendYield": 1.33,
   "evToEbitda": 22.657,
@@ -1712,7 +1712,7 @@
  },
  "6501.T": {
   "analysts": 16,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "JPY",
   "dividendYield": 1.04,
   "earningsEstimated": true,
@@ -1728,12 +1728,12 @@
   "sharesOutstanding": 4434475136,
   "targetHigh": 7800.0,
   "targetLow": 5200.0,
-  "targetMean": 6543.75,
+  "targetMean": 6575.0,
   "trailingPE": 34.19184
  },
  "6506.T": {
   "analysts": 18,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "JPY",
   "dividendYield": 1.96,
   "earningsEstimated": false,
@@ -1754,7 +1754,7 @@
  },
  "6525.T": {
   "analysts": 13,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "JPY",
   "dividendYield": 1.29,
   "earningsEstimated": false,
@@ -1775,7 +1775,7 @@
  },
  "6669.TW": {
   "analysts": 19,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "TWD",
   "dividendYield": 3.12,
   "earningsEstimated": true,
@@ -1796,7 +1796,7 @@
  },
  "6857.T": {
   "analysts": 21,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "JPY",
   "dividendYield": 0.35,
   "earningsEstimated": true,
@@ -1813,11 +1813,11 @@
   "targetHigh": 55700.0,
   "targetLow": 23000.0,
   "targetMean": 43465.953,
-  "trailingPE": 35.473145
+  "trailingPE": 35.472244
  },
  "688008.SS": {
   "analysts": 11,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.4,
   "evToEbitda": -2.463,
@@ -1836,7 +1836,7 @@
  },
  "688012.SS": {
   "analysts": 17,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.12,
   "evToEbitda": 130.182,
@@ -1855,7 +1855,7 @@
  },
  "688017.SS": {
   "analysts": 12,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.08,
   "evToEbitda": 263.758,
@@ -1874,7 +1874,7 @@
  },
  "688041.SS": {
   "analysts": 7,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.12,
   "evToEbitda": 78.904,
@@ -1893,7 +1893,7 @@
  },
  "688072.SS": {
   "analysts": 5,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.12,
   "evToEbitda": 118.739,
@@ -1912,7 +1912,7 @@
  },
  "688120.SS": {
   "analysts": 4,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.17,
   "evToEbitda": 76.663,
@@ -1931,7 +1931,7 @@
  },
  "688256.SS": {
   "analysts": 9,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.1,
   "evToEbitda": 140.949,
@@ -1950,7 +1950,7 @@
  },
  "688498.SS": {
   "analysts": 5,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.21,
   "evToEbitda": 79.47,
@@ -1969,7 +1969,7 @@
  },
  "688795.SS": {
   "analysts": 2,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.0,
   "evToEbitda": -497.794,
@@ -1987,7 +1987,7 @@
  },
  "688802.SS": {
   "analysts": 7,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.0,
   "evToEbitda": -4618.971,
@@ -2006,12 +2006,12 @@
  },
  "688825.SS": {
   "analysts": 15,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.0,
   "evToEbitda": 9.832,
   "financialCurrency": "CNY",
-  "forwardPE": 8.485811,
+  "forwardPE": 8.333033,
   "high52": 61.8,
   "low52": 32.17,
   "marketCap": 2667844993024,
@@ -2021,11 +2021,11 @@
   "targetHigh": 116.0,
   "targetLow": 22.0,
   "targetMean": 68.36,
-  "trailingPE": 17.544641
+  "trailingPE": 17.38938
  },
  "688836.SS": {
   "analysts": 8,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CNY",
   "dividendYield": 0.0,
   "evToEbitda": 461.411,
@@ -2044,7 +2044,7 @@
  },
  "6920.T": {
   "analysts": 16,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "JPY",
   "dividendYield": 1.14,
   "earningsEstimated": true,
@@ -2065,7 +2065,7 @@
  },
  "6954.T": {
   "analysts": 19,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "JPY",
   "dividendYield": 2.32,
   "earningsEstimated": true,
@@ -2086,7 +2086,7 @@
  },
  "7011.T": {
   "analysts": 16,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "JPY",
   "dividendYield": 0.99,
   "earningsEstimated": true,
@@ -2107,7 +2107,7 @@
  },
  "7735.T": {
   "analysts": 16,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "JPY",
   "dividendYield": 3.19,
   "earningsEstimated": true,
@@ -2128,7 +2128,7 @@
  },
  "8035.T": {
   "analysts": 22,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "JPY",
   "dividendYield": 1.83,
   "earningsEstimated": false,
@@ -2142,14 +2142,14 @@
   "priceToSales": 6.591512,
   "recommendation": "buy",
   "sharesOutstanding": 2263569790,
-  "targetHigh": 20400.0,
+  "targetHigh": 19800.0,
   "targetLow": 10800.0,
-  "targetMean": 14909.091,
+  "targetMean": 14786.363,
   "trailingPE": 47.9093
  },
  "8046.TW": {
   "analysts": 14,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "TWD",
   "dividendYield": 0.27,
   "evToEbitda": 29.013,
@@ -2168,7 +2168,7 @@
  },
  "8299.TWO": {
   "analysts": 13,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "TWD",
   "dividendYield": 1.32,
   "evToEbitda": 4.955,
@@ -2187,7 +2187,7 @@
  },
  "9660.HK": {
   "analysts": 21,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "HKD",
   "dividendYield": 0.0,
   "evToEbitda": -10.746,
@@ -2199,13 +2199,13 @@
   "priceToSales": 11.420082,
   "recommendation": "strong_buy",
   "sharesOutstanding": 13760720129,
-  "targetHigh": 13.188665,
-  "targetLow": 3.9954627,
-  "targetMean": 7.648475
+  "targetHigh": 13.190911,
+  "targetLow": 3.9961429,
+  "targetMean": 7.6497774
  },
  "9880.HK": {
   "analysts": 11,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "HKD",
   "dividendYield": 0.0,
   "evToEbitda": -60.918,
@@ -2217,13 +2217,13 @@
   "priceToSales": 11.272485,
   "recommendation": "strong_buy",
   "sharesOutstanding": 440148059,
-  "targetHigh": 177.98065,
-  "targetLow": 76.86598,
-  "targetMean": 137.60164
+  "targetHigh": 178.01096,
+  "targetLow": 76.879074,
+  "targetMean": 137.62508
  },
  "9984.T": {
   "analysts": 18,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "JPY",
   "dividendYield": 0.35,
   "earningsEstimated": true,
@@ -2244,7 +2244,7 @@
  },
  "AAOI": {
   "analysts": 5,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -2264,7 +2264,7 @@
  },
  "AAPL": {
   "analysts": 38,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.31,
   "earningsEstimated": false,
@@ -2285,7 +2285,7 @@
  },
  "ABBN.SW": {
   "analysts": 28,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CHF",
   "dividendYield": 1.33,
   "earningsEstimated": false,
@@ -2300,19 +2300,19 @@
   "recommendation": "hold",
   "sharesOutstanding": 1803319001,
   "targetHigh": 99.32306,
-  "targetLow": 60.024704,
-  "targetMean": 82.38774,
+  "targetLow": 60.044304,
+  "targetMean": 82.38844,
   "trailingPE": 32.054543
  },
  "ACMR": {
   "analysts": 10,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
   "evToEbitda": 13.299,
   "financialCurrency": "USD",
-  "forwardPE": 14.1554985,
+  "forwardPE": 14.163689,
   "high52": 127.19,
   "low52": 35.45,
   "marketCap": 2913864448,
@@ -2327,7 +2327,7 @@
  },
  "ADBE": {
   "analysts": 33,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -2348,7 +2348,7 @@
  },
  "ADSK": {
   "analysts": 34,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -2369,7 +2369,7 @@
  },
  "AEP": {
   "analysts": 22,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 2.99,
   "earningsEstimated": true,
@@ -2386,11 +2386,11 @@
   "targetHigh": 154.0,
   "targetLow": 126.0,
   "targetMean": 142.02274,
-  "trailingPE": 21.017826
+  "trailingPE": 21.18954
  },
  "ALAB": {
   "analysts": 21,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -2411,7 +2411,7 @@
  },
  "AMAT": {
   "analysts": 35,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.66,
   "earningsEstimated": false,
@@ -2432,13 +2432,13 @@
  },
  "AMD": {
   "analysts": 49,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
   "evToEbitda": 65.812,
   "financialCurrency": "USD",
-  "forwardPE": 25.577368,
+  "forwardPE": 25.624002,
   "high52": 658.52,
   "low52": 188.22,
   "marketCap": 746666328064,
@@ -2453,7 +2453,7 @@
  },
  "AMKR": {
   "analysts": 10,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 1.01,
   "earningsEstimated": true,
@@ -2474,7 +2474,7 @@
  },
  "AMZN": {
   "analysts": 60,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -2495,7 +2495,7 @@
  },
  "ANET": {
   "analysts": 29,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -2516,7 +2516,7 @@
  },
  "APH": {
   "analysts": 19,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.76,
   "earningsEstimated": false,
@@ -2537,7 +2537,7 @@
  },
  "APLD": {
   "analysts": 16,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -2557,7 +2557,7 @@
  },
  "APP": {
   "analysts": 32,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -2578,7 +2578,7 @@
  },
  "APX.AX": {
   "analysts": 2,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "AUD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -2598,13 +2598,13 @@
  },
  "ARM": {
   "analysts": 41,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
   "evToEbitda": 150.365,
   "financialCurrency": "USD",
-  "forwardPE": 52.147083,
+  "forwardPE": 52.15736,
   "high52": 452.7,
   "low52": 100.02,
   "marketCap": 172687294464,
@@ -2619,7 +2619,7 @@
  },
  "ASM.AS": {
   "analysts": 20,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "EUR",
   "dividendYield": 0.51,
   "earningsEstimated": false,
@@ -2640,7 +2640,7 @@
  },
  "ASML": {
   "analysts": 16,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.7,
   "earningsEstimated": false,
@@ -2661,7 +2661,7 @@
  },
  "ASX": {
   "analysts": 3,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 1.22,
   "earningsEstimated": false,
@@ -2682,7 +2682,7 @@
  },
  "AVGO": {
   "analysts": 47,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.82,
   "earningsEstimated": false,
@@ -2703,7 +2703,7 @@
  },
  "BABA": {
   "analysts": 40,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 1.23,
   "earningsEstimated": true,
@@ -2712,11 +2712,11 @@
   "forwardPE": 9.334369,
   "high52": 181.1,
   "low52": 80.96,
-  "marketCap": 212403666944,
+  "marketCap": 212555218944,
   "nextEarnings": "2027-02-17",
-  "priceToSales": 0.1987505,
+  "priceToSales": 0.19889231,
   "recommendation": "strong_buy",
-  "sharesOutstanding": 2487744939,
+  "sharesOutstanding": 2489520139,
   "targetHigh": 205.15991,
   "targetLow": 77.9626,
   "targetMean": 157.43767,
@@ -2724,7 +2724,7 @@
  },
  "BE": {
   "analysts": 26,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -2745,7 +2745,7 @@
  },
  "BESI.AS": {
   "analysts": 21,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "EUR",
   "dividendYield": 1.11,
   "earningsEstimated": false,
@@ -2766,7 +2766,7 @@
  },
  "BIDU": {
   "analysts": 31,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -2787,7 +2787,7 @@
  },
  "BWXT": {
   "analysts": 15,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.82,
   "earningsEstimated": false,
@@ -2808,7 +2808,7 @@
  },
  "CARR": {
   "analysts": 23,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 1.78,
   "earningsEstimated": true,
@@ -2828,7 +2828,7 @@
  },
  "CAT": {
   "analysts": 26,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 1.11,
   "earningsEstimated": false,
@@ -2849,7 +2849,7 @@
  },
  "CBRS": {
   "analysts": 11,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -2869,7 +2869,7 @@
  },
  "CCJ": {
   "analysts": 9,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.25,
   "earningsEstimated": false,
@@ -2890,7 +2890,7 @@
  },
  "CDNS": {
   "analysts": 24,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -2911,7 +2911,7 @@
  },
  "CEG": {
   "analysts": 23,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.69,
   "earningsEstimated": true,
@@ -2932,7 +2932,7 @@
  },
  "CIEN": {
   "analysts": 20,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -2953,7 +2953,7 @@
  },
  "CIFR": {
   "analysts": 22,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -2973,7 +2973,7 @@
  },
  "CLS": {
   "analysts": 20,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -2994,7 +2994,7 @@
  },
  "CMI": {
   "analysts": 20,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 1.98,
   "earningsEstimated": true,
@@ -3015,7 +3015,7 @@
  },
  "COHR": {
   "analysts": 25,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -3036,7 +3036,7 @@
  },
  "CORZ": {
   "analysts": 21,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -3056,7 +3056,7 @@
  },
  "CRDO": {
   "analysts": 19,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -3077,7 +3077,7 @@
  },
  "CRM": {
   "analysts": 50,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.98,
   "earningsEstimated": true,
@@ -3098,7 +3098,7 @@
  },
  "CRWD": {
   "analysts": 47,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -3114,12 +3114,12 @@
   "sharesOutstanding": 1030596521,
   "targetHigh": 320.0,
   "targetLow": 174.0,
-  "targetMean": 250.41914,
+  "targetMean": 251.2702,
   "trailingPE": 2227.5833
  },
  "CRWV": {
   "analysts": 40,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -3139,7 +3139,7 @@
  },
  "CSCO": {
   "analysts": 24,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 1.53,
   "earningsEstimated": false,
@@ -3160,7 +3160,7 @@
  },
  "D": {
   "analysts": 12,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 3.86,
   "earningsEstimated": true,
@@ -3181,7 +3181,7 @@
  },
  "DDOG": {
   "analysts": 48,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -3202,7 +3202,7 @@
  },
  "DELL": {
   "analysts": 25,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.71,
   "earningsEstimated": false,
@@ -3223,7 +3223,7 @@
  },
  "DLR": {
   "analysts": 33,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 2.88,
   "earningsEstimated": false,
@@ -3240,11 +3240,11 @@
   "targetHigh": 250.0,
   "targetLow": 190.0,
   "targetMean": 223.69698,
-  "trailingPE": 72.40171
+  "trailingPE": 71.48524
  },
  "DSY.PA": {
   "analysts": 19,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "EUR",
   "dividendYield": 1.15,
   "earningsEstimated": false,
@@ -3265,7 +3265,7 @@
  },
  "DUK": {
   "analysts": 19,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 3.28,
   "earningsEstimated": false,
@@ -3286,7 +3286,7 @@
  },
  "DUOL": {
   "analysts": 18,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -3307,7 +3307,7 @@
  },
  "EL.PA": {
   "analysts": 23,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "EUR",
   "dividendYield": 2.33,
   "earningsEstimated": true,
@@ -3328,7 +3328,7 @@
  },
  "EME": {
   "analysts": 10,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.24,
   "earningsEstimated": false,
@@ -3349,13 +3349,13 @@
  },
  "ENR.DE": {
   "analysts": 28,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "EUR",
-  "dividendYield": 0.52,
+  "dividendYield": 0.54,
   "earningsEstimated": false,
   "evToEbitda": 15.704,
   "financialCurrency": "EUR",
-  "forwardPE": 14.657976,
+  "forwardPE": 14.668144,
   "high52": 191.66,
   "low52": 110.92,
   "marketCap": 110644346880,
@@ -3370,7 +3370,7 @@
  },
  "ENTG": {
   "analysts": 14,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.25,
   "earningsEstimated": true,
@@ -3391,7 +3391,7 @@
  },
  "EQIX": {
   "analysts": 32,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 2.03,
   "earningsEstimated": true,
@@ -3412,7 +3412,7 @@
  },
  "EQT": {
   "analysts": 23,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 1.35,
   "earningsEstimated": false,
@@ -3433,7 +3433,7 @@
  },
  "ESTC": {
   "analysts": 26,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -3454,13 +3454,13 @@
  },
  "ETN": {
   "analysts": 27,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 1.28,
   "earningsEstimated": true,
   "evToEbitda": 21.723,
   "financialCurrency": "USD",
-  "forwardPE": 20.819946,
+  "forwardPE": 20.790648,
   "high52": 478.0,
   "low52": 301.43,
   "marketCap": 133170028544,
@@ -3475,7 +3475,7 @@
  },
  "ETR": {
   "analysts": 21,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 2.47,
   "earningsEstimated": true,
@@ -3496,13 +3496,13 @@
  },
  "EXE": {
   "analysts": 28,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 2.72,
   "earningsEstimated": true,
   "evToEbitda": 3.605,
   "financialCurrency": "USD",
-  "forwardPE": 10.993789,
+  "forwardPE": 11.206208,
   "high52": 122.4,
   "low52": 80.46,
   "marketCap": 19562086400,
@@ -3517,7 +3517,7 @@
  },
  "FCX": {
   "analysts": 22,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 1.11,
   "earningsEstimated": true,
@@ -3538,7 +3538,7 @@
  },
  "FIG": {
   "analysts": 11,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -3558,13 +3558,13 @@
  },
  "FIX": {
   "analysts": 12,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.34,
   "earningsEstimated": true,
   "evToEbitda": 17.374,
   "financialCurrency": "USD",
-  "forwardPE": 17.610958,
+  "forwardPE": 17.582098,
   "high52": 2073.99,
   "low52": 878.59,
   "marketCap": 41394274304,
@@ -3575,17 +3575,17 @@
   "targetHigh": 2053.0,
   "targetLow": 1050.0,
   "targetMean": 1738.5834,
-  "trailingPE": 25.554428
+  "trailingPE": 25.406271
  },
  "FLNC": {
   "analysts": 20,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
   "evToEbitda": -3.023,
   "financialCurrency": "USD",
-  "forwardPE": -9.782671,
+  "forwardPE": -226.63756,
   "high52": 33.51,
   "low52": 3.41,
   "marketCap": 1010985536,
@@ -3599,7 +3599,7 @@
  },
  "FN": {
   "analysts": 9,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -3620,7 +3620,7 @@
  },
  "FSLR": {
   "analysts": 30,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -3641,7 +3641,7 @@
  },
  "FTNT": {
   "analysts": 37,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -3657,12 +3657,12 @@
   "sharesOutstanding": 734709741,
   "targetHigh": 240.0,
   "targetLow": 110.0,
-  "targetMean": 147.73703,
+  "targetMean": 148.33162,
   "trailingPE": 58.251637
  },
  "GDS": {
   "analysts": 16,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -3683,7 +3683,7 @@
  },
  "GEV": {
   "analysts": 33,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.25,
   "earningsEstimated": false,
@@ -3695,16 +3695,16 @@
   "marketCap": 207816491008,
   "nextEarnings": "2027-01-27",
   "priceToSales": 4.7188125,
-  "recommendation": "strong_buy",
+  "recommendation": "buy",
   "sharesOutstanding": 264677066,
   "targetHigh": 1400.0,
-  "targetLow": 783.86,
-  "targetMean": 1145.2821,
+  "targetLow": 590.0,
+  "targetMean": 1126.7972,
   "trailingPE": 20.613546
  },
  "GFS": {
   "analysts": 22,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 1.24,
   "earningsEstimated": true,
@@ -3725,7 +3725,7 @@
  },
  "GLW": {
   "analysts": 18,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.99,
   "earningsEstimated": true,
@@ -3746,7 +3746,7 @@
  },
  "GLXY": {
   "analysts": 16,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -3766,7 +3766,7 @@
  },
  "GNRC": {
   "analysts": 18,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -3787,7 +3787,7 @@
  },
  "GOOGL": {
   "analysts": 54,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.31,
   "earningsEstimated": false,
@@ -3808,7 +3808,7 @@
  },
  "GTLB": {
   "analysts": 24,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -3828,7 +3828,7 @@
  },
  "HPE": {
   "analysts": 21,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 1.47,
   "earningsEstimated": false,
@@ -3849,11 +3849,11 @@
  },
  "HPQ": {
   "analysts": 17,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 3.94,
   "earningsEstimated": false,
-  "evToEbitda": 7.143,
+  "evToEbitda": 7.698,
   "financialCurrency": "USD",
   "forwardPE": 9.346931,
   "high52": 36.23,
@@ -3870,7 +3870,7 @@
  },
  "HUBB": {
   "analysts": 13,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 1.37,
   "earningsEstimated": true,
@@ -3891,7 +3891,7 @@
  },
  "HUBS": {
   "analysts": 27,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -3912,7 +3912,7 @@
  },
  "HWM": {
   "analysts": 21,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.24,
   "earningsEstimated": true,
@@ -3933,9 +3933,9 @@
  },
  "IFX.DE": {
   "analysts": 25,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "EUR",
-  "dividendYield": 0.73,
+  "dividendYield": 0.74,
   "earningsEstimated": false,
   "evToEbitda": 16.706,
   "financialCurrency": "EUR",
@@ -3954,7 +3954,7 @@
  },
  "INOD": {
   "analysts": 4,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -3975,7 +3975,7 @@
  },
  "INTC": {
   "analysts": 43,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -3995,7 +3995,7 @@
  },
  "INTU": {
   "analysts": 32,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 2.0,
   "earningsEstimated": true,
@@ -4016,7 +4016,7 @@
  },
  "IREN": {
   "analysts": 21,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4036,7 +4036,7 @@
  },
  "JBL": {
   "analysts": 9,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.13,
   "earningsEstimated": false,
@@ -4057,7 +4057,7 @@
  },
  "JCI": {
   "analysts": 21,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 1.11,
   "earningsEstimated": true,
@@ -4074,11 +4074,11 @@
   "targetHigh": 200.0,
   "targetLow": 136.0,
   "targetMean": 174.2381,
-  "trailingPE": 31.299347
+  "trailingPE": 30.569916
  },
  "KAP.L": {
   "analysts": 14,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 4.9,
   "financialCurrency": "KZT",
@@ -4095,7 +4095,7 @@
  },
  "KLAC": {
   "analysts": 26,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.63,
   "earningsEstimated": false,
@@ -4116,7 +4116,7 @@
  },
  "KMI": {
   "analysts": 22,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 3.58,
   "earningsEstimated": true,
@@ -4137,7 +4137,7 @@
  },
  "LEU": {
   "analysts": 20,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4158,7 +4158,7 @@
  },
  "LITE": {
   "analysts": 26,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4178,7 +4178,7 @@
  },
  "LR.PA": {
   "analysts": 18,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "EUR",
   "dividendYield": 1.8,
   "earningsEstimated": false,
@@ -4199,7 +4199,7 @@
  },
  "LRCX": {
   "analysts": 30,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.67,
   "earningsEstimated": true,
@@ -4220,7 +4220,7 @@
  },
  "MBLY": {
   "analysts": 24,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4240,7 +4240,7 @@
  },
  "MDB": {
   "analysts": 36,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4256,12 +4256,12 @@
   "sharesOutstanding": 80508954,
   "targetHigh": 560.0,
   "targetLow": 300.0,
-  "targetMean": 417.8639,
+  "targetMean": 416.475,
   "trailingPE": 174.55704
  },
  "META": {
   "analysts": 58,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.34,
   "earningsEstimated": true,
@@ -4282,7 +4282,7 @@
  },
  "MKSI": {
   "analysts": 14,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.48,
   "earningsEstimated": true,
@@ -4303,7 +4303,7 @@
  },
  "MOD": {
   "analysts": 9,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4324,7 +4324,7 @@
  },
  "MPWR": {
   "analysts": 14,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.6,
   "earningsEstimated": false,
@@ -4345,7 +4345,7 @@
  },
  "MRVL": {
   "analysts": 38,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.16,
   "earningsEstimated": true,
@@ -4366,7 +4366,7 @@
  },
  "MSFT": {
   "analysts": 54,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.87,
   "earningsEstimated": false,
@@ -4387,7 +4387,7 @@
  },
  "MTZ": {
   "analysts": 22,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -4408,7 +4408,7 @@
  },
  "MU": {
   "analysts": 45,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.08,
   "earningsEstimated": false,
@@ -4429,7 +4429,7 @@
  },
  "NBIS": {
   "analysts": 21,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -4449,13 +4449,13 @@
  },
  "NEE": {
   "analysts": 19,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 2.85,
   "earningsEstimated": true,
   "evToEbitda": 22.729,
   "financialCurrency": "USD",
-  "forwardPE": 20.010895,
+  "forwardPE": 20.004942,
   "high52": 98.75,
   "low52": 74.41,
   "marketCap": 183388454912,
@@ -4470,7 +4470,7 @@
  },
  "NET": {
   "analysts": 32,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4486,11 +4486,11 @@
   "sharesOutstanding": 325093979,
   "targetHigh": 430.0,
   "targetLow": 190.0,
-  "targetMean": 345.10938
+  "targetMean": 346.35938
  },
  "NEX.PA": {
   "analysts": 15,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "EUR",
   "dividendYield": 2.36,
   "earningsEstimated": false,
@@ -4510,7 +4510,7 @@
  },
  "NFLX": {
   "analysts": 43,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -4531,17 +4531,19 @@
  },
  "NKT.CO": {
   "analysts": 12,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "DKK",
   "dividendYield": 0.0,
   "earningsEstimated": false,
   "evToEbitda": 61.089,
   "financialCurrency": "EUR",
-  "forwardPE": 18.597412,
+  "forwardPE": 18.55594,
   "high52": 1135.0,
   "low52": 710.5,
+  "marketCap": 42225856512,
   "nextEarnings": "2027-02-12",
   "recommendation": "buy",
+  "sharesOutstanding": 53450451,
   "targetHigh": 1276.6638,
   "targetLow": 494.8894,
   "targetMean": 990.95337,
@@ -4549,13 +4551,13 @@
  },
  "NOK": {
   "analysts": 12,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 1.7,
   "earningsEstimated": false,
   "evToEbitda": 15.711,
   "financialCurrency": "EUR",
-  "forwardPE": 16.411787,
+  "forwardPE": 16.430513,
   "high52": 17.45,
   "low52": 6.06,
   "marketCap": 44818771968,
@@ -4570,7 +4572,7 @@
  },
  "NOW": {
   "analysts": 46,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4586,12 +4588,12 @@
   "sharesOutstanding": 1037917000,
   "targetHigh": 266.0,
   "targetLow": 72.0,
-  "targetMean": 154.23174,
+  "targetMean": 153.36217,
   "trailingPE": 60.76259
  },
  "NRG": {
   "analysts": 17,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 1.91,
   "earningsEstimated": true,
@@ -4612,7 +4614,7 @@
  },
  "NTAP": {
   "analysts": 15,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 1.21,
   "earningsEstimated": true,
@@ -4633,7 +4635,7 @@
  },
  "NVDA": {
   "analysts": 58,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.72,
   "earningsEstimated": false,
@@ -4654,7 +4656,7 @@
  },
  "NVMI": {
   "analysts": 8,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4675,13 +4677,13 @@
  },
  "NVT": {
   "analysts": 18,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.75,
   "earningsEstimated": true,
   "evToEbitda": 16.597,
   "financialCurrency": "USD",
-  "forwardPE": 15.940532,
+  "forwardPE": 15.938878,
   "high52": 184.64,
   "low52": 93.22,
   "marketCap": 18113525760,
@@ -4696,7 +4698,7 @@
  },
  "NVTS": {
   "analysts": 7,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4716,7 +4718,7 @@
  },
  "NXE": {
   "analysts": 2,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -4735,7 +4737,7 @@
  },
  "OKLO": {
   "analysts": 21,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4755,7 +4757,7 @@
  },
  "ONTO": {
   "analysts": 12,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4776,7 +4778,7 @@
  },
  "ORCL": {
   "analysts": 40,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 2.05,
   "earningsEstimated": false,
@@ -4797,7 +4799,7 @@
  },
  "P": {
   "analysts": 18,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4814,11 +4816,11 @@
   "targetHigh": 215.0,
   "targetLow": 89.0,
   "targetMean": 150.72221,
-  "trailingPE": 138.77779
+  "trailingPE": 130.7093
  },
  "PANW": {
   "analysts": 52,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -4834,12 +4836,12 @@
   "sharesOutstanding": 821000000,
   "targetHigh": 517.0,
   "targetLow": 190.0,
-  "targetMean": 415.13403,
+  "targetMean": 416.4802,
   "trailingPE": 818.614
  },
  "PATH": {
   "analysts": 16,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4860,7 +4862,7 @@
  },
  "PDD": {
   "analysts": 33,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4881,7 +4883,7 @@
  },
  "PINS": {
   "analysts": 36,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -4902,7 +4904,7 @@
  },
  "PLTR": {
   "analysts": 31,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4923,7 +4925,7 @@
  },
  "PONY": {
   "analysts": 17,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4943,7 +4945,7 @@
  },
  "PRY.MI": {
   "analysts": 21,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "EUR",
   "dividendYield": 0.84,
   "earningsEstimated": true,
@@ -4964,7 +4966,7 @@
  },
  "PTC": {
   "analysts": 14,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4985,7 +4987,7 @@
  },
  "PWR": {
   "analysts": 30,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.08,
   "earningsEstimated": true,
@@ -5006,7 +5008,7 @@
  },
  "QCOM": {
   "analysts": 28,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 2.27,
   "earningsEstimated": true,
@@ -5023,11 +5025,11 @@
   "targetHigh": 305.0,
   "targetLow": 100.0,
   "targetMean": 185.42857,
-  "trailingPE": 13.308956
+  "trailingPE": 12.753544
  },
  "RDDT": {
   "analysts": 29,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -5048,7 +5050,7 @@
  },
  "RELX": {
   "analysts": 3,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 2.18,
   "earningsEstimated": true,
@@ -5069,7 +5071,7 @@
  },
  "RMBS": {
   "analysts": 7,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -5090,7 +5092,7 @@
  },
  "ROK": {
   "analysts": 25,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 1.44,
   "earningsEstimated": true,
@@ -5111,7 +5113,7 @@
  },
  "RR.L": {
   "analysts": 19,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "GBp",
   "dividendYield": 0.85,
   "earningsEstimated": false,
@@ -5132,7 +5134,7 @@
  },
  "RXRX": {
   "analysts": 7,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5152,7 +5154,7 @@
  },
  "SAP": {
   "analysts": 12,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 1.43,
   "earningsEstimated": false,
@@ -5173,7 +5175,7 @@
  },
  "SHOP": {
   "analysts": 49,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5194,13 +5196,13 @@
  },
  "SIE.DE": {
   "analysts": 24,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "EUR",
-  "dividendYield": 1.99,
+  "dividendYield": 2.0,
   "earningsEstimated": false,
   "evToEbitda": 18.225,
   "financialCurrency": "EUR",
-  "forwardPE": 19.946268,
+  "forwardPE": 19.995787,
   "high52": 291.7,
   "low52": 198.0,
   "marketCap": 204656705536,
@@ -5215,7 +5217,7 @@
  },
  "SIMO": {
   "analysts": 11,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 1.46,
   "earningsEstimated": true,
@@ -5236,7 +5238,7 @@
  },
  "SMCI": {
   "analysts": 15,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5257,7 +5259,7 @@
  },
  "SMR": {
   "analysts": 16,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -5277,7 +5279,7 @@
  },
  "SNDK": {
   "analysts": 24,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5298,11 +5300,11 @@
  },
  "SNOW": {
   "analysts": 46,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
-  "evToEbitda": -114.866,
+  "evToEbitda": -112.837,
   "financialCurrency": "USD",
   "forwardPE": 93.42587,
   "high52": 384.56,
@@ -5318,7 +5320,7 @@
  },
  "SNPS": {
   "analysts": 25,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -5339,7 +5341,7 @@
  },
  "SO": {
   "analysts": 20,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 3.17,
   "earningsEstimated": false,
@@ -5360,7 +5362,7 @@
  },
  "SOUN": {
   "analysts": 6,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5380,7 +5382,7 @@
  },
  "SPCX": {
   "analysts": 38,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5401,7 +5403,7 @@
  },
  "SPOT": {
   "analysts": 39,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5422,7 +5424,7 @@
  },
  "STRL": {
   "analysts": 8,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5443,7 +5445,7 @@
  },
  "STX": {
   "analysts": 24,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.56,
   "earningsEstimated": false,
@@ -5464,7 +5466,7 @@
  },
  "SU.PA": {
   "analysts": 23,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "EUR",
   "dividendYield": 1.82,
   "earningsEstimated": true,
@@ -5485,7 +5487,7 @@
  },
  "TEAM": {
   "analysts": 32,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -5506,13 +5508,13 @@
  },
  "TEL": {
   "analysts": 19,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 1.44,
   "earningsEstimated": false,
   "evToEbitda": 13.168,
   "financialCurrency": "USD",
-  "forwardPE": 14.301702,
+  "forwardPE": 14.356395,
   "high52": 252.56,
   "low52": 190.27,
   "marketCap": 62101024768,
@@ -5527,7 +5529,7 @@
  },
  "TEM": {
   "analysts": 18,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -5543,11 +5545,11 @@
   "sharesOutstanding": 194917240,
   "targetHigh": 120.0,
   "targetLow": 70.0,
-  "targetMean": 89.55556
+  "targetMean": 88.77778
  },
  "TER": {
   "analysts": 16,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.22,
   "earningsEstimated": false,
@@ -5568,7 +5570,7 @@
  },
  "TLN": {
   "analysts": 20,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -5588,7 +5590,7 @@
  },
  "TRI": {
   "analysts": 13,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 2.38,
   "earningsEstimated": true,
@@ -5609,7 +5611,7 @@
  },
  "TSEM": {
   "analysts": 10,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -5630,7 +5632,7 @@
  },
  "TSLA": {
   "analysts": 41,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -5651,7 +5653,7 @@
  },
  "TSM": {
   "analysts": 20,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 1.05,
   "earningsEstimated": false,
@@ -5672,7 +5674,7 @@
  },
  "TT": {
   "analysts": 23,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.99,
   "earningsEstimated": true,
@@ -5693,7 +5695,7 @@
  },
  "TTD": {
   "analysts": 30,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -5714,7 +5716,7 @@
  },
  "TTMI": {
   "analysts": 5,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5735,7 +5737,7 @@
  },
  "TXN": {
   "analysts": 29,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 2.15,
   "earningsEstimated": false,
@@ -5756,7 +5758,7 @@
  },
  "UBER": {
   "analysts": 46,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -5777,7 +5779,7 @@
  },
  "UCTT": {
   "analysts": 7,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -5798,7 +5800,7 @@
  },
  "UMC": {
   "analysts": 5,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 2.9,
   "earningsEstimated": true,
@@ -5819,7 +5821,7 @@
  },
  "VACN.SW": {
   "analysts": 17,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "CHF",
   "dividendYield": 1.42,
   "earningsEstimated": false,
@@ -5840,7 +5842,7 @@
  },
  "VICR": {
   "analysts": 4,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5861,7 +5863,7 @@
  },
  "VNET": {
   "analysts": 15,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5881,7 +5883,7 @@
  },
  "VRT": {
   "analysts": 30,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.15,
   "earningsEstimated": false,
@@ -5897,12 +5899,12 @@
   "sharesOutstanding": 385060421,
   "targetHigh": 416.0,
   "targetLow": 200.0,
-  "targetMean": 323.11932,
+  "targetMean": 321.286,
   "trailingPE": 35.80187
  },
  "VST": {
   "analysts": 23,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.72,
   "earningsEstimated": true,
@@ -5923,7 +5925,7 @@
  },
  "WDAY": {
   "analysts": 37,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5944,7 +5946,7 @@
  },
  "WDC": {
   "analysts": 24,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.22,
   "earningsEstimated": true,
@@ -5965,7 +5967,7 @@
  },
  "WKL.AS": {
   "analysts": 16,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "EUR",
   "dividendYield": 2.83,
   "earningsEstimated": false,
@@ -5986,7 +5988,7 @@
  },
  "WMB": {
   "analysts": 24,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 2.87,
   "earningsEstimated": true,
@@ -6007,7 +6009,7 @@
  },
  "WRD": {
   "analysts": 12,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -6027,7 +6029,7 @@
  },
  "WRT1V.HE": {
   "analysts": 18,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "EUR",
   "dividendYield": 2.09,
   "earningsEstimated": false,
@@ -6048,7 +6050,7 @@
  },
  "WULF": {
   "analysts": 24,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -6068,7 +6070,7 @@
  },
  "XPEV": {
   "analysts": 25,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -6088,7 +6090,7 @@
  },
  "ZS": {
   "analysts": 39,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -6104,6 +6106,6 @@
   "sharesOutstanding": 164128710,
   "targetHigh": 340.0,
   "targetLow": 170.0,
-  "targetMean": 256.52155
+  "targetMean": 258.4446
  }
 }
