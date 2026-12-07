@@ -1,5 +1,16 @@
 month: 2026-12
 items:
+  - id: 2026-12-06-doj-no-evidence-nvidia-crime-probe-continues
+    date: 2026-12-06
+    title: "Attorney General says no evidence of a crime at Nvidia so far, probe continues"
+    summary: "Attorney General Todd Blanche said federal prosecutors have no evidence that Nvidia or its CEO committed a crime, but that the Justice Department's review of the company's export practices is continuing and Nvidia is cooperating, CNBC reported. Nvidia's board is running its own investigation, which has delayed its quarterly filing."
+    source: { name: "CNBC", url: "https://www.cnbc.com/2026/12/06/no-evidence-huang-nvidia-committed-crime-but-probe-continues-blanche.html" }
+    companies: [nvidia]
+    nodes: [chips/compute/gpus]
+    themes: [export-controls]
+    impact: mixed
+    importance: 1
+
   - id: 2026-12-05-openai-anthropic-cryptography-statement
     date: 2026-12-05
     title: "OpenAI and Anthropic report finding weaknesses in widely used cryptography"
