@@ -1,5 +1,59 @@
 month: 2026-12
 items:
+  - id: 2026-12-07-coreweave-3b-equity-offering
+    date: 2026-12-07
+    title: "CoreWeave prices a $3 billion equity offering to fund its backlog through 2027"
+    summary: "CoreWeave priced $3.0 billion of shares and pre-funded warrants at $60, with detachable warrants for 50 million more shares exercisable at $95; the deal is expected to close Dec. 9. With about $650 million raised earlier in the quarter through its at-the-market program, it said the funding should cover remaining parent-level capital needs for its existing backlog through 2027."
+    source: { name: "CoreWeave", url: "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Advances-Financing-Strategy-to-Fund-Existing-Backlog-Through-2027/default.aspx" }
+    companies: [coreweave]
+    nodes: [infrastructure/cloud/neoclouds]
+    themes: [capex]
+    impact: mixed
+    importance: 2
+
+  - id: 2026-12-07-tesla-spacex-end-merger-talks
+    date: 2026-12-07
+    title: "Tesla and SpaceX end merger talks over valuation"
+    summary: "Tesla said the special committees of Tesla and SpaceX could not agree on terms, mainly valuation, and ended merger discussions; Tesla dissolved its special committee. Tesla shares fell 10.4% on Monday, CNBC reported."
+    source: { name: "Tesla (SEC 8-K)", url: "https://www.sec.gov/Archives/edgar/data/1318605/000162828026077532/0001628280-26-077532-index.htm" }
+    companies: [tesla, xai]
+    nodes: [applications/physical-ai/autonomous-driving]
+    impact: negative
+    importance: 2
+
+  - id: 2026-12-07-solidigm-cancels-marcy-fab
+    date: 2026-12-07
+    title: "SK Hynix's Solidigm drops its planned New York memory fab"
+    summary: "Solidigm terminated its land lease for a planned two-fab NAND campus in Marcy, New York, which DCD put at $45 billion, Oneida County confirmed. Reuters reported the plan stalled after US export licenses for equipment bound for SK Hynix's Dalian, China plant, whose sales were to fund it, were not approved."
+    source: { name: "DCD", url: "https://www.datacenterdynamics.com/en/news/solidigm-cancels-planned-45bn-memory-chip-fab-in-marcy-new-york/" }
+    companies: [sk-hynix]
+    nodes: [chips/memory/nand-ssd]
+    themes: [export-controls, memory-cycle]
+    impact: negative
+    importance: 2
+
+  - id: 2026-12-07-trendforce-3q26-enterprise-ssd-revenue
+    date: 2026-12-07
+    title: "Top five enterprise SSD makers' revenue jumps 48% in the third quarter, TrendForce says"
+    summary: "TrendForce estimates the top five enterprise SSD brands' third-quarter revenue rose 48.2% from the second quarter to $55.69 billion, on North American AI demand and contract prices up nearly 20%. Samsung led with $19.21 billion; Micron grew fastest, up 66.1% to about $11.6 billion."
+    source: { name: "TrendForce", url: "https://www.trendforce.com/presscenter/news/20261207-13341.html" }
+    companies: [samsung-electronics, sk-hynix, micron, kioxia, sandisk]
+    nodes: [chips/memory/nand-ssd]
+    themes: [memory-cycle]
+    impact: positive
+    importance: 1
+
+  - id: 2026-12-07-amazon-sunsure-434mw-ppa-india
+    date: 2026-12-07
+    title: "Amazon signs 434 MW of wind and hybrid power in India with Sunsure"
+    summary: "Amazon agreed to buy 434 MW from two Sunsure Energy projects in Karnataka: 234 MW from a wind farm in Vijayapura due by September 2027 and 200 MW from a wind-solar hybrid in Tumakuru due by June 2028, DCD reported."
+    source: { name: "DCD", url: "https://www.datacenterdynamics.com/en/news/amazon-inks-434mw-ppa-with-sunsure-energy-in-india/" }
+    companies: [amazon]
+    nodes: [energy/power-producers/to-data-centers]
+    themes: [data-centers]
+    impact: positive
+    importance: 1
+
   - id: 2026-12-06-doj-no-evidence-nvidia-crime-probe-continues
     date: 2026-12-06
     title: "Attorney General says no evidence of a crime at Nvidia so far, probe continues"
