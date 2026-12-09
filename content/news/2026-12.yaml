@@ -1,5 +1,57 @@
 month: 2026-12
 items:
+  - id: 2026-12-08-samsung-to-acquire-modexus
+    date: 2026-12-08
+    title: "Samsung agrees to buy data center cooling maker Modexus for $14.5 billion"
+    summary: "Samsung Electronics will pay $267.35 a share in cash, about $14.5 billion in equity value, for Modexus Solutions, whose air and liquid cooling customers include major North American hyperscalers. It is Samsung's largest acquisition; closing is expected in mid-2027 subject to shareholder, antitrust and CFIUS approvals."
+    source: { name: "Samsung Newsroom", url: "https://news.samsung.com/global/samsung-electronics-to-acquire-modexus-solutions-expanding-ai-data-center-cooling-solutions-for-future-growth" }
+    companies: [samsung-electronics, modine]
+    nodes: [infrastructure/thermal/liquid-cooling, infrastructure/thermal/facility-cooling]
+    themes: [liquid-cooling, data-centers]
+    impact: positive
+    importance: 3
+
+  - id: 2026-12-08-synopsys-q4-fy2026-results
+    date: 2026-12-08
+    title: "Synopsys beats fourth-quarter estimates and guides to about 15% growth in fiscal 2027"
+    summary: "Synopsys' fourth-quarter revenue rose to $2.612 billion from $2.255 billion a year earlier, ahead of the $2.563 billion expected, and non-GAAP EPS of $4.42 beat the $4.13 consensus. Backlog reached about $14 billion. It guided fiscal 2027 revenue to $11.10 to $11.20 billion and non-GAAP EPS to $19.04 to $19.12."
+    source: { name: "Synopsys", url: "https://investor.synopsys.com/news/news-details/2026/Synopsys-Posts-Financial-Results-for-Fourth-Quarter-and-Fiscal-Year-2026/default.aspx" }
+    companies: [synopsys]
+    nodes: [chips/eda-ip/eda]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-08-doj-superseding-indictment-gpu-diversion
+    date: 2026-12-08
+    title: "US charges three people with diverting $2.5 billion of Nvidia servers toward China"
+    summary: "A superseding indictment in Manhattan charges three defendants with conspiring to buy about $2.5 billion of server equipment, including B200 and H200 GPUs, for resale to Singapore-based Megaspeed in violation of export controls. Nobody at Nvidia or Megaspeed was charged."
+    source: { name: "US Department of Justice", url: "https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china" }
+    companies: [nvidia]
+    nodes: [chips/compute/gpus]
+    themes: [export-controls, china-ai]
+    impact: neutral
+    importance: 2
+
+  - id: 2026-12-08-nextera-dominion-south-carolina-settlement
+    date: 2026-12-08
+    title: "NextEra and Dominion reach a South Carolina settlement on their merger"
+    summary: "NextEra and Dominion agreed with South Carolina's Office of Regulatory Staff and others on $499 million of shareholder-funded customer benefits, mostly to end the V.C. Summer surcharge early, and to rename the utility South Carolina Electric & Gas. State-owned Santee Cooper will not oppose the merger; a final order is expected by Jan. 29, 2027."
+    source: { name: "NextEra Energy", url: "https://newsroom.nexteraenergy.com/2026-12-08-NextEra-Energy-and-Dominion-Energy-reach-South-Carolina-Agreement-and-Stipulation-of-Settlement-to-end-V-C-Summer-surcharge-early-and-restore-SCE-G" }
+    companies: [nextera, dominion]
+    nodes: [energy/power-producers/utilities]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-08-anthropic-restricts-cryptography-research
+    date: 2026-12-08
+    title: "Anthropic bars Claude from research into breaking widely used cryptography"
+    summary: "Anthropic added safeguards across its current models that block research aimed at new attacks on standard and post-quantum cryptography, for all users including its cyber verification program. Fixing outdated cipher suites is still allowed, and the company warned some legitimate work may be blocked."
+    source: { name: "CNBC", url: "https://www.cnbc.com/2026/12/08/anthropic-claude-ai-cryptography.html" }
+    companies: [anthropic]
+    nodes: [models/frontier-labs/closed-frontier]
+    impact: neutral
+    importance: 1
+
   - id: 2026-12-07-coreweave-3b-equity-offering
     date: 2026-12-07
     title: "CoreWeave prices a $3 billion equity offering to fund its backlog through 2027"
