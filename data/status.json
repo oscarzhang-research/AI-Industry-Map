@@ -1,10 +1,12 @@
 {
  "earningsFailed": [],
- "failed": [],
+ "failed": [
+  "CARR"
+ ],
  "fundamentalsFailed": [],
  "markets": "all",
- "ok": 351,
- "seconds": 235.7,
+ "ok": 350,
+ "seconds": 377.1,
  "symbols": 351,
- "updatedAt": "2026-12-09T07:47:07+00:00"
+ "updatedAt": "2026-12-09T11:56:30+00:00"
 }
