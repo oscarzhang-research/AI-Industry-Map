@@ -9901,7 +9901,7 @@
   "updatedAt": "2026-11-10"
  },
  "CIEN": {
-  "checkedAt": "2026-12-10T10:00+00:00",
+  "checkedAt": "2026-12-10T11:23+00:00",
   "dates": "local",
   "history": [
    {
@@ -9975,7 +9975,10 @@
    "asOf": "2026-12-10",
    "date": "2026-12-10",
    "epsEst": 2.08,
+   "epsN": 5,
    "estimated": false,
+   "revEst": 1759664870.0,
+   "revN": 15,
    "time": "bmo"
   },
   "updatedAt": "2026-12-10"
