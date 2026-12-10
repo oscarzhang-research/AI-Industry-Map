@@ -1,5 +1,79 @@
 month: 2026-12
 items:
+  - id: 2026-12-10-tsmc-november-2026-revenue
+    date: 2026-12-10
+    title: "TSMC's November revenue rises 64% to NT$561.9 billion"
+    summary: "TSMC's November revenue was about NT$561.91 billion, down 4.3% from October's record but up 63.5% from a year earlier. Revenue for January to November totaled NT$5,047.52 billion, up 45.3%."
+    source: { name: "TSMC", url: "https://pr.tsmc.com/system/files/newspdf/attachment/cb363a5a49f87b4a8f2c40fc1f2848b6c2271651/November%202026%20(E)_final_wmn.pdf" }
+    companies: [tsmc]
+    nodes: [chips/foundry-packaging/leading-edge]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-09-broadcom-q4-fy2026-results
+    date: 2026-12-09
+    title: "Broadcom's AI chip revenue rises 245% and it guides to $38.7 billion next quarter"
+    summary: "Broadcom's fourth-quarter revenue rose 97% to $35.4 billion against $34.89 billion expected, with AI semiconductor revenue of $22.3 billion, and non-GAAP EPS of $3.91 beat the $3.83 consensus. It guided first-quarter revenue to about $38.7 billion, including $26.0 billion of AI revenue, and authorized up to $20 billion of buybacks through 2027."
+    source: { name: "Broadcom", url: "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026" }
+    companies: [broadcom]
+    nodes: [chips/compute/custom-asic]
+    themes: [custom-asic]
+    impact: positive
+    importance: 3
+
+  - id: 2026-12-09-adobe-q4-fy2026-results
+    date: 2026-12-09
+    title: "Adobe's fiscal 2027 revenue outlook falls short of estimates"
+    summary: "Adobe's fourth-quarter revenue rose 11% to $6.87 billion, ahead of the $6.83 billion expected, and non-GAAP EPS of $6.38 beat the $6.33 consensus. Ending ARR grew 9.5%, below its 10.2% target. It guided fiscal 2027 revenue to $27.90 to $28.10 billion, below the $29.02 billion LSEG consensus, with ARR growth of about 3%."
+    source: { name: "Adobe", url: "https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/ay5t34tarergf.pdf" }
+    companies: [adobe]
+    nodes: [applications/ads-commerce-content/creative-tools]
+    impact: negative
+    importance: 2
+
+  - id: 2026-12-09-nvidia-files-10-q-government-investigations
+    date: 2026-12-09
+    title: "Nvidia's delayed 10-Q discloses SEC, DOJ and Commerce investigations"
+    summary: "Nvidia filed its delayed quarterly report, disclosing that the SEC, the Justice Department and the Commerce Department are investigating matters including customer ties and export-control compliance. It is re-evaluating some controlled-product shipments in Taiwan, would self-report violations, and said it cannot yet estimate possible losses. The shares rose more than 2%, CNBC reported."
+    source: { name: "CNBC", url: "https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html" }
+    companies: [nvidia]
+    nodes: [chips/compute/gpus]
+    themes: [export-controls]
+    impact: negative
+    importance: 3
+
+  - id: 2026-12-09-hawley-ai-data-center-moratorium-bill
+    date: 2026-12-09
+    title: "Senator Hawley proposes a one-year moratorium on new AI data centers"
+    summary: "Sen. Josh Hawley introduced a bill to freeze construction and upgrades of AI data centers for a year unless a project meets five conditions, including utility arrangements that shield residential ratepayers from increases, community input and no non-disclosure agreements. It is the first such bill from a Republican senator."
+    source: { name: "Sen. Josh Hawley", url: "https://www.hawley.senate.gov/hawley-introduces-ai-data-center-moratorium-bill-to-protect-american-families/" }
+    companies: []
+    nodes: [infrastructure/data-centers/construction]
+    themes: [data-centers, power-bottleneck]
+    impact: negative
+    importance: 2
+
+  - id: 2026-12-10-nscale-pauses-monarch-campus
+    date: 2026-12-10
+    title: "Nscale pauses construction at its West Virginia campus pending financing"
+    summary: "Nscale paused construction at its Monarch compute campus in West Virginia while it arranges project financing, which it expects to close in the first quarter of 2027. It also ended its planned acquisition of Anyscale in favor of a partnership. Bloomberg reported the campus is being built for Anthropic, DCD said."
+    source: { name: "DCD", url: "https://www.datacenterdynamics.com/en/news/nscale-and-anyscale-end-acquisition-talks-construction-paused-at-anthropic-monarch-campus/" }
+    companies: [anthropic]
+    nodes: [infrastructure/cloud/neoclouds]
+    themes: [data-centers, capex]
+    impact: negative
+    importance: 2
+
+  - id: 2026-12-09-doe-hawaiian-electric-loan
+    date: 2026-12-09
+    title: "DOE offers Hawaiian Electric a $3 billion conditional loan"
+    summary: "The Energy Department made a conditional commitment of up to $3 billion to Hawaiian Electric to repower the Waiau plant on Oahu with up to 253 MW of new combustion turbines, add a 40 MW battery on Maui and fund other grid projects."
+    source: { name: "US Department of Energy", url: "https://www.energy.gov/articles/energy-department-announces-3-billion-loan-strengthen-grid-reliability-and-energy-security" }
+    companies: []
+    nodes: [energy/power-producers/utilities]
+    impact: positive
+    importance: 1
+
   - id: 2026-12-08-samsung-to-acquire-modexus
     date: 2026-12-08
     title: "Samsung agrees to buy data center cooling maker Modexus for $14.5 billion"
