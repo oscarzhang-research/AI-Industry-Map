@@ -7,13 +7,13 @@
   "skipped": 1,
   "targets": 120
  },
- "seconds": 30.3,
+ "seconds": 14.5,
  "tw": {
-  "backfilled": 21,
+  "backfilled": 0,
   "failed": [],
   "latestMonth": "2026-11",
   "ok": 25,
   "targets": 25
  },
- "updatedAt": "2026-12-11T11:10:55+00:00"
+ "updatedAt": "2026-12-11T11:54:13+00:00"
 }
