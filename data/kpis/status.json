@@ -1,19 +1,19 @@
 {
  "sec": {
-  "at": "2026-12-10T10:00:24+00:00",
+  "at": "2026-12-11T11:10:55+00:00",
   "concepts": "237f1330",
   "failed": [],
   "ok": 119,
   "skipped": 1,
   "targets": 120
  },
- "seconds": 4.0,
+ "seconds": 30.3,
  "tw": {
-  "backfilled": 0,
+  "backfilled": 21,
   "failed": [],
-  "latestMonth": "2026-10",
+  "latestMonth": "2026-11",
   "ok": 25,
   "targets": 25
  },
- "updatedAt": "2026-12-10T16:49:49+00:00"
+ "updatedAt": "2026-12-11T11:10:55+00:00"
 }

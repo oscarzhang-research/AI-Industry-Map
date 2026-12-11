@@ -1,9 +1,9 @@
 {
  "symbol": "JBL",
  "cik": "0000898293",
- "name": "JABIL INC",
+ "name": "Jabil Inc",
  "company": "jabil",
- "updatedAt": "2026-10-24T00:05:32+00:00",
+ "updatedAt": "2026-12-11T11:10:55+00:00",
  "revenue": [
   {"start": "2016-09-01", "end": "2016-11-30", "value": 5104898000, "fy": 2017, "fp": "Q1", "form": "10-Q", "filed": "2018-01-04", "derived": false, "concept": "SalesRevenueNet"},
   {"start": "2016-12-01", "end": "2017-02-28", "value": 4445637000, "fy": 2017, "fp": "Q2", "form": "10-Q", "filed": "2018-04-05", "derived": false, "concept": "SalesRevenueNet"},
