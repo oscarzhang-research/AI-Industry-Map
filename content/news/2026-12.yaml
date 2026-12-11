@@ -1,5 +1,49 @@
 month: 2026-12
 items:
+  - id: 2026-12-10-ciena-q4-fy2026-results
+    date: 2026-12-10
+    title: "Ciena misses on earnings as an inventory charge hits margins"
+    summary: "Ciena's fiscal fourth-quarter revenue rose 33% to $1.80 billion, ahead of the $1.76 billion expected, but adjusted EPS of $1.89 missed the $2.08 consensus after a larger-than-expected inventory charge on legacy products. It guided fiscal 2027 revenue to $8.6 billion, plus or minus $200 million, and authorized a $5 billion buyback; the shares fell more than 11%."
+    source: { name: "Ciena", url: "https://investor.ciena.com/news/news-details/2026/Ciena-Reports-Fiscal-Fourth-Quarter-2026-and-Year-End-Financial-Results/default.aspx" }
+    companies: [ciena]
+    nodes: [infrastructure/networking/switches]
+    themes: [optical]
+    impact: mixed
+    importance: 2
+
+  - id: 2026-12-10-nvidia-to-keep-ownership-of-vera-rubin-systems
+    date: 2026-12-10
+    title: "Nvidia plans to keep ownership of Vera Rubin systems supplied to regional clouds"
+    summary: "Jensen Huang told a closed-door House Intelligence Committee briefing that Nvidia will supply complete Vera Rubin systems to regional cloud providers and keep ownership of them for their useful life, CNBC reported. Providers would have to disclose end users and get Commerce licenses where required, and Nvidia would inspect sites."
+    source: { name: "CNBC", url: "https://www.cnbc.com/2026/12/10/nvidia-jensen-huang-capitol-hill-classified.html" }
+    companies: [nvidia]
+    nodes: [chips/compute/gpus]
+    themes: [export-controls]
+    impact: mixed
+    importance: 2
+
+  - id: 2026-12-10-ofgem-data-center-queue-analysis
+    date: 2026-12-10
+    title: "Ofgem counts 75.8 GW of data centers in the UK grid queue, 1.7 GW under construction"
+    summary: "Ofgem's analysis found 373 data center projects totaling 75.8 GW in Britain's connection queue, but only eight, with 1.7 GW, have started construction. Just 8.2 GW is scheduled to connect by 2030; about 65 GW has dates running to 2042."
+    source: { name: "Ofgem", url: "https://www.ofgem.gov.uk/sites/default/files/2026-12/Queue-analysis-publication.pdf" }
+    companies: []
+    nodes: [energy/power-producers/to-data-centers]
+    themes: [power-bottleneck, data-centers]
+    impact: neutral
+    importance: 2
+
+  - id: 2026-12-10-coreweave-indiantown-florida-campus
+    date: 2026-12-10
+    title: "CoreWeave plans a 192.5 MW campus in Indiantown, Florida"
+    summary: "CoreWeave joined Fontainebleau Digital and site owner Warfield 18 on a planned 192.5 MW AI data center on a 146-acre former steel mill site in Indiantown, Florida, which it would operate. The project still needs approvals and utility agreements; CoreWeave said it would pay for its electricity and grid upgrades."
+    source: { name: "CoreWeave", url: "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Joins-Fontainebleau-Digital-and-Warfield-18-on-Planned-Development-in-Indiantown-Florida/default.aspx" }
+    companies: [coreweave]
+    nodes: [infrastructure/cloud/neoclouds]
+    themes: [data-centers]
+    impact: positive
+    importance: 1
+
   - id: 2026-12-10-tsmc-november-2026-revenue
     date: 2026-12-10
     title: "TSMC's November revenue rises 64% to NT$561.9 billion"
