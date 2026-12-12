@@ -2716,9 +2716,9 @@
   "priceToSales": 0.2031786,
   "recommendation": "strong_buy",
   "sharesOutstanding": 2489520139,
-  "targetHigh": 204.94786,
-  "targetLow": 77.88203,
-  "targetMean": 157.27313,
+  "targetHigh": 205.06767,
+  "targetLow": 77.92755,
+  "targetMean": 157.36507,
   "trailingPE": 12.883309
  },
  "BE": {
@@ -2779,9 +2779,9 @@
   "priceToSales": 0.17624243,
   "recommendation": "buy",
   "sharesOutstanding": 274312914,
-  "targetHigh": 207.6807,
-  "targetLow": 69.93604,
-  "targetMean": 117.06604,
+  "targetHigh": 207.80211,
+  "targetLow": 69.97692,
+  "targetMean": 117.134476,
   "trailingPE": 20.196318
  },
  "BWXT": {
@@ -3675,9 +3675,9 @@
   "priceToSales": 0.20266254,
   "recommendation": "strong_buy",
   "sharesOutstanding": 194928821,
-  "targetHigh": 54.71825,
-  "targetLow": 13.194481,
-  "targetMean": 38.538773,
+  "targetHigh": 54.750237,
+  "targetLow": 13.202194,
+  "targetMean": 38.561302,
   "trailingPE": 7.1751413
  },
  "GEV": {
@@ -4873,9 +4873,9 @@
   "priceToSales": 0.28894803,
   "recommendation": "buy",
   "sharesOutstanding": 1423396462,
-  "targetHigh": 151.97717,
-  "targetLow": 84.97843,
-  "targetMean": 113.54403,
+  "targetHigh": 152.06601,
+  "targetLow": 85.02811,
+  "targetMean": 113.610405,
   "trailingPE": 10.090408
  },
  "PINS": {
@@ -5874,9 +5874,9 @@
   "priceToSales": 0.052250728,
   "recommendation": "buy",
   "sharesOutstanding": 279698173,
-  "targetHigh": 19.46047,
-  "targetLow": 1.8991342,
-  "targetMean": 7.38417
+  "targetHigh": 19.471846,
+  "targetLow": 1.9002444,
+  "targetMean": 7.388487
  },
  "VRT": {
   "analysts": 30,
@@ -6020,9 +6020,9 @@
   "priceToSales": 1.065965,
   "recommendation": "buy",
   "sharesOutstanding": 310684647,
-  "targetHigh": 16.944967,
-  "targetLow": 3.488661,
-  "targetMean": 9.4392395
+  "targetHigh": 16.954874,
+  "targetLow": 3.4907005,
+  "targetMean": 9.4447565
  },
  "WRT1V.HE": {
   "analysts": 18,
@@ -6081,9 +6081,9 @@
   "priceToSales": 0.107626736,
   "recommendation": "buy",
   "sharesOutstanding": 783622601,
-  "targetHigh": 22.968006,
-  "targetLow": 7.988826,
-  "targetMean": 15.446823
+  "targetHigh": 22.981432,
+  "targetLow": 7.9934955,
+  "targetMean": 15.4558525
  },
  "ZS": {
   "analysts": 39,
