@@ -3,9 +3,8 @@
  "cik": "0000936395",
  "name": "Ciena Corp",
  "company": "ciena",
- "updatedAt": "2026-10-14T06:41:33+00:00",
+ "updatedAt": "2026-12-12T11:31:47+00:00",
  "revenue": [
-  {"start": "2016-08-01", "end": "2016-10-31", "value": 716191000, "fy": 2016, "fp": "Q4", "form": "10-K", "filed": "2017-12-22", "derived": true, "concept": "SalesRevenueNet"},
   {"start": "2016-11-01", "end": "2017-01-31", "value": 621497000, "fy": 2017, "fp": "Q1", "form": "10-Q", "filed": "2018-03-07", "derived": false, "concept": "SalesRevenueNet"},
   {"start": "2017-02-01", "end": "2017-04-30", "value": 707022000, "fy": 2017, "fp": "Q2", "form": "10-Q", "filed": "2018-06-06", "derived": false, "concept": "SalesRevenueNet"},
   {"start": "2017-05-01", "end": "2017-07-31", "value": 728719000, "fy": 2017, "fp": "Q3", "form": "10-Q", "filed": "2018-09-05", "derived": false, "concept": "Revenues"},
@@ -37,17 +36,17 @@
   {"start": "2023-10-29", "end": "2024-01-27", "value": 1037709000, "fy": 2024, "fp": "Q1", "form": "10-Q", "filed": "2025-03-12", "derived": false, "concept": "Revenues"},
   {"start": "2024-01-28", "end": "2024-04-27", "value": 910826000, "fy": 2024, "fp": "Q2", "form": "10-Q", "filed": "2025-06-05", "derived": false, "concept": "Revenues"},
   {"start": "2024-04-28", "end": "2024-07-27", "value": 942308000, "fy": 2024, "fp": "Q3", "form": "10-Q", "filed": "2025-09-04", "derived": false, "concept": "Revenues"},
-  {"start": "2024-07-28", "end": "2024-11-02", "value": 1124112000, "fy": 2024, "fp": "Q4", "form": "10-K", "filed": "2025-12-12", "derived": true, "concept": "Revenues"},
+  {"start": "2024-07-28", "end": "2024-11-02", "value": 1124112000, "fy": 2024, "fp": "Q4", "form": "10-K", "filed": "2026-12-11", "derived": true, "concept": "Revenues"},
   {"start": "2024-11-03", "end": "2025-02-01", "value": 1072260000, "fy": 2025, "fp": "Q1", "form": "10-Q", "filed": "2026-03-05", "derived": false, "concept": "Revenues"},
   {"start": "2025-02-02", "end": "2025-05-03", "value": 1125878000, "fy": 2025, "fp": "Q2", "form": "10-Q", "filed": "2026-06-04", "derived": false, "concept": "Revenues"},
   {"start": "2025-05-04", "end": "2025-08-02", "value": 1219385000, "fy": 2025, "fp": "Q3", "form": "10-Q", "filed": "2026-09-03", "derived": false, "concept": "Revenues"},
-  {"start": "2025-08-03", "end": "2025-11-01", "value": 1351984000, "fy": 2025, "fp": "Q4", "form": "10-Q", "filed": "2026-09-03", "derived": true, "concept": "Revenues"},
+  {"start": "2025-08-03", "end": "2025-11-01", "value": 1351984000, "fy": 2025, "fp": "Q4", "form": "10-K", "filed": "2026-12-11", "derived": true, "concept": "Revenues"},
   {"start": "2025-11-02", "end": "2026-01-31", "value": 1427042000, "fy": 2026, "fp": "Q1", "form": "10-Q", "filed": "2026-03-05", "derived": false, "concept": "Revenues"},
   {"start": "2026-02-01", "end": "2026-05-02", "value": 1570739000, "fy": 2026, "fp": "Q2", "form": "10-Q", "filed": "2026-06-04", "derived": false, "concept": "Revenues"},
-  {"start": "2026-05-03", "end": "2026-08-01", "value": 1671129000, "fy": 2026, "fp": "Q3", "form": "10-Q", "filed": "2026-09-03", "derived": false, "concept": "Revenues"}
+  {"start": "2026-05-03", "end": "2026-08-01", "value": 1671129000, "fy": 2026, "fp": "Q3", "form": "10-Q", "filed": "2026-09-03", "derived": false, "concept": "Revenues"},
+  {"start": "2026-08-02", "end": "2026-10-31", "value": 1797581000, "fy": 2026, "fp": "Q4", "form": "10-K", "filed": "2026-12-11", "derived": true, "concept": "Revenues"}
  ],
  "capex": [
-  {"start": "2016-08-01", "end": "2016-10-31", "value": 26024000, "fy": 2016, "fp": "Q4", "form": "10-K", "filed": "2018-12-21", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2016-11-01", "end": "2017-01-31", "value": 25706000, "fy": 2017, "fp": "Q1", "form": "10-Q", "filed": "2018-03-07", "derived": false, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2017-02-01", "end": "2017-04-30", "value": 34622000, "fy": 2017, "fp": "Q2", "form": "10-Q", "filed": "2018-06-06", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2017-05-01", "end": "2017-07-31", "value": 15676000, "fy": 2017, "fp": "Q3", "form": "10-Q", "filed": "2018-09-05", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
@@ -79,13 +78,14 @@
   {"start": "2023-10-29", "end": "2024-01-27", "value": 16599000, "fy": 2024, "fp": "Q1", "form": "10-Q", "filed": "2025-03-12", "derived": false, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2024-01-28", "end": "2024-04-27", "value": 16901000, "fy": 2024, "fp": "Q2", "form": "10-Q", "filed": "2025-06-05", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2024-04-28", "end": "2024-07-27", "value": 19598000, "fy": 2024, "fp": "Q3", "form": "10-Q", "filed": "2025-09-04", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
-  {"start": "2024-07-28", "end": "2024-11-02", "value": 83543000, "fy": 2024, "fp": "Q4", "form": "10-K", "filed": "2025-12-12", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
+  {"start": "2024-07-28", "end": "2024-11-02", "value": 83543000, "fy": 2024, "fp": "Q4", "form": "10-K", "filed": "2026-12-11", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2024-11-03", "end": "2025-02-01", "value": 26884000, "fy": 2025, "fp": "Q1", "form": "10-Q", "filed": "2026-03-05", "derived": false, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2025-02-02", "end": "2025-05-03", "value": 28738000, "fy": 2025, "fp": "Q2", "form": "10-Q", "filed": "2026-06-04", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2025-05-04", "end": "2025-08-02", "value": 39751000, "fy": 2025, "fp": "Q3", "form": "10-Q", "filed": "2026-09-03", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
-  {"start": "2025-08-03", "end": "2025-11-01", "value": 45428000, "fy": 2025, "fp": "Q4", "form": "10-Q", "filed": "2026-09-03", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
+  {"start": "2025-08-03", "end": "2025-11-01", "value": 45428000, "fy": 2025, "fp": "Q4", "form": "10-K", "filed": "2026-12-11", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2025-11-02", "end": "2026-01-31", "value": 73885000, "fy": 2026, "fp": "Q1", "form": "10-Q", "filed": "2026-03-05", "derived": false, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2026-02-01", "end": "2026-05-02", "value": 41048000, "fy": 2026, "fp": "Q2", "form": "10-Q", "filed": "2026-06-04", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
-  {"start": "2026-05-03", "end": "2026-08-01", "value": 79960000, "fy": 2026, "fp": "Q3", "form": "10-Q", "filed": "2026-09-03", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"}
+  {"start": "2026-05-03", "end": "2026-08-01", "value": 79960000, "fy": 2026, "fp": "Q3", "form": "10-Q", "filed": "2026-09-03", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
+  {"start": "2026-08-02", "end": "2026-10-31", "value": 64904000, "fy": 2026, "fp": "Q4", "form": "10-K", "filed": "2026-12-11", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"}
  ]
 }
