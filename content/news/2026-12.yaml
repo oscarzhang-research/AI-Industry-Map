@@ -1,5 +1,38 @@
 month: 2026-12
 items:
+  - id: 2026-12-11-openai-gpt-6-3-astra
+    date: 2026-12-11
+    title: "OpenAI releases GPT-6.3 Astra"
+    summary: "OpenAI released GPT-6.3 Astra, its flagship model for coding and professional work, about a month after GPT-6.2 Astra. It is the first Astra model to take in video and audio directly, can run persistent reasoning for up to 24 hours in the API, and keeps API prices at $8 per million input tokens and $40 per million output tokens."
+    source: { name: "CNBC", url: "https://www.cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html" }
+    companies: [openai]
+    nodes: [models/frontier-labs/closed-frontier]
+    themes: [coding, agents]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-10-ercot-data-center-impact-report
+    date: 2026-12-10
+    title: "ERCOT survey finds data centers requesting about 177 GW in Texas"
+    summary: "ERCOT's data center survey found developers requesting about 177 GW of grid demand, implying a 2032 gross peak of about 184 GW, roughly twice July 2026's 91.1 GW record. ERCOT said it is unlikely all of it will materialize, and Utility Dive noted most planned sites have no end-use customer under contract."
+    source: { name: "ERCOT", url: "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf" }
+    companies: []
+    nodes: [energy/power-producers/to-data-centers]
+    themes: [power-bottleneck, data-centers]
+    impact: mixed
+    importance: 2
+
+  - id: 2026-12-10-edf-epr2-final-investment-decision
+    date: 2026-12-10
+    title: "EDF approves the final investment decision for six EPR2 reactors"
+    summary: "EDF's board approved building six EPR2 reactors at Penly, Gravelines and Bugey at an estimated €72.8 billion in 2020 euros, subject to European Commission approval of state support. A zero-interest state loan would cover 60% of the cost, and the first Penly unit is targeted for 2038."
+    source: { name: "EDF", url: "https://www.edf.fr/en/the-edf-group/dedicated-sections/journalists/all-press-releases/the-edf-board-of-directors-authorises-the-final-investment-decision-for-the-first-6-reactors-of-the-epr2-programme-and-the-launch-of-studies-for-8-additional-reactors" }
+    companies: []
+    nodes: [energy/generation-equipment/nuclear-smr]
+    themes: [nuclear]
+    impact: positive
+    importance: 2
+
   - id: 2026-12-10-ciena-q4-fy2026-results
     date: 2026-12-10
     title: "Ciena misses on earnings as an inventory charge hits margins"
