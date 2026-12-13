@@ -1,5 +1,26 @@
 month: 2026-12
 items:
+  - id: 2026-12-12-openai-november-revenue-targets-missed
+    date: 2026-12-12
+    title: "OpenAI missed most of its November revenue targets, WSJ reports"
+    summary: "OpenAI's enterprise sales fell 42% short of target in November, with corporate revenue up about 1% from October and consumer revenue up 6%, the Wall Street Journal reported, as relayed by TechCrunch. An OpenAI spokesperson said its enterprise run rate doubled in the third quarter and its advertising business is scaling quickly."
+    source: { name: "TechCrunch", url: "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/" }
+    companies: [openai]
+    nodes: [models/frontier-labs/closed-frontier]
+    impact: negative
+    importance: 2
+
+  - id: 2026-12-12-huawei-ascend-shipments-outlook
+    date: 2026-12-12
+    title: "Huawei expects Ascend AI chip shipments to grow about tenfold in five years"
+    summary: "Huawei chairman Eric Xu said Ascend AI chip shipments passed 1 million units in 2026 and should grow about tenfold over five years, with insufficient supply the main bottleneck, the South China Morning Post reported. He said Chinese chipmaking will stay behind for a considerable period because of limits on tools and materials."
+    source: { name: "South China Morning Post", url: "https://www.scmp.com/tech/big-tech/article/3377825/huawei-projects-tenfold-surge-ascend-ai-chip-shipments-despite-us-export-controls" }
+    companies: [huawei]
+    nodes: [chips/compute/china-accelerators]
+    themes: [china-ai, export-controls]
+    impact: positive
+    importance: 2
+
   - id: 2026-12-11-openai-gpt-6-3-astra
     date: 2026-12-11
     title: "OpenAI releases GPT-6.3 Astra"
