@@ -1,5 +1,49 @@
 month: 2026-12
 items:
+  - id: 2026-12-14-coreweave-4-3b-investment-grade-facility
+    date: 2026-12-14
+    title: "CoreWeave closes a $4.3 billion investment-grade loan"
+    summary: "CoreWeave closed a $4.3 billion non-recourse delayed draw term loan priced at SOFR plus 300 basis points and maturing in December 2032, to be repaid from customer-contracted cash flows. Fitch rated it A-, Moody's Baa1 and DBRS A (low)."
+    source: { name: "CoreWeave", url: "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Closes-4-3-Billion-Investment-Grade-Financing-Facility-Further-Capitalizing-on-the-Strength-of-its-Contracted-Customer-Demand/default.aspx" }
+    companies: [coreweave]
+    nodes: [infrastructure/cloud/neoclouds]
+    themes: [capex]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-14-blackstone-buys-amazon-jan-buildings
+    date: 2026-12-14
+    title: "Blackstone's data center trust buys four AWS buildings in Mississippi for $1.42 billion"
+    summary: "Blackstone Digital Infrastructure Trust is buying four data center buildings with 199.2 MW of IT capacity on Amazon's JAN campus in Canton, Mississippi, for $1.42 billion, leased back to Amazon for 12 years, DCD reported. It is part of a $5 billion deal for a 75% stake in two AWS joint ventures announced in November."
+    source: { name: "DCD", url: "https://www.datacenterdynamics.com/en/news/blackstone-to-purchase-four-buildings-at-amazons-jan-campus-in-mississippi-for-142bn/" }
+    companies: [amazon]
+    nodes: [infrastructure/cloud/hyperscalers]
+    themes: [data-centers, capex]
+    impact: neutral
+    importance: 1
+
+  - id: 2026-12-14-asml-match-act-g20
+    date: 2026-12-14
+    title: "Dutch government presses the US over the MATCH Act's limits on ASML's China business"
+    summary: "The MATCH Act, carried in the defense bill the House failed to advance on Dec. 10, would require US licenses to service immersion DUV scanners in China and presume denial of new exports, CNBC reported. Bernstein estimates a full ban on immersion tools to China would put about 16% of ASML's revenue at risk; the Dutch government says it is working to stop the bill."
+    source: { name: "CNBC", url: "https://www.cnbc.com/2026/12/14/asml-match-act-g20-nvidia.html" }
+    companies: [asml]
+    nodes: [chips/equipment/lithography]
+    themes: [export-controls, china-ai]
+    impact: negative
+    importance: 2
+
+  - id: 2026-12-13-sanao-2-grid-connection
+    date: 2026-12-13
+    title: "China's second San'ao reactor connects to the grid"
+    summary: "CGN's San'ao unit 2 in Zhejiang, a Hualong One reactor, was connected to the grid on Dec. 13 and is expected to enter commercial operation in 2027, producing more than 9 billion kWh a year. It is CGN's fourth unit connected this year."
+    source: { name: "World Nuclear News", url: "https://www.world-nuclear-news.org/articles/second-reactor-at-chinas-sanao-connected-to-grid" }
+    companies: []
+    nodes: [energy/generation-equipment/nuclear-smr]
+    themes: [nuclear]
+    impact: positive
+    importance: 1
+
   - id: 2026-12-12-openai-november-revenue-targets-missed
     date: 2026-12-12
     title: "OpenAI missed most of its November revenue targets, WSJ reports"
