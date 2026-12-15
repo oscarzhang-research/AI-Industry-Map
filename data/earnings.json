@@ -4202,7 +4202,7 @@
   "updatedAt": "2026-11-29"
  },
  "3690.HK": {
-  "checkedAt": "2026-12-14T11:53+00:00",
+  "checkedAt": "2026-12-15T11:54+00:00",
   "dates": "local",
   "history": [
    {
@@ -4254,7 +4254,7 @@
    }
   ],
   "next": {
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-15",
    "date": "2027-03-25",
    "epsEst": 0.17,
    "epsN": 10,
@@ -4271,7 +4271,7 @@
    "revEst": 113081742500.0,
    "revN": 18
   },
-  "updatedAt": "2026-12-14"
+  "updatedAt": "2026-12-15"
  },
  "373220.KS": {
   "checkedAt": "2026-11-22T11:54+00:00",
@@ -13858,7 +13858,7 @@
   "updatedAt": "2026-12-06"
  },
  "JBL": {
-  "checkedAt": "2026-12-14T11:53+00:00",
+  "checkedAt": "2026-12-15T11:54+00:00",
   "dates": "local",
   "history": [
    {
@@ -13929,7 +13929,7 @@
    }
   ],
   "next": {
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-15",
    "date": "2026-12-16",
    "epsEst": 4.05,
    "epsN": 8,
@@ -13938,7 +13938,7 @@
    "revN": 7,
    "time": "bmo"
   },
-  "updatedAt": "2026-12-14"
+  "updatedAt": "2026-12-15"
  },
  "JCI": {
   "checkedAt": "2026-10-28T00:47+00:00",
@@ -15297,7 +15297,7 @@
   "updatedAt": "2026-11-11"
  },
  "MU": {
-  "checkedAt": "2026-12-14T11:53+00:00",
+  "checkedAt": "2026-12-15T11:54+00:00",
   "dates": "local",
   "history": [
    {
@@ -15368,16 +15368,16 @@
    }
   ],
   "next": {
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-15",
    "date": "2026-12-17",
-   "epsEst": 38.36,
-   "epsN": 30,
+   "epsEst": 38.44,
+   "epsN": 31,
    "estimated": false,
-   "revEst": 62069271380.0,
-   "revN": 33,
+   "revEst": 62160857510.0,
+   "revN": 34,
    "time": "amc"
   },
-  "updatedAt": "2026-12-14"
+  "updatedAt": "2026-12-15"
  },
  "NBIS": {
   "checkedAt": "2026-11-12T21:42+00:00",
@@ -16646,9 +16646,17 @@
   "updatedAt": "2026-11-17"
  },
  "ORCL": {
-  "checkedAt": "2026-12-14T11:53+00:00",
+  "checkedAt": "2026-12-15T11:54+00:00",
   "dates": "local",
   "history": [
+   {
+    "date": "2026-12-14",
+    "epsActual": 2.04,
+    "epsEst": 1.89,
+    "revEst": 21315476850.0,
+    "surprise": 7.96,
+    "time": "amc"
+   },
    {
     "date": "2026-09-10",
     "epsActual": 1.92,
@@ -16707,26 +16715,19 @@
     "epsEst": 1.49,
     "surprise": -1.35,
     "time": "amc"
-   },
-   {
-    "date": "2024-12-09",
-    "epsActual": 1.47,
-    "epsEst": 1.48,
-    "surprise": -0.77,
-    "time": "amc"
    }
   ],
   "next": {
-   "asOf": "2026-12-14",
-   "date": "2026-12-14",
-   "epsEst": 1.89,
-   "epsN": 34,
-   "estimated": false,
-   "revEst": 21315476850.0,
-   "revN": 30,
+   "asOf": "2026-12-15",
+   "date": "2027-03-11",
+   "epsEst": 2.06,
+   "epsN": 28,
+   "estimated": true,
+   "revEst": 23783744270.0,
+   "revN": 22,
    "time": "amc"
   },
-  "updatedAt": "2026-12-14"
+  "updatedAt": "2026-12-15"
  },
  "P": {
   "checkedAt": "2026-11-19T02:49+00:00",

@@ -1,9 +1,9 @@
 {
  "symbol": "EQT",
  "cik": "0000033213",
- "name": "EQT CORPORATION",
+ "name": "EQT Corp",
  "company": "eqt",
- "updatedAt": "2026-10-29T01:20:10+00:00",
+ "updatedAt": "2026-12-15T11:54:29+00:00",
  "revenue": [
   {"start": "2017-01-01", "end": "2017-03-31", "value": 828662000, "fy": 2017, "fp": "Q1", "form": "10-K", "filed": "2019-02-14", "derived": false, "concept": "Revenues"},
   {"start": "2017-04-01", "end": "2017-06-30", "value": 631101000, "fy": 2017, "fp": "Q2", "form": "10-K", "filed": "2019-02-14", "derived": false, "concept": "Revenues"},

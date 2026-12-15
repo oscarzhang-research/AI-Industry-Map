@@ -1,9 +1,9 @@
 {
  "symbol": "SMCI",
  "cik": "0001375365",
- "name": "Super Micro Computer, Inc.",
+ "name": "SUPER MICRO COMPUTER, INC.",
  "company": "supermicro",
- "updatedAt": "2026-11-06T11:58:36+00:00",
+ "updatedAt": "2026-12-15T11:54:29+00:00",
  "revenue": [
   {"start": "2016-10-01", "end": "2016-12-31", "value": 663200000, "fy": 2017, "fp": "Q2", "form": "10-Q/A", "filed": "2019-05-17", "derived": false, "concept": "Revenues"},
   {"start": "2017-01-01", "end": "2017-03-31", "value": 614798000, "fy": 2017, "fp": "Q3", "form": "10-Q/A", "filed": "2019-05-17", "derived": false, "concept": "Revenues"},

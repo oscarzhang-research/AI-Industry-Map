@@ -3,9 +3,8 @@
  "cik": "0001645590",
  "name": "HEWLETT PACKARD ENTERPRISE COMPANY",
  "company": "hpe",
- "updatedAt": "2026-10-14T06:41:33+00:00",
+ "updatedAt": "2026-12-15T11:54:29+00:00",
  "revenue": [
-  {"start": "2016-08-01", "end": "2016-10-31", "value": 5234000000, "fy": 2016, "fp": "Q4", "form": "10-K", "filed": "2018-12-12", "derived": true, "concept": "Revenues"},
   {"start": "2016-11-01", "end": "2017-01-31", "value": 6902000000, "fy": 2017, "fp": "Q1", "form": "10-K", "filed": "2018-12-12", "derived": false, "concept": "Revenues"},
   {"start": "2017-02-01", "end": "2017-04-30", "value": 6808000000, "fy": 2017, "fp": "Q2", "form": "10-K", "filed": "2018-12-12", "derived": false, "concept": "Revenues"},
   {"start": "2017-05-01", "end": "2017-07-31", "value": 7501000000, "fy": 2017, "fp": "Q3", "form": "10-K", "filed": "2018-12-12", "derived": false, "concept": "Revenues"},
@@ -37,17 +36,17 @@
   {"start": "2023-11-01", "end": "2024-01-31", "value": 6755000000, "fy": 2024, "fp": "Q1", "form": "10-Q", "filed": "2025-03-07", "derived": false, "concept": "Revenues"},
   {"start": "2024-02-01", "end": "2024-04-30", "value": 7204000000, "fy": 2024, "fp": "Q2", "form": "10-Q", "filed": "2025-06-04", "derived": false, "concept": "Revenues"},
   {"start": "2024-05-01", "end": "2024-07-31", "value": 7710000000, "fy": 2024, "fp": "Q3", "form": "10-Q", "filed": "2025-09-04", "derived": false, "concept": "Revenues"},
-  {"start": "2024-08-01", "end": "2024-10-31", "value": 8458000000, "fy": 2024, "fp": "Q4", "form": "10-K", "filed": "2025-12-18", "derived": true, "concept": "Revenues"},
+  {"start": "2024-08-01", "end": "2024-10-31", "value": 8458000000, "fy": 2024, "fp": "Q4", "form": "10-K", "filed": "2026-12-14", "derived": true, "concept": "Revenues"},
   {"start": "2024-11-01", "end": "2025-01-31", "value": 7854000000, "fy": 2025, "fp": "Q1", "form": "10-Q", "filed": "2026-03-10", "derived": false, "concept": "Revenues"},
   {"start": "2025-02-01", "end": "2025-04-30", "value": 7627000000, "fy": 2025, "fp": "Q2", "form": "10-Q", "filed": "2026-06-02", "derived": false, "concept": "Revenues"},
   {"start": "2025-05-01", "end": "2025-07-31", "value": 9136000000, "fy": 2025, "fp": "Q3", "form": "10-Q", "filed": "2026-09-03", "derived": false, "concept": "Revenues"},
-  {"start": "2025-08-01", "end": "2025-10-31", "value": 9679000000, "fy": 2025, "fp": "Q4", "form": "10-Q", "filed": "2026-09-03", "derived": true, "concept": "Revenues"},
+  {"start": "2025-08-01", "end": "2025-10-31", "value": 9679000000, "fy": 2025, "fp": "Q4", "form": "10-K", "filed": "2026-12-14", "derived": true, "concept": "Revenues"},
   {"start": "2025-11-01", "end": "2026-01-31", "value": 9301000000, "fy": 2026, "fp": "Q1", "form": "10-Q", "filed": "2026-03-10", "derived": false, "concept": "Revenues"},
   {"start": "2026-02-01", "end": "2026-04-30", "value": 10678000000, "fy": 2026, "fp": "Q2", "form": "10-Q", "filed": "2026-06-02", "derived": false, "concept": "Revenues"},
-  {"start": "2026-05-01", "end": "2026-07-31", "value": 12213000000, "fy": 2026, "fp": "Q3", "form": "10-Q", "filed": "2026-09-03", "derived": false, "concept": "Revenues"}
+  {"start": "2026-05-01", "end": "2026-07-31", "value": 12213000000, "fy": 2026, "fp": "Q3", "form": "10-Q", "filed": "2026-09-03", "derived": false, "concept": "Revenues"},
+  {"start": "2026-08-01", "end": "2026-10-31", "value": 14547000000, "fy": 2026, "fp": "Q4", "form": "10-K", "filed": "2026-12-14", "derived": true, "concept": "Revenues"}
  ],
  "capex": [
-  {"start": "2016-08-01", "end": "2016-10-31", "value": 868000000, "fy": 2016, "fp": "Q4", "form": "10-K", "filed": "2018-12-12", "derived": true, "concept": "PaymentsToAcquireProductiveAssets"},
   {"start": "2016-11-01", "end": "2017-01-31", "value": 923000000, "fy": 2017, "fp": "Q1", "form": "10-Q", "filed": "2018-03-09", "derived": false, "concept": "PaymentsToAcquireProductiveAssets"},
   {"start": "2017-02-01", "end": "2017-04-30", "value": 758000000, "fy": 2017, "fp": "Q2", "form": "10-Q", "filed": "2018-06-07", "derived": true, "concept": "PaymentsToAcquireProductiveAssets"},
   {"start": "2017-05-01", "end": "2017-07-31", "value": 724000000, "fy": 2017, "fp": "Q3", "form": "10-Q", "filed": "2018-09-04", "derived": true, "concept": "PaymentsToAcquireProductiveAssets"},
@@ -79,13 +78,14 @@
   {"start": "2023-11-01", "end": "2024-01-31", "value": 656000000, "fy": 2024, "fp": "Q1", "form": "10-Q", "filed": "2025-03-07", "derived": false, "concept": "PaymentsToAcquireProductiveAssets"},
   {"start": "2024-02-01", "end": "2024-04-30", "value": 560000000, "fy": 2024, "fp": "Q2", "form": "10-Q", "filed": "2025-06-04", "derived": true, "concept": "PaymentsToAcquireProductiveAssets"},
   {"start": "2024-05-01", "end": "2024-07-31", "value": 543000000, "fy": 2024, "fp": "Q3", "form": "10-Q", "filed": "2025-09-04", "derived": true, "concept": "PaymentsToAcquireProductiveAssets"},
-  {"start": "2024-08-01", "end": "2024-10-31", "value": 608000000, "fy": 2024, "fp": "Q4", "form": "10-K", "filed": "2025-12-18", "derived": true, "concept": "PaymentsToAcquireProductiveAssets"},
+  {"start": "2024-08-01", "end": "2024-10-31", "value": 608000000, "fy": 2024, "fp": "Q4", "form": "10-K", "filed": "2026-12-14", "derived": true, "concept": "PaymentsToAcquireProductiveAssets"},
   {"start": "2024-11-01", "end": "2025-01-31", "value": 528000000, "fy": 2025, "fp": "Q1", "form": "10-Q", "filed": "2026-03-10", "derived": false, "concept": "PaymentsToAcquireProductiveAssets"},
   {"start": "2025-02-01", "end": "2025-04-30", "value": 547000000, "fy": 2025, "fp": "Q2", "form": "10-Q", "filed": "2026-06-02", "derived": true, "concept": "PaymentsToAcquireProductiveAssets"},
   {"start": "2025-05-01", "end": "2025-07-31", "value": 576000000, "fy": 2025, "fp": "Q3", "form": "10-Q", "filed": "2026-09-03", "derived": true, "concept": "PaymentsToAcquireProductiveAssets"},
-  {"start": "2025-08-01", "end": "2025-10-31", "value": 641000000, "fy": 2025, "fp": "Q4", "form": "10-Q", "filed": "2026-09-03", "derived": true, "concept": "PaymentsToAcquireProductiveAssets"},
+  {"start": "2025-08-01", "end": "2025-10-31", "value": 641000000, "fy": 2025, "fp": "Q4", "form": "10-K", "filed": "2026-12-14", "derived": true, "concept": "PaymentsToAcquireProductiveAssets"},
   {"start": "2025-11-01", "end": "2026-01-31", "value": 569000000, "fy": 2026, "fp": "Q1", "form": "10-Q", "filed": "2026-03-10", "derived": false, "concept": "PaymentsToAcquireProductiveAssets"},
   {"start": "2026-02-01", "end": "2026-04-30", "value": 583000000, "fy": 2026, "fp": "Q2", "form": "10-Q", "filed": "2026-06-02", "derived": true, "concept": "PaymentsToAcquireProductiveAssets"},
-  {"start": "2026-05-01", "end": "2026-07-31", "value": 745000000, "fy": 2026, "fp": "Q3", "form": "10-Q", "filed": "2026-09-03", "derived": true, "concept": "PaymentsToAcquireProductiveAssets"}
+  {"start": "2026-05-01", "end": "2026-07-31", "value": 745000000, "fy": 2026, "fp": "Q3", "form": "10-Q", "filed": "2026-09-03", "derived": true, "concept": "PaymentsToAcquireProductiveAssets"},
+  {"start": "2026-08-01", "end": "2026-10-31", "value": 807000000, "fy": 2026, "fp": "Q4", "form": "10-K", "filed": "2026-12-14", "derived": true, "concept": "PaymentsToAcquireProductiveAssets"}
  ]
 }
