@@ -1,5 +1,59 @@
 month: 2026-12
 items:
+  - id: 2026-12-15-nvidia-halts-some-china-chip-shipments
+    date: 2026-12-15
+    title: "Nvidia halts China shipments of several export-compliant AI chips, Reuters reports"
+    summary: "Nvidia has stopped shipping several lower-performance AI chips that US rules allow it to sell in China, including the L20, RTX Pro 5000 and RTX Pro 6000D, Reuters reported, citing sources. The sources did not say why or for how long."
+    source: { name: "CNBC", url: "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html" }
+    companies: [nvidia]
+    nodes: [chips/compute/gpus]
+    themes: [export-controls, china-ai]
+    impact: negative
+    importance: 2
+
+  - id: 2026-12-14-oracle-q2-fy2027-results
+    date: 2026-12-14
+    title: "Oracle's cloud infrastructure revenue rises 146% as it beats estimates"
+    summary: "Oracle's fiscal second-quarter revenue rose 38% to $22.1 billion against $21.32 billion expected, and adjusted EPS of $2.04 beat the $1.89 consensus, helped by a $2.7 billion gain on its Ampere stake. Cloud infrastructure revenue rose 146% to $10.0 billion, helped by early delivery of the Abilene campus, and RPO was $638 billion. It guided third-quarter revenue growth of 36% to 40% and kept fiscal 2027 capex at $90 to $95 billion."
+    source: { name: "Oracle", url: "https://www.oracle.com/news/announcement/q2fy27-earnings-release-2026-12-14/" }
+    companies: [oracle, openai]
+    nodes: [infrastructure/cloud/hyperscalers]
+    themes: [capex, data-centers]
+    impact: positive
+    importance: 3
+
+  - id: 2026-12-14-cloudflare-8-6b-ai-company-agreement
+    date: 2026-12-14
+    title: "Cloudflare signs an $8.6 billion, seven-year compute deal with a US AI company"
+    summary: "Cloudflare agreed a $7.9 billion CPU compute infrastructure contract plus more than $750 million of cloud services with an unnamed US AI company, delivered in tranches through 2027. It expects about $2.3 billion of extra capex, funded from its $5.1 billion of cash and securities."
+    source: { name: "Cloudflare", url: "https://www.cloudflare.net/news/news-details/2026/Cloudflare-Announces-8-6-Billion-Agreement-with-Leading-AI-Company/default.aspx" }
+    companies: [cloudflare]
+    nodes: [applications/security/security-platforms]
+    themes: [inference, capex]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-14-openai-skydive
+    date: 2026-12-14
+    title: "OpenAI launches Skydive for voice-controlled computer use on Mac"
+    summary: "OpenAI released Skydive, which lets ChatGPT see and operate a Mac in real time by voice or text, for Pro users outside Europe and all Business Premium users. OpenAI says it is over 10 times faster than its previous computer-use feature, taking about two minutes per task instead of 11."
+    source: { name: "OpenAI", url: "https://openai.com/index/meet-skydive/" }
+    companies: [openai]
+    nodes: [models/frontier-labs/closed-frontier]
+    themes: [agents]
+    impact: positive
+    importance: 1
+
+  - id: 2026-12-14-perplexity-35b-valuation
+    date: 2026-12-14
+    title: "Perplexity raises funding at a $35 billion valuation with Nvidia backing"
+    summary: "Perplexity CEO Aravind Srinivas said the company closed a round at a $35 billion valuation with substantial backing from Nvidia, without giving its size, TechCrunch reported. He said enterprise is 48% of revenue."
+    source: { name: "TechCrunch", url: "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/" }
+    companies: [perplexity, nvidia]
+    nodes: [applications/assistants/ai-search]
+    impact: positive
+    importance: 1
+
   - id: 2026-12-14-coreweave-4-3b-investment-grade-facility
     date: 2026-12-14
     title: "CoreWeave closes a $4.3 billion investment-grade loan"
