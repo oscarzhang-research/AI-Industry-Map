@@ -36,7 +36,7 @@
   "targetHigh": 51.0,
   "targetLow": 26.7,
   "targetMean": 36.35167,
-  "trailingPE": 24.205883
+  "trailingPE": 23.292454
  },
  "000977.SZ": {
   "analysts": 9,
@@ -83,7 +83,7 @@
   "dividendYield": 1.17,
   "evToEbitda": 21.055,
   "financialCurrency": "CNY",
-  "forwardPE": 29.410799,
+  "forwardPE": 29.42942,
   "high52": 60.77,
   "low52": 30.12,
   "marketCap": 150581608448,
@@ -104,7 +104,7 @@
   "financialCurrency": "CNY",
   "forwardPE": 54.16456,
   "high52": 84.7,
-  "low52": 35.0,
+  "low52": 35.02,
   "marketCap": 68198608896,
   "priceToSales": 2.0862007,
   "recommendation": "buy",
@@ -161,7 +161,7 @@
   "financialCurrency": "CNY",
   "forwardPE": 25.308613,
   "high52": 279.0,
-  "low52": 62.06,
+  "low52": 62.35,
   "marketCap": 87564156928,
   "priceToSales": 5.806586,
   "recommendation": "buy",
@@ -188,7 +188,7 @@
   "targetHigh": 1380.0,
   "targetLow": 450.0,
   "targetMean": 827.8705,
-  "trailingPE": 69.70013
+  "trailingPE": 67.745125
  },
  "002463.SZ": {
   "analysts": 8,
@@ -226,7 +226,7 @@
   "targetHigh": 88.0,
   "targetLow": 53.0,
   "targetMean": 72.37333,
-  "trailingPE": 17.894339
+  "trailingPE": 19.514402
  },
  "002837.SZ": {
   "analysts": 11,
@@ -235,7 +235,7 @@
   "dividendYield": 0.38,
   "evToEbitda": 55.42,
   "financialCurrency": "CNY",
-  "forwardPE": 34.909626,
+  "forwardPE": 35.430714,
   "high52": 93.64616,
   "low52": 30.0,
   "marketCap": 44709240832,
@@ -283,7 +283,7 @@
   "targetHigh": 518.0,
   "targetLow": 165.0,
   "targetMean": 418.4643,
-  "trailingPE": 28.956757
+  "trailingPE": 29.474552
  },
  "005930.KS": {
   "analysts": 36,
@@ -295,7 +295,7 @@
   "financialCurrency": "KRW",
   "forwardPE": 2.3078978,
   "high52": 374500.0,
-  "low52": 102700.0,
+  "low52": 103400.0,
   "marketCap": 1133075320799232,
   "nextEarnings": "2027-01-27",
   "priceToSales": 1.906047,
@@ -331,7 +331,7 @@
   "earningsEstimated": true,
   "evToEbitda": -122.62,
   "financialCurrency": "USD",
-  "forwardPE": -10.300303,
+  "forwardPE": -10.5921755,
   "high52": 1330.0,
   "low52": 86.8,
   "marketCap": 71243997184,
@@ -339,9 +339,9 @@
   "priceToSales": 431.30606,
   "recommendation": "buy",
   "sharesOutstanding": 268132774,
-  "targetHigh": 1300.0259,
-  "targetLow": 31.00187,
-  "targetMean": 449.91663
+  "targetHigh": 1300.0309,
+  "targetLow": 31.001987,
+  "targetMean": 449.91837
  },
  "010120.KS": {
   "analysts": 25,
@@ -411,7 +411,7 @@
   "financialCurrency": "HKD",
   "forwardPE": 13.865152,
   "high52": 244.4,
-  "low52": 73.3,
+  "low52": 73.85,
   "marketCap": 35249647616,
   "nextEarnings": "2027-03-10",
   "priceToSales": 1.9609951,
@@ -430,7 +430,7 @@
   "earningsEstimated": true,
   "evToEbitda": 11.0,
   "financialCurrency": "CNY",
-  "forwardPE": 10.262907,
+  "forwardPE": 10.26119,
   "high52": 639.0,
   "low52": 333.0,
   "marketCap": 3083177558016,
@@ -438,9 +438,9 @@
   "priceToSales": 3.8398125,
   "recommendation": "strong_buy",
   "sharesOutstanding": 9004607601,
-  "targetHigh": 774.17334,
-  "targetLow": 356.98865,
-  "targetMean": 561.86163,
+  "targetHigh": 774.0407,
+  "targetLow": 356.92746,
+  "targetMean": 561.7653,
   "trailingPE": 12.052094
  },
  "0981.HK": {
@@ -459,9 +459,9 @@
   "priceToSales": 5.8090715,
   "recommendation": "buy",
   "sharesOutstanding": 6014727714,
-  "targetHigh": 155.79886,
-  "targetLow": 34.95015,
-  "targetMean": 90.377365,
+  "targetHigh": 155.79686,
+  "targetLow": 34.949703,
+  "targetMean": 90.376205,
   "trailingPE": 49.0
  },
  "0992.HK": {
@@ -480,9 +480,9 @@
   "priceToSales": 2.2775495,
   "recommendation": "strong_buy",
   "sharesOutstanding": 12826044682,
-  "targetHigh": 55.933064,
-  "targetLow": 24.805166,
-  "targetMean": 37.39923
+  "targetHigh": 55.93335,
+  "targetLow": 24.805292,
+  "targetMean": 37.399426
  },
  "1024.HK": {
   "analysts": 30,
@@ -500,9 +500,9 @@
   "priceToSales": 0.6436397,
   "recommendation": "buy",
   "sharesOutstanding": 3604180336,
-  "targetHigh": 60.7489,
-  "targetLow": 9.92045,
-  "targetMean": 31.562304,
+  "targetHigh": 60.73328,
+  "targetLow": 9.917899,
+  "targetMean": 31.554186,
   "trailingPE": 5.3132834
  },
  "1347.HK": {
@@ -521,9 +521,9 @@
   "priceToSales": 49.40887,
   "recommendation": "buy",
   "sharesOutstanding": 1329976402,
-  "targetHigh": 279.71088,
-  "targetLow": 46.968426,
-  "targetMean": 129.61053,
+  "targetHigh": 279.7073,
+  "targetLow": 46.967827,
+  "targetMean": 129.60887,
   "trailingPE": 158.04347
  },
  "1810.HK": {
@@ -534,18 +534,18 @@
   "earningsEstimated": true,
   "evToEbitda": 25.949,
   "financialCurrency": "CNY",
-  "forwardPE": 17.35812,
-  "high52": 41.5,
+  "forwardPE": 17.286575,
+  "high52": 41.46,
   "low52": 21.3,
   "marketCap": 633465798656,
   "nextEarnings": "2027-03-23",
   "priceToSales": 1.465612,
   "recommendation": "buy",
   "sharesOutstanding": 21289640691,
-  "targetHigh": 48.597553,
-  "targetLow": 22.448124,
-  "targetMean": 33.202602,
-  "trailingPE": 17.726618
+  "targetHigh": 48.589226,
+  "targetLow": 22.444277,
+  "targetMean": 33.19691,
+  "trailingPE": 18.117647
  },
  "2059.TW": {
   "analysts": 14,
@@ -599,11 +599,11 @@
   "forwardPE": 12.655757,
   "high52": 328.0,
   "low52": 139.5,
-  "marketCap": 441470648320,
+  "marketCap": 441340657664,
   "nextEarnings": "2027-02-24",
-  "priceToSales": 2.2311127,
+  "priceToSales": 2.2304556,
   "recommendation": "none",
-  "sharesOutstanding": 2269772000,
+  "sharesOutstanding": 2269103542,
   "targetHigh": 400.0,
   "targetLow": 242.0,
   "targetMean": 313.08334,
@@ -617,7 +617,7 @@
   "earningsEstimated": true,
   "evToEbitda": 15.732,
   "financialCurrency": "TWD",
-  "forwardPE": 16.103434,
+  "forwardPE": 16.178701,
   "high52": 2585.0,
   "low52": 864.0,
   "marketCap": 2522214563840,
@@ -628,7 +628,7 @@
   "targetHigh": 4120.0,
   "targetLow": 1260.0,
   "targetMean": 2169.476,
-  "trailingPE": 29.344213
+  "trailingPE": 29.211792
  },
  "2317.TW": {
   "analysts": 20,
@@ -724,7 +724,7 @@
   "financialCurrency": "TWD",
   "forwardPE": 13.424362,
   "high52": 6470.0,
-  "low52": 1465.0,
+  "low52": 1470.0,
   "marketCap": 1352661729280,
   "nextEarnings": "2027-03-10",
   "priceToSales": 8.141004,
@@ -745,7 +745,7 @@
   "financialCurrency": "TWD",
   "forwardPE": 2.435696,
   "high52": 569.0,
-  "low52": 154.5,
+  "low52": 158.5,
   "marketCap": 1035061755904,
   "nextEarnings": "2027-01-13",
   "priceToSales": 3.5041869,
@@ -812,9 +812,9 @@
   "priceToSales": 144.83246,
   "recommendation": "buy",
   "sharesOutstanding": 263059605,
-  "targetHigh": 2201.042,
-  "targetLow": 233.21107,
-  "targetMean": 1154.8517
+  "targetHigh": 2199.722,
+  "targetLow": 233.0712,
+  "targetMean": 1154.159
  },
  "267260.KS": {
   "analysts": 24,
@@ -866,7 +866,7 @@
   "evToEbitda": 3.113,
   "financialCurrency": "JPY",
   "high52": 37566.668,
-  "low52": 2866.0,
+  "low52": 2877.3333,
   "marketCap": 13987221602304,
   "nextEarnings": "2027-01-28",
   "priceToSales": 2.4142394,
@@ -875,7 +875,7 @@
   "targetHigh": 52000.0,
   "targetLow": 8300.0,
   "targetMean": 26262.5,
-  "trailingPE": 11.961677
+  "trailingPE": 11.72813
  },
  "298040.KS": {
   "analysts": 23,
@@ -902,7 +902,7 @@
   "dividendYield": 1.34,
   "evToEbitda": 21.97,
   "financialCurrency": "CNY",
-  "forwardPE": 21.952099,
+  "forwardPE": 22.210455,
   "high52": 84.05,
   "low52": 48.5,
   "marketCap": 156995387392,
@@ -912,7 +912,7 @@
   "targetHigh": 91.0,
   "targetLow": 46.0,
   "targetMean": 69.71,
-  "trailingPE": 30.145834
+  "trailingPE": 30.46316
  },
  "300274.SZ": {
   "analysts": 15,
@@ -921,7 +921,7 @@
   "dividendYield": 1.97,
   "evToEbitda": 11.022,
   "financialCurrency": "CNY",
-  "forwardPE": 10.906978,
+  "forwardPE": 10.355137,
   "high52": 191.71,
   "low52": 62.0,
   "marketCap": 139672256512,
@@ -931,7 +931,7 @@
   "targetHigh": 230.72,
   "targetLow": 35.0,
   "targetMean": 92.296,
-  "trailingPE": 16.758707
+  "trailingPE": 16.800499
  },
  "300308.SZ": {
   "analysts": 20,
@@ -1024,7 +1024,7 @@
   "targetHigh": 540.0,
   "targetLow": 164.0,
   "targetMean": 283.625,
-  "trailingPE": 26.61111
+  "trailingPE": 26.180162
  },
  "300502.SZ": {
   "analysts": 6,
@@ -1052,7 +1052,7 @@
   "dividendYield": 0.69,
   "evToEbitda": 6.037,
   "financialCurrency": "CNY",
-  "forwardPE": 9.124587,
+  "forwardPE": 9.266493,
   "high52": 468.75,
   "low52": 197.66,
   "marketCap": 953953812480,
@@ -1062,7 +1062,7 @@
   "targetHigh": 507.0,
   "targetLow": 213.0,
   "targetMean": 389.53772,
-  "trailingPE": 10.64876
+  "trailingPE": 10.709611
  },
  "3017.TW": {
   "analysts": 19,
@@ -1072,7 +1072,7 @@
   "earningsEstimated": true,
   "evToEbitda": 14.858,
   "financialCurrency": "TWD",
-  "forwardPE": 14.32125,
+  "forwardPE": 14.181279,
   "high52": 3700.0,
   "low52": 1265.0,
   "marketCap": 930969223168,
@@ -1153,7 +1153,7 @@
   "dividendYield": 1.56,
   "evToEbitda": 12.704,
   "financialCurrency": "TWD",
-  "forwardPE": 9.337682,
+  "forwardPE": 9.432815,
   "high52": 1750.0,
   "low52": 689.0,
   "marketCap": 73524199424,
@@ -1243,9 +1243,9 @@
   "priceToSales": 1.0550762,
   "recommendation": "buy",
   "sharesOutstanding": 5592688176,
-  "targetHigh": 150.77362,
-  "targetLow": 62.132454,
-  "targetMean": 102.526924
+  "targetHigh": 150.74779,
+  "targetLow": 62.121807,
+  "targetMean": 102.50935
  },
  "373220.KS": {
   "analysts": 29,
@@ -1390,7 +1390,7 @@
   "targetHigh": 23300.0,
   "targetLow": 10000.0,
   "targetMean": 18591.803,
-  "trailingPE": 75.1773
+  "trailingPE": 75.18215
  },
  "5706.T": {
   "analysts": 9,
@@ -1432,7 +1432,7 @@
   "targetHigh": 4100.0,
   "targetLow": 2090.0,
   "targetMean": 3452.2222,
-  "trailingPE": 11.749659
+  "trailingPE": 10.889342
  },
  "5802.T": {
   "analysts": 10,
@@ -1474,7 +1474,7 @@
   "targetHigh": 6700.0,
   "targetLow": 2520.0,
   "targetMean": 4057.5,
-  "trailingPE": 13.924283
+  "trailingPE": 12.86798
  },
  "600089.SS": {
   "analysts": 4,
@@ -1512,7 +1512,7 @@
   "targetHigh": 255.0,
   "targetLow": 70.0,
   "targetMean": 184.15,
-  "trailingPE": 20.56688
+  "trailingPE": 20.899677
  },
  "600584.SS": {
   "analysts": 12,
@@ -1523,7 +1523,7 @@
   "financialCurrency": "CNY",
   "forwardPE": 29.67949,
   "high52": 113.87,
-  "low52": 35.1,
+  "low52": 35.13,
   "marketCap": 99652493312,
   "priceToSales": 2.421412,
   "recommendation": "strong_buy",
@@ -1580,7 +1580,7 @@
   "financialCurrency": "CNY",
   "forwardPE": 16.878202,
   "high52": 600.0,
-  "low52": 88.31,
+  "low52": 93.0,
   "marketCap": 209174839296,
   "priceToSales": 9.054686,
   "recommendation": "buy",
@@ -1607,7 +1607,7 @@
   "targetHigh": 123.88,
   "targetLow": 98.98,
   "targetMean": 111.95333,
-  "trailingPE": 40.472637
+  "trailingPE": 39.682926
  },
  "6082.HK": {
   "analysts": 8,
@@ -1623,9 +1623,9 @@
   "priceToSales": 20.43308,
   "recommendation": "buy",
   "sharesOutstanding": 1492062574,
-  "targetHigh": 139.68787,
-  "targetLow": 7.938614,
-  "targetMean": 76.391495
+  "targetHigh": 139.59213,
+  "targetLow": 7.933173,
+  "targetMean": 76.33914
  },
  "6146.T": {
   "analysts": 19,
@@ -1646,7 +1646,7 @@
   "targetHigh": 105000.0,
   "targetLow": 54900.0,
   "targetMean": 71368.42,
-  "trailingPE": 30.417604
+  "trailingPE": 30.41719
  },
  "6268.T": {
   "analysts": 11,
@@ -1667,7 +1667,7 @@
   "targetHigh": 6300.0,
   "targetLow": 3540.0,
   "targetMean": 4827.273,
-  "trailingPE": 22.805408
+  "trailingPE": 22.683231
  },
  "6324.T": {
   "analysts": 10,
@@ -1699,7 +1699,7 @@
   "financialCurrency": "TWD",
   "forwardPE": 16.611591,
   "high52": 1600.0,
-  "low52": 360.0,
+  "low52": 371.0,
   "marketCap": 270394228736,
   "priceToSales": 4.616447,
   "recommendation": "buy",
@@ -1823,7 +1823,7 @@
   "financialCurrency": "CNY",
   "forwardPE": 34.071213,
   "high52": 332.9,
-  "low52": 112.62,
+  "low52": 112.81,
   "marketCap": 178747785216,
   "priceToSales": 26.236109,
   "recommendation": "none",
@@ -1831,7 +1831,7 @@
   "targetHigh": 410.0,
   "targetLow": 180.0,
   "targetMean": 298.62674,
-  "trailingPE": 45.62305
+  "trailingPE": 43.847305
  },
  "688012.SS": {
   "analysts": 17,
@@ -1842,7 +1842,7 @@
   "financialCurrency": "CNY",
   "forwardPE": 71.64985,
   "high52": 500.0,
-  "low52": 178.96645,
+  "low52": 181.28859,
   "marketCap": 261854953472,
   "priceToSales": 17.876228,
   "recommendation": "strong_buy",
@@ -1861,7 +1861,7 @@
   "financialCurrency": "CNY",
   "forwardPE": 212.35092,
   "high52": 495.66,
-  "low52": 149.9,
+  "low52": 150.03,
   "marketCap": 55362035712,
   "priceToSales": 73.33282,
   "recommendation": "hold",
@@ -1869,7 +1869,7 @@
   "targetHigh": 496.0,
   "targetLow": 130.0,
   "targetMean": 304.00833,
-  "trailingPE": 355.2706
+  "trailingPE": 372.81482
  },
  "688041.SS": {
   "analysts": 7,
@@ -1945,7 +1945,7 @@
   "targetHigh": 2020.0,
   "targetLow": 1252.0,
   "targetMean": 1558.9445,
-  "trailingPE": 144.30092
+  "trailingPE": 142.56757
  },
  "688498.SS": {
   "analysts": 5,
@@ -1956,7 +1956,7 @@
   "financialCurrency": "CNY",
   "forwardPE": 31.062048,
   "high52": 1968.14,
-  "low52": 411.06207,
+  "low52": 411.08966,
   "marketCap": 101592309760,
   "priceToSales": 55.600227,
   "recommendation": "buy",
@@ -1974,7 +1974,7 @@
   "evToEbitda": -601.062,
   "financialCurrency": "CNY",
   "forwardPE": 159.98029,
-  "high52": 770.0,
+  "high52": 769.5,
   "low52": 249.23,
   "marketCap": 152571166720,
   "priceToSales": 38.052013,
@@ -2020,7 +2020,7 @@
   "targetHigh": 116.0,
   "targetLow": 21.0,
   "targetMean": 67.68125,
-  "trailingPE": 17.800884
+  "trailingPE": 17.88
  },
  "688836.SS": {
   "analysts": 11,
@@ -2174,7 +2174,7 @@
   "financialCurrency": "TWD",
   "forwardPE": 5.284872,
   "high52": 2880.0,
-  "low52": 1020.0,
+  "low52": 1050.0,
   "marketCap": 342324838400,
   "priceToSales": 1.5722432,
   "recommendation": "buy",
@@ -2198,9 +2198,9 @@
   "priceToSales": 12.61045,
   "recommendation": "strong_buy",
   "sharesOutstanding": 13910720129,
-  "targetHigh": 13.103294,
-  "targetLow": 3.9695995,
-  "targetMean": 7.5458083
+  "targetHigh": 13.101048,
+  "targetLow": 3.9689193,
+  "targetMean": 7.544515
  },
  "9880.HK": {
   "analysts": 11,
@@ -2216,9 +2216,9 @@
   "priceToSales": 13.654268,
   "recommendation": "strong_buy",
   "sharesOutstanding": 440148059,
-  "targetHigh": 171.5933,
-  "targetLow": 76.36842,
-  "targetMean": 133.2828
+  "targetHigh": 171.5639,
+  "targetLow": 76.35533,
+  "targetMean": 133.25996
  },
  "9984.T": {
   "analysts": 17,
@@ -2249,7 +2249,7 @@
   "earningsEstimated": true,
   "evToEbitda": -327.759,
   "financialCurrency": "USD",
-  "forwardPE": 9.440476,
+  "forwardPE": 9.071487,
   "high52": 233.67,
   "low52": 26.8,
   "marketCap": 2879271936,
@@ -2280,7 +2280,7 @@
   "targetHigh": 425.0,
   "targetLow": 250.0,
   "targetMean": 350.33212,
-  "trailingPE": 37.025986
+  "trailingPE": 36.48998
  },
  "ABBN.SW": {
   "analysts": 28,
@@ -2290,7 +2290,7 @@
   "earningsEstimated": false,
   "evToEbitda": 16.953,
   "financialCurrency": "USD",
-  "forwardPE": 22.035795,
+  "forwardPE": 22.080658,
   "high52": 89.14,
   "low52": 57.0,
   "marketCap": 120714780672,
@@ -2298,9 +2298,9 @@
   "priceToSales": 3.2659156,
   "recommendation": "hold",
   "sharesOutstanding": 1802789518,
-  "targetHigh": 101.47106,
-  "targetLow": 59.311672,
-  "targetMean": 83.28083,
+  "targetHigh": 101.5375,
+  "targetLow": 59.350502,
+  "targetMean": 83.33536,
   "trailingPE": 30.436363
  },
  "ACMR": {
@@ -2322,7 +2322,7 @@
   "targetHigh": 140.0,
   "targetLow": 54.0,
   "targetMean": 93.1,
-  "trailingPE": 22.704401
+  "trailingPE": 22.562498
  },
  "ADBE": {
   "analysts": 32,
@@ -2343,7 +2343,7 @@
   "targetHigh": 360.0,
   "targetLow": 140.0,
   "targetMean": 232.00063,
-  "trailingPE": 10.844006
+  "trailingPE": 11.218573
  },
  "ADSK": {
   "analysts": 34,
@@ -2374,7 +2374,7 @@
   "earningsEstimated": true,
   "evToEbitda": 12.862,
   "financialCurrency": "USD",
-  "forwardPE": 17.522547,
+  "forwardPE": 17.529222,
   "high52": 140.58,
   "low52": 112.54,
   "marketCap": 65898573824,
@@ -2395,7 +2395,7 @@
   "earningsEstimated": true,
   "evToEbitda": 76.319,
   "financialCurrency": "USD",
-  "forwardPE": 25.961245,
+  "forwardPE": 25.897055,
   "high52": 499.476,
   "low52": 97.89,
   "marketCap": 32824074240,
@@ -2437,7 +2437,7 @@
   "earningsEstimated": true,
   "evToEbitda": 60.609,
   "financialCurrency": "USD",
-  "forwardPE": 23.570007,
+  "forwardPE": 23.61618,
   "high52": 658.52,
   "low52": 188.22,
   "marketCap": 688159719424,
@@ -2490,7 +2490,7 @@
   "targetHigh": 405.0,
   "targetLow": 230.0,
   "targetMean": 327.2036,
-  "trailingPE": 20.280518
+  "trailingPE": 19.957836
  },
  "ANET": {
   "analysts": 29,
@@ -2500,7 +2500,7 @@
   "earningsEstimated": true,
   "evToEbitda": 42.663,
   "financialCurrency": "USD",
-  "forwardPE": 31.551783,
+  "forwardPE": 31.552094,
   "high52": 217.41,
   "low52": 115.42,
   "marketCap": 240652877824,
@@ -2583,7 +2583,7 @@
   "earningsEstimated": true,
   "evToEbitda": -219.391,
   "financialCurrency": "USD",
-  "forwardPE": 11.006711,
+  "forwardPE": 11.003019,
   "high52": 1.975,
   "low52": 0.685,
   "marketCap": 441192544,
@@ -2624,18 +2624,18 @@
   "earningsEstimated": false,
   "evToEbitda": 21.867,
   "financialCurrency": "EUR",
-  "forwardPE": 17.285154,
+  "forwardPE": 17.342426,
   "high52": 1092.5,
   "low52": 503.4,
-  "marketCap": 29442664448,
+  "marketCap": 29540222976,
   "nextEarnings": "2027-02-23",
-  "priceToSales": 7.907468,
+  "priceToSales": 7.933669,
   "recommendation": "buy",
   "sharesOutstanding": 48778440,
   "targetHigh": 1400.0,
   "targetLow": 690.0,
   "targetMean": 1080.4,
-  "trailingPE": 29.719349
+  "trailingPE": 29.817823
  },
  "ASML": {
   "analysts": 16,
@@ -2653,9 +2653,9 @@
   "priceToSales": 12.419661,
   "recommendation": "strong_buy",
   "sharesOutstanding": 385417742,
-  "targetHigh": 2819.1387,
-  "targetLow": 829.72974,
-  "targetMean": 1977.3586,
+  "targetHigh": 2813.7068,
+  "targetLow": 828.13104,
+  "targetMean": 1973.5487,
   "trailingPE": 31.391659
  },
  "ASX": {
@@ -2687,7 +2687,7 @@
   "earningsEstimated": false,
   "evToEbitda": 26.627,
   "financialCurrency": "USD",
-  "forwardPE": 11.403831,
+  "forwardPE": 11.388859,
   "high52": 495.0,
   "low52": 278.0,
   "marketCap": 1670531907584,
@@ -2716,9 +2716,9 @@
   "priceToSales": 0.19311517,
   "recommendation": "strong_buy",
   "sharesOutstanding": 2489520139,
-  "targetHigh": 204.25948,
-  "targetLow": 77.62043,
-  "targetMean": 155.14299,
+  "targetHigh": 204.19547,
+  "targetLow": 77.59611,
+  "targetMean": 155.09438,
   "trailingPE": 12.31798
  },
  "BE": {
@@ -2740,7 +2740,7 @@
   "targetHigh": 380.0,
   "targetLow": 102.0,
   "targetMean": 278.73077,
-  "trailingPE": 101.22727
+  "trailingPE": 107.97576
  },
  "BESI.AS": {
   "analysts": 21,
@@ -2750,18 +2750,18 @@
   "earningsEstimated": false,
   "evToEbitda": 28.488,
   "financialCurrency": "EUR",
-  "forwardPE": 20.702814,
+  "forwardPE": 20.810963,
   "high52": 328.4,
   "low52": 128.45,
-  "marketCap": 10590509056,
+  "marketCap": 10645831680,
   "nextEarnings": "2027-02-25",
-  "priceToSales": 11.973455,
+  "priceToSales": 12.036002,
   "recommendation": "buy",
   "sharesOutstanding": 79033649,
   "targetHigh": 325.0,
   "targetLow": 119.0,
   "targetMean": 214.09525,
-  "trailingPE": 36.9146
+  "trailingPE": 37.107437
  },
  "BIDU": {
   "analysts": 31,
@@ -2779,9 +2779,9 @@
   "priceToSales": 0.16678222,
   "recommendation": "buy",
   "sharesOutstanding": 274290451,
-  "targetHigh": 206.98314,
-  "targetLow": 57.988712,
-  "targetMean": 115.057625,
+  "targetHigh": 206.91827,
+  "targetLow": 57.970543,
+  "targetMean": 115.02157,
   "trailingPE": 19.65615
  },
  "BWXT": {
@@ -2882,9 +2882,9 @@
   "priceToSales": 7.988018,
   "recommendation": "buy",
   "sharesOutstanding": 435532978,
-  "targetHigh": 166.65329,
-  "targetLow": 81.06123,
-  "targetMean": 112.37425,
+  "targetHigh": 166.58762,
+  "targetLow": 81.02929,
+  "targetMean": 112.32996,
   "trailingPE": 96.681816
  },
  "CDNS": {
@@ -2906,7 +2906,7 @@
   "targetHigh": 470.0,
   "targetLow": 300.0,
   "targetMean": 409.28458,
-  "trailingPE": 60.09145
+  "trailingPE": 60.816906
  },
  "CEG": {
   "analysts": 23,
@@ -2916,7 +2916,7 @@
   "earningsEstimated": true,
   "evToEbitda": 11.428,
   "financialCurrency": "USD",
-  "forwardPE": 18.079342,
+  "forwardPE": 18.107096,
   "high52": 378.5,
   "low52": 225.43,
   "marketCap": 85187706880,
@@ -3041,7 +3041,7 @@
   "earningsEstimated": true,
   "evToEbitda": 133.631,
   "financialCurrency": "USD",
-  "forwardPE": 57.66674,
+  "forwardPE": 53.74845,
   "high52": 30.46,
   "low52": 9.96,
   "marketCap": 3354478592,
@@ -3186,7 +3186,7 @@
   "earningsEstimated": true,
   "evToEbitda": 373.514,
   "financialCurrency": "USD",
-  "forwardPE": 58.54842,
+  "forwardPE": 58.76088,
   "high52": 300.68,
   "low52": 98.01,
   "marketCap": 67525787648,
@@ -3207,7 +3207,7 @@
   "earningsEstimated": true,
   "evToEbitda": 9.154,
   "financialCurrency": "USD",
-  "forwardPE": 8.5323305,
+  "forwardPE": 8.576398,
   "high52": 595.51,
   "low52": 110.22,
   "marketCap": 185999638528,
@@ -3218,7 +3218,7 @@
   "targetHigh": 700.0,
   "targetLow": 325.0,
   "targetMean": 477.24,
-  "trailingPE": 12.285831
+  "trailingPE": 12.575885
  },
  "DLR": {
   "analysts": 33,
@@ -3239,7 +3239,7 @@
   "targetHigh": 250.0,
   "targetLow": 190.0,
   "targetMean": 222.45454,
-  "trailingPE": 69.53165
+  "trailingPE": 70.42308
  },
  "DSY.PA": {
   "analysts": 19,
@@ -3249,18 +3249,18 @@
   "earningsEstimated": false,
   "evToEbitda": 15.965,
   "financialCurrency": "EUR",
-  "forwardPE": 15.6084175,
+  "forwardPE": 15.732458,
   "high52": 26.39,
   "low52": 15.825,
-  "marketCap": 29769955328,
+  "marketCap": 30006538240,
   "nextEarnings": "2027-02-03",
-  "priceToSales": 4.726815,
+  "priceToSales": 4.7643795,
   "recommendation": "hold",
   "sharesOutstanding": 1314346917,
   "targetHigh": 33.35,
   "targetLow": 17.0,
   "targetMean": 25.68947,
-  "trailingPE": 22.878788
+  "trailingPE": 23.060606
  },
  "DUK": {
   "analysts": 19,
@@ -3312,18 +3312,18 @@
   "earningsEstimated": true,
   "evToEbitda": 15.408,
   "financialCurrency": "EUR",
-  "forwardPE": 20.088654,
+  "forwardPE": 20.14576,
   "high52": 286.1,
   "low52": 138.3,
-  "marketCap": 72561426432,
+  "marketCap": 72767700992,
   "nextEarnings": "2027-02-11",
-  "priceToSales": 2.4777677,
+  "priceToSales": 2.4848115,
   "recommendation": "buy",
   "sharesOutstanding": 458379185,
   "targetHigh": 280.0,
   "targetLow": 139.0,
   "targetMean": 215.0,
-  "trailingPE": 29.588787
+  "trailingPE": 29.672897
  },
  "EME": {
   "analysts": 10,
@@ -3344,7 +3344,7 @@
   "targetHigh": 1200.0,
   "targetLow": 690.0,
   "targetMean": 858.8,
-  "trailingPE": 18.534998
+  "trailingPE": 18.449263
  },
  "ENR.DE": {
   "analysts": 28,
@@ -3354,18 +3354,18 @@
   "earningsEstimated": false,
   "evToEbitda": 14.859,
   "financialCurrency": "EUR",
-  "forwardPE": 13.799223,
+  "forwardPE": 14.040994,
   "high52": 191.66,
   "low52": 110.92,
-  "marketCap": 103739678720,
+  "marketCap": 104579817472,
   "nextEarnings": "2027-02-11",
-  "priceToSales": 2.3447704,
+  "priceToSales": 2.3637595,
   "recommendation": "buy",
   "sharesOutstanding": 840133470,
   "targetHigh": 260.0,
   "targetLow": 100.0,
   "targetMean": 189.42464,
-  "trailingPE": 28.256294
+  "trailingPE": 28.485126
  },
  "ENTG": {
   "analysts": 15,
@@ -3378,11 +3378,11 @@
   "forwardPE": 23.793133,
   "high52": 186.94,
   "low52": 83.43,
-  "marketCap": 20530040832,
+  "marketCap": 20597440512,
   "nextEarnings": "2027-02-04",
-  "priceToSales": 5.8246207,
+  "priceToSales": 5.843743,
   "recommendation": "buy",
-  "sharesOutstanding": 152300000,
+  "sharesOutstanding": 152800000,
   "targetHigh": 224.0,
   "targetLow": 135.0,
   "targetMean": 183.0,
@@ -3407,7 +3407,7 @@
   "targetHigh": 1380.0,
   "targetLow": 1100.0,
   "targetMean": 1230.4375,
-  "trailingPE": 61.27207
+  "trailingPE": 62.16819
  },
  "EQT": {
   "analysts": 24,
@@ -3417,7 +3417,7 @@
   "earningsEstimated": true,
   "evToEbitda": 5.722,
   "financialCurrency": "USD",
-  "forwardPE": 14.970649,
+  "forwardPE": 15.047813,
   "high52": 68.24,
   "low52": 46.16,
   "marketCap": 29019238400,
@@ -3533,7 +3533,7 @@
   "targetHigh": 90.0,
   "targetLow": 33.0,
   "targetMean": 73.67727,
-  "trailingPE": 20.079832
+  "trailingPE": 20.51073
  },
  "FIG": {
   "analysts": 11,
@@ -3563,7 +3563,7 @@
   "earningsEstimated": true,
   "evToEbitda": 16.159,
   "financialCurrency": "USD",
-  "forwardPE": 16.43493,
+  "forwardPE": 16.403414,
   "high52": 2073.99,
   "low52": 878.59,
   "marketCap": 38630035456,
@@ -3574,7 +3574,7 @@
   "targetHigh": 2053.0,
   "targetLow": 1050.0,
   "targetMean": 1654.6154,
-  "trailingPE": 23.86341
+  "trailingPE": 23.84795
  },
  "FLNC": {
   "analysts": 20,
@@ -3615,7 +3615,7 @@
   "targetHigh": 800.0,
   "targetLow": 364.0,
   "targetMean": 531.1111,
-  "trailingPE": 24.741667
+  "trailingPE": 24.648302
  },
  "FSLR": {
   "analysts": 30,
@@ -3657,7 +3657,7 @@
   "targetHigh": 240.0,
   "targetLow": 110.0,
   "targetMean": 150.89919,
-  "trailingPE": 53.793106
+  "trailingPE": 56.078434
  },
  "GDS": {
   "analysts": 16,
@@ -3675,10 +3675,10 @@
   "priceToSales": 0.19931144,
   "recommendation": "strong_buy",
   "sharesOutstanding": 194928821,
-  "targetHigh": 54.445057,
-  "targetLow": 13.128604,
-  "targetMean": 38.34636,
-  "trailingPE": 7.016854
+  "targetHigh": 54.517372,
+  "targetLow": 13.146043,
+  "targetMean": 38.397293,
+  "trailingPE": 7.056497
  },
  "GEV": {
   "analysts": 33,
@@ -3730,7 +3730,7 @@
   "earningsEstimated": true,
   "evToEbitda": 20.764,
   "financialCurrency": "USD",
-  "forwardPE": 21.787663,
+  "forwardPE": 21.790197,
   "high52": 271.78,
   "low52": 83.95,
   "marketCap": 85416534016,
@@ -3741,7 +3741,7 @@
   "targetHigh": 220.0,
   "targetLow": 120.0,
   "targetMean": 169.94444,
-  "trailingPE": 39.505978
+  "trailingPE": 40.14575
  },
  "GLXY": {
   "analysts": 16,
@@ -3771,7 +3771,7 @@
   "earningsEstimated": true,
   "evToEbitda": 21.122,
   "financialCurrency": "USD",
-  "forwardPE": 14.528866,
+  "forwardPE": 14.532986,
   "high52": 296.44,
   "low52": 134.8,
   "marketCap": 12096871424,
@@ -3813,7 +3813,7 @@
   "earningsEstimated": true,
   "evToEbitda": -81.057,
   "financialCurrency": "USD",
-  "forwardPE": 48.506035,
+  "forwardPE": 46.37165,
   "high52": 58.51,
   "low52": 18.73,
   "marketCap": 8007345152,
@@ -3833,7 +3833,7 @@
   "earningsEstimated": true,
   "evToEbitda": 8.213,
   "financialCurrency": "USD",
-  "forwardPE": 7.138719,
+  "forwardPE": 7.173609,
   "high52": 73.56,
   "low52": 19.84,
   "marketCap": 56010915840,
@@ -3854,7 +3854,7 @@
   "earningsEstimated": true,
   "evToEbitda": 6.862,
   "financialCurrency": "USD",
-  "forwardPE": 7.7568645,
+  "forwardPE": 7.7198925,
   "high52": 36.23,
   "low52": 17.56,
   "marketCap": 24218142720,
@@ -3928,7 +3928,7 @@
   "targetHigh": 375.0,
   "targetLow": 230.0,
   "targetMean": 296.7619,
-  "trailingPE": 45.832355
+  "trailingPE": 45.3025
  },
  "IFX.DE": {
   "analysts": 25,
@@ -3938,18 +3938,18 @@
   "earningsEstimated": false,
   "evToEbitda": 15.929,
   "financialCurrency": "EUR",
-  "forwardPE": 11.7518425,
+  "forwardPE": 11.822676,
   "high52": 88.83,
   "low52": 34.8,
-  "marketCap": 59342401536,
+  "marketCap": 59700084736,
   "nextEarnings": "2027-02-03",
-  "priceToSales": 3.6288388,
+  "priceToSales": 3.6507113,
   "recommendation": "strong_buy",
   "sharesOutstanding": 1300655393,
   "targetHigh": 124.0,
   "targetLow": 50.0,
   "targetMean": 78.28,
-  "trailingPE": 40.02193
+  "trailingPE": 40.26316
  },
  "INOD": {
   "analysts": 4,
@@ -4087,9 +4087,9 @@
   "marketCap": 7635459072,
   "recommendation": "strong_buy",
   "sharesOutstanding": 259356608,
-  "targetHigh": 106.02727,
-  "targetLow": 73.62707,
-  "targetMean": 83.93961,
+  "targetHigh": 106.084114,
+  "targetLow": 73.66654,
+  "targetMean": 83.98462,
   "trailingPE": 7.98913
  },
  "KLAC": {
@@ -4100,7 +4100,7 @@
   "earningsEstimated": true,
   "evToEbitda": 26.471,
   "financialCurrency": "USD",
-  "forwardPE": 18.712265,
+  "forwardPE": 18.664867,
   "high52": 307.37,
   "low52": 116.939,
   "marketCap": 172916146176,
@@ -4111,7 +4111,7 @@
   "targetHigh": 260.0,
   "targetLow": 145.0,
   "targetMean": 210.0,
-  "trailingPE": 33.260654
+  "trailingPE": 33.344223
  },
  "KMI": {
   "analysts": 22,
@@ -4123,7 +4123,7 @@
   "financialCurrency": "USD",
   "forwardPE": 20.35254,
   "high52": 34.81,
-  "low52": 26.24,
+  "low52": 26.31,
   "marketCap": 68702740480,
   "nextEarnings": "2027-01-27",
   "priceToSales": 3.7452433,
@@ -4165,7 +4165,7 @@
   "financialCurrency": "USD",
   "forwardPE": 14.597008,
   "high52": 1143.0,
-  "low52": 309.07,
+  "low52": 315.0,
   "marketCap": 53076066304,
   "nextEarnings": "2027-02-02",
   "priceToSales": 14.180845,
@@ -4183,18 +4183,18 @@
   "earningsEstimated": false,
   "evToEbitda": 16.572,
   "financialCurrency": "EUR",
-  "forwardPE": 18.201056,
+  "forwardPE": 18.18225,
   "high52": 166.95,
   "low52": 121.25,
-  "marketCap": 33993940992,
+  "marketCap": 34046359552,
   "nextEarnings": "2027-02-10",
-  "priceToSales": 3.1363776,
+  "priceToSales": 3.141214,
   "recommendation": "buy",
   "sharesOutstanding": 262096701,
   "targetHigh": 200.0,
   "targetLow": 120.0,
   "targetMean": 168.72221,
-  "trailingPE": 25.431372
+  "trailingPE": 24.280373
  },
  "LRCX": {
   "analysts": 30,
@@ -4204,7 +4204,7 @@
   "earningsEstimated": true,
   "evToEbitda": 20.782,
   "financialCurrency": "USD",
-  "forwardPE": 13.955706,
+  "forwardPE": 13.97997,
   "high52": 438.5,
   "low52": 153.6,
   "marketCap": 213945516032,
@@ -4225,7 +4225,7 @@
   "earningsEstimated": true,
   "evToEbitda": -11.68,
   "financialCurrency": "USD",
-  "forwardPE": 9.16873,
+  "forwardPE": 9.148538,
   "high52": 14.33,
   "low52": 4.17,
   "marketCap": 3779013888,
@@ -4298,7 +4298,7 @@
   "targetHigh": 499.0,
   "targetLow": 195.0,
   "targetMean": 330.2143,
-  "trailingPE": 22.74793
+  "trailingPE": 23.07563
  },
  "MOD": {
   "analysts": 6,
@@ -4308,7 +4308,7 @@
   "earningsEstimated": true,
   "evToEbitda": 28.744,
   "financialCurrency": "USD",
-  "forwardPE": 23.90725,
+  "forwardPE": 24.66913,
   "high52": 323.25,
   "low52": 87.84,
   "marketCap": 13470781440,
@@ -4319,7 +4319,7 @@
   "targetHigh": 267.35,
   "targetLow": 250.0,
   "targetMean": 264.225,
-  "trailingPE": 105.941414
+  "trailingPE": 97.76062
  },
  "MPWR": {
   "analysts": 14,
@@ -4350,7 +4350,7 @@
   "earningsEstimated": true,
   "evToEbitda": 41.967,
   "financialCurrency": "USD",
-  "forwardPE": 17.041365,
+  "forwardPE": 17.237274,
   "high52": 329.88,
   "low52": 70.69,
   "marketCap": 134240722944,
@@ -4361,7 +4361,7 @@
   "targetHigh": 370.0,
   "targetLow": 145.0,
   "targetMean": 254.8569,
-  "trailingPE": 46.322983
+  "trailingPE": 93.225
  },
  "MSFT": {
   "analysts": 54,
@@ -4371,7 +4371,7 @@
   "earningsEstimated": true,
   "evToEbitda": 15.583,
   "financialCurrency": "USD",
-  "forwardPE": 17.446877,
+  "forwardPE": 17.429558,
   "high52": 559.15,
   "low52": 349.2,
   "marketCap": 3135933251584,
@@ -4403,7 +4403,7 @@
   "targetHigh": 500.0,
   "targetLow": 220.0,
   "targetMean": 289.65216,
-  "trailingPE": 26.96417
+  "trailingPE": 25.708075
  },
  "MU": {
   "analysts": 45,
@@ -4454,7 +4454,7 @@
   "earningsEstimated": true,
   "evToEbitda": 21.439,
   "financialCurrency": "USD",
-  "forwardPE": 18.119753,
+  "forwardPE": 18.125145,
   "high52": 98.75,
   "low52": 74.41,
   "marketCap": 166106644480,
@@ -4465,7 +4465,7 @@
   "targetHigh": 115.0,
   "targetLow": 57.0,
   "targetMean": 94.46842,
-  "trailingPE": 14.347826
+  "trailingPE": 14.270269
  },
  "NET": {
   "analysts": 33,
@@ -4495,12 +4495,12 @@
   "earningsEstimated": false,
   "evToEbitda": 7.51,
   "financialCurrency": "EUR",
-  "forwardPE": 11.038672,
+  "forwardPE": 11.049369,
   "high52": 169.0,
   "low52": 93.5,
-  "marketCap": 4496312320,
+  "marketCap": 4500669440,
   "nextEarnings": "2027-02-24",
-  "priceToSales": 0.52471846,
+  "priceToSales": 0.5252269,
   "recommendation": "buy",
   "sharesOutstanding": 43568918,
   "targetHigh": 190.0,
@@ -4536,18 +4536,15 @@
   "earningsEstimated": false,
   "evToEbitda": 58.547,
   "financialCurrency": "EUR",
-  "forwardPE": 17.804308,
+  "forwardPE": 17.898262,
   "high52": 1135.0,
   "low52": 710.5,
-  "marketCap": 40515440640,
   "nextEarnings": "2027-02-12",
-  "priceToSales": 11.179757,
   "recommendation": "buy",
-  "sharesOutstanding": 53450451,
   "targetHigh": 1277.091,
   "targetLow": 495.05496,
   "targetMean": 1002.61694,
-  "trailingPE": 19.968388
+  "trailingPE": 20.073763
  },
  "NOK": {
   "analysts": 12,
@@ -4557,7 +4554,7 @@
   "earningsEstimated": false,
   "evToEbitda": 14.746,
   "financialCurrency": "EUR",
-  "forwardPE": 15.455469,
+  "forwardPE": 15.437854,
   "high52": 17.45,
   "low52": 6.06,
   "marketCap": 42159071232,
@@ -4578,7 +4575,7 @@
   "earningsEstimated": true,
   "evToEbitda": 25.968,
   "financialCurrency": "USD",
-  "forwardPE": 16.080528,
+  "forwardPE": 16.143993,
   "high52": 161.932,
   "low52": 75.48,
   "marketCap": 80199843840,
@@ -4599,7 +4596,7 @@
   "earningsEstimated": true,
   "evToEbitda": 10.917,
   "financialCurrency": "USD",
-  "forwardPE": 10.436851,
+  "forwardPE": 10.536667,
   "high52": 189.96,
   "low52": 79.65,
   "marketCap": 21199548416,
@@ -4673,7 +4670,7 @@
   "targetHigh": 500.0,
   "targetLow": 320.0,
   "targetMean": 395.25,
-  "trailingPE": 33.632233
+  "trailingPE": 33.940437
  },
  "NVT": {
   "analysts": 18,
@@ -4731,9 +4728,9 @@
   "nextEarnings": "2027-03-02",
   "recommendation": "buy",
   "sharesOutstanding": 688034761,
-  "targetHigh": 18.967424,
-  "targetLow": 11.789889,
-  "targetMean": 15.378656
+  "targetHigh": 18.96349,
+  "targetLow": 11.787443,
+  "targetMean": 15.375466
  },
  "OKLO": {
   "analysts": 23,
@@ -4743,7 +4740,7 @@
   "earningsEstimated": true,
   "evToEbitda": -4.05,
   "financialCurrency": "USD",
-  "forwardPE": -16.04104,
+  "forwardPE": -15.669723,
   "high52": 115.72,
   "low52": 17.28,
   "marketCap": 3560129280,
@@ -4774,7 +4771,7 @@
   "targetHigh": 450.0,
   "targetLow": 240.0,
   "targetMean": 325.25,
-  "trailingPE": 54.325657
+  "trailingPE": 54.14754
  },
  "ORCL": {
   "analysts": 40,
@@ -4876,9 +4873,9 @@
   "priceToSales": 0.27609816,
   "recommendation": "buy",
   "sharesOutstanding": 1423396462,
-  "targetHigh": 151.21162,
-  "targetLow": 84.55038,
-  "targetMean": 113.54058,
+  "targetHigh": 151.41924,
+  "targetLow": 84.666466,
+  "targetMean": 113.69647,
   "trailingPE": 9.495113
  },
  "PINS": {
@@ -4910,7 +4907,7 @@
   "earningsEstimated": true,
   "evToEbitda": 124.751,
   "financialCurrency": "USD",
-  "forwardPE": 69.34903,
+  "forwardPE": 69.92809,
   "high52": 212.94,
   "low52": 106.37,
   "marketCap": 428794216448,
@@ -4921,7 +4918,7 @@
   "targetHigh": 274.0,
   "targetLow": 80.0,
   "targetMean": 223.06032,
-  "trailingPE": 117.07896
+  "trailingPE": 119.43625
  },
  "PONY": {
   "analysts": 17,
@@ -4951,18 +4948,18 @@
   "earningsEstimated": true,
   "evToEbitda": 16.373,
   "financialCurrency": "EUR",
-  "forwardPE": 15.429048,
+  "forwardPE": 15.426582,
   "high52": 157.25,
   "low52": 81.56,
-  "marketCap": 30128039936,
+  "marketCap": 30098106368,
   "nextEarnings": "2027-02-25",
-  "priceToSales": 1.3481314,
+  "priceToSales": 1.346792,
   "recommendation": "buy",
   "sharesOutstanding": 299334715,
   "targetHigh": 186.0,
   "targetLow": 95.0,
   "targetMean": 148.14285,
-  "trailingPE": 25.037313
+  "trailingPE": 25.012438
  },
  "PTC": {
   "analysts": 14,
@@ -5067,7 +5064,7 @@
   "targetHigh": 57.0,
   "targetLow": 31.0,
   "targetMean": 45.9,
-  "trailingPE": 24.443113
+  "trailingPE": 24.011765
  },
  "RMBS": {
   "analysts": 7,
@@ -5119,18 +5116,18 @@
   "earningsEstimated": false,
   "evToEbitda": 22.589,
   "financialCurrency": "GBP",
-  "forwardPE": 27.31513,
+  "forwardPE": 27.647615,
   "high52": 1586.0,
   "low52": 990.0,
-  "marketCap": 114103042048,
+  "marketCap": 114673721344,
   "nextEarnings": "2027-02-25",
-  "priceToSales": 4.9256654,
+  "priceToSales": 4.950301,
   "recommendation": "strong_buy",
   "sharesOutstanding": 8152546753,
   "targetHigh": 2000.0,
   "targetLow": 1540.0,
   "targetMean": 1751.1,
-  "trailingPE": 38.877773
+  "trailingPE": 39.07222
  },
  "RXRX": {
   "analysts": 8,
@@ -5202,18 +5199,18 @@
   "earningsEstimated": false,
   "evToEbitda": 17.326,
   "financialCurrency": "EUR",
-  "forwardPE": 18.56605,
+  "forwardPE": 18.611013,
   "high52": 291.7,
   "low52": 198.0,
-  "marketCap": 189334208512,
+  "marketCap": 189792747520,
   "nextEarnings": "2027-02-11",
-  "priceToSales": 2.2709568,
+  "priceToSales": 2.2764568,
   "recommendation": "buy",
   "sharesOutstanding": 764214809,
   "targetHigh": 345.0,
   "targetLow": 240.0,
   "targetMean": 310.41293,
-  "trailingPE": 23.08947
+  "trailingPE": 23.145388
  },
  "SIMO": {
   "analysts": 11,
@@ -5255,7 +5252,7 @@
   "targetHigh": 65.0,
   "targetLow": 18.0,
   "targetMean": 43.6,
-  "trailingPE": 4.594771
+  "trailingPE": 4.4493675
  },
  "SMR": {
   "analysts": 17,
@@ -5287,7 +5284,7 @@
   "financialCurrency": "USD",
   "forwardPE": 2.3182395,
   "high52": 294.29874,
-  "low52": 24.9375,
+  "low52": 25.69,
   "marketCap": 93626400768,
   "nextEarnings": "2027-02-10",
   "priceToSales": 3.2317283,
@@ -5347,7 +5344,7 @@
   "earningsEstimated": true,
   "evToEbitda": 12.429,
   "financialCurrency": "USD",
-  "forwardPE": 18.526957,
+  "forwardPE": 18.538893,
   "high52": 99.58,
   "low52": 81.69,
   "marketCap": 106529882112,
@@ -5388,7 +5385,7 @@
   "earningsEstimated": true,
   "evToEbitda": 168.4,
   "financialCurrency": "USD",
-  "forwardPE": 54.424522,
+  "forwardPE": 51.210526,
   "high52": 225.64,
   "low52": 104.83,
   "marketCap": 2026973822976,
@@ -5417,10 +5414,10 @@
   "priceToSales": 6.6959124,
   "recommendation": "buy",
   "sharesOutstanding": 205525454,
-  "targetHigh": 748.4715,
-  "targetLow": 439.67178,
-  "targetMean": 640.9564,
-  "trailingPE": 37.758472
+  "targetHigh": 747.02924,
+  "targetLow": 438.82455,
+  "targetMean": 639.7213,
+  "trailingPE": 37.344303
  },
  "STRL": {
   "analysts": 8,
@@ -5451,7 +5448,7 @@
   "earningsEstimated": true,
   "evToEbitda": 20.223,
   "financialCurrency": "USD",
-  "forwardPE": 7.8156986,
+  "forwardPE": 7.9556007,
   "high52": 1145.0,
   "low52": 274.27,
   "marketCap": 117234556928,
@@ -5472,18 +5469,18 @@
   "earningsEstimated": true,
   "evToEbitda": 16.647,
   "financialCurrency": "EUR",
-  "forwardPE": 17.582613,
+  "forwardPE": 17.65799,
   "high52": 312.3,
   "low52": 215.5,
-  "marketCap": 130219507712,
+  "marketCap": 130777759744,
   "nextEarnings": "2027-02-18",
-  "priceToSales": 3.097367,
+  "priceToSales": 3.1106455,
   "recommendation": "buy",
   "sharesOutstanding": 587633141,
   "targetHigh": 370.0,
   "targetLow": 240.0,
   "targetMean": 315.18042,
-  "trailingPE": 26.634617
+  "trailingPE": 26.7488
  },
  "TEAM": {
   "analysts": 32,
@@ -5525,7 +5522,7 @@
   "targetHigh": 321.0,
   "targetLow": 225.0,
   "targetMean": 257.5263,
-  "trailingPE": 18.259527
+  "trailingPE": 18.177055
  },
  "TEM": {
   "analysts": 19,
@@ -5555,7 +5552,7 @@
   "earningsEstimated": true,
   "evToEbitda": 19.119,
   "financialCurrency": "USD",
-  "forwardPE": 18.10254,
+  "forwardPE": 17.920551,
   "high52": 487.91,
   "low52": 182.16,
   "marketCap": 34022705152,
@@ -5701,7 +5698,7 @@
   "earningsEstimated": true,
   "evToEbitda": 8.35,
   "financialCurrency": "USD",
-  "forwardPE": 11.887859,
+  "forwardPE": 11.896655,
   "high52": 40.9,
   "low52": 11.62,
   "marketCap": 6691362304,
@@ -5764,7 +5761,7 @@
   "earningsEstimated": true,
   "evToEbitda": 16.167,
   "financialCurrency": "USD",
-  "forwardPE": 13.082715,
+  "forwardPE": 13.082419,
   "high52": 88.24,
   "low52": 57.545,
   "marketCap": 117633753088,
@@ -5775,7 +5772,7 @@
   "targetHigh": 150.0,
   "targetLow": 46.0,
   "targetMean": 95.73277,
-  "trailingPE": 34.70482
+  "trailingPE": 33.888233
  },
  "UCTT": {
   "analysts": 7,
@@ -5796,7 +5793,7 @@
   "targetHigh": 150.0,
   "targetLow": 55.0,
   "targetMean": 97.42857,
-  "trailingPE": 55.65574
+  "trailingPE": 58.534485
  },
  "UMC": {
   "analysts": 5,
@@ -5827,18 +5824,18 @@
   "earningsEstimated": false,
   "evToEbitda": 52.442,
   "financialCurrency": "CHF",
-  "forwardPE": 24.674452,
+  "forwardPE": 24.786438,
   "high52": 727.2,
   "low52": 372.1,
-  "marketCap": 13865697280,
+  "marketCap": 13928627200,
   "nextEarnings": "2027-03-02",
-  "priceToSales": 13.495318,
+  "priceToSales": 13.556567,
   "recommendation": "buy",
   "sharesOutstanding": 29966926,
   "targetHigh": 874.0,
   "targetLow": 400.0,
   "targetMean": 665.35297,
-  "trailingPE": 66.96093
+  "trailingPE": 67.26483
  },
  "VICR": {
   "analysts": 3,
@@ -5850,7 +5847,7 @@
   "financialCurrency": "USD",
   "forwardPE": 20.887974,
   "high52": 382.65,
-  "low52": 91.25,
+  "low52": 95.25,
   "marketCap": 5851181056,
   "nextEarnings": "2027-02-16",
   "priceToSales": 10.435512,
@@ -5877,9 +5874,9 @@
   "priceToSales": 0.05020168,
   "recommendation": "buy",
   "sharesOutstanding": 279698173,
-  "targetHigh": 19.36331,
-  "targetLow": 1.8896523,
-  "targetMean": 7.347303
+  "targetHigh": 19.389029,
+  "targetLow": 1.8921622,
+  "targetMean": 7.357062
  },
  "VRT": {
   "analysts": 30,
@@ -5942,7 +5939,7 @@
   "targetHigh": 275.0,
   "targetLow": 92.0,
   "targetMean": 200.68568,
-  "trailingPE": 33.104725
+  "trailingPE": 32.635628
  },
  "WDC": {
   "analysts": 24,
@@ -5973,18 +5970,18 @@
   "earningsEstimated": false,
   "evToEbitda": 12.993,
   "financialCurrency": "EUR",
-  "forwardPE": 15.064484,
-  "high52": 96.06,
+  "forwardPE": 15.1538105,
+  "high52": 96.78,
   "low52": 54.64,
-  "marketCap": 20967669760,
+  "marketCap": 21091999744,
   "nextEarnings": "2027-02-24",
-  "priceToSales": 3.4339454,
+  "priceToSales": 3.4543073,
   "recommendation": "buy",
   "sharesOutstanding": 222021051,
   "targetHigh": 125.0,
   "targetLow": 65.0,
   "targetMean": 102.375,
-  "trailingPE": 16.14359
+  "trailingPE": 16.239317
  },
  "WMB": {
   "analysts": 24,
@@ -6015,7 +6012,7 @@
   "earningsEstimated": true,
   "evToEbitda": 1.782,
   "financialCurrency": "CNY",
-  "forwardPE": -5.6289597,
+  "forwardPE": -5.447588,
   "high52": 10.015,
   "low52": 2.7,
   "marketCap": 986868352,
@@ -6023,9 +6020,9 @@
   "priceToSales": 1.0056274,
   "recommendation": "buy",
   "sharesOutstanding": 310684647,
-  "targetHigh": 16.859362,
-  "targetLow": 3.4710362,
-  "targetMean": 9.33476
+  "targetHigh": 16.882761,
+  "targetLow": 3.475854,
+  "targetMean": 9.347715
  },
  "WRT1V.HE": {
   "analysts": 18,
@@ -6035,18 +6032,18 @@
   "earningsEstimated": false,
   "evToEbitda": 14.608,
   "financialCurrency": "EUR",
-  "forwardPE": 19.349846,
+  "forwardPE": 19.388163,
   "high52": 40.75,
   "low52": 23.48,
-  "marketCap": 14892482560,
+  "marketCap": 14921971712,
   "nextEarnings": "2027-02-05",
-  "priceToSales": 2.1311507,
+  "priceToSales": 2.1353707,
   "recommendation": "hold",
   "sharesOutstanding": 589801254,
   "targetHigh": 39.0,
   "targetLow": 19.5,
   "targetMean": 30.47222,
-  "trailingPE": 22.747747
+  "trailingPE": 22.792791
  },
  "WULF": {
   "analysts": 25,
@@ -6076,7 +6073,7 @@
   "earningsEstimated": true,
   "evToEbitda": -3.985,
   "financialCurrency": "CNY",
-  "forwardPE": -45.345787,
+  "forwardPE": -45.623936,
   "high52": 21.985,
   "low52": 7.85,
   "marketCap": 8535572480,
@@ -6084,9 +6081,9 @@
   "priceToSales": 0.107626736,
   "recommendation": "buy",
   "sharesOutstanding": 783622601,
-  "targetHigh": 22.85197,
-  "targetLow": 7.948466,
-  "targetMean": 14.98178
+  "targetHigh": 22.883688,
+  "targetLow": 7.9594975,
+  "targetMean": 15.002574
  },
  "ZS": {
   "analysts": 39,
