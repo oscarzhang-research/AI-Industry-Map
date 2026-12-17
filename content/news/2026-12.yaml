@@ -1,5 +1,81 @@
 month: 2026-12
 items:
+  - id: 2026-12-16-samsung-texas-133b-three-more-fabs
+    date: 2026-12-16
+    title: "Samsung raises its Texas investment plan to up to $133 billion with three more fabs"
+    summary: "Samsung said it would raise its planned Texas spending from $37 billion to as much as $133 billion and build three more fabs making chips at 2 nanometers or better, CNBC reported. Fab 1 in Taylor is operating and Fab 2 is under construction for production by 2030; Tesla is the anchor customer under a $16.5 billion deal."
+    source: { name: "CNBC", url: "https://www.cnbc.com/2026/12/16/samsung-texas-chip-fab-expansion.html" }
+    companies: [samsung-electronics, tesla]
+    nodes: [chips/foundry-packaging/leading-edge]
+    themes: [capex]
+    impact: positive
+    importance: 3
+
+  - id: 2026-12-16-tsmc-brazos-county-texas-fab
+    date: 2026-12-16
+    title: "TSMC plans a $22.6 billion 2-nanometer fab in Texas"
+    summary: "TSMC said it will build and operate an advanced fab in Brazos County, Texas, with capital spending of about $22.6 billion and more than 2,000 jobs, and has started buying land. Texas is providing $261.5 million in grants; filings point to construction from 2027 and operation by 2029."
+    source: { name: "TSMC", url: "https://pr.tsmc.com/english/news/3364" }
+    companies: [tsmc]
+    nodes: [chips/foundry-packaging/leading-edge]
+    themes: [capex]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-16-apple-micron-8-5b-memory-deal
+    date: 2026-12-16
+    title: "Apple commits about $8.5 billion to Micron for US-made memory"
+    summary: "Apple and Micron announced about $8.5 billion of Apple commitments tied to memory from Micron's Manassas, Virginia plant for Apple's in-house 5G modems, the first US production of LPDDR5X. Production is due to start in 2028, and Micron plans more than $1 billion to expand the site."
+    source: { name: "Apple Newsroom", url: "https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/" }
+    companies: [apple, micron]
+    nodes: [chips/memory/dram-hbm]
+    themes: [memory-cycle]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-16-doe-fervo-geothermal-loan
+    date: 2026-12-16
+    title: "DOE offers Fervo up to $4.3 billion for its Utah geothermal expansion"
+    summary: "The Energy Department made a conditional commitment of up to $4.3 billion, plus up to $500 million of capitalized interest, to Fervo Energy for about 400 MW of enhanced geothermal power at Cape Station in Utah, with potential for 600 MW more. Fervo said hyperscalers will cover the full cost of contracted power from the expansion."
+    source: { name: "US Department of Energy", url: "https://www.energy.gov/articles/energy-department-announces-43-billion-loan-fervo-energy-worlds-largest-enhanced" }
+    companies: []
+    nodes: [energy/power-producers/to-data-centers]
+    themes: [power-bottleneck, data-centers]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-16-georgia-psc-large-load-fuel-costs
+    date: 2026-12-16
+    title: "Georgia regulators make large loads pay more of Georgia Power's fuel costs"
+    summary: "The Georgia Public Service Commission approved an agreement under which Georgia Power's largest customers, such as data centers, bear a larger share of new gas transportation and storage costs from Jan. 1. Base rates remain frozen through at least 2028."
+    source: { name: "Utility Dive", url: "https://www.utilitydive.com/news/georgia-psc-orders-large-load-customers-to-cover-additional-fuel-costs/886040/" }
+    companies: [southern]
+    nodes: [energy/power-producers/utilities]
+    themes: [data-centers]
+    impact: neutral
+    importance: 1
+
+  - id: 2026-12-16-anthropic-macquarie-sydney-lease
+    date: 2026-12-16
+    title: "Anthropic signs a 15-year lease for a 55 MW Sydney data center"
+    summary: "Anthropic agreed to be the sole tenant of Macquarie Technology's 55 MW IC3 SuperWest data center in Sydney on a 15-year lease worth more than A$3 billion, DCD reported, citing Reuters. The first 19 MW is being fitted out, with full operation expected by mid-2028."
+    source: { name: "DCD", url: "https://www.datacenterdynamics.com/en/news/anthropic-signs-15-year-lease-for-macaquire-data-center-in-sydney-australia/" }
+    companies: [anthropic]
+    nodes: [infrastructure/data-centers/colocation]
+    themes: [data-centers]
+    impact: positive
+    importance: 1
+
+  - id: 2026-12-16-google-gemini-titanium
+    date: 2026-12-16
+    title: "Google launches Gemini Titanium, a restricted frontier cyber-defense model"
+    summary: "Google released Gemini Titanium, its first dedicated cybersecurity model, to a small group of partners rather than the public, with wider access planned through Wiz products. Google said it found five times more verified vulnerabilities than rival models in Chromium testing."
+    source: { name: "Google", url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" }
+    companies: [alphabet]
+    nodes: [models/frontier-labs/closed-frontier]
+    impact: positive
+    importance: 2
+
   - id: 2026-12-15-nvidia-halts-some-china-chip-shipments
     date: 2026-12-15
     title: "Nvidia halts China shipments of several export-compliant AI chips, Reuters reports"
