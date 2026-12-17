@@ -15283,7 +15283,7 @@
   "updatedAt": "2026-11-11"
  },
  "MU": {
-  "checkedAt": "2026-12-17T01:58+00:00",
+  "checkedAt": "2026-12-17T03:21+00:00",
   "dates": "local",
   "history": [
    {
@@ -15357,7 +15357,10 @@
    "asOf": "2026-12-17",
    "date": "2026-12-17",
    "epsEst": 38.44,
+   "epsN": 31,
    "estimated": false,
+   "revEst": 62160857510.0,
+   "revN": 34,
    "time": "amc"
   },
   "updatedAt": "2026-12-17"
