@@ -1,5 +1,60 @@
 month: 2026-12
 items:
+  - id: 2026-12-17-micron-q1-fy2027-results
+    date: 2026-12-17
+    title: "Micron's revenue more than quadruples to $63.6 billion and it guides higher"
+    summary: "Micron's fiscal first-quarter revenue rose to $63.61 billion from $13.64 billion a year earlier, ahead of the $62.16 billion expected, and adjusted EPS of $39.93 beat the $38.44 consensus, with gross margin of 86.7%. It guided second-quarter revenue to $68.0 billion, plus or minus $1.5 billion, with gross margin of about 87%; the shares fell after hours."
+    source: { name: "Micron", url: "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/default.aspx" }
+    companies: [micron]
+    nodes: [chips/memory/dram-hbm]
+    themes: [memory-cycle, hbm]
+    impact: positive
+    importance: 3
+
+  - id: 2026-12-17-lutnick-chip-location-rule
+    date: 2026-12-17
+    title: "Lutnick says Commerce will require export-controlled chips to stop working in China"
+    summary: "Commerce Secretary Howard Lutnick told the Senate Banking Committee his department will require chipmakers to track export-restricted chips and make them stop functioning if they reach China, a rule he expects within about a month, TechCrunch reported. He said it would apply to chip companies broadly, not only Nvidia."
+    source: { name: "TechCrunch", url: "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/" }
+    companies: [nvidia]
+    nodes: [chips/compute/gpus]
+    themes: [export-controls, china-ai]
+    impact: negative
+    importance: 2
+
+  - id: 2026-12-16-louisiana-psc-approves-entergy-meta-gas-plants
+    date: 2026-12-16
+    title: "Louisiana approves seven Entergy gas plants for Meta's Hyperion campus"
+    summary: "The Louisiana Public Service Commission voted 4-1 to approve Entergy Louisiana's plan for seven gas plants totaling about 5.3 GW, plus batteries and more than 250 miles of transmission, to serve Meta's Hyperion data center campus. Meta will cover the full cost of the plants under a contract with a 20-year minimum bill, Utility Dive reported."
+    source: { name: "Utility Dive", url: "https://www.utilitydive.com/news/louisiana-psc-approves-52-gw-entergy-gas-plants-for-meta-data-center-campu/886172/" }
+    companies: [meta, entergy]
+    nodes: [energy/power-producers/to-data-centers]
+    themes: [power-bottleneck, data-centers]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-16-pjm-reliability-crossroads
+    date: 2026-12-16
+    title: "PJM warns customers may face controlled outages as data center demand outpaces supply"
+    summary: "PJM's head of operations wrote that the grid is at a reliability crossroads and the region should prepare for possible temporary, controlled customer outages until new generation and transmission catch up, with the nearest-term risk in Maryland, Washington and Northern Virginia."
+    source: { name: "PJM", url: "https://insidelines.pjm.com/we-are-at-a-reliability-crossroads/" }
+    companies: []
+    nodes: [energy/power-producers/to-data-centers]
+    themes: [power-bottleneck, data-centers]
+    impact: negative
+    importance: 2
+
+  - id: 2026-12-17-mistral-5-flash-nano
+    date: 2026-12-17
+    title: "Mistral releases open-weight Mistral 5 Flash and Nano models"
+    summary: "Mistral released two open-weight preview models: Flash, with 422 billion parameters (24 billion active) and a 1 million token context, pretrained jointly with Nvidia, and Nano, with 95 billion parameters (6.7 billion active). Both use a modified MIT license."
+    source: { name: "Mistral AI", url: "https://mistral.ai/news/mistral-5/" }
+    companies: [mistral, nvidia]
+    nodes: [models/frontier-labs/open-labs]
+    themes: [agents, coding]
+    impact: neutral
+    importance: 1
+
   - id: 2026-12-16-samsung-texas-133b-three-more-fabs
     date: 2026-12-16
     title: "Samsung raises its Texas investment plan to up to $133 billion with three more fabs"
