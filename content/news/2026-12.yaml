@@ -1,5 +1,59 @@
 month: 2026-12
 items:
+  - id: 2026-12-18-commerce-entity-list-megaspeed-indonesia
+    date: 2026-12-18
+    title: "Commerce adds 47 companies, including Megaspeed's Indonesia unit, to the Entity List"
+    summary: "The Commerce Department added 47 companies to the Entity List, including Megaspeed International Indonesia and cloud firms in Malaysia and Singapore, citing a significant risk of diverting advanced computing chips. The action came a day after Commerce Secretary Lutnick's Senate testimony, CNBC reported."
+    source: { name: "CNBC", url: "https://www.cnbc.com/2026/12/18/commerce-megaspeed-indonesia-lutnick-nvidia.html" }
+    companies: [nvidia]
+    nodes: [chips/compute/gpus]
+    themes: [export-controls, china-ai]
+    impact: neutral
+    importance: 2
+
+  - id: 2026-12-18-trendforce-3q26-ic-design-ranking
+    date: 2026-12-18
+    title: "Top ten chip designers' revenue rises 81% in the third quarter, TrendForce says"
+    summary: "TrendForce estimates the top ten fabless chip designers' third-quarter revenue rose 81% from a year earlier to $168.57 billion. Nvidia had about $109.08 billion, nearly 65% of the total; Broadcom ranked second at over $24.6 billion with custom XPUs about 75% of its AI chip revenue, and AMD third at over $13.37 billion."
+    source: { name: "TrendForce", url: "https://www.trendforce.com/presscenter/news/20261218-13365.html" }
+    companies: [nvidia, broadcom, amd]
+    nodes: [chips/compute/custom-asic]
+    themes: [custom-asic]
+    impact: positive
+    importance: 1
+
+  - id: 2026-12-18-anthropic-tops-2-trillion
+    date: 2026-12-18
+    title: "Anthropic's market value closes above $2 trillion for the first time"
+    summary: "Anthropic shares rose 12% on Friday, extending a six-day rally and lifting its market value above $2 trillion at the close, CNBC reported. The company joins the Nasdaq-100 on Monday."
+    source: { name: "CNBC", url: "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html" }
+    companies: [anthropic]
+    nodes: [models/frontier-labs/closed-frontier]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-18-google-gemini-helium
+    date: 2026-12-18
+    title: "Google launches Gemini Helium, a cheaper model for coding and agent work"
+    summary: "Google released Gemini Helium at $1.50 per million input tokens and $7.50 per million output tokens with a 1 million token context window. Google says it completes coding turns up to twice as fast as Gemini Hydrogen and cuts estimated coding costs by 20% to 30%."
+    source: { name: "Google", url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" }
+    companies: [alphabet]
+    nodes: [models/frontier-labs/closed-frontier]
+    themes: [coding, agents]
+    impact: positive
+    importance: 1
+
+  - id: 2026-12-18-taipower-kuosheng-restart-plan
+    date: 2026-12-18
+    title: "Taipower files a plan to restart Taiwan's Kuosheng nuclear plant"
+    summary: "Taipower submitted a restart plan for the Kuosheng plant in New Taipei to the Nuclear Safety Commission, whose two units shut in 2021 and 2023. Approval would not mean an immediate restart: the plant must finish refurbishment and safety inspections and obtain a renewed license."
+    source: { name: "Focus Taiwan", url: "https://focustaiwan.tw/business/202612180015" }
+    companies: []
+    nodes: [energy/generation-equipment/nuclear-smr]
+    themes: [nuclear]
+    impact: positive
+    importance: 2
+
   - id: 2026-12-17-micron-q1-fy2027-results
     date: 2026-12-17
     title: "Micron's revenue more than quadruples to $63.6 billion and it guides higher"
