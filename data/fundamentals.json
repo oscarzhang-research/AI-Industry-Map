@@ -131,7 +131,7 @@
   "targetHigh": 70.0,
   "targetLow": 30.0,
   "targetMean": 50.29545,
-  "trailingPE": 86.899994
+  "trailingPE": 89.128204
  },
  "002241.SZ": {
   "analysts": 5,
@@ -691,7 +691,7 @@
   "targetHigh": 2000.0,
   "targetLow": 850.0,
   "targetMean": 1456.6666,
-  "trailingPE": 20.130255
+  "trailingPE": 21.256643
  },
  "2382.TW": {
   "analysts": 20,
@@ -733,7 +733,7 @@
   "targetHigh": 11700.0,
   "targetLow": 5000.0,
   "targetMean": 8214.474,
-  "trailingPE": 40.51881
+  "trailingPE": 42.983852
  },
  "2408.TW": {
   "analysts": 14,
@@ -931,7 +931,7 @@
   "targetHigh": 230.72,
   "targetLow": 35.0,
   "targetMean": 92.296,
-  "trailingPE": 16.51122
+  "trailingPE": 16.635677
  },
  "300308.SZ": {
   "analysts": 20,
@@ -950,7 +950,7 @@
   "targetHigh": 2405.0,
   "targetLow": 430.0,
   "targetMean": 1147.7035,
-  "trailingPE": 19.694988
+  "trailingPE": 19.95585
  },
  "300364.SZ": {
   "analysts": 1,
@@ -1062,7 +1062,7 @@
   "targetHigh": 507.0,
   "targetLow": 213.0,
   "targetMean": 382.4468,
-  "trailingPE": 10.637306
+  "trailingPE": 10.737448
  },
  "3017.TW": {
   "analysts": 19,
@@ -1163,7 +1163,7 @@
   "targetHigh": 2180.0,
   "targetLow": 815.0,
   "targetMean": 1468.3125,
-  "trailingPE": 20.638248
+  "trailingPE": 20.10438
  },
  "3436.T": {
   "analysts": 15,
@@ -1432,7 +1432,7 @@
   "targetHigh": 4100.0,
   "targetLow": 2090.0,
   "targetMean": 3452.2222,
-  "trailingPE": 12.6836815
+  "trailingPE": 12.570754
  },
  "5802.T": {
   "analysts": 10,
@@ -1512,7 +1512,7 @@
   "targetHigh": 255.0,
   "targetLow": 70.0,
   "targetMean": 184.15,
-  "trailingPE": 20.83758
+  "trailingPE": 21.243507
  },
  "600584.SS": {
   "analysts": 12,
@@ -1646,7 +1646,7 @@
   "targetHigh": 100000.0,
   "targetLow": 54900.0,
   "targetMean": 70631.58,
-  "trailingPE": 31.709438
+  "trailingPE": 31.831959
  },
  "6268.T": {
   "analysts": 11,
@@ -5323,7 +5323,7 @@
   "earningsEstimated": true,
   "evToEbitda": 30.554,
   "financialCurrency": "USD",
-  "forwardPE": 20.448761,
+  "forwardPE": 20.477654,
   "high52": 539.48,
   "low52": 362.55,
   "marketCap": 91619655680,
