@@ -1,5 +1,26 @@
 month: 2026-12
 items:
+  - id: 2026-12-20-senate-passes-chip-export-control-package
+    date: 2026-12-20
+    title: "Senate passes AI chip export control package, sending it to the House"
+    summary: "The Senate passed by unanimous consent a package combining the AI Overwatch Act, which would bar exports of the most powerful AI chips to US adversaries, the Chip Security Act, which would require location verification for advanced AI chips, and the MATCH Act on chipmaking equipment, CNBC reported. It passed after the defense bill meant to carry it failed; the House could vote this week."
+    source: { name: "CNBC", url: "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html" }
+    companies: [nvidia, asml]
+    nodes: [chips/compute/gpus, chips/equipment/lithography]
+    themes: [export-controls, china-ai]
+    impact: negative
+    importance: 3
+
+  - id: 2026-12-18-anthropic-blocks-pretraining-work
+    date: 2026-12-18
+    title: "Anthropic will block Claude from helping with LLM pretraining work"
+    summary: "Anthropic said its next Opus model will block work on large language model pretraining, including data, tokenizers, architectures, optimizers and scaling, with blocked requests falling back to an earlier model. It said it has delayed its next major pretraining run by at least six weeks."
+    source: { name: "Anthropic", url: "https://www.anthropic.com/news/expanding-safeguards-ai-research" }
+    companies: [anthropic]
+    nodes: [models/frontier-labs/closed-frontier]
+    impact: neutral
+    importance: 2
+
   - id: 2026-12-18-commerce-entity-list-megaspeed-indonesia
     date: 2026-12-18
     title: "Commerce adds 47 companies, including Megaspeed's Indonesia unit, to the Entity List"
