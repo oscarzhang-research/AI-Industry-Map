@@ -1,5 +1,48 @@
 month: 2026-12
 items:
+  - id: 2026-12-21-house-passes-chip-export-control-package
+    date: 2026-12-21
+    title: "House passes AI chip export control package 331-0, sending it to the president"
+    summary: "The House passed the Export Controls Modernization Act, combining the AI Overwatch, Chip Security and MATCH acts, 331-0, a day after the Senate. It restricts the most advanced chips and chipmaking tools for China, requires location verification for advanced chips and raises the maximum civil penalty to $1.2 million; Nvidia and AMD fell about 5% in early trading on Tuesday, CNBC reported."
+    source: { name: "CNBC", url: "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html" }
+    companies: [nvidia, amd, asml]
+    nodes: [chips/compute/gpus, chips/equipment/lithography]
+    themes: [export-controls, china-ai]
+    impact: negative
+    importance: 3
+
+  - id: 2026-12-21-anthropic-claude-opus-sonnet-5-6
+    date: 2026-12-21
+    title: "Anthropic releases Claude Opus 5.6 and Sonnet 5.6"
+    summary: "Anthropic released Claude Opus 5.6, priced like Opus 5.5 at $4 per million input tokens and $20 per million output tokens, with better vision, spatial reasoning and front-end work, and Sonnet 5.6, now the default on claude.ai's free plan. Requests blocked by new safeguards in areas including cybersecurity and LLM pretraining are routed to Opus 5.5."
+    source: { name: "Anthropic", url: "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" }
+    companies: [anthropic]
+    nodes: [models/frontier-labs/closed-frontier]
+    themes: [coding, agents]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-21-openai-voyager-gpt-ada
+    date: 2026-12-21
+    title: "OpenAI opens invitation-only Voyager program for its GPT-Ada model"
+    summary: "OpenAI launched Voyager, an invitation-only program that gives selected companies and research groups early access to GPT-Ada, an unreleased advanced model. CNBC said AMD, Epic Games and Shopify are among those that have tested it; OpenAI did not share pricing."
+    source: { name: "OpenAI", url: "https://openai.com/index/voyager/" }
+    companies: [openai, amd, shopify]
+    nodes: [models/frontier-labs/closed-frontier]
+    impact: neutral
+    importance: 1
+
+  - id: 2026-12-21-amazon-vistra-x-energy-beaver-valley-smr
+    date: 2026-12-21
+    title: "Amazon, Vistra and X-energy plan a 960 MW SMR plant at Beaver Valley"
+    summary: "Vistra and X-energy signed a joint development agreement for up to 12 Xe-100 reactors, about 960 MWe, at Vistra's Beaver Valley site in Pennsylvania, with Amazon funding development and planning to buy the power if the project proceeds. No final investment decision has been made."
+    source: { name: "Vistra", url: "https://investor.vistracorp.com/news-events/news-releases/detail/348/vistra-amazon-and-x-energy-partner-to-advance-development-of-1-gigawatt-advanced-nuclear-project-in-pjm" }
+    companies: [vistra, amazon]
+    nodes: [energy/generation-equipment/nuclear-smr]
+    themes: [nuclear, data-centers]
+    impact: positive
+    importance: 2
+
   - id: 2026-12-20-senate-passes-chip-export-control-package
     date: 2026-12-20
     title: "Senate passes AI chip export control package, sending it to the House"
