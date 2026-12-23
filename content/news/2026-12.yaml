@@ -1,5 +1,49 @@
 month: 2026-12
 items:
+  - id: 2026-12-22-sp-downgrades-nvidia-to-aa-minus
+    date: 2026-12-22
+    title: "S&P cuts Nvidia's credit rating to AA- with a negative outlook"
+    summary: "S&P Global Ratings lowered Nvidia's long-term rating one notch to AA- with a negative outlook, saying its business and finances remain strong but potential export-control violations, ongoing investigations and disclosed internal-control weaknesses pose risks. Nvidia shares closed down 4.6% on Tuesday, CNBC reported."
+    source: { name: "S&P Global Ratings", url: "https://www.spglobal.com/ratings/en/regulatory/article/-/view/type/HTML/id/3679945" }
+    companies: [nvidia]
+    nodes: [chips/compute/gpus]
+    themes: [export-controls]
+    impact: negative
+    importance: 2
+
+  - id: 2026-12-21-trane-to-acquire-baltimore-aircoil
+    date: 2026-12-21
+    title: "Trane agrees to buy cooling maker Baltimore Aircoil for $6.75 billion"
+    summary: "Trane Technologies will buy Baltimore Aircoil Company from Amsted Industries for $6.75 billion, or $6.23 billion net of tax benefits, adding heat-rejection equipment such as dry coolers and cooling towers used by hyperscalers and data center operators. It plans to fund the deal with cash and debt and expects to close late in the second quarter of 2027."
+    source: { name: "Trane Technologies", url: "https://investors.tranetechnologies.com/news-and-events/news-releases/news-release-details/2026/Trane-Technologies-to-Acquire-Baltimore-Aircoil-Company-Expanding-Leadership-in-Comprehensive-Thermal-Management-Solutions-for-Commercial-Industrial-and-Data-Center-Markets/default.aspx" }
+    companies: [trane]
+    nodes: [infrastructure/thermal/facility-cooling]
+    themes: [data-centers]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-22-nebius-israel-gpu-contract
+    date: 2026-12-22
+    title: "Israel signs a $778 million, six-year GPU contract with Nebius"
+    summary: "Israel's National AI Directorate and Accountant General signed a six-year, NIS 2.59 billion (about $778 million) deal for access to Nebius GPUs, expected to be ready by November 2027, DCD reported. The compute will serve academia, industry and government as part of a plan for 100,000 more AI accelerators."
+    source: { name: "DCD", url: "https://www.datacenterdynamics.com/en/news/nebius-signs-778m-gpu-deal-with-state-of-israel/" }
+    companies: [nebius]
+    nodes: [infrastructure/cloud/neoclouds]
+    themes: [sovereign-ai]
+    impact: positive
+    importance: 1
+
+  - id: 2026-12-22-sap-to-acquire-pigment
+    date: 2026-12-22
+    title: "SAP enters exclusive talks to buy AI planning startup Pigment"
+    summary: "SAP entered exclusive negotiations to acquire Pigment, an AI-native business planning platform, and plans to make it SAP's planning platform of choice; closing is expected in the first half of 2027. SAP did not disclose terms; CNBC's source put the price at $3 billion."
+    source: { name: "SAP", url: "https://news.sap.com/2026/12/sap-to-acquire-pigment-deliver-autonomous-enterprise-planning/" }
+    companies: [sap]
+    nodes: [applications/enterprise/workflow-agents]
+    themes: [agents]
+    impact: positive
+    importance: 1
+
   - id: 2026-12-21-house-passes-chip-export-control-package
     date: 2026-12-21
     title: "House passes AI chip export control package 331-0, sending it to the president"
