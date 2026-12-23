@@ -2513,7 +2513,7 @@
   "updatedAt": "2026-11-10"
  },
  "2408.TW": {
-  "checkedAt": "2026-11-11T11:57+00:00",
+  "checkedAt": "2026-12-23T01:47+00:00",
   "dates": "local",
   "history": [
    {
@@ -2588,15 +2588,16 @@
    }
   ],
   "next": {
-   "asOf": "2026-11-11",
-   "date": "2027-01-18",
-   "epsEst": 27.0,
-   "epsN": 6,
+   "asOf": "2026-12-23",
+   "date": "2027-01-13",
+   "epsEst": 27.06,
+   "epsN": 7,
    "estimated": false,
-   "revEst": 143390908420.0,
-   "revN": 9
+   "revEst": 143454978480.0,
+   "revN": 10,
+   "time": "amc"
   },
-  "updatedAt": "2026-11-11"
+  "updatedAt": "2026-12-23"
  },
  "2449.TW": {
   "checkedAt": "2026-11-11T11:57+00:00",
