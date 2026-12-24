@@ -19650,7 +19650,8 @@
   "updatedAt": "2026-11-10"
  },
  "TSM": {
-  "checkedAt": "2026-10-15T23:52+00:00",
+  "checkedAt": "2026-12-24T01:54+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-15",
@@ -19721,7 +19722,17 @@
     "surprise": 0.68
    }
   ],
-  "updatedAt": "2026-10-15"
+  "next": {
+   "asOf": "2026-12-24",
+   "date": "2027-01-14",
+   "epsEst": 5.16,
+   "epsN": 8,
+   "estimated": true,
+   "revEst": 1711868195920.0,
+   "revN": 26,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-24"
  },
  "TT": {
   "checkedAt": "2026-10-30T01:23+00:00",
