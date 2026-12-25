@@ -7,7 +7,7 @@
   "skipped": 1,
   "targets": 120
  },
- "seconds": 81.6,
+ "seconds": 3.0,
  "tw": {
   "backfilled": 0,
   "failed": [],
@@ -15,5 +15,5 @@
   "ok": 25,
   "targets": 25
  },
- "updatedAt": "2026-12-25T08:58:24+00:00"
+ "updatedAt": "2026-12-25T11:53:52+00:00"
 }
