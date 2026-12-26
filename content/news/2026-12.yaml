@@ -1,5 +1,16 @@
 month: 2026-12
 items:
+  - id: 2026-12-23-doe-proposed-rule-foreign-grid-equipment
+    date: 2026-12-23
+    title: "DOE proposes case-by-case reviews of foreign-made grid equipment"
+    summary: "The Energy Department proposed a rule to implement the August executive order on foreign bulk-power equipment, reviewing individual transactions or classes rather than banning foreign gear outright. It covers transmission at 69 kV and above, excludes equipment installed before Aug. 26, 2026, and includes penalties of up to $1 million; comments are due 60 days after Federal Register publication, Utility Dive reported."
+    source: { name: "US Department of Energy", url: "https://www.energy.gov/articles/energy-department-implements-president-trumps-executive-order-protect-americas-electric" }
+    companies: []
+    nodes: [energy/grid/transformers]
+    themes: [power-bottleneck]
+    impact: neutral
+    importance: 1
+
   - id: 2026-12-23-us-china-trade-truce-extended
     date: 2026-12-23
     title: "US and China extend their trade truce by six months to July 10"
