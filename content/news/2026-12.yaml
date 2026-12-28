@@ -1,5 +1,37 @@
 month: 2026-12
 items:
+  - id: 2026-12-27-trump-lets-chip-export-bill-become-law
+    date: 2026-12-27
+    title: "Trump says he will let the chip export control bill become law without his signature"
+    summary: "President Trump said he will not sign the Export Controls Modernization Act, calling it bad for relations with China, but will not veto it, so it becomes law once the 10-day window passes, CNBC reported. The act requires location verification for exported advanced chips, raises penalties for violations and bars sales of Nvidia's more advanced Blackwell chips to China."
+    source: { name: "CNBC", url: "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html" }
+    companies: [nvidia]
+    nodes: [chips/compute/gpus, chips/equipment/lithography]
+    themes: [export-controls, china-ai]
+    impact: negative
+    importance: 3
+
+  - id: 2026-12-28-singapore-charges-megaspeed
+    date: 2026-12-28
+    title: "Singapore charges Megaspeed over $162 million of servers it calls criminal proceeds"
+    summary: "Singapore prosecutors charged Megaspeed with two counts under the country's proceeds-of-crime law over 576 Nvidia-based servers worth about $161.8 million that they say were proceeds of criminal conduct, CNBC reported. Each count carries a maximum fine of S$1 million or twice the value involved; Megaspeed denies diverting chips."
+    source: { name: "CNBC", url: "https://www.cnbc.com/2026/12/28/singapore-megaspeed-charges-nvidia-servers.html" }
+    companies: [nvidia]
+    nodes: [chips/compute/gpus]
+    themes: [export-controls, china-ai]
+    impact: neutral
+    importance: 2
+
+  - id: 2026-12-27-google-gemini-cryptography-guardrails
+    date: 2026-12-27
+    title: "Google adds guardrails to stop Gemini from being used to weaken cryptography"
+    summary: "Google changed its policy to prohibit using its models to reduce the security of widely used cryptography and is adding safeguards, starting with Gemini Carbon and Neon, TechCrunch reported. Defensive work such as moving to post-quantum cryptography remains allowed."
+    source: { name: "TechCrunch", url: "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/" }
+    companies: [alphabet]
+    nodes: [models/frontier-labs/closed-frontier]
+    impact: neutral
+    importance: 1
+
   - id: 2026-12-23-doe-proposed-rule-foreign-grid-equipment
     date: 2026-12-23
     title: "DOE proposes case-by-case reviews of foreign-made grid equipment"
