@@ -1,5 +1,16 @@
 month: 2026-12
 items:
+  - id: 2026-12-28-tencent-enflame-chip-purchases
+    date: 2026-12-28
+    title: "Tencent bought $322 million of Enflame AI chips this year, filing shows"
+    summary: "Tencent bought about 2.16 billion yuan ($322 million) of chips and services from Chinese AI chip designer Enflame in the first 11 months of 2026, 86% of Enflame's revenue, the South China Morning Post reported, citing a filing. Under an updated agreement Enflame will supply more accelerators and modules through 2028 at prices below domestic rivals'."
+    source: { name: "South China Morning Post", url: "https://www.scmp.com/tech/tech-trends/article/3379566/tencent-buys-us322m-enflame-chips-and-services-eyes-more-through-2028-amid-us-curbs" }
+    companies: [tencent]
+    nodes: [chips/compute/china-accelerators]
+    themes: [china-ai, export-controls]
+    impact: positive
+    importance: 2
+
   - id: 2026-12-27-trump-lets-chip-export-bill-become-law
     date: 2026-12-27
     title: "Trump says he will let the chip export control bill become law without his signature"
