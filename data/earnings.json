@@ -15598,7 +15598,8 @@
   "updatedAt": "2026-12-25"
  },
  "NFLX": {
-  "checkedAt": "2026-11-10T22:19+00:00",
+  "checkedAt": "2026-12-29T04:01+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-20",
@@ -15670,16 +15671,16 @@
    }
   ],
   "next": {
-   "asOf": "2026-11-10",
-   "date": "2027-01-19",
+   "asOf": "2026-12-29",
+   "date": "2027-01-21",
    "epsEst": 0.68,
-   "epsN": 32,
-   "estimated": true,
-   "revEst": 13446130180.0,
-   "revN": 35,
+   "epsN": 34,
+   "estimated": false,
+   "revEst": 13446347470.0,
+   "revN": 37,
    "time": "amc"
   },
-  "updatedAt": "2026-11-10"
+  "updatedAt": "2026-12-29"
  },
  "NKT.CO": {
   "checkedAt": "2026-11-19T21:43+00:00",
