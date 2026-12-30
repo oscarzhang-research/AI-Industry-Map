@@ -383,6 +383,20 @@ class SplitTests(unittest.TestCase):
         later = datetime.now(timezone.utc) + timedelta(hours=10)
         self.assertEqual(fp.earnings_due(["SNDK"], {}, result, {}, later, self.SPLITS), ["SNDK"])  # still due for the split
 
+    def test_an_answer_that_cannot_be_read_costs_only_its_own_name(self):
+        good = [row("2026-10-29", 5.8, 6.19)]
+        fake = type(sys)("yfinance")
+        fake.Ticker = lambda sym: type("T", (), {"revenue_estimate": None, "earnings_estimate": None, "quarterly_income_stmt": None, "sym": sym})()
+        rows = lambda t, *_: good if t.sym == "GOOD" else [{"date": None, "time": None, "epsEst": 1, "epsActual": 1, "surprise": None}]  # noqa: E731
+        with mock.patch.dict(sys.modules, {"yfinance": fake}), mock.patch.object(fp.time, "sleep"), mock.patch.object(fp, "earnings_rows", rows):
+            result, failed = fp.fetch_earnings(["BAD", "GOOD"], {}, {}, {})
+        self.assertEqual(failed, ["BAD"])
+        self.assertEqual(result["GOOD"]["history"][0]["epsActual"], 6.19)
+        # Asked in the last hours: left out, unless asked again on purpose.
+        now = datetime.now(timezone.utc)
+        self.assertEqual(fp.earnings_due(["GOOD"], {}, result, {}, now), [])
+        self.assertEqual(fp.earnings_due(["GOOD"], {}, {"GOOD": dict(result["GOOD"], pending={"date": now.date().isoformat()})}, {}, now, None, True), ["GOOD"])
+
     def test_a_name_stays_due_for_two_days_after_a_split(self):
         day = lambda text: fp.split_since("SNDK", self.SPLITS["SNDK"], utc(text))  # noqa: E731
         self.assertEqual(day("2026-11-21 02:00"), fp.date(2026, 11, 20))

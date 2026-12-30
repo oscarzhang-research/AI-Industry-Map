@@ -19,6 +19,10 @@ on:
         type: choice
         options: [all, asia]
         default: all
+      refresh_earnings:
+        description: Ask again about earnings checked in the last hours (after a change to the fetcher)
+        type: boolean
+        default: false
   push:
     branches: ["claude/**", "main"]
     paths:
@@ -55,10 +59,11 @@ jobs:
       - name: Fetch prices, fundamentals and FX
         env:
           INPUT_MARKETS: ${{ github.event.inputs.markets }}
+          REFRESH_EARNINGS: ${{ github.event.inputs.refresh_earnings == 'true' && '--refresh-earnings' || '' }}
         run: |
           MARKETS="${INPUT_MARKETS:-all}"
           echo "MARKETS=$MARKETS" >> "$GITHUB_ENV"
-          python scripts/prices/fetch_prices.py --markets "$MARKETS"
+          python scripts/prices/fetch_prices.py --markets "$MARKETS" $REFRESH_EARNINGS
       # SEC quarterly revenue/capex and Taiwan monthly revenue into data/kpis/, on full runs only.
       # Filings change at most daily, so the SEC part runs once every 20 hours. A failure here never
       # blocks the price commit.

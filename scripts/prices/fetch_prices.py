@@ -570,7 +570,7 @@ def on_todays_basis(prev: dict, splits: list | None) -> dict:
     return out
 
 
-def earnings_due(symbols: list[str], fundamentals: dict, previous: dict, tiers: dict[str, str], now: datetime, splits: dict | None = None) -> list[str]:
+def earnings_due(symbols: list[str], fundamentals: dict, previous: dict, tiers: dict[str, str], now: datetime, splits: dict | None = None, again: bool = False) -> list[str]:
     """Names to ask Yahoo about, most important first.
 
     First the names with a report inside the window (by Yahoo's next date or the one stored), and the
@@ -583,7 +583,7 @@ def earnings_due(symbols: list[str], fundamentals: dict, previous: dict, tiers: 
     was missed or the name was never inside the window. A catch-up name that still has nothing new is
     asked again a week later. Names refreshed in the last few hours are left out before the caps: in
     earnings season the window holds more names than the cap, and the same ones would otherwise fill it
-    on every run while the rest were never asked.
+    on every run while the rest were never asked. `again` asks about them all the same (after a fix here).
     """
     today = now.date()
     lo, hi = today - timedelta(days=EARN_DAYS_BACK), today + timedelta(days=EARN_DAYS_AHEAD)
@@ -598,7 +598,7 @@ def earnings_due(symbols: list[str], fundamentals: dict, previous: dict, tiers: 
     distance: dict[str, int] = {}  # days between today and the name's nearest report inside the window
     for sym in symbols:
         prev = previous.get(sym) or {}
-        if recently_checked(prev, now):
+        if not again and recently_checked(prev, now):
             continue
         days = [
             abs((parse_day(d) - today).days)
@@ -777,14 +777,16 @@ def merge_repeated_reports(rows: list[dict]) -> list[dict]:
     return out
 
 
-def fetch_earnings(symbols: list[str], fundamentals: dict, previous: dict, tiers: dict[str, str], splits: dict | None = None) -> tuple[dict, list[str]]:
+def fetch_earnings(symbols: list[str], fundamentals: dict, previous: dict, tiers: dict[str, str], splits: dict | None = None, again: bool = False) -> tuple[dict, list[str]]:
     """Consensus before each report and results after it; see earnings_due and earnings_record."""
     import yfinance as yf
 
     now = datetime.now(timezone.utc)
     result = {s: v for s, v in previous.items() if s in symbols}
     failed = []
-    for sym in earnings_due(symbols, fundamentals, previous, tiers, now, splits):
+    due = earnings_due(symbols, fundamentals, previous, tiers, now, splits, again)
+    print(f"  earnings: asking about {len(due)} names", flush=True)
+    for sym in due:
         prev = previous.get(sym) or {}
         try:
             t = yf.Ticker(sym)
@@ -793,7 +795,10 @@ def fetch_earnings(symbols: list[str], fundamentals: dict, previous: dict, tiers
                 # It had reports before, so an empty answer is a failure and not news: the record stays as it is.
                 raise ValueError("no report rows")
             estimates = quarter_estimate(t.revenue_estimate) + quarter_estimate(t.earnings_estimate)
-        except Exception as exc:
+            estimated = bool((fundamentals.get(sym) or {}).get("earningsEstimated", False))
+            stored = on_todays_basis(prev, (splits or {}).get(sym))
+            result[sym] = earnings_record(stored, rows, estimates, estimated, now, lambda day, reach, taken, t=t: latest_revenue(t, day, reach, taken), sym)
+        except Exception as exc:  # one name's odd answer must not cost the others their refresh
             print(f"  earnings {sym}: {exc}", file=sys.stderr)
             failed.append(sym)
             # Note the failure without calling the name checked: it is tried again at the next refresh and,
@@ -802,9 +807,6 @@ def fetch_earnings(symbols: list[str], fundamentals: dict, previous: dict, tiers
             result[sym] = {**prev, "failedAt": now.isoformat(timespec="minutes")}
             time.sleep(1.0)
             continue
-        estimated = bool((fundamentals.get(sym) or {}).get("earningsEstimated", False))
-        stored = on_todays_basis(prev, (splits or {}).get(sym))
-        result[sym] = earnings_record(stored, rows, estimates, estimated, now, lambda day, reach, taken, t=t: latest_revenue(t, day, reach, taken), sym)
         time.sleep(0.6)
     return result, failed
 
@@ -826,6 +828,7 @@ def main() -> int:
     ap.add_argument("--markets", choices=["all", "asia"], default="all")
     ap.add_argument("--no-fundamentals", action="store_true")
     ap.add_argument("--only", default="", help="comma-separated symbols")
+    ap.add_argument("--refresh-earnings", action="store_true", help="ask about the names due for earnings even if they were asked in the last hours")
     args = ap.parse_args()
 
     os.makedirs(PRICES, exist_ok=True)
@@ -899,7 +902,7 @@ def main() -> int:
             print(f"  valuation history: {exc}", file=sys.stderr)
         epath = os.path.join(DATA, "earnings.json")
         try:
-            earnings, earn_failed = fetch_earnings(targets, fund, load_json(epath, {}), load_tiers(), splits)
+            earnings, earn_failed = fetch_earnings(targets, fund, load_json(epath, {}), load_tiers(), splits, args.refresh_earnings)
             save_json(epath, earnings)
         except Exception as exc:
             print(f"  earnings: {exc}", file=sys.stderr)
