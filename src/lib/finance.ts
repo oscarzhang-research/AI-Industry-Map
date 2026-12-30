@@ -402,7 +402,10 @@ export function computeQuote(
     q.pe = plausibleMultiple('pe', fundamentals.trailingPE);
     q.fpe = plausibleMultiple('fpe', fundamentals.forwardPE);
     if (!mixedCurrency(fundamentals, ccy)) q.ps = plausibleMultiple('ps', fundamentals.priceToSales);
-    if (fundamentals.targetMean && fundamentals.targetMean > 0) q.tgt = fundamentals.targetMean;
+    // A mean target more than three times the price or under a third of it is not a forecast: 300502.SZ showed
+    // 559.8 against a close of 161 (+248%), several such targets predating a bonus issue or split.
+    const t = fundamentals.targetMean;
+    if (t && t > 0 && t / q.c <= 3 && t / q.c >= 1 / 3) q.tgt = t;
     if (fundamentals.analysts) q.tgtN = fundamentals.analysts;
     if (fundamentals.recommendation) q.rec = fundamentals.recommendation;
     if (fundamentals.nextEarnings) {

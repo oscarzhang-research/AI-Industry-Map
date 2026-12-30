@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addMonths, basketIndex, capWeightIndex, computeReturns, parsePriceCsv, scenarioStats, splitFactorSince, targetSplitBasis, thesisDays, thesisPerformance } from '../src/lib/finance.ts';
+import { addMonths, basketIndex, capWeightIndex, computeQuote, computeReturns, parsePriceCsv, scenarioStats, splitFactorSince, targetSplitBasis, thesisDays, thesisPerformance } from '../src/lib/finance.ts';
 import type { PriceSeries, ThesisRecord } from '../src/lib/types.ts';
 
 function series(points: [string, number][], splits?: [string, number][]): PriceSeries {
@@ -137,6 +137,21 @@ describe('capWeightIndex', () => {
     const idx = capWeightIndex([{ series: us, mcap: 110 }, { series: asia, mcap: 100 }], '2026-01-01');
     expect(idx.d).toEqual(['2026-01-01', '2026-01-02', '2026-01-05']);
     expect(idx.v[1]).toBeCloseTo(105); // +10% on half the weight
+  });
+});
+
+describe('quote target', () => {
+  const s = series([['2026-12-28', 160], ['2026-12-29', 161]]);
+  it('shows a target within three times the price either way', () => {
+    expect(computeQuote(s, { targetMean: 300, analysts: 12 }, {})?.tgt).toBe(300);
+    expect(computeQuote(s, { targetMean: 60 }, {})?.tgt).toBe(60);
+  });
+  it('drops a target too far from the price to be a forecast', () => {
+    // Shaped like 300502.SZ: a mean target of 559.8 against a close of 161.
+    const q = computeQuote(s, { targetMean: 559.8, analysts: 12 }, {});
+    expect(q?.tgt).toBeUndefined();
+    expect(q?.tgtN).toBe(12);
+    expect(computeQuote(s, { targetMean: 50 }, {})?.tgt).toBeUndefined();
   });
 });
 
