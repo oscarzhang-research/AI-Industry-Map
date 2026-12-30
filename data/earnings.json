@@ -8456,6 +8456,12 @@
   },
   "updatedAt": "2026-11-13"
  },
+ "ANT": {
+  "checkedAt": "2026-12-30T01:11+00:00",
+  "dates": "local",
+  "history": [],
+  "updatedAt": "2026-12-30"
+ },
  "APH": {
   "checkedAt": "2026-10-29T01:16+00:00",
   "history": [
@@ -19125,7 +19131,8 @@
   "updatedAt": "2026-11-15"
  },
  "TEL": {
-  "checkedAt": "2026-10-29T01:16+00:00",
+  "checkedAt": "2026-12-30T01:11+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-28",
@@ -19197,7 +19204,17 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-10-29"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-01-20",
+   "epsEst": 3.31,
+   "epsN": 11,
+   "estimated": true,
+   "revEst": 5351604560.0,
+   "revN": 10,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "TEM": {
   "checkedAt": "2026-11-03T03:06+00:00",
