@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { alignQuote, earningsMove, epsSurprise, impliedShares, parseValuationCsv, parseValuationSnapshots, rebaseValuation, revenueSurprise, smoothValuation, steadyMultiple, valuationNear } from '../src/lib/finance.ts';
-import { dropDuplicateReports, earningsFlag, fixUnsplitActuals, fmtEps, nextReport, onTodaysBasis, recentReports, reportTimeLabel, upcomingReports, withMarketDates } from '../src/lib/earnings.ts';
+import { dropCopiedPeriods, dropDuplicateReports, earningsFlag, fixUnsplitActuals, fmtEps, nextReport, onTodaysBasis, recentReports, reportTimeLabel, upcomingReports, withMarketDates } from '../src/lib/earnings.ts';
 import type { EarningsFile, PriceSeries, Quote, SiteData } from '../src/lib/types.ts';
 
 const CSV = `date,pe,fpe,ev_ebitda,ps,mcap,tgt,tgt_hi,tgt_lo,analysts,rec
@@ -336,5 +336,20 @@ describe('next report date', () => {
     const due = nextReport(rec, { earn: '2027-02-10' }, today);
     expect([due?.date, due?.estimated, due?.next?.epsEst]).toEqual(['2027-02-10', false, 20.64]);
     expect(nextReport(rec, { earn: '2027-02-10', earnEst: true }, today)?.date).toBe('2027-02-03');
+  });
+});
+
+describe('a report row that repeats the previous quarter', () => {
+  // Shaped like NVIDIA: the 2026-11-17 row carried the quarter to Jul 31 and the revenue of the 08-26 row.
+  const older = { date: '2026-08-26', epsActual: 2.22, epsEst: 2.09, period: '2026-07-31', revActual: 96.2e9 };
+  const copied = { date: '2026-11-17', epsActual: 2.68, epsEst: 2.47, period: '2026-07-31', revActual: 96.2e9, revEst: 108.7e9 };
+
+  it('drops the quarter and revenue and keeps the EPS and the revenue consensus', () => {
+    expect(dropCopiedPeriods([copied, older])).toEqual([{ date: '2026-11-17', epsActual: 2.68, epsEst: 2.47, revEst: 108.7e9 }, older]);
+  });
+
+  it('leaves rows with their own quarter alone', () => {
+    const rows = [{ ...copied, period: '2026-10-31', revActual: 120e9 }, older];
+    expect(dropCopiedPeriods(rows)).toBe(rows);
   });
 });

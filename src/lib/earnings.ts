@@ -227,3 +227,20 @@ export function fixUnsplitActuals(history: EarningsReport[], splits: [string, nu
   });
   return changed ? out : history;
 }
+
+/**
+ * Drop the quarter end and reported revenue a row copied from an older row. On report day the feed sometimes
+ * gives the previous quarter's: SK hynix's row of 2026-10-28 said "quarter to Jun 30" with revenue of 79.3T won,
+ * the figures of its 2026-07-29 row, and NVIDIA's 2026-11-17 row repeated 2026-08-26's quarter to Jul 31. Such a
+ * row keeps its EPS and its revenue consensus; the revenue surprise, worked out from the revenue, goes with it.
+ */
+export function dropCopiedPeriods(history: EarningsReport[]): EarningsReport[] {
+  let changed = false;
+  const out = history.map((h) => {
+    if (!h.period || !history.some((o) => o.date < h.date && o.period === h.period)) return h;
+    changed = true;
+    const { period: _period, revActual: _rev, revSurprise: _surprise, ...rest } = h;
+    return rest;
+  });
+  return changed ? out : history;
+}
