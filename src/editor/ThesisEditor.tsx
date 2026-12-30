@@ -4,7 +4,7 @@ import { useStore } from '../lib/store.tsx';
 import { Segmented } from '../components/ui.tsx';
 import { DeleteButton, Modal } from './Modal.tsx';
 import { RichText } from './RichText.tsx';
-import { addDays, CompanyPicker, Field, ListEditor, NodeSelect, numOrUndef, Section, shortId, TagInput } from './fields.tsx';
+import { addDays, CompanyPicker, Field, ListEditor, NodeSelect, NumberInput, Section, shortId, TagInput } from './fields.tsx';
 import { useSeries } from '../lib/hooks.ts';
 import { indexOnOrBefore, scenarioStats, splitFactorSince } from '../lib/finance.ts';
 import { HIDEABLE_THESIS_FIELDS, materialChange, newRecordId } from '../lib/records.ts';
@@ -263,15 +263,12 @@ export default function ThesisEditor({ id, preset, onClose }: { id?: string; pre
         <div className="editor-grid">
           <Field label={`Base price${ccy ? ` (${ccy})` : ''}`} htmlFor="th-base">
             <div className="row" style={{ gap: 6, flexWrap: 'nowrap' }}>
-              <input
+              <NumberInput
                 id="th-base"
                 className="input num"
                 inputMode="decimal"
-                value={form.basePrice?.price ?? ''}
-                onChange={(e) => {
-                  const price = numOrUndef(e.target.value);
-                  set({ basePrice: price === undefined ? undefined : { ...form.basePrice, price, currency: ccy } });
-                }}
+                value={form.basePrice?.price}
+                onChange={(price) => set({ basePrice: price === undefined ? undefined : { ...form.basePrice, price, currency: ccy } })}
                 placeholder={sym ? '' : 'basket views need none'}
               />
               <input
@@ -304,17 +301,17 @@ export default function ThesisEditor({ id, preset, onClose }: { id?: string; pre
           </Field>
           <Field label="Horizon" htmlFor="th-horizon" hint="Months, or an end date (the date wins if both are set).">
             <div className="row" style={{ gap: 6, flexWrap: 'nowrap' }}>
-              <input id="th-horizon" className="input num" inputMode="numeric" style={{ maxWidth: 90 }} value={form.horizonMonths ?? ''} onChange={(e) => set({ horizonMonths: numOrUndef(e.target.value) })} />
+              <NumberInput id="th-horizon" className="input num" inputMode="numeric" style={{ maxWidth: 90 }} value={form.horizonMonths} onChange={(v) => set({ horizonMonths: v })} />
               <span className="muted">months, or until</span>
               <input className="input" type="date" aria-label="Horizon end date" value={form.targetDate ?? ''} onChange={(e) => set({ targetDate: e.target.value || undefined })} style={{ maxWidth: 160 }} />
             </div>
           </Field>
           <Field label={`Target price${ccy ? ` (${ccy})` : ''}`} htmlFor="th-target">
-            <input id="th-target" className="input num" inputMode="decimal" value={form.target?.price ?? ''} onChange={(e) => set({ target: { ...form.target, price: numOrUndef(e.target.value) as number } })} />
+            <NumberInput id="th-target" className="input num" inputMode="decimal" value={form.target?.price} onChange={(v) => set({ target: { ...form.target, price: v as number } })} />
             <input className="input" style={{ marginTop: 6 }} placeholder="How you got it (e.g. 12× 2027E EPS of $95)" value={form.target?.method ?? ''} onChange={(e) => set({ target: { ...form.target, price: form.target?.price as number, method: e.target.value || undefined } })} aria-label="Target method" />
           </Field>
           <Field label={`Stop${ccy ? ` (${ccy})` : ''}`} htmlFor="th-stop" hint="A price that tells you the view is wrong. Optional.">
-            <input id="th-stop" className="input num" inputMode="decimal" value={form.stop?.price ?? ''} onChange={(e) => set({ stop: { ...form.stop, price: numOrUndef(e.target.value) as number } })} />
+            <NumberInput id="th-stop" className="input num" inputMode="decimal" value={form.stop?.price} onChange={(v) => set({ stop: { ...form.stop, price: v as number } })} />
             <input className="input" style={{ marginTop: 6 }} placeholder="Why this level" value={form.stop?.note ?? ''} onChange={(e) => set({ stop: { ...form.stop, price: form.stop?.price as number, note: e.target.value || undefined } })} aria-label="Stop note" />
           </Field>
           <div className="full price-hint" aria-live="polite">
@@ -349,8 +346,8 @@ export default function ThesisEditor({ id, preset, onClose }: { id?: string; pre
               render={(s, upd) => (
                 <>
                   <input className="input" value={s.name} onChange={(e) => upd({ name: e.target.value })} aria-label="Scenario name" />
-                  <input className="input num" inputMode="decimal" value={s.price || ''} placeholder="Price" onChange={(e) => upd({ price: numOrUndef(e.target.value) ?? 0 })} aria-label="Scenario price" />
-                  <input className="input num" inputMode="numeric" value={s.prob !== undefined ? Math.round(s.prob * 100) : ''} placeholder="%" onChange={(e) => upd({ prob: numOrUndef(e.target.value) !== undefined ? numOrUndef(e.target.value)! / 100 : undefined })} aria-label="Probability percent" />
+                  <NumberInput className="input num" inputMode="decimal" value={s.price || undefined} placeholder="Price" onChange={(v) => upd({ price: v ?? 0 })} aria-label="Scenario price" />
+                  <NumberInput className="input num" inputMode="decimal" value={s.prob !== undefined ? Number((s.prob * 100).toFixed(2)) : undefined} placeholder="%" onChange={(v) => upd({ prob: v !== undefined ? v / 100 : undefined })} aria-label="Probability percent" />
                   <input className="input" value={s.note ?? ''} placeholder="What has to happen" onChange={(e) => upd({ note: e.target.value || undefined })} aria-label="Scenario note" />
                 </>
               )}
@@ -562,7 +559,7 @@ export default function ThesisEditor({ id, preset, onClose }: { id?: string; pre
                 <input id="th-closed-date" className="input" type="date" value={form.closed?.date?.slice(0, 10) ?? today} onChange={(e) => set({ closed: { ...form.closed, date: e.target.value } })} />
               </Field>
               <Field label={`Price at close${ccy ? ` (${ccy})` : ''}`} htmlFor="th-closed-price">
-                <input id="th-closed-price" className="input num" inputMode="decimal" value={form.closed?.price ?? ''} onChange={(e) => set({ closed: { ...form.closed, date: form.closed?.date ?? today, price: numOrUndef(e.target.value) } })} />
+                <NumberInput id="th-closed-price" className="input num" inputMode="decimal" value={form.closed?.price} onChange={(v) => set({ closed: { ...form.closed, date: form.closed?.date ?? today, price: v } })} />
               </Field>
               <Field label="Outcome" htmlFor="th-outcome">
                 <select id="th-outcome" className="select" value={form.closed?.outcome ?? ''} onChange={(e) => set({ closed: { ...form.closed, date: form.closed?.date ?? today, outcome: (e.target.value || undefined) as 'right' | 'wrong' | 'mixed' | undefined } })}>

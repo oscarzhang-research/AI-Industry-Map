@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useStore } from '../lib/store.tsx';
 import { Segmented } from '../components/ui.tsx';
 import { Modal } from './Modal.tsx';
-import { CompanyMulti, Field, NodeMulti, numOrUndef, TagInput } from './fields.tsx';
+import { CompanyMulti, Field, NodeMulti, NumberInput, TagInput } from './fields.tsx';
 import { hasCJK, slugify } from '../lib/records.ts';
 import { todayISO } from '../lib/format.ts';
 import { getRawFile } from '../lib/github.ts';
@@ -280,13 +280,13 @@ export default function UploadDialog({ onClose }: { onClose: () => void }) {
               </Field>
               <Field label="Target price" htmlFor="up-tp">
                 <div className="row" style={{ gap: 6, flexWrap: 'nowrap' }}>
-                  <input id="up-tp" className="input num" inputMode="decimal" value={meta.targetPrice?.value ?? ''} onChange={(e) => { const v = numOrUndef(e.target.value); set({ targetPrice: v === undefined ? undefined : { value: v, currency: meta.targetPrice?.currency ?? 'USD' } }); }} />
+                  <NumberInput id="up-tp" className="input num" inputMode="decimal" value={meta.targetPrice?.value} onChange={(v) => set({ targetPrice: v === undefined ? undefined : { value: v, currency: meta.targetPrice?.currency ?? 'USD' } })} />
                   <input className="input" style={{ maxWidth: 80 }} aria-label="Currency" value={meta.targetPrice?.currency ?? 'USD'} onChange={(e) => meta.targetPrice && set({ targetPrice: { ...meta.targetPrice, currency: e.target.value.toUpperCase() } })} />
                 </div>
               </Field>
               <Field label="Price at the report" htmlFor="up-pat">
                 <div className="row" style={{ gap: 6, flexWrap: 'nowrap' }}>
-                  <input id="up-pat" className="input num" inputMode="decimal" value={meta.priceAtReport?.value ?? ''} onChange={(e) => { const v = numOrUndef(e.target.value); set({ priceAtReport: v === undefined ? undefined : { value: v, currency: meta.priceAtReport?.currency ?? meta.targetPrice?.currency ?? 'USD', date: meta.date } }); }} />
+                  <NumberInput id="up-pat" className="input num" inputMode="decimal" value={meta.priceAtReport?.value} onChange={(v) => set({ priceAtReport: v === undefined ? undefined : { value: v, currency: meta.priceAtReport?.currency ?? meta.targetPrice?.currency ?? 'USD', date: meta.date } })} />
                   <input className="input" style={{ maxWidth: 80 }} aria-label="Currency" value={meta.priceAtReport?.currency ?? meta.targetPrice?.currency ?? 'USD'} onChange={(e) => meta.priceAtReport && set({ priceAtReport: { ...meta.priceAtReport, currency: e.target.value.toUpperCase() } })} />
                 </div>
               </Field>

@@ -1,5 +1,5 @@
 // Form building blocks shared by the editors.
-import { useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type InputHTMLAttributes, type ReactNode } from 'react';
 import { useStore } from '../lib/store.tsx';
 import type { Company, SiteData } from '../lib/types.ts';
 import { LAYER_CODE } from '../lib/format.ts';
@@ -333,6 +333,46 @@ export function numOrUndef(v: string): number | undefined {
   if (v.trim() === '') return undefined;
   const n = Number(v.replace(/[, ]/g, ''));
   return Number.isFinite(n) ? n : undefined;
+}
+
+/** What a number box shows for a value held by the form. */
+export function numText(value: number | undefined): string {
+  return value === undefined || !Number.isFinite(value) ? '' : String(value);
+}
+
+/**
+ * Whether the box should be rewritten to show `value`. While the typed text still stands for the same
+ * number it is left alone, so "187." and "0.0" survive on their way to "187.25" and "0.05".
+ */
+export function numTextOutOfDate(text: string, value: number | undefined): boolean {
+  return numOrUndef(text) !== value;
+}
+
+/**
+ * A text box for a number. The form holds the number; the box holds what was typed. Re-rendering the
+ * box from the parsed number on every keystroke dropped the decimal point as it was typed: "187.25"
+ * arrived as 18725.
+ */
+export function NumberInput({ value, onChange, onBlur, ...rest }: { value: number | undefined; onChange: (v: number | undefined) => void } & Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange'>) {
+  const [text, setText] = useState(numText(value));
+  // The form changed the number from outside (a suggested price, a reset): show the new one.
+  useEffect(() => {
+    setText((t) => (numTextOutOfDate(t, value) ? numText(value) : t));
+  }, [value]);
+  return (
+    <input
+      {...rest}
+      value={text}
+      onChange={(e) => {
+        setText(e.target.value);
+        onChange(numOrUndef(e.target.value));
+      }}
+      onBlur={(e) => {
+        setText(numText(value));
+        onBlur?.(e);
+      }}
+    />
+  );
 }
 
 export function shortId(): string {
