@@ -62,6 +62,8 @@ EARN_STALE_DAYS = 100  # a record whose newest report is older has missed one
 EARN_CATCH_UP = 30  # names without a current record refreshed per run, core companies first
 EARN_RETRY_DAYS = 7  # ask again about a catch-up name that had nothing new
 EARN_REVENUE_DAYS = 30  # keep asking this long after a report for the revenue Yahoo posts days later
+EARN_REVENUE_LAG_DAYS = 100  # a report's quarter ended at most this long before it
+EARN_REPAIR = 30  # names per run whose newest report repeats the previous quarter's revenue
 START = "2022-10-01"  # a few weeks before ChatGPT's launch: covers the whole AI cycle
 ASIA_SUFFIXES = (".T", ".KS", ".KQ", ".HK", ".SS", ".SZ", ".TW", ".TWO", ".AX")
 ASIA_INDICES = {"^TWII", "^KS11", "^N225", "^HSI"}
@@ -453,7 +455,12 @@ def quarter_estimate(frame) -> tuple[float | None, int | None]:
 
 
 def latest_revenue(ticker, report_day: str) -> tuple[float | None, str | None]:
-    """Total revenue of the quarter a report covers: the latest quarter ending 0-120 days before the report."""
+    """Total revenue of the quarter a report covers: the latest quarter ending 0-100 days before the report.
+
+    A report comes 2 to 13 weeks after its quarter ends, and the quarter before ended at least 14 weeks
+    earlier. On report day Yahoo often has not posted the new quarter yet; a longer reach then took the
+    previous quarter's revenue for the new report.
+    """
     try:
         q = ticker.quarterly_income_stmt
     except Exception:
@@ -468,7 +475,7 @@ def latest_revenue(ticker, report_day: str) -> tuple[float | None, str | None]:
         except AttributeError:
             continue
         lag = (rd - end).days
-        if 0 <= lag <= 120 and (best is None or end > best[0]):
+        if 0 <= lag <= EARN_REVENUE_LAG_DAYS and (best is None or end > best[0]):
             v = num(q.loc["Total Revenue", col])
             if v is not None:
                 best = (end, v)
@@ -633,15 +640,35 @@ def earnings_record(prev: dict, rows: list[dict], estimates: tuple, estimated: b
             matched = True
             if expected.get("revEst") is not None and "revEst" not in h:
                 h["revEst"] = expected["revEst"]  # the consensus Yahoo showed before this report
-        if "revActual" not in h:
-            rev, period = revenue_of(r["date"])
-            if rev is not None:
-                h["revActual"], h["period"] = rev, period
         history[r["date"]] = h
     if exp_day is not None and not matched and (today - exp_day).days <= EARN_PENDING_DAYS:
         rec["pending"] = {k: expected[k] for k in ("date", "time", "epsEst", "epsN", "revEst", "revN", "asOf") if k in expected}
-    rec["history"] = sorted(merge_repeated_reports(list(history.values())), key=lambda h: h["date"], reverse=True)[:EARN_HISTORY]
+    rec["history"] = sorted(merge_repeated_reports(with_revenue(list(history.values()), revenue_of)), key=lambda h: h["date"], reverse=True)[:EARN_HISTORY]
     return rec
+
+
+def with_revenue(rows: list[dict], revenue_of) -> list[dict]:
+    """Rows with the revenue of the quarter each report covers, oldest first.
+
+    A report never covers a quarter an older report already does: a row carrying an older row's period got
+    the previous quarter's revenue (looked up before Yahoo had the new quarter), so it loses it and is asked
+    about again, and a lookup that returns such a period is not taken.
+    """
+    seen: set[str] = set()
+    out = []
+    for h in sorted(rows, key=lambda h: h["date"]):
+        h = dict(h)
+        if h.get("period") in seen:
+            h.pop("period", None)
+            h.pop("revActual", None)
+        if "revActual" not in h and h.get("epsActual") is not None:
+            rev, period = revenue_of(h["date"])
+            if rev is not None and period not in seen:
+                h["revActual"], h["period"] = rev, period
+        if h.get("period"):
+            seen.add(h["period"])
+        out.append(h)
+    return out
 
 
 def merge_repeated_reports(rows: list[dict]) -> list[dict]:

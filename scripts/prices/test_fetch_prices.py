@@ -231,6 +231,58 @@ class EarningsTests(unittest.TestCase):
         self.assertEqual(fp.earnings_due(["NEW", "OLD"], {}, result, {}, now), [])
 
 
+class Statement:
+    """The part of yfinance's quarterly_income_stmt latest_revenue reads: one 'Total Revenue' row by quarter end."""
+
+    def __init__(self, revenue: dict):
+        self.index = ["Total Revenue"]
+        self.columns = [datetime.strptime(d, "%Y-%m-%d") for d in revenue]
+        self.revenue = revenue
+        outer = self
+
+        class Loc:
+            def __getitem__(self, key):
+                return outer.revenue[key[1].strftime("%Y-%m-%d")]
+
+        self.loc = Loc()
+
+    def __len__(self):
+        return len(self.columns)
+
+
+class RevenueTests(unittest.TestCase):
+    # SK hynix reported Q3 on 10-28. On report day Yahoo still had only the quarter to Jun 30.
+    hynix_rows = [row("2027-01-28", 25000.0), row("2026-10-28", 17000.0, 18500.0), row("2026-07-29", 12000.0, 13000.0)]
+    hynix_prev = {
+        "checkedAt": "2026-10-29T21:50+00:00",
+        "dates": "local",
+        "history": [
+            {"date": "2026-10-28", "epsEst": 17000.0, "epsActual": 18500.0, "revActual": 79.3e12, "period": "2026-06-30"},
+            {"date": "2026-07-29", "epsEst": 12000.0, "epsActual": 13000.0, "revActual": 79.3e12, "period": "2026-06-30"},
+        ],
+    }
+
+    def test_the_revenue_is_the_quarter_the_report_covers(self):
+        old = type("T", (), {"quarterly_income_stmt": Statement({"2026-06-30": 79.3e12, "2026-03-31": 70.0e12})})()
+        self.assertEqual(fp.latest_revenue(old, "2026-10-28"), (None, None))  # 120 days: the quarter before
+        self.assertEqual(fp.latest_revenue(old, "2026-07-29"), (79.3e12, "2026-06-30"))
+        new = type("T", (), {"quarterly_income_stmt": Statement({"2026-09-30": 104.6e12, "2026-06-30": 79.3e12})})()
+        self.assertEqual(fp.latest_revenue(new, "2026-10-28"), (104.6e12, "2026-09-30"))
+
+    def test_a_row_repeating_the_previous_quarter_is_repaired(self):
+        stale = lambda day: (79.3e12, "2026-06-30")  # noqa: E731  a lookup that still finds only the old quarter
+        rec = fp.earnings_record(self.hynix_prev, self.hynix_rows, ESTIMATES, False, utc("2026-12-30 21:41"), stale)
+        newest, older = rec["history"]
+        self.assertEqual(newest["date"], "2026-10-28")
+        self.assertNotIn("revActual", newest)
+        self.assertNotIn("period", newest)
+        self.assertEqual((older["revActual"], older["period"]), (79.3e12, "2026-06-30"))
+        self.assertEqual(self.hynix_prev["history"][0]["period"], "2026-06-30")  # the stored record is not changed in place
+        fresh = lambda day: (104.6e12, "2026-09-30") if day == "2026-10-28" else (79.3e12, "2026-06-30")  # noqa: E731
+        rec = fp.earnings_record(rec, self.hynix_rows, ESTIMATES, False, utc("2027-01-06 21:41"), fresh)
+        self.assertEqual((rec["history"][0]["revActual"], rec["history"][0]["period"]), (104.6e12, "2026-09-30"))
+
+
 class Stamp(datetime):
     """Enough of a pandas Timestamp for earnings_rows: tz_convert, strftime, hour and minute."""
 
