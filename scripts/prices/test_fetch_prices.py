@@ -173,6 +173,17 @@ class EarningsTests(unittest.TestCase):
         self.assertEqual(fp.earnings_due(["MU"], {}, {"MU": rec2}, {}, now), [])  # nothing left to wait for
         self.assertEqual(fp.earnings_due(["MU"], {}, {"MU": rec}, {}, utc("2027-01-17 21:41")), [])  # gives up after a month
 
+    def test_a_split_since_the_last_check_makes_a_name_due(self):
+        # Sandisk split 8-for-1 on 11-20; its record, checked 10-30, still holds pre-split EPS.
+        now = utc("2026-12-30 21:41")
+        rec = {"checkedAt": "2026-10-30T21:50+00:00", "next": {"date": "2027-01-29"}, "history": [{"date": "2026-10-29", "epsEst": 1.0, "epsActual": 1.2, "revActual": 2.3}], "dates": "local"}
+        splits = {"SNDK": [["2026-11-20", 8.0]], "MOD": [["2026-11-20", 1.086]]}
+        previous = {"SNDK": rec, "MOD": dict(rec)}
+        self.assertEqual(fp.earnings_due(["SNDK", "MOD"], {}, previous, {}, now), [])
+        self.assertEqual(fp.earnings_due(["SNDK", "MOD"], {}, previous, {}, now, splits), ["SNDK"])  # a spin-off adjustment does not count
+        after = dict(rec, checkedAt="2026-12-29T21:50+00:00")
+        self.assertEqual(fp.earnings_due(["SNDK"], {}, {"SNDK": after}, {}, now, splits), [])
+
     def test_names_checked_this_morning_do_not_fill_the_cap(self):
         # Earnings season: 200 names inside the window, the first 160 refreshed two hours ago.
         now = utc("2026-10-28 21:41")

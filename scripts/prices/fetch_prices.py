@@ -493,13 +493,33 @@ def recently_checked(prev: dict, now: datetime) -> bool:
     return not around and now - at < timedelta(hours=EARN_REFRESH_HOURS)
 
 
-def earnings_due(symbols: list[str], fundamentals: dict, previous: dict, tiers: dict[str, str], now: datetime) -> list[str]:
+def split_since(splits: list | None, checked: datetime | None) -> date | None:
+    """The newest real split (ratio 1.5 or more either way) on or after the day a record was checked.
+
+    data/splits.json also carries small spin-off adjustments (MOD 1.086), which leave EPS comparable.
+    """
+    if checked is None:
+        return None
+    found = None
+    for day, ratio in splits or []:
+        d = parse_day(day)
+        try:
+            r = float(ratio)
+        except (TypeError, ValueError):
+            continue
+        if d is not None and d >= checked.date() and r > 0 and (r >= 1.5 or r <= 1 / 1.5):
+            found = d if found is None or d > found else found
+    return found
+
+
+def earnings_due(symbols: list[str], fundamentals: dict, previous: dict, tiers: dict[str, str], now: datetime, splits: dict | None = None) -> list[str]:
     """Names to ask Yahoo about, most important first.
 
     First the names with a report inside the window (by Yahoo's next date or the one stored), and the
     names whose report date has passed without results (`pending`), the nearest report first. A report
     whose EPS is in but whose revenue is not stays due for a month: Yahoo posts the quarter's income
-    statement days after the EPS, and the next quarter's date moves the name out of the window. Then a
+    statement days after the EPS, and the next quarter's date moves the name out of the window. A split
+    since the last check puts every stored EPS on the old basis, so such a name is due too. Then a
     limited catch-up: names with no record, or whose newest stored report is old, which means a report
     was missed or the name was never inside the window. A catch-up name that still has nothing new is
     asked again a week later. Names refreshed in the last few hours are left out before the caps: in
@@ -539,6 +559,13 @@ def earnings_due(symbols: list[str], fundamentals: dict, previous: dict, tiers: 
             and 0 <= (today - reported).days < EARN_REVENUE_DAYS
         ):
             days.append((today - reported).days)
+        try:
+            checked_at = datetime.fromisoformat(prev.get("checkedAt", ""))
+        except ValueError:
+            checked_at = None
+        split_day = split_since((splits or {}).get(sym), checked_at)
+        if split_day is not None:
+            days.append(abs((today - split_day).days))
         if days:
             distance[sym] = min(days)
             window.append(sym)
@@ -617,14 +644,14 @@ def earnings_record(prev: dict, rows: list[dict], estimates: tuple, estimated: b
     return rec
 
 
-def fetch_earnings(symbols: list[str], fundamentals: dict, previous: dict, tiers: dict[str, str]) -> tuple[dict, list[str]]:
+def fetch_earnings(symbols: list[str], fundamentals: dict, previous: dict, tiers: dict[str, str], splits: dict | None = None) -> tuple[dict, list[str]]:
     """Consensus before each report and results after it; see earnings_due and earnings_record."""
     import yfinance as yf
 
     now = datetime.now(timezone.utc)
     result = {s: v for s, v in previous.items() if s in symbols}
     failed = []
-    for sym in earnings_due(symbols, fundamentals, previous, tiers, now):
+    for sym in earnings_due(symbols, fundamentals, previous, tiers, now, splits):
         prev = previous.get(sym) or {}
         try:
             t = yf.Ticker(sym)
@@ -734,7 +761,7 @@ def main() -> int:
             print(f"  valuation history: {exc}", file=sys.stderr)
         epath = os.path.join(DATA, "earnings.json")
         try:
-            earnings, earn_failed = fetch_earnings(targets, fund, load_json(epath, {}), load_tiers())
+            earnings, earn_failed = fetch_earnings(targets, fund, load_json(epath, {}), load_tiers(), splits)
             save_json(epath, earnings)
         except Exception as exc:
             print(f"  earnings: {exc}", file=sys.stderr)
