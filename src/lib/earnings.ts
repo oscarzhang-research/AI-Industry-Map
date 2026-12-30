@@ -233,6 +233,60 @@ export function fixUnsplitActuals(history: EarningsReport[], splits: [string, nu
 }
 
 /**
+ * Drop a revenue consensus that belonged to the following quarter. The feed's "current quarter" can roll over
+ * before a company reports: CoreWeave's report of 2026-11-10 (revenue $3.66B) was paired with $4.70B, which was
+ * the December quarter's consensus, and read as a 22% miss. The sign is an estimate far from the result and
+ * within 5% of the consensus for the next report. `history` is newest first.
+ */
+export function dropRolledEstimates(history: EarningsReport[], next: Pick<EarningsNext, 'revEst'> | undefined): EarningsReport[] {
+  return history.map((h, i) => {
+    const following = i === 0 ? next?.revEst : history[i - 1].revEst;
+    if (!h.revEst || !h.revActual || !following) return h;
+    if (Math.abs(h.revActual / h.revEst - 1) <= 0.1 || Math.abs(h.revEst / following - 1) >= 0.05) return h;
+    const { revEst: _est, ...rest } = h;
+    return rest;
+  });
+}
+
+/** A quarter's revenue as the company itself reported it: an SEC filing, or three monthly reports in Taiwan. */
+export interface FiledQuarter {
+  end: string;
+  value: number;
+}
+
+/**
+ * Give report rows the feed has no revenue for the figure the company filed. Yahoo posts a quarter's income
+ * statement long after the report: at the end of December 2026 it still had no September quarter for Apple,
+ * Amazon or Broadcom, whose filings were out within days.
+ *
+ * Only for a company whose filed figures match the feed's in every earlier quarter both have, within 1.5%. For
+ * a few the filed line is a narrower measure (Duke Energy, NetApp, Talen), and set against the consensus it
+ * would invent a surprise. A row takes the latest quarter that ended up to 100 days before it and that no
+ * other row reports.
+ */
+export function fillFiledRevenue(history: EarningsReport[], filed: FiledQuarter[]): EarningsReport[] {
+  if (!filed.length) return history;
+  const near = (a: string, b: string) => Math.abs(daysBetween(a, b)) <= 10; // fiscal quarters end a few days off month ends
+  const pairs = history.flatMap((h) => {
+    const q = h.period && h.revActual ? filed.find((x) => near(x.end, h.period!)) : undefined;
+    return q ? [q.value / h.revActual!] : [];
+  });
+  if (!pairs.length || pairs.some((r) => Math.abs(r - 1) > 0.015)) return history;
+  const taken = history.flatMap((h) => (h.period ? [h.period] : []));
+  const filledIn = new Map<string, FiledQuarter>();
+  for (const h of [...history].sort((a, b) => (a.date < b.date ? -1 : 1))) {
+    if (h.epsActual === undefined || h.revActual !== undefined || h.period) continue;
+    const q = filed
+      .filter((x) => x.value > 0 && daysBetween(x.end, h.date) >= 0 && daysBetween(x.end, h.date) <= 100 && !taken.some((p) => near(p, x.end)))
+      .sort((a, b) => (a.end < b.end ? 1 : -1))[0];
+    if (!q) continue;
+    taken.push(q.end);
+    filledIn.set(h.date, q);
+  }
+  return filledIn.size ? history.map((h) => (filledIn.has(h.date) ? { ...h, period: filledIn.get(h.date)!.end, revActual: filledIn.get(h.date)!.value } : h)) : history;
+}
+
+/**
  * Drop the quarter end and reported revenue a row copied from an older row. On report day the feed sometimes
  * gives the previous quarter's: SK hynix's row of 2026-10-28 said "quarter to Jun 30" with revenue of 79.3T won,
  * the figures of its 2026-07-29 row, and NVIDIA's 2026-11-17 row repeated 2026-08-26's quarter to Jul 31. Such a

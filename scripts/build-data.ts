@@ -4,10 +4,10 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { join } from 'node:path';
 import { loadContent, printIssues, ROOT } from './lib/load.ts';
 import { alignQuote, basketIndex, capWeightIndex, cleanValuation, computeQuote, earningsMove, epsSurprise, impliedShares, mixedCurrency, parsePriceCsv, parseValuationSnapshots, rebaseValuation, revenueSurprise, smoothValuation, AI_BASE_DATE, type Fundamentals } from '../src/lib/finance.ts';
-import { dropCopiedPeriods, dropDuplicateReports, fixUnsplitActuals, onTodaysBasis, withMarketDates } from '../src/lib/earnings.ts';
+import { dropCopiedPeriods, dropDuplicateReports, dropRolledEstimates, fillFiledRevenue, fixUnsplitActuals, onTodaysBasis, withMarketDates } from '../src/lib/earnings.ts';
 import { priceChunk, safeSymbol } from '../src/lib/symbols.ts';
 import { htmlToText, injectReaderShim } from '../src/lib/reportShim.ts';
-import { compileKpis, financialsFor, loadKpiData } from './lib/kpis.ts';
+import { compileKpis, filedQuarters, financialsFor, loadKpiData } from './lib/kpis.ts';
 import type { Company, EarningsFile, EarningsRecord, IndexSeries, KpisFile, PriceSeries, Quote, QuotesFile, SiteData } from '../src/lib/types.ts';
 
 const OUT = join(ROOT, 'public/generated');
@@ -152,7 +152,8 @@ for (const [symbol, stored] of Object.entries(earningsRaw)) {
   if (!wanted.has(symbol) || !stored) continue;
   const rec = onTodaysBasis(stored, splits[symbol]);
   const s = series.get(symbol);
-  const reports = dropDuplicateReports(dropCopiedPeriods(fixUnsplitActuals(rec.history ?? [], splits[symbol])).filter((h) => h.date >= earningsFrom));
+  const cleaned = dropDuplicateReports(dropCopiedPeriods(fixUnsplitActuals(rec.history ?? [], splits[symbol])).filter((h) => h.date >= earningsFrom));
+  const reports = dropRolledEstimates(fillFiledRevenue(cleaned, filedQuarters(symbol, kpiData)), rec.next);
   const history = reports.map((h) => {
     const out = { ...h, surprise: epsSurprise(h), move: earningsMove(s, h.date), revSurprise: revenueSurprise(h) };
     if (out.surprise === undefined) delete out.surprise;

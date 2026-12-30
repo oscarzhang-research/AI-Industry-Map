@@ -356,3 +356,61 @@ describe('a report row that repeats the previous quarter', () => {
     expect(dropCopiedPeriods(rows)).toBe(rows);
   });
 });
+
+describe('revenue from the company\'s own filings', async () => {
+  const { fillFiledRevenue } = await import('../src/lib/earnings.ts');
+  const { filedQuarters } = await import('../scripts/lib/kpis.ts');
+  // Apple's shape at the end of December 2026: the September quarter is in the 10-K, not yet at Yahoo.
+  const rows = [
+    { date: '2026-11-02', epsActual: 2.1, epsEst: 2.05, revEst: 113.35e9 },
+    { date: '2026-07-30', epsActual: 2.02, revActual: 109.417e9, period: '2026-06-30' },
+    { date: '2026-04-30', epsActual: 1.9, revActual: 104e9, period: '2026-03-31' },
+  ];
+  const filed = [
+    { end: '2026-03-28', value: 104.02e9 },
+    { end: '2026-06-27', value: 109.417e9 },
+    { end: '2026-09-26', value: 114.48e9 },
+  ];
+
+  it('fills the newest quarter when the earlier ones agree', () => {
+    const out = fillFiledRevenue(rows, filed);
+    expect(out[0]).toMatchObject({ date: '2026-11-02', period: '2026-09-26', revActual: 114.48e9, revEst: 113.35e9 });
+    expect(out.slice(1)).toEqual(rows.slice(1));
+  });
+
+  it('leaves a company alone whose filed line is another measure, or that cannot be compared', () => {
+    const narrower = filed.map((q) => ({ ...q, value: q.value * 0.9 })); // NetApp files 0.9 of what the feed reports
+    expect(fillFiledRevenue(rows, narrower)).toBe(rows);
+    expect(fillFiledRevenue([rows[0]], filed)).toEqual([rows[0]]); // no earlier quarter to compare
+    expect(fillFiledRevenue(rows, [])).toBe(rows);
+  });
+
+  it('never gives a report a quarter another row has, or one that ended long before it', () => {
+    expect(fillFiledRevenue(rows, filed.slice(0, 2))).toBe(rows); // the September quarter is not filed yet
+    const late = [{ date: '2027-01-20', epsActual: 1 }, ...rows.slice(1)];
+    expect(fillFiledRevenue(late, filed)).toEqual(late); // Sep 26 is 116 days before Jan 20
+  });
+
+  it('adds up three monthly reports for a Taiwan listing', () => {
+    const months = ['2026-06', '2026-07', '2026-08', '2026-09', '2026-10'].map((month, i) => ({ month, revenue: 100 + i }));
+    const data = { sec: new Map(), tw: new Map([['2317', months]]) };
+    expect(filedQuarters('2317.TW', data)).toEqual([{ end: '2026-09-30', value: 101 + 102 + 103 }]); // June alone is no quarter
+    expect(filedQuarters('AAPL', data)).toEqual([]);
+  });
+});
+
+describe('a consensus that belonged to the next quarter', async () => {
+  const { dropRolledEstimates } = await import('../src/lib/earnings.ts');
+  it('is dropped when it is far from the result and close to the next consensus', () => {
+    // CoreWeave, November 2026.
+    const rows = [{ date: '2026-11-10', epsActual: -1.27, epsEst: -1.55, revEst: 4.697e9, revActual: 3.661e9 }];
+    expect(dropRolledEstimates(rows, { revEst: 4.845e9 })[0]).toEqual({ date: '2026-11-10', epsActual: -1.27, epsEst: -1.55, revActual: 3.661e9 });
+    expect(dropRolledEstimates(rows, undefined)).toEqual(rows);
+  });
+  it('is kept for a real beat, and for a business whose quarters are alike', () => {
+    const vertiv = [{ date: '2026-10-28', revEst: 3.762e9, revActual: 4.313e9 }]; // beat by 15%, next quarter 4.49B
+    expect(dropRolledEstimates(vertiv, { revEst: 4.489e9 })).toEqual(vertiv);
+    const vicor = [{ date: '2026-10-20', revEst: 0.187e9, revActual: 0.197e9 }]; // next quarter's consensus is the same
+    expect(dropRolledEstimates(vicor, { revEst: 0.189e9 })).toEqual(vicor);
+  });
+});

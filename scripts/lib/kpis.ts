@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse as parseYaml } from 'yaml';
 import type { Company, Financials, Kpi, KpiRangePoint, LayerId } from '../../src/lib/types.ts';
+import type { FiledQuarter } from '../../src/lib/earnings.ts';
 import { marketOf } from '../../src/lib/symbols.ts';
 import type { Issue } from './load.ts';
 
@@ -345,6 +346,26 @@ export function compileKpis(doc: KpiDoc | undefined, companies: Record<string, C
 function quarterKey(p: string): string {
   const m = /^([1-4])Q(\d{2})$/.exec(p);
   return m ? `20${m[2]}-${m[1]}` : p;
+}
+
+/**
+ * The quarterly revenue a listing's company filed: from the SEC, or the sum of a quarter's three monthly
+ * reports for a Taiwan listing. Empty when neither source covers it.
+ */
+export function filedQuarters(symbol: string, data: Pick<KpiData, 'sec' | 'tw'>): FiledQuarter[] {
+  const sec = data.sec.get(symbol);
+  if (sec) return (sec.revenue ?? []).filter((r) => r.value > 0).map((r) => ({ end: r.end, value: r.value }));
+  const code = /^(\d{4})\.TWO?$/.exec(symbol)?.[1];
+  const months = new Map((code ? (data.tw.get(code) ?? []) : []).map((m) => [m.month, m.revenue]));
+  const out: FiledQuarter[] = [];
+  for (const month of months.keys()) {
+    const [y, m] = month.split('-').map(Number);
+    if (m % 3) continue;
+    const parts = [m - 2, m - 1, m].map((k) => months.get(`${y}-${String(k).padStart(2, '0')}`));
+    if (parts.some((p) => !p)) continue;
+    out.push({ end: new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10), value: parts.reduce<number>((a, p) => a + p!, 0) });
+  }
+  return out;
 }
 
 /** Reported revenue and capex for a company page (the same figures for each of its listings). */
