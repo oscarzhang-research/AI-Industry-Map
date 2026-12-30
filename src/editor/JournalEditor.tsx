@@ -7,7 +7,7 @@ import { Field, TagInput } from './fields.tsx';
 import { periodFor, prune, uniqueId } from './util.ts';
 import { newRecordId } from '../lib/records.ts';
 import { display } from '../lib/views.ts';
-import { fmtDate, todayISO } from '../lib/format.ts';
+import { dayISO, fmtDate, todayISO } from '../lib/format.ts';
 import type { JournalRecord } from '../lib/types.ts';
 
 type Kind = JournalRecord['period']['kind'];
@@ -33,7 +33,7 @@ export default function JournalEditor({ id, onClose }: { id?: string; onClose: (
       allRecords
         .filter((r) => (r.type === 'thesis' || r.type === 'note') && r.id !== form.id)
         .filter((r) => {
-          const d = (r.updatedAt ?? r.createdAt).slice(0, 10);
+          const d = dayISO(r.updatedAt ?? r.createdAt);
           return (d >= form.period.start && d <= form.period.end) || form.links?.includes(r.id);
         })
         .slice(0, 60),

@@ -12,7 +12,7 @@ import { display, subjectLabel } from '../lib/views.ts';
 import { hiddenFieldsFor, recordLanguage, translationState } from '../lib/records.ts';
 import { renderMarkdown } from '../lib/markdown.ts';
 import { industryLink } from '../lib/nodes.ts';
-import { fmtDate, fmtPct, fmtPrice, isPence, relativeDays, STATUS_LABEL, todayISO } from '../lib/format.ts';
+import { dayISO, fmtDate, fmtPct, fmtPrice, isPence, relativeDays, STATUS_LABEL, todayISO } from '../lib/format.ts';
 import type { Risk, Signal, ThesisRecord, ThesisStatus } from '../lib/types.ts';
 import { openEditor } from '../App.tsx';
 
@@ -144,7 +144,7 @@ export default function ThesisPage() {
             <p className="muted" style={{ marginTop: 10, fontSize: 'var(--step--1)' }}>
               Opened {fmtDate(thesisDays(t, site.config.site.timezone).created)}
               {horizonEnd ? ` · horizon to ${fmtDate(horizonEnd)} (${relativeDays(horizonEnd, today)})` : ''}
-              {t.updatedAt && t.updatedAt.slice(0, 10) !== t.createdAt.slice(0, 10) ? ` · updated ${fmtDate(t.updatedAt)}` : ''}
+              {t.updatedAt && dayISO(t.updatedAt) !== dayISO(t.createdAt) ? ` · updated ${fmtDate(t.updatedAt)}` : ''}
             </p>
           </div>
           <div className="row" style={{ justifyContent: 'flex-end' }}>

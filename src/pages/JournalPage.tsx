@@ -6,7 +6,7 @@ import { renderMarkdown } from '../lib/markdown.ts';
 import { recordLanguage, translationState } from '../lib/records.ts';
 import { display, isJournal, isOutlook } from '../lib/views.ts';
 import { industryLink } from '../lib/nodes.ts';
-import { fmtDate, LAYER_CODE } from '../lib/format.ts';
+import { dayISO, fmtDate, LAYER_CODE } from '../lib/format.ts';
 import type { JournalRecord, OutlookRecord } from '../lib/types.ts';
 import { openEditor } from '../App.tsx';
 
@@ -99,7 +99,7 @@ function Outlook({ outlooks }: { outlooks: OutlookRecord[] }) {
     ...(o.history ?? []),
     ...outlooks.slice(1).map((x) => {
       const d = display(x);
-      return d.bottleneck ? { date: d.createdAt.slice(0, 10), node: d.bottleneck.node, label: d.bottleneck.label, note: d.bottleneck.note } : null;
+      return d.bottleneck ? { date: dayISO(d.createdAt), node: d.bottleneck.node, label: d.bottleneck.label, note: d.bottleneck.note } : null;
     }),
   ]
     .filter((h): h is NonNullable<typeof h> => !!h)

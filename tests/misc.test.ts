@@ -119,3 +119,13 @@ describe('dayISO', () => {
     expect(dayISO('2026-12-31', 'America/New_York')).toBe('2026-12-31');
   });
 });
+
+describe('days of timestamps', () => {
+  it("shows a moment's day where the site keeps its calendar, and a bare date as written", async () => {
+    const { fmtDate } = await import('../src/lib/format.ts');
+    expect(fmtDate('2026-12-30T02:15:00Z')).toBe('Dec 29, 2026'); // 9:15pm in New York
+    expect(fmtDate('2026-12-30T15:00:00Z')).toBe('Dec 30, 2026');
+    expect(fmtDate('2026-12-30')).toBe('Dec 30, 2026');
+    expect(fmtDate(undefined)).toBe('—');
+  });
+});

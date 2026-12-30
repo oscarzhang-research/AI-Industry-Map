@@ -6,7 +6,7 @@ import { RichText } from './RichText.tsx';
 import { CompanyMulti, Field, NodeMulti, TagInput } from './fields.tsx';
 import { prune, uniqueId } from './util.ts';
 import { newRecordId } from '../lib/records.ts';
-import { fmtDate } from '../lib/format.ts';
+import { dayISO, fmtDate } from '../lib/format.ts';
 import type { NoteRecord, Subject } from '../lib/types.ts';
 
 type SourceKind = NonNullable<NoteRecord['source']>['kind'];
@@ -143,7 +143,7 @@ export default function NoteEditor({ id, preset, onClose }: { id?: string; prese
             <TagInput id="nt-tags" value={form.tags ?? []} onChange={(tags) => set({ tags })} />
           </Field>
           <Field label="Date" htmlFor="nt-date">
-            <input id="nt-date" className="input" type="date" value={form.createdAt.slice(0, 10)} onChange={(e) => e.target.value && set({ createdAt: `${e.target.value}T${form.createdAt.slice(11) || '12:00:00.000Z'}` })} />
+            <input id="nt-date" className="input" type="date" value={dayISO(form.createdAt)} onChange={(e) => e.target.value && set({ createdAt: `${e.target.value}T${form.createdAt.slice(11) || '12:00:00.000Z'}` })} />
           </Field>
           <Field label="Visibility">
             <Segmented

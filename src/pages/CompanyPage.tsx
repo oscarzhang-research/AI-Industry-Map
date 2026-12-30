@@ -13,7 +13,7 @@ import { nextReport } from '../lib/earnings.ts';
 import { industryLink, newsForCompany, recordsForCompany, reportsForCompany } from '../lib/nodes.ts';
 import { display, isThesis, viewByCompany } from '../lib/views.ts';
 import { MARKET_LABEL, marketOf } from '../lib/symbols.ts';
-import { fmtCompact, fmtDate, fmtMultiple, fmtPrice, POSITION_LABEL, TIER_LABEL, todayISO } from '../lib/format.ts';
+import { dayISO, fmtCompact, fmtDate, fmtMultiple, fmtPrice, POSITION_LABEL, TIER_LABEL, todayISO } from '../lib/format.ts';
 import type { Company, ThesisRecord } from '../lib/types.ts';
 
 const REC_LABEL: Record<string, string> = {
@@ -385,7 +385,7 @@ function buildTimeline(
         key: about,
       });
       for (const v of t.versions ?? []) {
-        if (v.at.slice(0, 10) === t.createdAt.slice(0, 10)) continue;
+        if (dayISO(v.at) === dayISO(t.createdAt)) continue;
         out.push({ date: v.at, kind: 'revision', label: v.reason, href: `/thesis/${t.id}` });
       }
       for (const u of t.updates ?? []) out.push({ date: u.date, kind: 'update', label: u.text, href: `/thesis/${t.id}` });

@@ -1,5 +1,6 @@
 import MiniSearch from 'minisearch';
 import type { AnyRecord, NewsItem, ReportMeta, SiteData, ThesisRecord } from './types.ts';
+import { dayISO } from './format.ts';
 import { excerpt } from './markdown.ts';
 import { industryLink } from './nodes.ts';
 import { liveTranslationFields } from './records.ts';
@@ -61,7 +62,7 @@ export function buildDocs(site: SiteData, records: AnyRecord[], reports: ReportM
     const title = (r.type === 'thesis' ? tr.title || tr.summary : tr.title) || original;
     const href = r.type === 'thesis' ? `/thesis/${r.id}` : r.type === 'journal' ? `/journal#${r.id}` : `/notes#${r.id}`;
     const text = [r.title, r.type === 'thesis' ? (r as ThesisRecord).summary : '', (r as ThesisRecord).logic, r.body, ...(r.tags ?? []), ...Object.values(tr)].filter(Boolean).join(' ');
-    docs.push({ id: `r:${r.id}`, kind: r.type, title: title || r.id, sub: [r.createdAt.slice(0, 10), title !== original ? original : ''].filter(Boolean).join(' · '), href, text });
+    docs.push({ id: `r:${r.id}`, kind: r.type, title: title || r.id, sub: [dayISO(r.createdAt), title !== original ? original : ''].filter(Boolean).join(' · '), href, text });
   }
   for (const r of reports) {
     docs.push({

@@ -84,9 +84,10 @@ export function fmtMultiple(x: number | undefined | null): string {
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 /** "Oct 9, 2026" from an ISO date or datetime (calendar date, no timezone shift). */
+/** "Oct 9, 2026" for a day, or for a moment (a timestamp): its day in the site's time zone, not in UTC. */
 export function fmtDate(iso: string | undefined | null, withYear = true): string {
   if (!iso) return '—';
-  const [y, m, d] = iso.slice(0, 10).split('-').map(Number);
+  const [y, m, d] = (/^\d{4}-\d{2}-\d{2}T/.test(iso) ? dayISO(iso) : iso.slice(0, 10)).split('-').map(Number);
   if (!y || !m || !d) return iso.replace(/[^\w\s,.:/+-]/g, ''); // not a date: print it, but only plain characters
   return withYear ? `${MONTHS[m - 1]} ${d}, ${y}` : `${MONTHS[m - 1]} ${d}`;
 }
