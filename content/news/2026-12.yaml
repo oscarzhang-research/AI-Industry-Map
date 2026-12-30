@@ -1,5 +1,27 @@
 month: 2026-12
 items:
+  - id: 2026-12-30-oracle-broadcom-loan-openai-chips
+    date: 2026-12-30
+    title: "Broadcom is the lender behind Oracle's $15.7 billion supplier loan for OpenAI chips, report says"
+    summary: "The Information reported that Oracle arranged to borrow up to $15.7 billion from Broadcom to buy OpenAI's custom Jalapeño inference chips, which it could lease to OpenAI, CNBC said. Oracle's and Broadcom's filings describe a loan of that size without naming each other; Oracle's shows a fixed 5.5% rate, draws until March 2029 and nothing borrowed as of Nov. 30. Semafor had earlier named Nvidia as the lender."
+    source: { name: "CNBC", url: "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html" }
+    companies: [oracle, broadcom, openai]
+    nodes: [infrastructure/cloud/hyperscalers, chips/compute/custom-asic]
+    themes: [custom-asic, inference, capex]
+    impact: mixed
+    importance: 3
+
+  - id: 2026-12-30-huawei-new-year-letter-ai-infrastructure
+    date: 2026-12-30
+    title: "Huawei expects record 2026 revenue above 1 trillion yuan and puts AI computing first for 2027"
+    summary: "In his New Year message, rotating chairman Eric Xu said Huawei expects 2026 revenue of over 1 trillion yuan (about $150 billion), a record. He said it will concentrate its limited resources on AI factories, supply bottlenecks and computing infrastructure in 2027, and that advanced chip processes, equipment and materials will stay in tight supply."
+    source: { name: "Huawei", url: "https://www.huawei.com/en/special-release/new-year-message-2027" }
+    companies: [huawei]
+    nodes: [chips/compute/china-accelerators]
+    themes: [china-ai, export-controls]
+    impact: positive
+    importance: 2
+
   - id: 2026-12-29-google-gemini-model-code-stolen
     date: 2026-12-29
     title: "Google says an attacker copied code from two Gemini 4 models"
@@ -66,6 +88,17 @@ items:
     impact: positive
     importance: 1
 
+  - id: 2026-12-29-xpeng-iron-robot-production-january
+    date: 2026-12-29
+    title: "XPeng plans to start mass production of its IRON humanoid robot in January"
+    summary: "XPeng CEO He Xiaopeng told TechCrunch that mass production of the IRON humanoid robot is due to begin in January 2027, with businesses such as shops, pharmacies and museums as the first customers. He expects robots to earn more profit than the company's cars within three to four years."
+    source: { name: "TechCrunch", url: "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/" }
+    companies: [xpeng]
+    nodes: [applications/physical-ai/humanoids]
+    themes: [robotics, china-ai]
+    impact: positive
+    importance: 1
+
   - id: 2026-12-28-terawulf-closes-kentucky-notes
     date: 2026-12-28
     title: "TeraWulf closes $5.25 billion of notes for Anthropic's Kentucky data center campus"
@@ -110,6 +143,17 @@ items:
     impact: positive
     importance: 2
 
+  - id: 2026-12-28-minimax-overhauls-cybersecurity
+    date: 2026-12-28
+    title: "MiniMax rebuilds its cyber defenses after AI attack simulations get into its network"
+    summary: "Chinese model developer MiniMax said it overhauled its cybersecurity after simulated AI-driven attacks broke in faster than it expected, the South China Morning Post reported. It now uses AI agents to monitor its networks and test for weaknesses, and gave no figures and did not name the models used in the tests."
+    source: { name: "South China Morning Post", url: "https://www.scmp.com/tech/tech-trends/article/3379695/minimax-overhauls-cybersecurity-after-ai-systems-repeatedly-breach-its-defences" }
+    companies: [minimax]
+    nodes: [models/china-models/china-startups]
+    themes: [china-ai, agents]
+    impact: mixed
+    importance: 1
+
   - id: 2026-12-27-sk-hynix-hbm4e-mass-production
     date: 2026-12-27
     title: "SK hynix starts mass production of HBM4E, ahead of plan"
@@ -141,6 +185,28 @@ items:
     nodes: [chips/compute/gpus]
     themes: [export-controls, china-ai]
     impact: neutral
+    importance: 2
+
+  - id: 2026-12-27-nvidia-frontier-model-company-huang
+    date: 2026-12-27
+    title: "Jensen Huang says Nvidia will become a frontier AI model company"
+    summary: "On the No Priors podcast, Nvidia CEO Jensen Huang said the company will be a frontier AI model developer, building open models that partners can fine-tune for areas such as robotics, transportation and biology, Tom's Hardware reported. He does not expect to overtake the leading general-purpose language models soon."
+    source: { name: "Tom's Hardware", url: "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers" }
+    companies: [nvidia]
+    nodes: [models/frontier-labs/open-labs]
+    themes: [robotics]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-27-byd-horizon-robotics-stake
+    date: 2026-12-27
+    title: "BYD to buy more Horizon Robotics shares as it widens city driver assistance"
+    summary: "BYD agreed to subscribe for 113.4 million new Horizon Robotics shares at HK$3.439 each, about HK$390 million ($50 million), plus warrants that could lift the total to about HK$780 million, CnEVPost reported from exchange filings. Horizon's shareholders must still approve. On Dec. 27 BYD also began a free city-navigation update for about 3 million users of its entry-level God's Eye C system."
+    source: { name: "CnEVPost", url: "https://cnevpost.com/2026/12/27/byd-increase-stake-horizon-robotics-deepening-smart-driving-ties/" }
+    companies: [horizon-robotics]
+    nodes: [applications/physical-ai/autonomous-driving]
+    themes: [china-ai, robotics]
+    impact: positive
     importance: 2
 
   - id: 2026-12-27-google-gemini-cryptography-guardrails
@@ -207,6 +273,17 @@ items:
     themes: [nuclear]
     impact: positive
     importance: 1
+
+  - id: 2026-12-22-pjm-capacity-auction-16-gw-short
+    date: 2026-12-22
+    title: "PJM capacity auction falls 16.3 GW short of its reliability requirement at the price cap"
+    summary: "PJM's auction for the 2029/2030 delivery year secured 131,466 MW and cleared everywhere at the $337.83 per MW-day price cap, 16,313 MW below the reliability requirement and more than double the previous shortfall. The reserve margin is about 8% against a 20.4% target. PJM blamed mainly load growth, driven primarily by data centers."
+    source: { name: "PJM", url: "https://www.pjm.com/-/media/DotCom/about-pjm/newsroom/2026-releases/20261222-pjm-capacity-auction-underscores-urgent-need-for-new-electricity-supply.pdf" }
+    companies: [constellation, vistra, talen]
+    nodes: [energy/power-producers/ipps]
+    themes: [power-bottleneck, data-centers]
+    impact: mixed
+    importance: 3
 
   - id: 2026-12-22-sp-downgrades-nvidia-to-aa-minus
     date: 2026-12-22
