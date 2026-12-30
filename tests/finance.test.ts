@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addMonths, basketIndex, capWeightIndex, computeReturns, parsePriceCsv, scenarioStats, splitFactorSince, thesisPerformance } from '../src/lib/finance.ts';
+import { addMonths, basketIndex, capWeightIndex, computeReturns, parsePriceCsv, scenarioStats, splitFactorSince, thesisDays, thesisPerformance } from '../src/lib/finance.ts';
 import type { PriceSeries, ThesisRecord } from '../src/lib/types.ts';
 
 function series(points: [string, number][], splits?: [string, number][]): PriceSeries {
@@ -173,6 +173,34 @@ describe('thesisPerformance', () => {
     const p = thesisPerformance({ ...base, basePrice: { price: 100 }, horizonMonths: 1 }, s, undefined, '2026-03-01');
     expect(p.suggested).toBe('expired');
     expect(p.suggestedOn).toBe(addMonths('2026-01-05', 1));
+  });
+
+  it('starts a view written in the New York evening on that day, not the next UTC day', () => {
+    const eve = series([
+      ['2026-12-29', 99],
+      ['2026-12-30', 100],
+      ['2026-12-31', 106],
+      ['2027-01-04', 104],
+    ]);
+    const bench = series([
+      ['2026-12-30', 1000],
+      ['2026-12-31', 1100],
+      ['2027-01-04', 1100],
+    ]);
+    // 8:30pm in New York on Dec 30; the editor stores the UTC time.
+    const t = { ...base, createdAt: '2026-12-31T01:30:00.000Z', horizonMonths: 1, target: { price: 105 } };
+    const p = thesisPerformance({ ...t, basePrice: { price: 100, date: '2026-12-30' } }, eve, bench, '2027-01-04', 'America/New_York');
+    expect(p.suggested).toBe('target-hit');
+    expect(p.suggestedOn).toBe('2026-12-31');
+    expect(p.start).toBe('2026-12-30');
+    expect(p.benchRet).toBeCloseTo(0.1);
+    expect(p.daysElapsed).toBe(5);
+    expect(p.daysTotal).toBe(31);
+    // Without a dated base price the day comes from createdAt in the site's zone.
+    const q = thesisPerformance({ ...t, basePrice: { price: 100 } }, eve, bench, '2027-01-04', 'America/New_York');
+    expect(q.start).toBe('2026-12-30');
+    expect(q.suggestedOn).toBe('2026-12-31');
+    expect(thesisDays({ createdAt: '2026-10-01' }, 'America/New_York').created).toBe('2026-10-01'); // a bare date is kept
   });
 
   it('never suggests a status for closed views', () => {

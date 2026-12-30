@@ -186,7 +186,7 @@ export default function CompanyPage() {
                 </div>
                 <div style={{ marginTop: 8 }}>
                   {series ? (
-                    <PriceChart series={series} overlays={overlays} ccy={q?.ccy} />
+                    <PriceChart series={series} overlays={overlays} ccy={q?.ccy} timeZone={site.config.site.timezone} />
                   ) : loading ? (
                     <div style={{ height: 360, display: 'grid', placeItems: 'center' }}>
                       <span className="spinner" />

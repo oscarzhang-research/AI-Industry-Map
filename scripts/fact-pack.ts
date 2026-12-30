@@ -76,7 +76,7 @@ export function buildFactPack(g: Generated, theses: ThesisRecord[], week: { star
     for (const raw of active) {
       const t = display(raw);
       const { series, bench } = thesisSeriesFrom(t, g.site, g.indices, g.series);
-      const perf = thesisPerformance(t, series, bench, week.end);
+      const perf = thesisPerformance(t, series, bench, week.end, g.site.config.site.timezone);
       const sign = t.direction === 'short' ? -1 : 1;
       const wk = series ? change(series.d, series.c, prevClose, week.end) : undefined;
       const flags = [

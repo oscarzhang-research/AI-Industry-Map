@@ -68,7 +68,7 @@ export function viewAlerts(theses: ThesisRecord[], g: ReturnType<typeof loadGene
   for (const raw of theses) {
     const t = display(raw);
     const { series, bench, symbol } = thesisSeriesFrom(t, g.site, g.indices, g.series);
-    const perf = thesisPerformance(t, series, bench, today);
+    const perf = thesisPerformance(t, series, bench, today, g.site.config.site.timezone);
     const label = `${subjectLabel(t, g.site, nodeName)}${symbol ? ` (${symbol})` : ''}`;
     const ccy = t.basePrice?.currency;
     if (perf.suggested) {

@@ -9,7 +9,7 @@ import { useSeries } from '../lib/hooks.ts';
 import { indexOnOrBefore, scenarioStats, splitFactorSince } from '../lib/finance.ts';
 import { HIDEABLE_THESIS_FIELDS, materialChange, newRecordId } from '../lib/records.ts';
 import { thesisBenchmark, thesisSymbol } from '../lib/views.ts';
-import { fmtDate, fmtPct, fmtPrice, plural, todayISO } from '../lib/format.ts';
+import { dayISO, fmtDate, fmtPct, fmtPrice, plural, todayISO } from '../lib/format.ts';
 import { prune, uniqueId } from './util.ts';
 import type { Catalyst, Direction, PriceSeries, Related, Risk, Scenario, Signal, SiteData, Subject, ThesisRecord, ThesisStatus, TrackingUpdate, QuotesFile } from '../lib/types.ts';
 
@@ -46,7 +46,7 @@ export default function ThesisEditor({ id, preset, onClose }: { id?: string; pre
   const company = form.subject.company ? site.companies[form.subject.company] : undefined;
   const ccy = q?.ccy ?? company?.tickers.find((t) => t.symbol === sym)?.currency ?? (sym ? 'USD' : undefined);
   const listings = company?.tickers.filter((t) => quotes.quotes[t.symbol]) ?? [];
-  const createdDay = form.createdAt.slice(0, 10);
+  const createdDay = dayISO(form.createdAt, site.config.site.timezone);
   const closeAtCreation = series ? nominalClose(series, createdDay) : undefined;
   const changes = existing ? materialChange(existing, form) : [];
   const proxies = useMemo(() => {

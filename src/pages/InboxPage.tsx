@@ -24,7 +24,7 @@ export default function InboxPage() {
   const due = active
     .map((t) => {
       const { series, bench } = seriesOf(t);
-      return { t, perf: thesisPerformance(t, series, bench, today) };
+      return { t, perf: thesisPerformance(t, series, bench, today, site.config.site.timezone) };
     })
     .filter(({ t, perf }) => perf.suggested || (t.reviewOn && t.reviewOn <= today));
   const unread = allReports.filter((r) => r.origin === 'vault' && !r.read);

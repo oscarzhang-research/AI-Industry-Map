@@ -1,3 +1,4 @@
+import { dayISO } from './format.ts';
 import type { EarningsReport, PriceSeries, Quote, Returns, ThesisRecord, ThesisStatus, ValuationSeries } from './types.ts';
 
 export const AI_BASE_DATE = '2022-12-30'; // last close before the 2023 AI rally; ChatGPT launched 2022-11-30
@@ -458,25 +459,36 @@ export function addMonths(date: string, months: number): string {
   return dt.toISOString().slice(0, 10);
 }
 
+/**
+ * The day a thesis was opened, in the site's time zone (createdAt is a UTC timestamp: a view written at
+ * 8:30pm in New York is stamped the next day), and the day its tracking starts from: the date of the base
+ * price when there is one, since target and stop are checked against the closes after it.
+ */
+export function thesisDays(t: Pick<ThesisRecord, 'createdAt' | 'basePrice'>, timeZone?: string): { created: string; start: string } {
+  const created = dayISO(t.createdAt, timeZone);
+  return { created, start: t.basePrice?.date?.slice(0, 10) || created };
+}
+
 /** Performance of a price-tracked thesis. `today` is the evaluation date (defaults to the last price date). */
 export function thesisPerformance(
   t: Pick<ThesisRecord, 'createdAt' | 'direction' | 'basePrice' | 'target' | 'stop' | 'horizonMonths' | 'targetDate' | 'status' | 'closed'>,
   series: PriceSeries | undefined,
   bench?: PriceSeries,
   today?: string,
+  timeZone?: string,
 ): ThesisPerformance {
-  const created = t.createdAt.slice(0, 10);
+  const { created, start } = thesisDays(t, timeZone);
   const end = t.closed?.date?.slice(0, 10);
   const perf: ThesisPerformance = { daysElapsed: 0, splitFactor: 1 };
   const horizonEnd = t.targetDate || (t.horizonMonths ? addMonths(created, t.horizonMonths) : undefined);
   if (horizonEnd) perf.daysTotal = Math.max(1, daysBetween(created, horizonEnd));
   if (!series || !series.c.length) {
-    perf.daysElapsed = Math.max(0, daysBetween(created, today || new Date().toISOString().slice(0, 10)));
+    perf.daysElapsed = Math.max(0, daysBetween(created, today || dayISO(new Date(), timeZone)));
     return perf;
   }
   const factor = splitFactorSince(series.splits, created);
   perf.splitFactor = factor;
-  const startIdx = indexOnOrBefore(series.d, created);
+  const startIdx = indexOnOrBefore(series.d, start);
   const firstIdx = startIdx >= 0 ? startIdx : 0;
   const lastIdx = end ? Math.max(firstIdx, indexOnOrBefore(series.d, end)) : series.c.length - 1;
   const sign = t.direction === 'short' ? -1 : 1;
@@ -504,7 +516,7 @@ export function thesisPerformance(
     const move = sign * (close / base - 1);
     if (move > maxF) maxF = move;
     if (move < maxA) maxA = move;
-    if (series.d[i] <= created) continue;
+    if (series.d[i] <= start) continue;
     if (!hitTarget && perf.target && (sign > 0 ? close >= perf.target : close <= perf.target)) hitTarget = series.d[i];
     if (!hitStop && perf.stop && (sign > 0 ? close <= perf.stop : close >= perf.stop)) hitStop = series.d[i];
   }

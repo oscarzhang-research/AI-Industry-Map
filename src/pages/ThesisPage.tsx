@@ -7,7 +7,7 @@ import { ReportRow } from '../components/lists.tsx';
 import { ValuationThenNow } from '../components/valuation.tsx';
 import { EarningsAside } from '../components/earnings.tsx';
 import { useThesisSeries } from '../lib/useThesis.ts';
-import { addMonths, daysBetween, indexOnOrBefore, scenarioStats, splitFactorSince, thesisPerformance } from '../lib/finance.ts';
+import { addMonths, daysBetween, indexOnOrBefore, scenarioStats, splitFactorSince, thesisDays, thesisPerformance } from '../lib/finance.ts';
 import { display, subjectLabel } from '../lib/views.ts';
 import { hiddenFieldsFor, recordLanguage, translationState } from '../lib/records.ts';
 import { renderMarkdown } from '../lib/markdown.ts';
@@ -55,7 +55,7 @@ export default function ThesisPage() {
   const t = orig ? raw : display(raw);
   const { series, bench, symbol, benchSymbol, basket } = seriesOf(raw);
   const today = todayISO(site.config.site.timezone);
-  const perf = thesisPerformance(t, series, bench, today);
+  const perf = thesisPerformance(t, series, bench, today, site.config.site.timezone);
   const nodeName = (p: string) => index.nodes.get(p)?.name;
   const label = subjectLabel(t, site, nodeName);
   const company = t.subject?.company ? site.companies[t.subject.company] : undefined;
@@ -63,7 +63,7 @@ export default function ThesisPage() {
   const ccy = t.basePrice?.currency || (company?.tickers.find((x) => x.symbol === symbol)?.currency ?? (basket ? undefined : 'USD'));
   const isZh = recordLanguage(raw) === 'zh';
   const tr = translationState(raw);
-  const horizonEnd = t.targetDate || (t.horizonMonths ? addMonths(t.createdAt, t.horizonMonths) : undefined);
+  const horizonEnd = t.targetDate || (t.horizonMonths ? addMonths(thesisDays(t, site.config.site.timezone).created, t.horizonMonths) : undefined);
   const reviewDue = t.status === 'active' && t.reviewOn && t.reviewOn <= today;
   const hidden = raw.visibility === 'public' ? hiddenFieldsFor(raw, site.config.defaults.publicHiddenFields) : [];
   const stats = scenarioStats(t.scenarios, perf.last ? perf.last * perf.splitFactor : undefined, t.direction);
@@ -235,7 +235,7 @@ export default function ThesisPage() {
               <div className="card">
                 <div className="eyebrow">{basket ? (basket.weighting === 'cap' ? 'Market-cap-weighted layer index' : 'Equal-weight basket') : 'Daily close'}</div>
                 <div style={{ marginTop: 6 }}>
-                  <PriceChart series={series} overlays={[{ thesis: overlayThesis, showTarget: true }]} ccy={ccy} height={320} />
+                  <PriceChart series={series} overlays={[{ thesis: overlayThesis, showTarget: true }]} ccy={ccy} height={320} timeZone={site.config.site.timezone} />
                 </div>
                 {bench && perf.start && series.d.length - Math.max(0, indexOnOrBefore(series.d, perf.start)) > 3 ? (
                   <div style={{ marginTop: 18 }}>

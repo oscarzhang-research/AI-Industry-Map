@@ -32,7 +32,7 @@ export default function ViewsPage() {
   const rows = useMemo(() => {
     return all.map((t) => {
       const { series, bench, symbol } = seriesOf(t);
-      return { t, perf: thesisPerformance(t, series, bench, today), series, bench, symbol, layer: layerOf(t, site.companies) };
+      return { t, perf: thesisPerformance(t, series, bench, today, site.config.site.timezone), series, bench, symbol, layer: layerOf(t, site.companies) };
     });
   }, [all, seriesOf, today, site.companies]);
 

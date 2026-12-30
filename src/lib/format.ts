@@ -108,8 +108,15 @@ export function relativeDays(iso: string, today = new Date().toISOString().slice
 }
 
 export function todayISO(timeZone = 'America/New_York'): string {
-  const parts = new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-  return parts; // en-CA formats as YYYY-MM-DD
+  return dayISO(new Date(), timeZone);
+}
+
+/** The calendar day of a moment in a time zone. A bare date (YYYY-MM-DD) is a day already and is kept as written. */
+export function dayISO(at: Date | string, timeZone = 'America/New_York'): string {
+  if (typeof at === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(at)) return at;
+  const d = typeof at === 'string' ? new Date(at) : at;
+  if (Number.isNaN(d.getTime())) return String(at).slice(0, 10);
+  return new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d); // en-CA formats as YYYY-MM-DD
 }
 
 export function plural(n: number, word: string, pluralWord = `${word}s`): string {

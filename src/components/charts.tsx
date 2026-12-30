@@ -7,7 +7,8 @@ import type { Company, IndexSeries, PriceSeries, Quote, SiteData, ThesisRecord }
 import { useThemeVersion } from '../lib/hooks.ts';
 import { fmtCompact, fmtDate, fmtPct, fmtPrice } from '../lib/format.ts';
 import { heatColor, heatLegend, type HeatPeriod } from './heat.ts';
-import { indexOnOrBefore, splitFactorSince } from '../lib/finance.ts';
+import { indexOnOrBefore, splitFactorSince, thesisDays } from '../lib/finance.ts';
+import { dayISO } from '../lib/format.ts';
 import { Segmented } from './ui.tsx';
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -321,19 +322,21 @@ export function PriceChart({
   ccy,
   height = 360,
   defaultRange = '1y',
+  timeZone,
 }: {
   series: PriceSeries;
   overlays?: Overlay[];
   ccy?: string;
   height?: number;
   defaultRange?: '6m' | '1y' | '2y' | 'all';
+  timeZone?: string; // the site's, for the day a thesis or a revision was written
 }) {
   const themeV = useThemeVersion();
   const [range, setRange] = useState<'6m' | '1y' | '2y' | 'all'>(defaultRange);
   const option = useMemo<EChartsCoreOption>(() => {
     const t = chartTheme();
     const last = series.d[series.d.length - 1];
-    const firstOverlay = overlays.map((o) => o.thesis.createdAt.slice(0, 10)).sort()[0];
+    const firstOverlay = overlays.map((o) => thesisDays(o.thesis, timeZone).start).sort()[0];
     let start = range === 'all' ? series.d[0] : shiftMonths(last, range === '6m' ? -6 : range === '1y' ? -12 : -24);
     if (firstOverlay && firstOverlay < start) start = shiftMonths(firstOverlay, -1);
     const i0 = Math.max(0, indexOnOrBefore(series.d, start));
@@ -342,8 +345,8 @@ export function PriceChart({
     const markPoints: unknown[] = [];
     const markAreas: unknown[] = [];
     for (const { thesis: th, showTarget } of overlays) {
-      const f = splitFactorSince(series.splits, th.createdAt);
-      const from = th.createdAt.slice(0, 10);
+      const { created, start: from } = thesisDays(th, timeZone);
+      const f = splitFactorSince(series.splits, created);
       const to = th.closed?.date?.slice(0, 10) ?? last;
       const base = th.basePrice?.price ? th.basePrice.price / f : undefined;
       if (base) markLines.push(seg(from, to, base, `Base ${fmtPrice(base, ccy)}`, t.ink2, 'solid', t.surface));
@@ -358,7 +361,7 @@ export function PriceChart({
       }
       const versions = th.versions?.length ? th.versions : [{ at: th.createdAt, reason: 'Opened', direction: th.direction }];
       for (const v of versions) {
-        const day = v.at.slice(0, 10);
+        const day = dayISO(v.at, timeZone);
         const k = indexOnOrBefore(series.d, day);
         if (k < 0) continue;
         markPoints.push({
@@ -415,7 +418,7 @@ export function PriceChart({
       ],
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [series, overlays, range, ccy, themeV]);
+  }, [series, overlays, range, ccy, themeV, timeZone]);
   return (
     <div>
       <div className="row" style={{ justifyContent: 'flex-end', marginBottom: 6 }}>
