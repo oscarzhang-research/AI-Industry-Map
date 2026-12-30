@@ -1,27 +1,9 @@
 {
  "sec": {
-  "at": "2026-12-30T01:49:26+00:00",
-  "concepts": "603f0ad7",
+  "at": "2026-12-30T01:56:58+00:00",
+  "concepts": "801f0c74",
   "failed": [],
   "lagging": {
-   "AEP": [
-    {
-     "accn": "0000004904-26-000072",
-     "concepts": {
-      "ConstructionInProgressExpendituresIncurredButNotYetPaid": 1813000000,
-      "PaymentsForConstructionInProcess": 9107000000,
-      "PaymentsToAcquireInvestments": 2530000000,
-      "ProceedsFromContributionInAidOfConstruction": 572000000,
-      "PublicUtilitiesAllowanceForFundsUsedDuringConstructionCapitalizedCostOfEquity": 226000000
-     },
-     "filed": "2026-10-28",
-     "form": "10-Q",
-     "metric": "capex",
-     "period": "2026-09-30",
-     "reason": "the filing reports PaymentsToAcquireProductiveAssets, but no quarter could be derived from it (values given twice, a minor line, or no earlier figure to subtract)",
-     "through": null
-    }
-   ],
    "APP": [
     {
      "accn": "0001751008-26-000069",
@@ -31,24 +13,6 @@
      "period": "2026-09-30",
      "reason": "the filing has no capex concept we read; its figure is probably under the company's own XBRL concept",
      "through": "2023-12-31"
-    }
-   ],
-   "D": [
-    {
-     "accn": "0001193125-26-440697",
-     "concepts": {
-      "CapitalExpendituresIncurredButNotYetPaid": 1320000000,
-      "PaymentsToAcquireMarketableSecurities": 2935000000,
-      "PaymentsToAcquireProjects": 17000000,
-      "d:CapitalExpenditures": 8593000000,
-      "d:PaymentsToAcquirePropertyPlantAndEquipmentIncludingNuclearFuel": 8576000000
-     },
-     "filed": "2026-10-30",
-     "form": "10-Q",
-     "metric": "capex",
-     "period": "2026-09-30",
-     "reason": "the filing has no capex concept we read; it reports d:CapitalExpenditures, d:PaymentsToAcquirePropertyPlantAndEquipmentIncludingNuclearFuel, PaymentsToAcquireMarketableSecurities, CapitalExpendituresIncurredButNotYetPaid, PaymentsToAcquireProjects",
-     "through": "2026-06-30"
     }
    ],
    "FCX": [
@@ -88,7 +52,7 @@
   "skipped": 2,
   "targets": 123
  },
- "seconds": 59.6,
+ "seconds": 54.1,
  "tw": {
   "backfilled": 0,
   "failed": [],
@@ -96,5 +60,5 @@
   "ok": 25,
   "targets": 25
  },
- "updatedAt": "2026-12-30T01:49:26+00:00"
+ "updatedAt": "2026-12-30T01:56:58+00:00"
 }
