@@ -1,5 +1,104 @@
 month: 2026-12
 items:
+  - id: 2026-12-29-google-gemini-model-code-stolen
+    date: 2026-12-29
+    title: "Google says an attacker copied code from two Gemini 4 models"
+    summary: "Alphabet disclosed in an 8-K that an attacker used a vulnerability involving an employee credential to enter a standalone cloud testing environment on Dec. 24 and 25 and copy code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. Google said it blocked the access, found no sign that customer, user or training data or its unreleased models were reached, and is working with law enforcement."
+    source: { name: "Alphabet (SEC 8-K)", url: "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/0001652044-26-000091-index.htm" }
+    companies: [alphabet]
+    nodes: [models/frontier-labs/closed-frontier]
+    themes: []
+    impact: negative
+    importance: 3
+
+  - id: 2026-12-29-trendforce-1q27-memory-contract-prices
+    date: 2026-12-29
+    title: "TrendForce sees NAND contract prices falling 3-8% in the first quarter as DRAM gains slow"
+    summary: "TrendForce expects conventional DRAM contract prices to rise 3-8% quarter on quarter in 1Q27 and overall NAND Flash contract prices to fall 3-8%, with enterprise SSDs likely the only NAND category to hold steady. It cited weaker server procurement in Asia after new US limits on remote access to compute and on advanced-node wafer starts, and sluggish consumer electronics demand."
+    source: { name: "TrendForce", url: "https://www.trendforce.com/presscenter/news/20261229-13376.html" }
+    companies: [samsung-electronics, sk-hynix, micron, kioxia, sandisk]
+    nodes: [chips/memory/dram-hbm, chips/memory/nand-ssd]
+    themes: [memory-cycle, export-controls]
+    impact: negative
+    importance: 2
+
+  - id: 2026-12-29-pentagon-removes-cxmt-1260h
+    date: 2026-12-29
+    title: "Pentagon removes CXMT from its list of Chinese military companies"
+    summary: "A Defense Department notice removes memory maker CXMT from the Section 1260H list, citing an August appeals court ruling in Hesai's case, and says the company can be relisted on other grounds. A separate law barring federal purchases of products containing CXMT chips still takes effect in December 2027."
+    source: { name: "US Department of Defense (Federal Register)", url: "https://public-inspection.federalregister.gov/2026-26493.pdf" }
+    companies: [cxmt]
+    nodes: [chips/memory/dram-hbm]
+    themes: [china-ai, memory-cycle]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-29-moore-threads-s6000-c256
+    date: 2026-12-29
+    title: "Moore Threads unveils its S6000 AI chip and a 256-chip system"
+    summary: "Moore Threads said its domestically made MTT S6000 triples the AI computing power of its predecessor, the South China Morning Post reported from the company's developer conference in Beijing. The MTT C256 system links 256 of the chips and is designed to train models with 10 trillion parameters; the performance figures are the company's own."
+    source: { name: "South China Morning Post", url: "https://www.scmp.com/tech/tech-war/article/3379696/moore-threads-targets-us-china-computing-gap-new-256-chip-ai-system" }
+    companies: [moore-threads]
+    nodes: [chips/compute/china-accelerators]
+    themes: [china-ai]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-29-robbyant-first-funding-round
+    date: 2026-12-29
+    title: "Ant Group's robotics spin-off Robbyant raises $896 million in its first funding round"
+    summary: "Robbyant closed a 6 billion yuan ($896.2 million) first funding round from more than 20 strategic and financial investors, the South China Morning Post reported, citing the company. The money will go mainly to developing its foundation models for robots."
+    source: { name: "South China Morning Post", url: "https://www.scmp.com/tech/tech-trends/article/3379636/ant-groups-embodied-ai-spin-robbyant-raises-us8962-million-maiden-funding-round" }
+    companies: []
+    nodes: [applications/physical-ai/humanoids]
+    themes: [robotics, china-ai]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-29-xuwei-all-three-reactors-under-construction
+    date: 2026-12-29
+    title: "All three reactors at China's Xuwei nuclear heat and power plant are under construction"
+    summary: "CNNC poured first concrete for the second Hualong One at Xuwei, Jiangsu, on Dec. 27, so all three first-phase units are now being built, World Nuclear News reported. The phase pairs two 1,208 MWe Hualong One units with a 660 MWe high-temperature gas-cooled reactor and is designed to supply 32.5 million tonnes of industrial steam a year as well as power."
+    source: { name: "World Nuclear News", url: "https://www.world-nuclear-news.org/articles/construction-of-innovative-chinese-nuclear-project-fully-under-way" }
+    companies: []
+    nodes: [energy/generation-equipment/nuclear-smr]
+    themes: [nuclear]
+    impact: positive
+    importance: 1
+
+  - id: 2026-12-28-terawulf-closes-kentucky-notes
+    date: 2026-12-28
+    title: "TeraWulf closes $5.25 billion of notes for Anthropic's Kentucky data center campus"
+    summary: "TeraWulf's Raylan Finance unit issued $5.25 billion of 10.25% senior secured notes due 2031 at 97.5% of face value to help fund three buildings in Hawesville, Kentucky, leased to Anthropic for 20 years. TeraWulf bears 8.5625 points of the coupon and Anthropic the other 1.6875 points."
+    source: { name: "TeraWulf (SEC 8-K)", url: "https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001628280-26-081321/wulf-20261228.htm" }
+    companies: [terawulf, anthropic]
+    nodes: [infrastructure/data-centers/ai-campuses]
+    themes: [data-centers, capex]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-28-anthropic-ends-claude-desktop-fraud-test
+    date: 2026-12-28
+    title: "Anthropic ends a Claude Desktop fraud test after privacy criticism"
+    summary: "Anthropic removed a fraud prevention test that collected device data on fewer than 10% of Free, Pro, Max and Ultra accounts from Dec. 15 to 27, and said it is deleting the data. It said the test targeted bulk fake accounts resold to banned users and unsupported regions and did not run on Team or Enterprise accounts; critics had compared it to spyware."
+    source: { name: "Anthropic", url: "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude" }
+    companies: [anthropic]
+    nodes: [models/frontier-labs/closed-frontier, applications/assistants/chat-assistants]
+    themes: []
+    impact: negative
+    importance: 2
+
+  - id: 2026-12-28-inch-cape-first-power
+    date: 2026-12-28
+    title: "Scotland's 1.1 GW Inch Cape wind farm delivers its first power"
+    summary: "Inch Cape said the first of its 72 offshore turbines is generating and exporting to the UK grid; at 15 MW each, it calls them the largest in operation in the UK. The project expects more than 5 TWh a year once complete, with full commercial operation due in late 2027."
+    source: { name: "Inch Cape Offshore", url: "https://www.inchcapewind.com/inch-cape-delivers-first-power-to-uk-grid/" }
+    companies: []
+    nodes: [energy/power-producers/utilities]
+    themes: []
+    impact: positive
+    importance: 1
+
   - id: 2026-12-28-tencent-enflame-chip-purchases
     date: 2026-12-28
     title: "Tencent bought $322 million of Enflame AI chips this year, filing shows"
