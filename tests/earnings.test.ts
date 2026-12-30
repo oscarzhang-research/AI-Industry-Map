@@ -181,6 +181,28 @@ describe('earnings calendar', () => {
   });
 });
 
+describe('valuation snapshots with a market value that fits no close', () => {
+  // Shaped like Tokyo Electron after its 5-for-1 split: the history starts with one good snapshot, then for
+  // seven sessions the feed's market value counted the old shares (a fifth of the real figure), and its
+  // price/sales with it. P/E and EV/EBITDA were not affected.
+  const d = Array.from({ length: 25 }, (_, i) => `2026-10-${String(i + 1).padStart(2, '0')}`);
+  const closes = { d, c: d.map((_, i) => 100 + i) };
+  const bad = (i: number) => i >= 1 && i <= 7;
+  const csv = ['date,pe,fpe,ev_ebitda,ps,mcap,tgt,tgt_hi,tgt_lo,analysts,rec', ...d.map((day, i) => {
+    const c = closes.c[i];
+    const mcap = bad(i) ? (c * 1e9) / 5 : c * 1e9;
+    return `${day},${c / 4},${c / 5},${c / 3},${mcap / 1e10},${mcap},150,180,120,20,buy`;
+  })].join('\n');
+
+  it('blanks price/sales on those days and keeps the rest', () => {
+    const v = rebaseValuation(parseValuationSnapshots(csv), closes);
+    expect(v.ps.map((x) => x === null)).toEqual(d.map((_, i) => bad(i)));
+    expect(v.ps[0]).toBe(10); // the good snapshot before them stays
+    expect(v.pe).toEqual(closes.c.map((c) => c / 4));
+    expect(v.ev).toEqual(closes.c.map((c) => Math.round((c / 3) * 1e4) / 1e4));
+  });
+});
+
 describe('valuation snapshots around a split', () => {
   // Shaped like Sandisk's 8-for-1 split on 2026-11-20: split-adjusted closes, and on 11-19 the feed set the
   // old earnings per share against the new price (P/E 48.3 between 6.2 and 5.6).

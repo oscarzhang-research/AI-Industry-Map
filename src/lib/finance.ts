@@ -146,22 +146,38 @@ export function impliedShares(snap: Pick<ValuationSnapshots, 'd' | 'mcap'>, clos
  * moved). Its market value and its multiples come from that same price, though, so the earnings, sales and
  * EBITDA behind them can be carried over to the day's actual close: each multiple is scaled by
  * close x shares / market value. EV/EBITDA is scaled the same way, which treats net debt as small next to
- * the market value. A snapshot whose price is more than 40% from the close is left as it is.
+ * the market value. A snapshot whose market value is more than 40% from close x shares is not scaled, and
+ * loses its price/sales.
  */
 export function rebaseValuation(snap: ValuationSnapshots, closes: Pick<PriceSeries, 'd' | 'c'> & Pick<Partial<PriceSeries>, 'splits'>): ValuationSeries {
   const { mcap, ...series } = snap;
   const shares = impliedShares(snap, closes);
+  // A wider window to tell a market value that fits no close: Tokyo Electron's history starts with one good
+  // snapshot followed by seven bad ones, which outvote it within ten snapshots either side.
+  const wide = impliedShares(snap, closes, 30);
   const closeOn = new Map(closes.d.map((d, i) => [d, closes.c[i]]));
+  const fits = (f: number) => f > 0.6 && f < 1 / 0.6;
+  const off = snap.d.map((d, i) => {
+    const c = closeOn.get(d);
+    const sh = wide[i];
+    const m = mcap[i];
+    return !!(c && sh && m) && !fits((c * sh) / m);
+  });
   const factor = snap.d.map((d, i) => {
     const c = closeOn.get(d);
     const sh = shares[i];
     const m = mcap[i];
-    if (!c || !sh || !m) return 1;
+    if (!c || !sh || !m || off[i]) return 1;
     const f = (c * sh) / m;
-    return f > 0.6 && f < 1 / 0.6 ? f : 1;
+    return fits(f) ? f : 1;
   });
   const scale = (xs: (number | null)[]) => xs.map((x, i) => (x === null ? null : Math.round(x * factor[i] * 1e4) / 1e4));
-  return blankMixedSplitRows({ ...series, pe: scale(snap.pe), fpe: scale(snap.fpe), ps: scale(snap.ps), ev: scale(snap.ev) }, closes);
+  // Yahoo's price/sales is its market value over sales, so a market value that fits no close makes it wrong:
+  // Tokyo Electron's from 2026-10-14 to 10-22 counted the shares before its 5-for-1 split (4.8T yen between
+  // 26.5T and 21.5T), and its P/S read 1.6 to 2.0 instead of about 8 to 10. P/E (price over earnings per share)
+  // and EV/EBITDA (Yahoo's own enterprise value) stayed in line on those days, so they are kept.
+  const ps = scale(snap.ps).map((x, i) => (off[i] ? null : x));
+  return blankMixedSplitRows({ ...series, pe: scale(snap.pe), fpe: scale(snap.fpe), ps, ev: scale(snap.ev) }, closes);
 }
 
 /**
