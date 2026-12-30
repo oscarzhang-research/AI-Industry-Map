@@ -180,3 +180,31 @@ describe('earnings calendar', () => {
     expect(fmtEps(1.234)).toBe('1.23');
   });
 });
+
+describe('valuation snapshots around a split', () => {
+  // Shaped like Sandisk's 8-for-1 split on 2026-11-20: split-adjusted closes, and on 11-19 the feed set the
+  // old earnings per share against the new price (P/E 48.3 between 6.2 and 5.6).
+  const closes = { d: ['2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20', '2026-11-23'], c: [99.66, 97.03, 94.4, 79.24, 87.71], splits: [['2026-11-20', 8]] as [string, number][] };
+  const csv = [
+    'date,pe,fpe,ev_ebitda,ps,mcap,tgt,tgt_hi,tgt_lo,analysts,rec',
+    '2026-11-17,6.37,2.76,5.11,3.92,113.4e9,2047.4,3000,870,24,buy',
+    '2026-11-18,6.20,2.69,4.97,3.81,110.4e9,2047.4,3000,870,24,buy',
+    '2026-11-19,48.28,20.90,4.83,3.71,107.5e9,255.9,375,108.75,24,buy',
+    '2026-11-20,5.61,2.44,4.47,3.45,99.8e9,248.2,375,110,24,buy',
+    '2026-11-23,6.20,2.70,4.95,3.81,110.4e9,248.2,375,110,24,buy',
+  ].join('\n');
+
+  it('blanks the multiples that mix the two bases and keeps the rest', () => {
+    const v = rebaseValuation(parseValuationSnapshots(csv), closes);
+    expect(v.pe[2]).toBeNull();
+    expect(v.fpe[2]).toBeNull();
+    expect(v.ps[2]).not.toBeNull(); // sales per share agree with the days around it
+    expect(v.ev[2]).not.toBeNull();
+    expect(v.pe.filter((x) => x === null)).toHaveLength(1);
+  });
+
+  it('leaves the same jump alone far from any split', () => {
+    const v = rebaseValuation(parseValuationSnapshots(csv), { ...closes, splits: [['2026-06-01', 8]] });
+    expect(v.pe[2]).not.toBeNull();
+  });
+});

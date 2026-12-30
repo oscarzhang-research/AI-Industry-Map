@@ -148,7 +148,7 @@ export function impliedShares(snap: Pick<ValuationSnapshots, 'd' | 'mcap'>, clos
  * close x shares / market value. EV/EBITDA is scaled the same way, which treats net debt as small next to
  * the market value. A snapshot whose price is more than 40% from the close is left as it is.
  */
-export function rebaseValuation(snap: ValuationSnapshots, closes: Pick<PriceSeries, 'd' | 'c'>): ValuationSeries {
+export function rebaseValuation(snap: ValuationSnapshots, closes: Pick<PriceSeries, 'd' | 'c'> & Pick<Partial<PriceSeries>, 'splits'>): ValuationSeries {
   const { mcap, ...series } = snap;
   const shares = impliedShares(snap, closes);
   const closeOn = new Map(closes.d.map((d, i) => [d, closes.c[i]]));
@@ -161,7 +161,45 @@ export function rebaseValuation(snap: ValuationSnapshots, closes: Pick<PriceSeri
     return f > 0.6 && f < 1 / 0.6 ? f : 1;
   });
   const scale = (xs: (number | null)[]) => xs.map((x, i) => (x === null ? null : Math.round(x * factor[i] * 1e4) / 1e4));
-  return { ...series, pe: scale(snap.pe), fpe: scale(snap.fpe), ps: scale(snap.ps), ev: scale(snap.ev) };
+  return blankMixedSplitRows({ ...series, pe: scale(snap.pe), fpe: scale(snap.fpe), ps: scale(snap.ps), ev: scale(snap.ev) }, closes);
+}
+
+/**
+ * Blank a multiple in a snapshot taken within one session of a split when it mixes the two bases. Sandisk's
+ * snapshot of 2026-11-19, the day before its 8-for-1 split, set the old earnings per share against the new
+ * price: a P/E of 48.3 between 6.2 and 5.6. The figure behind each multiple (close / multiple: earnings, sales
+ * or EBITDA per share) then differs from both neighbouring snapshots by about the split ratio.
+ */
+function blankMixedSplitRows(val: ValuationSeries, closes: Pick<PriceSeries, 'd' | 'c'> & Pick<Partial<PriceSeries>, 'splits'>): ValuationSeries {
+  const splits = (closes.splits ?? []).filter(([, r]) => r >= 1.5 || (r > 0 && r <= 1 / 1.5));
+  if (!splits.length) return val;
+  const closeOn = new Map(closes.d.map((d, i) => [d, closes.c[i]]));
+  const near = new Set<string>(); // the sessions before, on and after each split
+  for (const [day] of splits) {
+    const j = closes.d.findIndex((d) => d >= day);
+    if (j < 0) continue;
+    for (const k of [j - 1, j, j + 1]) if (k >= 0 && k < closes.d.length) near.add(closes.d[k]);
+  }
+  const ratios = splits.map(([, r]) => (r >= 1 ? r : 1 / r));
+  const aboutSplit = (a: number, b: number) => {
+    const r = a > b ? a / b : b / a;
+    return ratios.some((x) => r > x / 1.25 && r < x * 1.25);
+  };
+  const out = { ...val };
+  for (const k of ['pe', 'fpe', 'ps', 'ev'] as const) {
+    const xs = val[k];
+    const per = val.d.map((d, i) => {
+      const c = closeOn.get(d);
+      const x = xs[i];
+      return c && x ? c / x : null;
+    });
+    out[k] = xs.map((x, i) => {
+      if (x === null || per[i] === null || !near.has(val.d[i])) return x;
+      const others = [per[i - 1], per[i + 1]].filter((p): p is number => p != null);
+      return others.length && others.every((p) => aboutSplit(per[i]!, p)) ? null : x;
+    });
+  }
+  return out;
 }
 
 /**
