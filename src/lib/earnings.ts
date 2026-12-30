@@ -1,6 +1,6 @@
 // Earnings calendar and results, combined from the quotes (next report date for every listed company)
 // and generated/earnings.json (consensus and results for names reporting around now). Pure functions.
-import type { Company, EarningsFile, EarningsNext, EarningsReport, EventItem, Quote, SiteData, Tier } from './types.ts';
+import type { Company, EarningsFile, EarningsNext, EarningsRecord, EarningsReport, EventItem, Quote, SiteData, Tier } from './types.ts';
 import { daysBetween } from './finance.ts';
 import { marketOf } from './symbols.ts';
 
@@ -130,4 +130,28 @@ export function withMarketDates(
     else delete out.tentative;
     return out;
   });
+}
+
+/**
+ * Put a stored earnings record on today's share basis. data/earnings.json keeps the report rows as Yahoo gave
+ * them when the record was last checked; a split after that day leaves them on the old basis until the next
+ * refresh. Sandisk's record was checked on 2026-10-30, before its 8-for-1 split of 11-20, and read EPS of 49.51
+ * next to a share price of about 86. Splits before the check are already reflected. Ratios below 1.5 are other
+ * price adjustments (Modine's 1.086 for a spin-off), not share splits, and leave per-share figures alone.
+ */
+export function onTodaysBasis(rec: EarningsRecord, splits: [string, number][] | undefined): EarningsRecord {
+  const checked = (rec.checkedAt ?? rec.updatedAt ?? '').slice(0, 10);
+  if (!checked) return rec;
+  const f = (splits ?? []).reduce((acc, [day, r]) => (day > checked && r >= 1.5 ? acc * r : acc), 1);
+  if (f === 1) return rec;
+  const div = (x: number | undefined) => (x === undefined ? undefined : x / f);
+  const row = <T extends { epsActual?: number; epsEst?: number }>(h: T): T => {
+    const out = { ...h };
+    if (h.epsActual !== undefined) out.epsActual = div(h.epsActual);
+    if (h.epsEst !== undefined) out.epsEst = div(h.epsEst);
+    return out;
+  };
+  const out: EarningsRecord = { ...rec, history: rec.history.map(row) };
+  if (rec.next) out.next = row(rec.next);
+  return out;
 }

@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { join } from 'node:path';
 import { loadContent, printIssues, ROOT } from './lib/load.ts';
 import { alignQuote, basketIndex, capWeightIndex, cleanValuation, computeQuote, earningsMove, epsSurprise, impliedShares, mixedCurrency, parsePriceCsv, parseValuationSnapshots, rebaseValuation, revenueSurprise, smoothValuation, AI_BASE_DATE, type Fundamentals } from '../src/lib/finance.ts';
-import { withMarketDates } from '../src/lib/earnings.ts';
+import { onTodaysBasis, withMarketDates } from '../src/lib/earnings.ts';
 import { priceChunk, safeSymbol } from '../src/lib/symbols.ts';
 import { htmlToText, injectReaderShim } from '../src/lib/reportShim.ts';
 import { compileKpis, financialsFor, loadKpiData } from './lib/kpis.ts';
@@ -141,8 +141,9 @@ const earningsRaw = readJson<EarningsFile>(join(DATA, 'earnings.json'), {});
 const earnings: EarningsFile = {};
 // For a few listings Yahoo's only report rows are years old; they say nothing about the company now.
 const earningsFrom = new Date(Date.now() - 3 * 365 * 864e5).toISOString().slice(0, 10);
-for (const [symbol, rec] of Object.entries(earningsRaw)) {
-  if (!wanted.has(symbol) || !rec) continue;
+for (const [symbol, stored] of Object.entries(earningsRaw)) {
+  if (!wanted.has(symbol) || !stored) continue;
+  const rec = onTodaysBasis(stored, splits[symbol]);
   const s = series.get(symbol);
   const history = (rec.history ?? []).filter((h) => h.date >= earningsFrom).map((h) => {
     const out = { ...h, surprise: epsSurprise(h), move: earningsMove(s, h.date), revSurprise: revenueSurprise(h) };

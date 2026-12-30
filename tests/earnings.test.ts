@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { alignQuote, earningsMove, epsSurprise, impliedShares, parseValuationCsv, parseValuationSnapshots, rebaseValuation, revenueSurprise, smoothValuation, steadyMultiple, valuationNear } from '../src/lib/finance.ts';
-import { earningsFlag, fmtEps, recentReports, reportTimeLabel, upcomingReports, withMarketDates } from '../src/lib/earnings.ts';
+import { earningsFlag, fmtEps, onTodaysBasis, recentReports, reportTimeLabel, upcomingReports, withMarketDates } from '../src/lib/earnings.ts';
 import type { EarningsFile, PriceSeries, Quote, SiteData } from '../src/lib/types.ts';
 
 const CSV = `date,pe,fpe,ev_ebitda,ps,mcap,tgt,tgt_hi,tgt_lo,analysts,rec
@@ -249,5 +249,32 @@ describe('multiples that flip for a day', () => {
     expect(steadyMultiple([50, 51, null])).toBeNull();
     // The chart's newest point is the same figure.
     expect(smoothValuation(val([92.2, 93.2, 99.5, 93.0, 54.9])).fpe.at(-1)).toBe(93.0);
+  });
+});
+
+describe('earnings rows stored before a split', () => {
+  // Shaped like Sandisk: checked on 2026-10-30, 8-for-1 split on 11-20.
+  const rec = {
+    updatedAt: '2026-10-30',
+    checkedAt: '2026-10-30T01:23+00:00',
+    history: [
+      { date: '2026-10-29', epsActual: 49.52, epsEst: 46.4, revEst: 10.7e9 },
+      { date: '2026-08-05', epsActual: 39.25, epsEst: 34.52, period: '2026-06-30' },
+    ],
+    next: { date: '2027-01-28', epsEst: 56 },
+  };
+
+  it('divides EPS by the splits after the check', () => {
+    const out = onTodaysBasis(rec, [['2026-11-20', 8]]);
+    expect(out.history.map((h) => [h.epsActual, h.epsEst])).toEqual([[6.19, 5.8], [4.90625, 4.315]]);
+    expect(out.history[0].revEst).toBe(10.7e9); // revenue is not per share
+    expect(out.next?.epsEst).toBe(7);
+    expect(rec.history[0].epsActual).toBe(49.52); // the stored record is not changed
+  });
+
+  it('leaves splits before the check and other adjustments alone', () => {
+    expect(onTodaysBasis(rec, [['2026-10-01', 8]])).toBe(rec);
+    expect(onTodaysBasis(rec, [['2026-11-02', 1.086]])).toBe(rec); // a spin-off, not a split
+    expect(onTodaysBasis(rec, undefined)).toBe(rec);
   });
 });
