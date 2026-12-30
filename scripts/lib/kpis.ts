@@ -77,7 +77,16 @@ export function shiftMonth(m: string, n: number): string {
   return `${y + Math.floor(k / 12)}-${String((((k % 12) + 12) % 12) + 1).padStart(2, '0')}`;
 }
 
-/** Quarterly values by calendar quarter. Periods of 70-105 days only; the latest filing wins. */
+// A quarter below this share of the median of its neighbours (up to NEIGHBOURS on each side, at least
+// MIN_NEIGHBOURS of them) is treated as missing. Revenue and capex swing by a factor of two or three
+// between quarters, not ten; a tenth points to another line item or a tagging slip (Entergy's 2023Q2
+// capex read 30M between quarters of about 1B). A missing quarter costs less than a wrong one.
+const FAR_BELOW = 0.1;
+const NEIGHBOURS = 4;
+const MIN_NEIGHBOURS = 3;
+
+/** Quarterly values by calendar quarter. Periods of 70-105 days only; the latest filing wins. Zero,
+ *  negative and far-too-low values are left out (see FAR_BELOW), so a bad figure shows as a gap. */
 export function byQuarter(facts: SecFact[] | undefined): Map<string, { value: number; end: string }> {
   const out = new Map<string, { value: number; end: string; filed: string }>();
   for (const f of facts ?? []) {
@@ -88,7 +97,53 @@ export function byQuarter(facts: SecFact[] | undefined): Map<string, { value: nu
     const prev = out.get(q);
     if (!prev || (f.filed ?? '') > prev.filed || ((f.filed ?? '') === prev.filed && f.end > prev.end)) out.set(q, { value: f.value, end: f.end, filed: f.filed ?? '' });
   }
-  return new Map([...out].map(([q, v]) => [q, { value: v.value, end: v.end }]));
+  const sorted = [...out].filter(([, v]) => v.value > 0).sort(([a], [b]) => (a < b ? -1 : 1));
+  const values = sorted.map(([, v]) => v.value);
+  return new Map(
+    sorted
+      .filter(([, v], i) => {
+        const around = [...values.slice(Math.max(0, i - NEIGHBOURS), i), ...values.slice(i + 1, i + 1 + NEIGHBOURS)];
+        return around.length < MIN_NEIGHBOURS || v.value >= FAR_BELOW * median(around);
+      })
+      .map(([q, v]) => [q, { value: v.value, end: v.end }]),
+  );
+}
+
+function median(xs: number[]): number {
+  const s = [...xs].sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+}
+
+// A quarter's figures are due this many days after its calendar end: SEC deadlines are 40-45 days
+// for a 10-Q and 60-90 days for the 10-K that carries the fourth quarter, and the margin covers fiscal
+// quarters that end up to a month after the calendar quarter they are counted in.
+const DUE_DAYS = 75;
+const DUE_DAYS_Q4 = 100;
+
+/** Latest calendar quarter whose figures should be filed by `now` (an ISO time). */
+export function dueQuarter(now: string): string {
+  const t = Date.parse(now);
+  const d = new Date(t);
+  let q = `${d.getUTCFullYear()}Q${Math.floor(d.getUTCMonth() / 3) + 1}`;
+  for (;;) {
+    const y = Number(q.slice(0, 4));
+    const n = Number(q.slice(5));
+    const end = Date.UTC(y, n * 3, 0); // last day of the quarter's third month
+    if (end + (n === 4 ? DUE_DAYS_Q4 : DUE_DAYS) * DAY <= t) return q;
+    q = shiftQuarter(q, -1);
+  }
+}
+
+/** "Duke and Southern have no figures after 2026Q1 in the SEC's data." for members whose latest quarter
+ *  is before `target`, grouped by their latest quarter. */
+function lagNote(members: { label: string; last?: string }[], target: string): string {
+  const behind = new Map<string, string[]>();
+  for (const m of members) if (m.last && m.last < target) behind.set(m.last, [...(behind.get(m.last) ?? []), m.label]);
+  return [...behind]
+    .sort(([a], [b]) => (a < b ? -1 : 1))
+    .map(([q, names]) => `${joinNames(names)} ${names.length > 1 ? 'have' : 'has'} no figures after ${q} in the SEC's data.`)
+    .join(' ');
 }
 
 /** Parse data/kpis/tw/<code>.csv (month,revenue,yoy,mom; revenue in NT$ thousand, growth in percent). */
@@ -202,7 +257,16 @@ export function compileKpis(doc: KpiDoc | undefined, companies: Record<string, C
       // the SEC's company facts leave out) is named in the note instead of leaving every quarter incomplete.
       const parts = listed.filter((p) => p.values.some((v) => v !== null));
       const missing = listed.filter((p) => !parts.includes(p)).map((p) => p.label);
-      const note = [base.note, missing.length ? `${joinNames(missing)} not included: the SEC's standardized data has no figures for ${missing.length > 1 ? 'them' : 'it'}.` : '']
+      // Members whose figures stop before the latest quarter that should be filed by now are named too:
+      // otherwise a stack whose members all stopped early (the utilities at 2026Q1) looks current. Members
+      // with a fiscal quarter counted in a later calendar quarter (Micron, Oracle) do not make the others
+      // late.
+      const target = data.updatedAt ? dueQuarter(data.updatedAt) : '';
+      const lag = lagNote(
+        members.filter((m) => parts.some((p) => p.company === m.id)).map((m) => ({ label: nameOf(companies, m.id), last: [...m.q.keys()].sort().pop() })),
+        target,
+      );
+      const note = [base.note, missing.length ? `${joinNames(missing)} not included: the SEC's standardized data has no figures for ${missing.length > 1 ? 'them' : 'it'}.` : '', lag]
         .filter(Boolean)
         .join(' ') || undefined;
       const complete = periods.map((_, i) => parts.every((p) => p.values[i] !== null));
@@ -249,7 +313,13 @@ export function compileKpis(doc: KpiDoc | undefined, companies: Record<string, C
           return now !== undefined && then ? now / then - 1 : null;
         }),
       }));
-      out.push({ ...base, kind: 'growth-table', frequency: 'quarter', periods, rows, sources: [SEC_SOURCE], asOf: latest });
+      const target = data.updatedAt ? dueQuarter(data.updatedAt) : '';
+      const lag = lagNote(
+        series.filter((s) => s.q.size).map((s) => ({ label: nameOf(companies, s.id), last: [...s.q.keys()].sort().pop() })),
+        target,
+      );
+      const note = [base.note, lag].filter(Boolean).join(' ') || undefined;
+      out.push({ ...base, note, kind: 'growth-table', frequency: 'quarter', periods, rows, sources: [SEC_SOURCE], asOf: latest });
     } else if (k.kind === 'ranges') {
       const series = (k.series ?? []).map((s) => ({
         id: s.id,

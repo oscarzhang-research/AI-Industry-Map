@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { byQuarter, calendarQuarter, compileKpis, financialsFor, parseTwCsv, shiftMonth, shiftQuarter, type KpiData } from '../scripts/lib/kpis.ts';
+import { byQuarter, calendarQuarter, compileKpis, dueQuarter, financialsFor, parseTwCsv, shiftMonth, shiftQuarter, type KpiData } from '../scripts/lib/kpis.ts';
 import { cleanValuation, mixedCurrency, parseValuationCsv, plausibleMultiple } from '../src/lib/finance.ts';
 import type { Company } from '../src/lib/types.ts';
 
@@ -28,6 +28,28 @@ describe('SEC quarters', () => {
     expect([...q.keys()]).toEqual(['2025Q3']);
     expect(q.get('2025Q3')?.value).toBe(11);
   });
+
+  it('leaves out zero, negative and far-too-low quarters', () => {
+    // Entergy-like capex: about 1B a quarter, with a minor line's 0 and 30M among them.
+    const ends = ['03-31', '06-30', '09-30', '12-31'];
+    const starts = ['01-01', '04-01', '07-01', '10-01'];
+    const values = [1.0e9, 1.1e9, 0, 1.05e9, 0.03e9, 1.2e9, -5e6, 1.15e9];
+    const q = byQuarter(values.map((value, i) => ({ start: `${2023 + Math.floor(i / 4)}-${starts[i % 4]}`, end: `${2023 + Math.floor(i / 4)}-${ends[i % 4]}`, value, filed: '2025-01-01' })));
+    expect([...q.keys()]).toEqual(['2023Q1', '2023Q2', '2023Q4', '2024Q2', '2024Q4']);
+    // A series too short to judge is kept as it is.
+    const two = byQuarter([
+      { start: '2024-01-01', end: '2024-03-31', value: 1e6 },
+      { start: '2024-04-01', end: '2024-06-30', value: 50e6 },
+    ]);
+    expect(two.size).toBe(2);
+  });
+
+  it('knows which quarter should be filed by a date', () => {
+    expect(dueQuarter('2026-12-29T21:42:42Z')).toBe('2026Q3'); // 10-Qs for September were due by mid-November
+    expect(dueQuarter('2026-12-10T00:00:00Z')).toBe('2026Q2');
+    expect(dueQuarter('2027-04-10T00:00:00Z')).toBe('2026Q4'); // the fourth quarter comes with the 10-K
+    expect(dueQuarter('2027-04-09T00:00:00Z')).toBe('2026Q3');
+  });
 });
 
 describe('Taiwan monthly revenue', () => {
@@ -45,7 +67,7 @@ describe('compileKpis', () => {
   const companies = { msft: co('msft', 'MSFT'), amzn: co('amzn', 'AMZN'), tsmc: { ...co('tsmc', 'TSM'), tickers: [{ symbol: 'TSM' }, { symbol: '2330.TW' }] } as Company };
   const quarter = (start: string, end: string, value: number) => ({ start, end, value, filed: end });
   const data: KpiData = {
-    updatedAt: '2026-10-13T00:00:00Z',
+    updatedAt: '2025-12-20T00:00:00Z', // 2025Q3 is due
     sec: new Map([
       ['MSFT', { symbol: 'MSFT', capex: [quarter('2025-04-01', '2025-06-30', 17), quarter('2025-07-01', '2025-09-30', 19)] }],
       ['AMZN', { symbol: 'AMZN', capex: [quarter('2025-04-01', '2025-06-30', 31)] }],
@@ -72,6 +94,21 @@ describe('compileKpis', () => {
     expect(k.parts.map((p) => p.company)).toEqual(['msft']);
     expect(k.complete).toEqual([true, true]);
     expect(k.note).toBe("NEE not included: the SEC's standardized data has no figures for it.");
+  });
+
+  it('names members whose figures stop before the quarter now due', () => {
+    const stack = { id: 'u', name: 'Utilities', layer: 'energy' as const, kind: 'stack' as const, metric: 'capex' as const, companies: ['msft', 'amzn'], description: 'x' };
+    const [k] = compileKpis({ indicators: [stack] }, companies, data);
+    expect(k.note).toBe("AMZN has no figures after 2025Q2 in the SEC's data.");
+    // A year later both are behind: the stack still ends in 2025Q3, but the note says so.
+    const [later] = compileKpis({ indicators: [stack] }, companies, { ...data, updatedAt: '2026-12-29T21:42:42Z' });
+    expect(later.asOf).toBe('2025Q3');
+    expect(later.note).toBe("AMZN has no figures after 2025Q2 in the SEC's data. MSFT has no figures after 2025Q3 in the SEC's data.");
+    const [growth] = compileKpis({ indicators: [{ ...stack, kind: 'growth-table', frequency: 'quarter' }] }, companies, data);
+    expect(growth.note).toBe("AMZN has no figures after 2025Q2 in the SEC's data.");
+    // Before 2025Q3 is due, a member ahead of the others (a fiscal quarter ending in October) makes no one late.
+    const [early] = compileKpis({ indicators: [stack] }, companies, { ...data, updatedAt: '2025-10-15T00:00:00Z' });
+    expect(early.note).toBeUndefined();
   });
 
   it('builds monthly and growth tables from Taiwan data, and company financials', () => {
