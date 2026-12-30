@@ -110,6 +110,17 @@ items:
     impact: positive
     importance: 2
 
+  - id: 2026-12-27-sk-hynix-hbm4e-mass-production
+    date: 2026-12-27
+    title: "SK hynix starts mass production of HBM4E, ahead of plan"
+    summary: "SK hynix completed development of HBM4E and began early mass production of an 8-high, 32 GB stack, which it says runs at over 16 Gbps per pin with more than 20% better power efficiency. It said early production lets several global customers qualify production-grade parts; it named no customers and gave no volumes."
+    source: { name: "SK hynix Newsroom", url: "https://news.skhynix.com/en/mass-production-hbm4e/" }
+    companies: [sk-hynix]
+    nodes: [chips/memory/dram-hbm]
+    themes: [hbm, memory-cycle]
+    impact: positive
+    importance: 3
+
   - id: 2026-12-27-trump-lets-chip-export-bill-become-law
     date: 2026-12-27
     title: "Trump says he will let the chip export control bill become law without his signature"
