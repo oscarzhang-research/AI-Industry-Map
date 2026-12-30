@@ -77,7 +77,9 @@ export function ValuationHistory({ series, ccy }: { series: PriceSeries; ccy?: s
           return `<div style="color:${t.muted}">${fmtDate(ps[0].value[0])}</div>${rows}`;
         },
       },
-      xAxis: { type: 'time', axisLine: { lineStyle: { color: t.axis } }, axisTick: { show: false }, axisLabel: { color: t.text, fontFamily: t.font, fontSize: 11 }, splitLine: { show: false } },
+      // A few months of daily points: ECharts puts a label on every week and month and they run together
+      // ("29Dec 6 8"). Labels that would overlap are left out, and the month names keep their place.
+      xAxis: { type: 'time', axisLine: { lineStyle: { color: t.axis } }, axisTick: { show: false }, axisLabel: { color: t.text, fontFamily: t.font, fontSize: 11, hideOverlap: true }, splitLine: { show: false } },
       yAxis: { type: 'value', scale: true, axisLine: { show: false }, axisLabel: { color: t.text, fontFamily: t.font, fontSize: 11, formatter: yFormat }, splitLine: { lineStyle: { color: t.grid } } },
       series: lines,
     };
