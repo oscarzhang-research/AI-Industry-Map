@@ -1,7 +1,8 @@
 // Owner-mode storage against a small in-memory imitation of the GitHub Git Data API.
+import { createHash } from 'node:crypto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { commitFiles } from '../src/lib/github.ts';
-import { loadVault, saveRecordToGitHub, deleteRecordFromGitHub, uploadReport } from '../src/lib/vault.ts';
+import { loadVault, saveRecordToGitHub, deleteRecordFromGitHub, uploadReport, VaultConflictError } from '../src/lib/vault.ts';
 import { serializeRecord } from '../src/lib/records.ts';
 import type { RepoRef, SiteConfig, ThesisRecord } from '../src/lib/types.ts';
 
@@ -21,7 +22,8 @@ const dec = new TextDecoder();
 const b64 = (u: Uint8Array) => btoa(String.fromCharCode(...u));
 const unb64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 const sha = (p: string) => `${p}${++seq}`;
-const blobSha = (bytes: Uint8Array) => `b${dec.decode(bytes).length}-${[...bytes].reduce((a, x) => (a * 31 + x) >>> 0, 7)}`;
+// Git's blob id, as GitHub reports it: the site computes the same id for what it wrote.
+const blobSha = (bytes: Uint8Array) => createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
 
 function newRepo(priv: boolean): Repo {
   return { private: priv, head: null, commits: new Map(), trees: new Map(), blobs: new Map() };
@@ -107,7 +109,10 @@ async function fakeFetch(input: string | URL | Request, init?: RequestInit): Pro
   if (k && method === 'GET') {
     const path = k[1].split('/').map(decodeURIComponent).join('/');
     const bytes = filesAt(repo).get(path);
-    return bytes ? new Response(new Blob([bytes as BlobPart]), { status: 200 }) : json(404, { message: 'Not Found' });
+    if (!bytes) return json(404, { message: 'Not Found' });
+    const accept = (init?.headers as Record<string, string> | undefined)?.Accept;
+    if (accept === 'application/vnd.github.raw') return new Response(new Blob([bytes as BlobPart]), { status: 200 });
+    return json(200, { sha: blobSha(bytes), content: b64(bytes), encoding: 'base64' });
   }
   return json(404, { message: `unhandled ${method} ${p}` });
 }
@@ -207,6 +212,46 @@ describe('vault records', () => {
     expect(again.records.map((r) => r.id)).toEqual(['th-2026-10-10-nvda-long']);
     await deleteRecordFromGitHub('t', config, again.records[0], again);
     expect(read(repos['o/vault'], 'vault/theses/th-2026-10-10-nvda-long.md')).toBeUndefined();
+  });
+});
+
+describe('edits made elsewhere', () => {
+  const path = 'vault/theses/th-2026-10-10-nvda-long.md';
+  const zh = { ...thesis, summary: 'Rubin 让英伟达继续领先。' };
+  const elsewhere = (rec: ThesisRecord) => commitFiles('t', vault, [{ path, text: serializeRecord(rec) }], 'elsewhere');
+
+  it('stops a save that would erase a newer edit, and leaves the file alone', async () => {
+    await elsewhere(zh);
+    const data = await loadVault('t', config);
+    const loaded = data.records[0] as ThesisRecord;
+    await elsewhere({ ...zh, plan: 'Add below 180.' }); // another tab, or Claude editing the vault
+    await expect(saveRecordToGitHub('t', config, { ...loaded, conviction: 4 }, data, loaded)).rejects.toBeInstanceOf(VaultConflictError);
+    expect(read(repos['o/vault'], path)).toContain('Add below 180.');
+    await expect(deleteRecordFromGitHub('t', config, loaded, data)).rejects.toBeInstanceOf(VaultConflictError);
+    expect(read(repos['o/vault'], path)).toBeDefined();
+  });
+
+  it('keeps a translation added since the page loaded', async () => {
+    await elsewhere(zh);
+    const data = await loadVault('t', config);
+    const loaded = data.records[0] as ThesisRecord;
+    const translation = { lang: 'en' as const, fields: { summary: 'Rubin keeps NVIDIA ahead.' }, sourceHash: 'x', translatedAt: '2026-10-11T11:00:00.000Z', by: 'claude' };
+    await elsewhere({ ...zh, translation, updatedAt: '2026-10-11T11:00:00.000Z' }); // the morning routine
+    const saved = await saveRecordToGitHub('t', config, { ...loaded, conviction: 4 }, data, loaded);
+    const text = read(repos['o/vault'], path)!;
+    expect(text).toContain('conviction: 4');
+    expect(text).toContain('Rubin keeps NVIDIA ahead.');
+    expect(saved.translation?.fields.summary).toBe('Rubin keeps NVIDIA ahead.');
+    // The page knows the sha of its own write: a second save from it goes through.
+    await saveRecordToGitHub('t', config, { ...saved, conviction: 5 } as ThesisRecord, { ...data, records: [{ ...saved, origin: 'vault' }] }, saved);
+    expect(read(repos['o/vault'], path)).toContain('conviction: 5');
+  });
+
+  it('does not write a new record over a file created elsewhere', async () => {
+    const data = await loadVault('t', config);
+    await elsewhere(zh);
+    await expect(saveRecordToGitHub('t', config, thesis, data)).rejects.toBeInstanceOf(VaultConflictError);
+    expect(read(repos['o/vault'], path)).toContain('Rubin 让英伟达继续领先。');
   });
 });
 

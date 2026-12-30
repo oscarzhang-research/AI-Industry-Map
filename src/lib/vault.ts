@@ -2,7 +2,7 @@
 // sanitized copies in sync. Parsed files are cached in this browser by git blob SHA, so later visits
 // fetch only what changed (edits made by Claude sessions are picked up the same way).
 import { parse as parseYaml, stringify as stringifyYaml } from 'yaml';
-import { commitFiles, getBlobText, getRawFile, getTree, type FileChange, type TreeEntry } from './github.ts';
+import { commitFiles, getBlobText, getFile, getRawFile, getTree, gitBlobSha, type FileChange, type TreeEntry } from './github.ts';
 import { parseRecordFile, publicProjection, recordPath, serializeRecord } from './records.ts';
 import { reportConcerns } from './privacy.ts';
 import type { AnyRecord, ReportMeta, SiteConfig } from './types.ts';
@@ -102,19 +102,64 @@ export async function loadVault(token: string, config: SiteConfig, onProgress?: 
   };
 }
 
+/** A save or delete stopped because the vault file changed since the page loaded it. */
+export class VaultConflictError extends Error {}
+
+const CHANGED_ELSEWHERE =
+  'This record was changed elsewhere (another tab or device, or a Claude session) after this page loaded it, so it was not saved. Copy anything you typed, then reload the page to see the latest version.';
+
+/** The same record apart from what is kept up to date without the owner: the English translation and the save time. */
+function sameApartFromTranslation(a: AnyRecord, b: AnyRecord): boolean {
+  const strip = (r: AnyRecord) => {
+    const copy = { ...r } as Partial<AnyRecord>;
+    delete copy.translation;
+    delete copy.updatedAt;
+    return serializeRecord(copy as AnyRecord);
+  };
+  return strip(a) === strip(b);
+}
+
+/**
+ * Before writing over or deleting a vault file, make sure it is still the version this page loaded:
+ * the record being saved was built from that version, and writing it would erase newer edits. When the
+ * file changed only in its translation (the morning routine translates the owner's writing), returns the
+ * newer file's record so its translation can be carried over.
+ */
+async function checkVaultFile(token: string, config: SiteConfig, path: string, data: VaultData, loaded: AnyRecord | undefined): Promise<AnyRecord | undefined> {
+  const known = data.vaultPaths.get(path);
+  const current = await getFile(token, config.repos.vault, path);
+  if (current?.sha === known) return undefined;
+  if (current && known && loaded) {
+    let now: AnyRecord | undefined;
+    try {
+      now = parseRecordFile(current.text, path);
+    } catch {
+      now = undefined;
+    }
+    if (now && sameApartFromTranslation(now, loaded)) {
+      data.vaultPaths.set(path, current.sha);
+      return now;
+    }
+  }
+  throw new VaultConflictError(CHANGED_ELSEWHERE);
+}
+
 /** Where a record lives under `root`: the path it was loaded from (a file's name can differ from its id), else the id's path. */
 function pathIn(rec: AnyRecord, root: 'vault' | 'content/views'): string {
   return rec.path?.startsWith(`${root}/`) ? rec.path : recordPath(rec, root);
 }
 
-/** Save a record to the vault and publish/unpublish its sanitized copy in the public repo. Returns the vault path written. */
+/**
+ * Save a record to the vault and publish/unpublish its sanitized copy in the public repo. Stops with a
+ * VaultConflictError when the vault file changed since it was loaded. Returns the record as saved, with its path.
+ */
 export async function saveRecordToGitHub(
   token: string,
   config: SiteConfig,
   rec: AnyRecord,
   data: VaultData,
   previous?: AnyRecord,
-): Promise<string> {
+): Promise<AnyRecord> {
   const clean = { ...rec };
   delete (clean as { origin?: string }).origin;
   delete (clean as { path?: string }).path;
@@ -122,10 +167,20 @@ export async function saveRecordToGitHub(
   const loaded = previous ?? rec;
   const loadedPath = pathIn(loaded, 'vault');
   const vaultPath = loaded.type === clean.type ? loadedPath : recordPath(clean, 'vault');
-  const vchanges: FileChange[] = [{ path: vaultPath, text: serializeRecord(clean) }];
+  const asLoaded = data.records.find((r) => r.path === loadedPath) ?? previous;
+  const newer = await checkVaultFile(token, config, loadedPath, data, asLoaded);
+  if (vaultPath !== loadedPath) await checkVaultFile(token, config, vaultPath, data, undefined);
+  if (newer) {
+    if (newer.translation) clean.translation = newer.translation;
+    else delete clean.translation;
+  }
+  const text = serializeRecord(clean);
+  const vchanges: FileChange[] = [{ path: vaultPath, text }];
   if (loadedPath !== vaultPath && data.vaultPaths.has(loadedPath)) vchanges.push({ path: loadedPath, delete: true });
   await commitFiles(token, config.repos.vault, vchanges, `${clean.type}: ${clean.title || clean.id}`);
-  data.vaultPaths.set(vaultPath, 'pending');
+  // The sha of what was written, so the next save from this page can tell its own write from someone else's.
+  data.vaultPaths.set(vaultPath, await gitBlobSha(text));
+  if (loadedPath !== vaultPath) data.vaultPaths.delete(loadedPath);
 
   const pubPath = recordPath(clean, 'content/views');
   // A public copy must not name private reports or records (a sell-side report's id names the broker).
@@ -140,12 +195,13 @@ export async function saveRecordToGitHub(
     await commitFiles(token, config.repos.public, [{ path: pubPath, delete: true }], `unpublish ${clean.type}: ${clean.id}`);
     data.publicPaths.delete(pubPath);
   }
-  return vaultPath;
+  return { ...clean, path: vaultPath };
 }
 
 export async function deleteRecordFromGitHub(token: string, config: SiteConfig, rec: AnyRecord, data: VaultData): Promise<void> {
   const vaultPath = pathIn(rec, 'vault');
   if (data.vaultPaths.has(vaultPath)) {
+    await checkVaultFile(token, config, vaultPath, data, data.records.find((r) => r.path === vaultPath) ?? rec);
     await commitFiles(token, config.repos.vault, [{ path: vaultPath, delete: true }], `delete ${rec.type}: ${rec.id}`);
     data.vaultPaths.delete(vaultPath);
   }

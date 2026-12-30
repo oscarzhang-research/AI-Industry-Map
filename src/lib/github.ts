@@ -101,6 +101,31 @@ export async function getRawFile(token: string, repo: RepoRef, path: string): Pr
   return call<ArrayBuffer>(token, `/repos/${repo.owner}/${repo.repo}/contents/${p}?ref=${encodeURIComponent(repo.branch)}`, {}, 'application/vnd.github.raw');
 }
 
+/** A file's current blob sha and text on the branch, or null when there is no such file. Never served from the browser's cache. */
+export async function getFile(token: string, repo: RepoRef, path: string): Promise<{ sha: string; text: string } | null> {
+  const p = path.split('/').map(encodeURIComponent).join('/');
+  try {
+    const f = await call<{ sha: string; content?: string; encoding?: string }>(token, `/repos/${repo.owner}/${repo.repo}/contents/${p}?ref=${encodeURIComponent(repo.branch)}`, { cache: 'no-store' });
+    // Files over 1 MB come without their content.
+    const text = f.encoding === 'base64' && f.content !== undefined ? new TextDecoder().decode(b64ToBytes(f.content)) : await getBlobText(token, repo, f.sha);
+    return { sha: f.sha, text };
+  } catch (e) {
+    if (e instanceof GitHubError && e.status === 404) return null;
+    throw e;
+  }
+}
+
+/** Git's id for a file's content (sha1 of "blob <length>\0<content>"), the sha a tree lists for it. */
+export async function gitBlobSha(text: string): Promise<string> {
+  const body = new TextEncoder().encode(text);
+  const head = new TextEncoder().encode(`blob ${body.length}\0`);
+  const all = new Uint8Array(head.length + body.length);
+  all.set(head);
+  all.set(body, head.length);
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-1', all));
+  return [...digest].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
 export interface FileChange {
   path: string;
   text?: string;

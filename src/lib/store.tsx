@@ -205,10 +205,10 @@ export function StoreProvider({ children, fallback }: { children: ReactNode; fal
       if (mode !== 'owner' || !vault.data) throw new Error('Sign in as the owner to save.');
       const token = storageGet(TOKEN_KEY);
       if (!token) throw new Error('Missing GitHub token.');
-      const path = await saveRecordToGitHub(token, core.site.config, stamped, vault.data, previous);
+      const saved = await saveRecordToGitHub(token, core.site.config, stamped, vault.data, previous);
       setVault((v) =>
         v.data
-          ? { ...v, data: { ...v.data, records: [...v.data.records.filter((r) => r.id !== stamped.id), { ...stamped, origin: 'vault', path }] } }
+          ? { ...v, data: { ...v.data, records: [...v.data.records.filter((r) => r.id !== stamped.id), { ...saved, origin: 'vault' }] } }
           : v,
       );
       toast(stamped.visibility === 'public' ? 'Saved. The public site updates in about two minutes.' : 'Saved to your private vault.');
