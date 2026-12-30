@@ -524,10 +524,11 @@ def earnings_due(symbols: list[str], fundamentals: dict, previous: dict, tiers: 
 
     First the names with a report inside the window (by Yahoo's next date or the one stored), and the
     names whose report date has passed without results (`pending`), the nearest report first. A report
-    whose EPS is in but whose revenue is not stays due for a month: Yahoo posts the quarter's income
-    statement days after the EPS, and the next quarter's date moves the name out of the window. A split
-    since the last check puts every stored EPS on the old basis, so such a name is due too. Then a
-    limited catch-up: names with no record, or whose newest stored report is old, which means a report
+    whose EPS is in but whose revenue is not stays due for a month, then weekly up to 100 days: Yahoo posts
+    the quarter's income statement days after the EPS, and the next quarter's date moves the name out of the
+    window. A split since the last check puts every stored EPS on the old basis, so such a name is due too.
+    Then a limited number of names whose newest report repeats the previous quarter's revenue (looked up
+    before the new quarter was posted), so the rebuilt record drops it. Then a limited catch-up: names with no record, or whose newest stored report is old, which means a report
     was missed or the name was never inside the window. A catch-up name that still has nothing new is
     asked again a week later. Names refreshed in the last few hours are left out before the caps: in
     earnings season the window holds more names than the cap, and the same ones would otherwise fill it
@@ -542,7 +543,7 @@ def earnings_due(symbols: list[str], fundamentals: dict, previous: dict, tiers: 
 
     rank = {"core": 0, "focus": 1, "watch": 2}
     order = lambda s: (rank.get(tiers.get(s, "watch"), 3), s)  # noqa: E731
-    window, catch_up = [], []
+    window, repair, catch_up = [], [], []
     distance: dict[str, int] = {}  # days between today and the name's nearest report inside the window
     for sym in symbols:
         prev = previous.get(sym) or {}
@@ -557,25 +558,33 @@ def earnings_due(symbols: list[str], fundamentals: dict, previous: dict, tiers: 
             )
             if within(d, start, end)
         ]
-        newest_row = (prev.get("history") or [{}])[0]
-        reported = parse_day(newest_row.get("date"))
-        if (
-            reported is not None
-            and newest_row.get("epsActual") is not None
-            and newest_row.get("revActual") is None
-            and 0 <= (today - reported).days < EARN_REVENUE_DAYS
-        ):
-            days.append((today - reported).days)
         try:
             checked_at = datetime.fromisoformat(prev.get("checkedAt", ""))
         except ValueError:
             checked_at = None
+        newest_row = (prev.get("history") or [{}])[0]
+        reported = parse_day(newest_row.get("date"))
+        age = (today - reported).days if reported is not None else None
+        # The newest report without revenue: at every refresh for a month, then once a week while the quarter
+        # can still be looked up (a row that lost a wrong revenue can be older than a month).
+        if (
+            age is not None
+            and newest_row.get("epsActual") is not None
+            and newest_row.get("revActual") is None
+            and 0 <= age <= EARN_REVENUE_LAG_DAYS
+            and (age < EARN_REVENUE_DAYS or checked_at is None or now - checked_at >= timedelta(days=EARN_RETRY_DAYS))
+        ):
+            days.append(age)
         split_day = split_since((splits or {}).get(sym), checked_at)
         if split_day is not None:
             days.append(abs((today - split_day).days))
         if days:
             distance[sym] = min(days)
             window.append(sym)
+            continue
+        hist = prev.get("history") or []
+        if len(hist) >= 2 and hist[0].get("period") and hist[0].get("period") == hist[1].get("period"):
+            repair.append(sym)  # the newest report holds the previous quarter's revenue: rebuilt, it is asked again
             continue
         newest = parse_day(((prev.get("history") or [{}])[0]).get("date"))
         # Records of listings outside New York written before dates were local carry New York dates: redo them once.
@@ -587,7 +596,11 @@ def earnings_due(symbols: list[str], fundamentals: dict, previous: dict, tiers: 
                 checked = None
             if checked is None or old_dates or now - checked >= timedelta(days=EARN_RETRY_DAYS):
                 catch_up.append(sym)
-    return sorted(window, key=lambda s: (distance[s], *order(s)))[:EARN_MAX_SYMBOLS] + sorted(catch_up, key=order)[:EARN_CATCH_UP]
+    return (
+        sorted(window, key=lambda s: (distance[s], *order(s)))[:EARN_MAX_SYMBOLS]
+        + sorted(repair, key=order)[:EARN_REPAIR]
+        + sorted(catch_up, key=order)[:EARN_CATCH_UP]
+    )
 
 
 def earnings_record(prev: dict, rows: list[dict], estimates: tuple, estimated: bool, now: datetime, revenue_of) -> dict:

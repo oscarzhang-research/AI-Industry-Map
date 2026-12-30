@@ -171,7 +171,9 @@ class EarningsTests(unittest.TestCase):
         self.assertEqual([h["date"] for h in rec2["history"]], ["2026-12-17", "2026-09-23"])
         self.assertEqual((rec2["history"][0]["revActual"], rec2["history"][0]["period"]), (13.6, "2026-11-27"))
         self.assertEqual(fp.earnings_due(["MU"], {}, {"MU": rec2}, {}, now), [])  # nothing left to wait for
-        self.assertEqual(fp.earnings_due(["MU"], {}, {"MU": rec}, {}, utc("2027-01-17 21:41")), [])  # gives up after a month
+        later = utc("2027-01-17 21:41")  # after a month: once a week
+        self.assertEqual(fp.earnings_due(["MU"], {}, {"MU": rec}, {}, later), ["MU"])
+        self.assertEqual(fp.earnings_due(["MU"], {}, {"MU": dict(rec, checkedAt="2027-01-12T21:41+00:00")}, {}, later), [])
 
     def test_a_split_since_the_last_check_makes_a_name_due(self):
         # Sandisk split 8-for-1 on 11-20; its record, checked 10-30, still holds pre-split EPS.
@@ -281,6 +283,21 @@ class RevenueTests(unittest.TestCase):
         fresh = lambda day: (104.6e12, "2026-09-30") if day == "2026-10-28" else (79.3e12, "2026-06-30")  # noqa: E731
         rec = fp.earnings_record(rec, self.hynix_rows, ESTIMATES, False, utc("2027-01-06 21:41"), fresh)
         self.assertEqual((rec["history"][0]["revActual"], rec["history"][0]["period"]), (104.6e12, "2026-09-30"))
+
+    def test_names_repeating_the_previous_quarter_are_asked_about_a_few_at_a_time(self):
+        now = utc("2026-12-30 21:41")  # 63 days after the report, the next one is a month away
+        prev = dict(self.hynix_prev, next={"date": "2027-01-28"})
+        self.assertEqual(fp.earnings_due(["000660.KS"], {}, {"000660.KS": prev}, {"000660.KS": "core"}, now), ["000660.KS"])
+        symbols = [f"R{i:02d}" for i in range(40)]
+        tiers = {s: "watch" if i < 20 else "core" for i, s in enumerate(symbols)}
+        due = fp.earnings_due(symbols, {}, {s: prev for s in symbols}, tiers, now)
+        self.assertEqual(due, symbols[20:] + symbols[:10])  # 30 a run, core and focus first
+
+    def test_a_repaired_row_is_asked_about_weekly_after_a_month(self):
+        stale = lambda day: (79.3e12, "2026-06-30")  # noqa: E731
+        rec = fp.earnings_record(self.hynix_prev, self.hynix_rows, ESTIMATES, False, utc("2026-12-30 21:41"), stale)
+        self.assertEqual(fp.earnings_due(["H"], {}, {"H": rec}, {}, utc("2027-01-02 21:41")), [])  # checked three days ago
+        self.assertEqual(fp.earnings_due(["H"], {}, {"H": rec}, {}, utc("2027-01-06 21:41")), ["H"])  # a week later
 
 
 class Stamp(datetime):
