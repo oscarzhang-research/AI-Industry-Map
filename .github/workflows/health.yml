@@ -1,11 +1,19 @@
 name: Site health
 
-# Once a day, check that prices, news, the feeds branch and the indicators are fresh and that no
-# workflow on main is still failing. Problems open (or update) an issue labelled "site-health",
-# which GitHub emails to the owner; the issue closes itself once everything passes again.
+# Check that prices, news, the feeds branch and the indicators are fresh, that the price refresh after
+# the US close started, and that no workflow on main is still failing. Problems open (or update) an
+# issue labelled "site-health", which GitHub emails to the owner; the issue closes itself once
+# everything passes again.
+# It runs after every market-data update on main (so right after the morning routine and after the
+# evening refresh), because GitHub starts this repository's scheduled runs five to ten hours late.
+# The schedule stays as a backup for a day without any data update.
 on:
+  workflow_run:
+    workflows: ["Market data"]
+    types: [completed]
+    branches: [main]
   schedule:
-    - cron: "29 12 * * *" # 8:29am EDT / 7:29am EST, after the morning routine
+    - cron: "29 12 * * *"
   workflow_dispatch:
 
 permissions:
@@ -23,6 +31,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main
       - uses: actions/setup-node@v5
         with:
           node-version: 24

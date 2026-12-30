@@ -8,6 +8,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { safeSymbol } from '../src/lib/symbols.ts';
+import { closeRefresh, type WorkflowRun } from './lib/health.ts';
 import { loadContent, ROOT } from './lib/load.ts';
 import { arg } from './lib/vaultfs.ts';
 
@@ -93,8 +94,11 @@ else add('News', 'ok', `Newest item from ${latestNews}.`);
 const feedsDir = arg('feeds-dir');
 if (feedsDir) {
   const cand = readJson<{ generatedAt?: string; items?: unknown[] }>(join(feedsDir, 'news-candidates.json'));
+  // The feeds refresh after every market-data update and whenever the morning routine finds them old;
+  // GitHub's own two-hourly schedule for them runs only a few times a day.
   const fage = hoursSince(cand?.generatedAt);
-  if (fage > 8) add('News feeds', 'problem', `Candidates last refreshed ${fmtAge(fage)} (every two hours expected).`);
+  if (fage > 26) add('News feeds', 'problem', `Candidates last refreshed ${fmtAge(fage)} (several times a day expected).`);
+  else if (fage > 14) add('News feeds', 'warn', `Candidates last refreshed ${fmtAge(fage)}.`);
   else add('News feeds', 'ok', `${cand?.items?.length ?? 0} candidates, refreshed ${fmtAge(fage)}.`);
   const src = readJson<Record<string, { ok: boolean; skipped?: boolean; status?: unknown }>>(join(feedsDir, 'sources-status.json')) ?? {};
   const skipped = Object.entries(src).filter(([, s]) => s.skipped);
@@ -119,13 +123,25 @@ if (kpi) {
 // ---- Workflows ---------------------------------------------------------------------------------
 const runsPath = arg('runs');
 if (runsPath) {
-  const runs = readJson<{ name: string; conclusion: string; createdAt: string; url: string; event: string }[]>(runsPath) ?? [];
+  const runs = readJson<WorkflowRun[]>(runsPath) ?? [];
   const recent = runs.filter((r) => hoursSince(r.createdAt) <= 26);
   const bad = recent.filter((r) => r.conclusion === 'failure');
   // A failure followed by a success of the same workflow has already recovered.
   const unresolved = bad.filter((b) => !recent.some((r) => r.name === b.name && r.conclusion === 'success' && r.createdAt > b.createdAt));
   for (const r of unresolved) add('Workflows', 'problem', `[${r.name}](${r.url}) failed (${r.event}, ${r.createdAt.slice(0, 16).replace('T', ' ')} UTC).`);
   if (!unresolved.length) add('Workflows', 'ok', `${recent.length} runs on main in the last day, none still failing.`);
+
+  // A routine starts the price refresh right after each US close. GitHub's own schedule for it runs
+  // hours late, so when the routine is blocked nothing else shows it: prices just arrive the next morning.
+  const close = closeRefresh(runs, now);
+  if (close.started) add('Workflows', 'ok', `The price refresh after the US close of ${close.day} started on time.`);
+  else if (close.covered) {
+    add(
+      'Workflows',
+      'problem',
+      `No price refresh started within three hours of the US close on ${close.day}. The routine "AI Industry Map US close refresh" starts it at about 4:38pm New York time: open that routine's conversation to see why it did not.`,
+    );
+  }
 }
 
 // ---- Report ------------------------------------------------------------------------------------------

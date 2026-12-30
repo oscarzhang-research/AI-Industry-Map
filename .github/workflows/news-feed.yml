@@ -1,13 +1,20 @@
 name: News feeds
 
-# Every two hours: fetch the RSS/Atom feeds in content/news-sources.yaml (scripts/news/fetch_feeds.py)
-# and publish news-candidates.json to the orphan branch "feeds", which always holds a single commit.
+# Fetch the RSS/Atom feeds in content/news-sources.yaml (scripts/news/fetch_feeds.py) and publish
+# news-candidates.json to the orphan branch "feeds", which always holds a single commit.
 # A Claude routine reads that file each morning to pick and verify news items.
+# It runs on a two-hourly schedule, but GitHub starts only a few of those runs a day for this
+# repository, hours late. So it also runs after every market-data update on main, and the morning
+# routine starts it (workflow_dispatch) when it finds the candidates old.
 # Scheduled runs only fire on the default branch (main). A push to a claude/** branch that changes the
 # fetcher or the source list runs the same fetch but only uploads the result as an artifact.
 on:
   schedule:
     - cron: "23 */2 * * *"
+  workflow_run:
+    workflows: ["Market data"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
   push:
     branches: ["claude/**"]
