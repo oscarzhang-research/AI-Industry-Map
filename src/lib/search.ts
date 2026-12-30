@@ -54,10 +54,14 @@ export function buildDocs(site: SiteData, records: AnyRecord[], reports: ReportM
   for (const t of site.themes) docs.push({ id: `t:${t.id}`, kind: 'theme', title: t.name, sub: t.nameZh, href: `/theme/${t.id}`, text: `${t.name} ${t.nameZh ?? ''} ${t.description ?? ''}` });
   for (const r of records) {
     if (r.type === 'outlook') continue;
-    const title = r.type === 'thesis' ? (r as ThesisRecord).title || (r as ThesisRecord).summary : r.title || excerpt(r.body, 80);
+    const original = r.type === 'thesis' ? (r as ThesisRecord).title || (r as ThesisRecord).summary : r.title || excerpt(r.body, 80);
+    // The pages show the English translation of a record written in Chinese, so the results do too; the
+    // original title stays on the second line and both are searchable.
+    const tr = liveTranslationFields(r);
+    const title = (r.type === 'thesis' ? tr.title || tr.summary : tr.title) || original;
     const href = r.type === 'thesis' ? `/thesis/${r.id}` : r.type === 'journal' ? `/journal#${r.id}` : `/notes#${r.id}`;
-    const text = [r.title, r.type === 'thesis' ? (r as ThesisRecord).summary : '', (r as ThesisRecord).logic, r.body, ...(r.tags ?? []), ...Object.values(liveTranslationFields(r))].filter(Boolean).join(' ');
-    docs.push({ id: `r:${r.id}`, kind: r.type, title: title || r.id, sub: r.createdAt.slice(0, 10), href, text });
+    const text = [r.title, r.type === 'thesis' ? (r as ThesisRecord).summary : '', (r as ThesisRecord).logic, r.body, ...(r.tags ?? []), ...Object.values(tr)].filter(Boolean).join(' ');
+    docs.push({ id: `r:${r.id}`, kind: r.type, title: title || r.id, sub: [r.createdAt.slice(0, 10), title !== original ? original : ''].filter(Boolean).join(' · '), href, text });
   }
   for (const r of reports) {
     docs.push({
@@ -69,9 +73,13 @@ export function buildDocs(site: SiteData, records: AnyRecord[], reports: ReportM
       text: [r.title, r.titleZh, r.subtitle, ...(r.summary?.en ?? []), ...(r.summary?.zh ?? []), ...(r.tags ?? []), r.broker].filter(Boolean).join(' '),
     });
   }
-  for (const n of news.slice(0, 400)) docs.push({ id: `n:${n.id}`, kind: 'news', title: n.title, sub: `${n.date} · ${n.source?.name ?? ''}`, href: `/news#${n.id}`, text: `${n.title} ${n.summary ?? ''}` });
+  for (const n of news) docs.push({ id: `n:${n.id}`, kind: 'news', title: n.title, sub: `${n.date} · ${n.source?.name ?? ''}`, href: `/news#${n.id}`, text: `${n.title} ${n.summary ?? ''}` });
   return docs;
 }
+
+// What a search for a name is usually after: the company's own page before the news that mentions it,
+// the map's pages and the owner's writing before the daily items.
+const KIND_BOOST: Record<SearchDoc['kind'], number> = { company: 6, layer: 3, industry: 3, segment: 3, theme: 3, thesis: 2, note: 1.6, journal: 1.6, report: 2, news: 1 };
 
 export function buildIndex(docs: SearchDoc[]): MiniSearch<SearchDoc> {
   const ms = new MiniSearch<SearchDoc>({
@@ -79,7 +87,12 @@ export function buildIndex(docs: SearchDoc[]): MiniSearch<SearchDoc> {
     storeFields: ['id', 'kind', 'title', 'sub', 'href'],
     tokenize,
     processTerm: (t) => t.toLowerCase(),
-    searchOptions: { boost: { title: 4, sub: 2 }, prefix: true, fuzzy: (term) => (term.length > 4 ? 0.15 : 0) },
+    searchOptions: {
+      boost: { title: 4, sub: 2 },
+      prefix: true,
+      fuzzy: (term) => (term.length > 4 ? 0.15 : 0),
+      boostDocument: (_id, _term, stored) => KIND_BOOST[(stored?.kind as SearchDoc['kind']) ?? 'news'] ?? 1,
+    },
   });
   ms.addAll(docs);
   return ms;
