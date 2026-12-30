@@ -201,3 +201,13 @@ describe('ids', () => {
     expect(newRecordId('thesis', 'MU long', new Date('2026-10-02T12:00:00Z'))).toBe('th-2026-10-02-mu-long');
   });
 });
+
+describe('new record ids', () => {
+  it('dates an entry by the day it was written where the site keeps its calendar', async () => {
+    const { newRecordId } = await import('../src/lib/records.ts');
+    // 8:30pm on Dec 30 in New York is already Dec 31 in UTC.
+    const evening = new Date('2026-12-31T01:30:00Z');
+    expect(newRecordId('note', 'HBM pricing', evening, 'America/New_York')).toBe('nt-2026-12-30-hbm-pricing');
+    expect(newRecordId('note', 'HBM pricing', evening, 'Asia/Shanghai')).toBe('nt-2026-12-31-hbm-pricing');
+  });
+});

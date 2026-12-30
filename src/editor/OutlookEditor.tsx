@@ -45,7 +45,7 @@ export default function OutlookEditor({ id, onClose }: { id?: string; onClose: (
     setError(undefined);
     let rec = { ...form };
     if (rec.bottleneck && !rec.bottleneck.label?.trim()) return setError('Name the bottleneck, or clear its industry.');
-    if (!existing) rec.id = uniqueId(newRecordId('outlook', 'outlook', new Date(rec.createdAt)), allRecords);
+    if (!existing) rec.id = uniqueId(newRecordId('outlook', 'outlook', new Date(rec.createdAt), site.config.site.timezone), allRecords);
     rec = prune(rec);
     setSaving(true);
     try {

@@ -82,7 +82,7 @@ export default function ThesisEditor({ id, preset, onClose }: { id?: string; pre
     let rec = { ...form } as ThesisRecord;
     if (!existing) {
       const hint = s.kind === 'company' ? (company?.symbol ?? s.company) : s.kind === 'node' ? s.node?.split('/').pop() : s.theme;
-      rec.id = uniqueId(newRecordId('thesis', `${hint ?? form.summary} ${form.direction}`, new Date(rec.createdAt)), allRecords);
+      rec.id = uniqueId(newRecordId('thesis', `${hint ?? form.summary} ${form.direction}`, new Date(rec.createdAt), site.config.site.timezone), allRecords);
       if (!rec.refClose && sym) {
         const ref = rec.backfilled ? closeAtCreation : q ? { price: q.c, date: q.d } : undefined;
         if (ref) rec.refClose = { price: ref.price, currency: ccy, date: ref.date };

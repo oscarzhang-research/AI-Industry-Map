@@ -17,7 +17,7 @@ export function CompanyTable({ companies, quotes, views }: { companies: Company[
         case 'name':
           return c.name.toLowerCase();
         case 'mcap':
-          return q?.mcapUsd ?? (c.private?.valuation?.usd ?? -1);
+          return q?.mcapUsd ?? c.private?.valuation?.usd; // no value sorts last either way, like the other columns
         case 'd1':
           return q?.r.d1;
         case 'm1':

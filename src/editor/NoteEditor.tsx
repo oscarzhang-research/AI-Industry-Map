@@ -39,7 +39,7 @@ export default function NoteEditor({ id, preset, onClose }: { id?: string; prese
     let rec = { ...form };
     if (!existing) {
       const hint = form.title || (companies[0] && site.companies[companies[0]]?.symbol) || nodes[0]?.split('/').pop() || 'note';
-      rec.id = uniqueId(newRecordId('note', hint, new Date(rec.createdAt)), allRecords);
+      rec.id = uniqueId(newRecordId('note', hint, new Date(rec.createdAt), site.config.site.timezone), allRecords);
     }
     rec = prune(rec);
     if (!rec.subjects) rec.subjects = [];

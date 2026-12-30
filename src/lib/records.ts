@@ -1,3 +1,4 @@
+import { dayISO } from './format.ts';
 import { parse as parseYaml, stringify as stringifyYaml } from 'yaml';
 import type { AnyRecord, ThesisRecord, RecordType, Translation } from './types.ts';
 
@@ -75,8 +76,12 @@ export function slugify(text: string, max = 40): string {
     .replace(/-+$/g, '');
 }
 
-export function newRecordId(type: RecordType, hint: string, date = new Date()): string {
-  const day = date.toISOString().slice(0, 10);
+/**
+ * The id of a new record. Its date is the day it was written where the site keeps its calendar: the UTC
+ * day made an entry written at 8pm in New York carry tomorrow's date.
+ */
+export function newRecordId(type: RecordType, hint: string, date = new Date(), timeZone?: string): string {
+  const day = timeZone ? dayISO(date, timeZone) : date.toISOString().slice(0, 10);
   const slug = slugify(hint) || Math.random().toString(36).slice(2, 8);
   return `${PREFIX[type]}-${day}-${slug}`;
 }

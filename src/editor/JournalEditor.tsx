@@ -43,8 +43,11 @@ export default function JournalEditor({ id, onClose }: { id?: string; onClose: (
   const save = async () => {
     setError(undefined);
     if (!form.body?.trim()) return setError('Write the review first.');
+    // The new entry opens with the template's headings: saving it untouched would file an empty review.
+    const squeeze = (t: string) => t.replace(/\s+/g, ' ').trim();
+    if (!existing && squeeze(form.body) === squeeze(weeklyTemplate())) return setError('The template is still unchanged. Write the review first.');
     let rec = { ...form };
-    if (!existing) rec.id = uniqueId(newRecordId('journal', `${form.period.kind}-${form.period.end}`, new Date(rec.createdAt)), allRecords);
+    if (!existing) rec.id = uniqueId(newRecordId('journal', `${form.period.kind}-${form.period.end}`, new Date(rec.createdAt), site.config.site.timezone), allRecords);
     rec = prune(rec);
     setSaving(true);
     try {

@@ -800,6 +800,13 @@ table.data .tk {
   background: var(--critical);
   color: #fff;
 }
+/* On a phone the editors' Save and Delete buttons sit at the bottom edge, where the toast covered them. */
+@media (max-width: 640px) {
+  .toast-stack {
+    top: calc(env(safe-area-inset-top, 0px) + 12px);
+    bottom: auto;
+  }
+}
 .fab {
   position: fixed;
   z-index: 60;
