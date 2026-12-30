@@ -10,11 +10,13 @@ data/kpis/:
   tw/<code>.csv           month,revenue,yoy,mom  (revenue in NT$ thousand; yoy and mom in percent)
   tw/_absent.json         months a code was missing from a full MOPS page, so they are not fetched
                           again (a recent listing has no older months)
-  status.json             run summary
+  status.json             run summary; sec.lagging lists series that end before the company's newest
+                          10-Q or 10-K, with what company facts hold for that filing
 
 Sources:
   SEC   https://www.sec.gov/files/company_tickers.json            ticker -> CIK
         https://data.sec.gov/api/xbrl/companyfacts/CIK##########.json
+        https://data.sec.gov/submissions/CIK##########.json       filing index (10-Q and 10-K list)
   TWSE  https://openapi.twse.com.tw/v1/opendata/t187ap05_L          latest month, listed companies
   TPEx  https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O       latest month, OTC companies
   MOPS  https://mopsov.twse.com.tw/nas/t21/{sii|otc}/t21sc03_{rocYear}_{month}_{0|1}.html
@@ -66,6 +68,7 @@ TW_USER_AGENT = (
 )
 SEC_TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
 SEC_FACTS_URL = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"
+SEC_SUBMISSIONS_URL = "https://data.sec.gov/submissions/CIK{cik}.json"
 TWSE_REVENUE_URL = "https://openapi.twse.com.tw/v1/opendata/t187ap05_L"
 TPEX_REVENUE_URL = "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O"
 # The legacy archive moved to mopsov; the old host is kept as a fallback.
@@ -103,9 +106,19 @@ CAPEX_CONCEPTS = (
     "PaymentsForProceedsFromProductiveAssets",
 )
 # Stored with each full SEC run: a run made with other concept lists does not hold off the next one,
-# so a newly added tag reaches the site on the next market-data run.
-SEC_CONCEPTS_KEY = format(zlib.crc32(json.dumps([REVENUE_CONCEPTS, CAPEX_CONCEPTS]).encode()), "08x")
+# so a newly added tag reaches the site on the next market-data run. SEC_RULES goes up when the way
+# quarters are derived changes, for the same reason.
+SEC_RULES = 2
+SEC_CONCEPTS_KEY = format(zlib.crc32(json.dumps([REVENUE_CONCEPTS, CAPEX_CONCEPTS, SEC_RULES]).encode()), "08x")
 MAX_QUARTERS = 40
+# A series that ends this many days or fewer before the period of the newest 10-Q or 10-K is current
+# (fiscal quarters of 13 weeks end a few days off the period date the filing index gives).
+LAG_DAYS = 14
+# Concepts worth naming when a filing has no value for the concepts above: candidates for the lists.
+HINTS = {
+    "revenue": re.compile(r"Revenue", re.I),
+    "capex": re.compile(r"^Payments(To|For)(Acquire|Develop|Construct)|CapitalExpenditure|Construction", re.I),
+}
 # See minor_line_runs: quarterly revenue above which zero capex is impossible, and how many such zero
 # quarters mark a capex concept's stretch as a minor line (one zero can be a slip).
 SUBLINE_REVENUE = 500e6
@@ -531,13 +544,42 @@ class Quarter:
         }
 
 
-def concept_facts(doc: dict, concept: str) -> list[Fact]:
+class Report(NamedTuple):
+    """A 10-Q or 10-K (or amendment) in the SEC's filing index for a company."""
+    accn: str
+    form: str
+    period: date
+    filed: str
+
+
+def parse_reports(payload) -> dict[str, Report]:
+    """10-Q and 10-K filings in a submissions document (filings.recent holds parallel arrays), by
+    accession number."""
+    recent = ((payload.get("filings") or {}).get("recent") or {}) if isinstance(payload, dict) else {}
+    columns = [recent.get(k) if isinstance(recent.get(k), list) else []
+               for k in ("accessionNumber", "form", "reportDate", "filingDate")]
+    out: dict[str, Report] = {}
+    for accn, form, period, filed in zip(*columns):
+        when = parse_date(period)
+        if accn and form in SEC_FORMS and when:
+            out[str(accn)] = Report(str(accn), str(form), when, str(filed or ""))
+    return out
+
+
+def concept_facts(doc: dict, concept: str, reports: dict[str, Report] | None = None) -> list[Fact]:
     """USD duration facts for one us-gaap concept, from 10-Q and 10-K filings (and amendments).
-    companyfacts already leaves out dimensional (segment) facts."""
+    companyfacts already leaves out dimensional (segment) facts. A fact whose filing the SEC's index
+    (`reports`) lists as a 10-Q or 10-K is taken under that form even if company facts label it
+    otherwise."""
     node = ((doc.get("facts") or {}).get("us-gaap") or {}).get(concept) or {}
     out = []
     for f in (node.get("units") or {}).get("USD") or []:
-        if not isinstance(f, dict) or f.get("form") not in SEC_FORMS:
+        if not isinstance(f, dict):
+            continue
+        report = (reports or {}).get(str(f.get("accn") or ""))
+        if report is not None:
+            f = {**f, "form": report.form}
+        elif f.get("form") not in SEC_FORMS:
             continue
         start, end, val = parse_date(f.get("start")), parse_date(f.get("end")), f.get("val")
         if start is None or end is None or end <= start:
@@ -719,9 +761,10 @@ def merged_series(facts_by_concept: dict[str, list[Fact]], concepts, labels,
     return quarters[-limit:] if limit else quarters
 
 
-def build_sec_doc(doc: dict, symbol: str, cik: int, company: str | None, now: datetime) -> dict | None:
+def build_sec_doc(doc: dict, symbol: str, cik: int, company: str | None, now: datetime,
+                  reports: dict[str, Report] | None = None) -> dict | None:
     """The data/kpis/sec file for one company, or None when it has neither series."""
-    facts = {c: concept_facts(doc, c) for c in REVENUE_CONCEPTS + CAPEX_CONCEPTS}
+    facts = {c: concept_facts(doc, c, reports) for c in REVENUE_CONCEPTS + CAPEX_CONCEPTS}
     labels = period_labels([f for fs in facts.values() for f in fs])
     revenue_all = merged_series(facts, REVENUE_CONCEPTS, labels, limit=None)
     revenue = [q.to_json() for q in revenue_all[-MAX_QUARTERS:]]
@@ -734,6 +777,54 @@ def build_sec_doc(doc: dict, symbol: str, cik: int, company: str | None, now: da
         out["company"] = company
     out.update({"updatedAt": iso(now), "revenue": revenue, "capex": capex})
     return out
+
+
+def report_gaps(doc: dict, reports: dict[str, Report], out: dict | None) -> list[dict]:
+    """Series that end before the newest 10-Q or 10-K in the SEC's filing index, each with what
+    company facts hold for that filing, so the log and status.json say why a series is behind.
+
+    In October 2026 Duke's, Dominion's and NextEra's company facts had no 10-Q or 10-K figure after
+    2026-03-31 at all, months after their June 10-Qs were filed, while Equinix's and Freeport's had
+    their newer 10-Qs but no value for any capex concept we read. Company facts show neither case by
+    themselves: the filing index is the reference."""
+    originals = [r for r in reports.values() if not r.form.endswith("/A")]
+    if not originals:
+        return []
+    newest = max(originals, key=lambda r: (r.period, r.filed))
+    in_filing: list[tuple[str, dict]] = []  # (concept, fact) of that filing, every taxonomy and unit
+    for concepts in (doc.get("facts") or {}).values():
+        for name, node in (concepts or {}).items():
+            for rows in ((node or {}).get("units") or {}).values():
+                in_filing += [(name, f) for f in rows or [] if isinstance(f, dict) and f.get("accn") == newest.accn]
+    gaps = []
+    for metric, concepts in (("revenue", REVENUE_CONCEPTS), ("capex", CAPEX_CONCEPTS)):
+        series = (out or {}).get(metric) or []
+        last = parse_date(series[-1]["end"]) if series else None
+        if last is not None and (newest.period - last).days <= LAG_DAYS:
+            continue
+        gap = {"metric": metric, "through": last.isoformat() if last else None, "form": newest.form,
+               "period": newest.period.isoformat(), "filed": newest.filed, "accn": newest.accn}
+        ours = sorted({name for name, _ in in_filing if name in concepts})
+        if not in_filing:
+            gap["reason"] = "the filing is not in the SEC's company facts"
+        elif ours:
+            gap["reason"] = (f"the filing reports {', '.join(ours)}, but no quarter could be derived from it "
+                             "(values given twice, a minor line, or no earlier figure to subtract)")
+        else:
+            # Duration facts of that filing for its own period, largest first: the likeliest main line.
+            seen: dict[str, float] = {}
+            for name, f in in_filing:
+                if (HINTS[metric].search(name) and f.get("start") and parse_date(f.get("end")) == newest.period
+                        and isinstance(f.get("val"), (int, float))):
+                    seen[name] = max(seen.get(name, f["val"]), f["val"])
+            hints = sorted(seen, key=lambda n: -seen[n])[:5]
+            gap["reason"] = (f"the filing has no {metric} concept we read"
+                             + (f"; it reports {', '.join(hints)}" if hints else
+                                "; its figure is probably under the company's own XBRL concept"))
+            if hints:
+                gap["concepts"] = {n: plain_number(seen[n]) for n in hints}
+        gaps.append(gap)
+    return gaps
 
 
 def dump_sec_doc(doc: dict) -> str:
@@ -827,6 +918,7 @@ def run_sec(
     tickers_path = os.path.join(sec_dir, "_tickers.json")
     tickers = load_ticker_map(http, tickers_path, now, keep_symbols, log) if targets else {}
     ok, changed, failed, skipped = 0, 0, [], []
+    lagging: dict[str, list[dict]] = {}
     forbidden = 0
     for i, target in enumerate(targets):
         if (i + 1) % 20 == 0:
@@ -859,12 +951,25 @@ def run_sec(
             log(f"  ! {target.symbol}: unreadable company facts ({exc})")
             continue
         forbidden = 0
+        # The filing index says which 10-Qs and 10-Ks exist; without it the series are built as before.
+        reports: dict[str, Report] | None = None
         try:
-            out = build_sec_doc(doc, target.symbol, entry["cik"], target.company, now)
+            reports = parse_reports(json.loads(
+                http.get(SEC_SUBMISSIONS_URL.format(cik=f"{int(entry['cik']):010d}"), group="sec")))
+        except (HttpError, ValueError) as exc:
+            log(f"  {target.symbol}: no filing index ({exc})")
+        try:
+            out = build_sec_doc(doc, target.symbol, entry["cik"], target.company, now, reports)
+            gaps = report_gaps(doc, reports, out) if reports else []
         except Exception as exc:  # malformed facts must not stop the run
             failed.append(target.symbol)
             log(f"  ! {target.symbol}: could not build series ({type(exc).__name__}: {exc})")
             continue
+        for gap in gaps:
+            log(f"  ! {target.symbol} {gap['metric']} ends {gap['through'] or '(none)'}; newest {gap['form']} "
+                f"(period {gap['period']}, filed {gap['filed']}, {gap['accn']}): {gap['reason']}")
+        if gaps:
+            lagging[target.symbol] = gaps
         if out is None:
             skipped.append(target.symbol)
             log(f"  {target.symbol}: no quarterly revenue or capex facts")
@@ -872,8 +977,12 @@ def run_sec(
         ok += 1
         if write_sec_doc(os.path.join(sec_dir, safe_symbol(target.symbol) + ".json"), out):
             changed += 1
-    log(f"  sec done: {ok} ok ({changed} changed), {len(failed)} failed, {len(skipped)} skipped")
+    log(f"  sec done: {ok} ok ({changed} changed), {len(failed)} failed, {len(skipped)} skipped, "
+        f"{len(lagging)} behind their filings")
     status = {"targets": len(targets), "ok": ok, "failed": sorted(failed), "skipped": len(skipped)}
+    if lagging:
+        # Companies whose revenue or capex ends before their newest 10-Q or 10-K, with the reason.
+        status["lagging"] = dict(sorted(lagging.items()))
     return status, ok > 0 or not targets
 
 

@@ -340,6 +340,95 @@ class SecCombinedUtilityTests(unittest.TestCase):
         self.assertEqual(k.minor_line_runs(quarters + [later], revenue), [later])
 
 
+def submissions(*rows) -> dict:
+    """A submissions document (filings.recent as parallel arrays) from (accn, form, period, filed)."""
+    keys = ("accessionNumber", "form", "reportDate", "filingDate")
+    return {"cik": "555555", "name": "EXAMPLE UTILITY HOLDINGS",
+            "filings": {"recent": {key: [r[i] for r in rows] for i, key in enumerate(keys)}, "files": []}}
+
+
+# The fixture's filings as the SEC's filing index lists them, with an 8-K that must be ignored.
+UTILITY_FILINGS = [
+    ("0000555555-25-000070", "10-Q", "2025-09-30", "2025-10-31"),
+    ("0000555555-25-000065", "8-K", "", "2025-10-30"),
+    ("0000555555-25-000060", "10-Q", "2025-06-30", "2025-08-01"),
+    ("0000555555-25-000050", "10-Q", "2025-03-31", "2025-05-01"),
+    ("0000555555-25-000040", "10-K", "2024-12-31", "2025-02-20"),
+]
+
+
+class SecFilingIndexTests(unittest.TestCase):
+    def setUp(self):
+        self.raw = json.loads(fixture("companyfacts_combined_utility.json"))
+
+    def test_parse_reports_keeps_10q_and_10k(self):
+        reports = k.parse_reports(submissions(*UTILITY_FILINGS))
+        self.assertEqual(sorted(r.form for r in reports.values()), ["10-K", "10-Q", "10-Q", "10-Q"])
+        self.assertEqual(reports["0000555555-25-000070"].period, date(2025, 9, 30))
+        self.assertEqual(k.parse_reports({"error": "x"}), {})
+
+    def test_gap_when_no_quarter_comes_out_of_the_newest_filing(self):
+        reports = k.parse_reports(submissions(*UTILITY_FILINGS))
+        doc = k.build_sec_doc(self.raw, "EXU", 555555, None, NOW, reports)
+        gaps = k.report_gaps(self.raw, reports, doc)
+        self.assertEqual([(g["metric"], g["through"], g["period"]) for g in gaps],
+                         [("capex", "2025-06-30", "2025-09-30")])  # revenue is current
+        self.assertIn("reports PaymentsForCapitalImprovements, but no quarter could be derived", gaps[0]["reason"])
+
+    def test_gap_when_the_newest_filing_is_not_in_company_facts(self):
+        # A 10-K the index lists but company facts lack (Duke, Dominion and NextEra in October 2026).
+        reports = k.parse_reports(submissions(("0000555555-26-000080", "10-K", "2025-12-31", "2026-02-19"),
+                                              *UTILITY_FILINGS))
+        gaps = k.report_gaps(self.raw, reports, k.build_sec_doc(self.raw, "EXU", 555555, None, NOW, reports))
+        self.assertEqual([(g["metric"], g["through"], g["form"]) for g in gaps],
+                         [("revenue", "2025-09-30", "10-K"), ("capex", "2025-06-30", "10-K")])
+        self.assertEqual({g["reason"] for g in gaps}, {"the filing is not in the SEC's company facts"})
+
+    def test_gap_names_the_concepts_the_newest_filing_uses(self):
+        # Equinix and Freeport: newer 10-Qs in company facts, but capex under a concept we do not read.
+        other = {"start": "2025-01-01", "end": "2025-09-30", "val": 3_600_000_000, "accn": "0000555555-25-000070",
+                 "fy": 2025, "fp": "Q3", "form": "10-Q", "filed": "2025-10-31"}
+        facts = self.raw["facts"]["us-gaap"]
+        del facts["PaymentsForCapitalImprovements"]
+        facts["PaymentsToAcquireOtherProductiveAssets"] = {"units": {"USD": [other]}}
+        facts["PaymentsToAcquireBusinessesNetOfCashAcquired"] = {"units": {"USD": [dict(other, val=5_000_000)]}}
+        reports = k.parse_reports(submissions(*UTILITY_FILINGS))
+        gaps = k.report_gaps(self.raw, reports, k.build_sec_doc(self.raw, "EXU", 555555, None, NOW, reports))
+        self.assertEqual(gaps[0]["through"], None)
+        self.assertEqual(gaps[0]["concepts"], {"PaymentsToAcquireOtherProductiveAssets": 3_600_000_000,
+                                               "PaymentsToAcquireBusinessesNetOfCashAcquired": 5_000_000})
+
+    def test_filing_index_form_overrides_the_company_facts_label(self):
+        for concept in self.raw["facts"]["us-gaap"].values():
+            for f in concept["units"]["USD"]:
+                if f["accn"] == "0000555555-25-000070":
+                    f["form"] = "10-Q-COMBINED"  # any label other than 10-Q: these facts were skipped
+        plain = k.build_sec_doc(self.raw, "EXU", 555555, None, NOW)
+        self.assertEqual(plain["revenue"][-1]["end"], "2025-03-31")  # Q2 also needs that filing's six months
+        reports = k.parse_reports(submissions(*UTILITY_FILINGS))
+        indexed = k.build_sec_doc(self.raw, "EXU", 555555, None, NOW, reports)
+        self.assertEqual((indexed["revenue"][-1]["end"], indexed["revenue"][-1]["form"]), ("2025-09-30", "10-Q"))
+
+    def test_run_records_series_behind_their_filings(self):
+        tickers = json.dumps({"0": {"cik_str": 555555, "ticker": "EXU", "title": "EXAMPLE UTILITY HOLDINGS"}})
+        routes = {k.SEC_TICKERS_URL: tickers.encode(),
+                  k.SEC_FACTS_URL.format(cik="0000555555"): fixture("companyfacts_combined_utility.json"),
+                  k.SEC_SUBMISSIONS_URL.format(cik="0000555555"): json.dumps(submissions(*UTILITY_FILINGS)).encode()}
+        lines: list[str] = []
+        with tempfile.TemporaryDirectory() as tmp:
+            status, healthy = k.run_sec([k.SecTarget("EXU")], FakeHttp(routes), tmp, NOW, log=lines.append)
+        self.assertTrue(healthy)
+        self.assertEqual(list(status["lagging"]), ["EXU"])
+        self.assertEqual(status["lagging"]["EXU"][0]["metric"], "capex")
+        self.assertTrue(any(line.startswith("  ! EXU capex ends 2025-06-30; newest 10-Q (period 2025-09-30")
+                            for line in lines), lines)
+        # Without the filing index the run goes on as before, with nothing to compare against.
+        del routes[k.SEC_SUBMISSIONS_URL.format(cik="0000555555")]
+        with tempfile.TemporaryDirectory() as tmp:
+            status, _ = k.run_sec([k.SecTarget("EXU")], FakeHttp(routes), tmp, NOW, log=quiet)
+        self.assertEqual((status["ok"], "lagging" in status), (1, False))
+
+
 class SecRunTests(unittest.TestCase):
     TICKERS = json.dumps({
         "0": {"cik_str": 1234567, "ticker": "EXFC", "title": "EXAMPLE FISCAL CORP"},
