@@ -432,6 +432,9 @@ export interface Translation {
   lang: 'en';
   fields: Record<string, string>; // key -> translated text, e.g. 'summary', 'logic', 'signals.s1.text', 'updates.3.text'
   sourceHash: string;
+  // Hash of each field's source when it was translated. Keys are list positions for some lists
+  // (updates.3.text), so this is what tells a translation of the same item from one of an item that was deleted.
+  fieldHashes?: Record<string, string>;
   translatedAt: string;
   by?: string;
 }

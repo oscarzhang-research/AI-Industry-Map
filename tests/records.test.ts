@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
+  liveTranslationFields,
+  makeTranslation,
   materialChange,
   newRecordId,
   parseRecordFile,
@@ -90,6 +92,55 @@ describe('translation', () => {
     expect(en.summary).toBe('Long');
     expect(en.signals?.[0].text).toBe('Prices rise');
     expect(t.signals?.[0].text).toBe('价格上涨'); // the original is untouched
+  });
+
+  const tracked = () =>
+    thesis({
+      summary: '看多',
+      updates: [{ date: '2026-12-02', text: '与客户交流' }, { date: '2026-12-10', text: '订单增加' }],
+      signals: [{ id: 's1', text: '内部消息', status: 'pending' }],
+    });
+  const english = { summary: 'Long', 'updates.0.text': 'Talked to a client', 'updates.1.text': 'Orders up', 'signals.s1.text': 'Inside info' };
+
+  it('does not show the English of a deleted update on the next one', () => {
+    const t = tracked();
+    t.translation = makeTranslation(t, english, 'x');
+    const edited = { ...t, updates: [t.updates![1]], signals: [] };
+    const en = withTranslation(edited);
+    expect(en.updates?.[0].text).toBe('订单增加'); // shown in the original until translated again
+    expect(en.summary).toBe('Long');
+    expect(translationState(edited)).toBe('stale'); // the remaining update is untranslated now
+    const pub = publicProjection(edited, HIDDEN) as ThesisRecord;
+    expect(pub.translation?.fields).toEqual({ summary: 'Long' });
+    expect(liveTranslationFields(pub)).toEqual({ summary: 'Long' });
+  });
+
+  it('stays translated when an item is deleted and nothing it shows is untranslated', () => {
+    const t = tracked();
+    t.translation = makeTranslation(t, english, 'x');
+    const edited = { ...t, signals: [] };
+    expect(translationState(edited)).toBe('translated');
+    const pub = publicProjection(edited, HIDDEN) as ThesisRecord;
+    expect(Object.keys(pub.translation!.fields).sort()).toEqual(['summary', 'updates.0.text', 'updates.1.text']);
+    expect(translationState(pub)).toBe('translated');
+  });
+
+  it('does not show the English of edited text', () => {
+    const t = tracked();
+    t.translation = makeTranslation(t, english, 'x');
+    const edited = { ...t, summary: '看空' };
+    expect(withTranslation(edited).summary).toBe('看空');
+    expect(translationState(edited)).toBe('stale');
+  });
+
+  it('keeps translations stored before per-field hashes for fields that still exist', () => {
+    const t = tracked();
+    t.translation = { lang: 'en', fields: english, sourceHash: sourceHash(translatableFields(t)), translatedAt: 'x' };
+    const edited = { ...t, updates: [t.updates![0]], signals: [] };
+    expect(translationState(edited)).toBe('stale');
+    expect(liveTranslationFields(edited)).toEqual({ summary: 'Long', 'updates.0.text': 'Talked to a client' });
+    const pub = publicProjection(edited, HIDDEN) as ThesisRecord;
+    expect(pub.translation?.fields).toEqual({ summary: 'Long', 'updates.0.text': 'Talked to a client' });
   });
 });
 

@@ -166,11 +166,38 @@ export function recordLanguage(rec: AnyRecord): 'en' | 'zh' {
 
 export type TranslationState = 'original-en' | 'translated' | 'stale' | 'pending';
 
+/** A translation of `fields` (key -> English) for the record's current text, with a hash of each field's source. */
+export function makeTranslation(rec: AnyRecord, fields: Dict, translatedAt: string, by?: string): Translation {
+  const source = translatableFields(rec);
+  const fieldHashes = Object.fromEntries(Object.entries(source).map(([k, v]) => [k, fnv1a(v)]));
+  return { lang: 'en', fields, sourceHash: sourceHash(source), fieldHashes, translatedAt, ...(by ? { by } : {}) };
+}
+
 export function translationState(rec: AnyRecord): TranslationState {
   if (recordLanguage(rec) === 'en') return 'original-en';
   const tr = rec.translation;
   if (!tr) return 'pending';
-  return tr.sourceHash === sourceHash(translatableFields(rec)) ? 'translated' : 'stale';
+  const source = translatableFields(rec);
+  if (tr.sourceHash === sourceHash(source)) return 'translated';
+  // Deleting an item changes the record's hash but leaves nothing untranslated, as long as every
+  // field it still has is the text that was translated.
+  const fh = tr.fieldHashes;
+  if (fh && Object.entries(source).every(([k, v]) => fh[k] === fnv1a(v))) return 'translated';
+  return 'stale';
+}
+
+/**
+ * The stored translations that still belong to the record's text: the field must still exist and,
+ * where its source was hashed, be unchanged. List items are keyed by position, so without this the
+ * English of a deleted update would show on the next one. Translations stored before per-field
+ * hashes keep every key whose field still exists.
+ */
+export function liveTranslationFields(rec: AnyRecord): Dict {
+  const tr = rec.translation;
+  if (!tr) return {};
+  const source = translatableFields(rec);
+  const fh = tr.fieldHashes;
+  return Object.fromEntries(Object.entries(tr.fields).filter(([k]) => k in source && (!fh || fh[k] === fnv1a(source[k]))));
 }
 
 /** Return a copy with English text swapped in where a translation exists. */
@@ -178,7 +205,7 @@ export function withTranslation<T extends AnyRecord>(rec: T): T {
   const tr: Translation | undefined = rec.translation;
   if (!tr || recordLanguage(rec) === 'en') return rec;
   const copy = structuredClone(rec) as T & Record<string, unknown>;
-  for (const [key, value] of Object.entries(tr.fields)) setPath(copy, key, value);
+  for (const [key, value] of Object.entries(liveTranslationFields(rec))) setPath(copy, key, value);
   return copy;
 }
 
@@ -238,16 +265,17 @@ export function publicProjection(rec: AnyRecord, defaultHidden: string[], priv?:
       });
     }
     if (hidden.includes('target') && t.closed) delete t.closed.price;
-    // Translation keys of removed fields must not leak either.
-    if (t.translation) {
-      const drop = new Set<string>(hidden.flatMap((f) => (f === 'target' ? ['target.method'] : f === 'stop' ? ['stop.note'] : [f])));
-      t.translation = {
-        ...t.translation,
-        fields: Object.fromEntries(
-          Object.entries(t.translation.fields).filter(([k]) => !drop.has(k) && !(hidden.includes('scenarios') && k.startsWith('scenarios.'))),
-        ),
-      };
-    }
+  }
+  // Keep only translations of text the public copy still has, unchanged: the English of hidden fields,
+  // deleted items or edited text must not stay public.
+  if (copy.translation) {
+    const source = translatableFields(copy);
+    const fh = copy.translation.fieldHashes;
+    copy.translation = {
+      ...copy.translation,
+      fields: liveTranslationFields(copy),
+      ...(fh ? { fieldHashes: Object.fromEntries(Object.entries(fh).filter(([k]) => k in source)) } : {}),
+    };
   }
   // A reference to a private report or record would reveal that it exists (a broker note's id names the
   // broker and the rating), so public copies keep only references to public items.

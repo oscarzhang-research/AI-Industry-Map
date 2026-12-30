@@ -9,7 +9,7 @@
 // the vault clone defaults to ../AI-Industry-Map-private (or --vault <dir>).
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { recordLanguage, serializeRecord, sourceHash, translatableFields, translationState } from '../src/lib/records.ts';
+import { makeTranslation, recordLanguage, serializeRecord, translatableFields, translationState } from '../src/lib/records.ts';
 import type { AnyRecord } from '../src/lib/types.ts';
 import { ROOT } from './lib/load.ts';
 import { arg, readRecords, siteConfig, syncPublicCopy, vaultDir, writeFile } from './lib/vaultfs.ts';
@@ -43,7 +43,7 @@ if (applyFile) {
     const kept = Object.fromEntries(Object.entries(fields).filter(([k, v]) => k in source && v.trim()));
     const missing = Object.keys(source).filter((k) => !(k in kept));
     if (missing.length) console.warn(`${id}: no English for ${missing.join(', ')} (shown in the original language)`);
-    rec.translation = { lang: 'en', fields: kept, sourceHash: sourceHash(source), translatedAt: new Date().toISOString(), by: 'claude' };
+    rec.translation = makeTranslation(rec, kept, new Date().toISOString(), 'claude');
     writeFile(entry.file, serializeRecord(rec));
     if (entry.where === 'vault') {
       const r = syncPublicCopy(rec, config);

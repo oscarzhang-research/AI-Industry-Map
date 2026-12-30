@@ -2,6 +2,7 @@ import MiniSearch from 'minisearch';
 import type { AnyRecord, NewsItem, ReportMeta, SiteData, ThesisRecord } from './types.ts';
 import { excerpt } from './markdown.ts';
 import { industryLink } from './nodes.ts';
+import { liveTranslationFields } from './records.ts';
 
 export interface SearchDoc {
   id: string;
@@ -55,7 +56,7 @@ export function buildDocs(site: SiteData, records: AnyRecord[], reports: ReportM
     if (r.type === 'outlook') continue;
     const title = r.type === 'thesis' ? (r as ThesisRecord).title || (r as ThesisRecord).summary : r.title || excerpt(r.body, 80);
     const href = r.type === 'thesis' ? `/thesis/${r.id}` : r.type === 'journal' ? `/journal#${r.id}` : `/notes#${r.id}`;
-    const text = [r.title, r.type === 'thesis' ? (r as ThesisRecord).summary : '', (r as ThesisRecord).logic, r.body, ...(r.tags ?? []), ...Object.values(r.translation?.fields ?? {})].filter(Boolean).join(' ');
+    const text = [r.title, r.type === 'thesis' ? (r as ThesisRecord).summary : '', (r as ThesisRecord).logic, r.body, ...(r.tags ?? []), ...Object.values(liveTranslationFields(r))].filter(Boolean).join(' ');
     docs.push({ id: `r:${r.id}`, kind: r.type, title: title || r.id, sub: r.createdAt.slice(0, 10), href, text });
   }
   for (const r of reports) {
