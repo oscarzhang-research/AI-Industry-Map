@@ -88,6 +88,8 @@ indicators:
           - { period: 2Q26, low: 58, high: 63, basis: forecast, published: 2026-03-31, url: "https://www.trendforce.com/presscenter/news/20260331-12995.html" }
           - { period: 3Q26, low: 13, high: 18, basis: forecast, published: 2026-07-03, url: "https://www.trendforce.com/presscenter/news/20260703-13134.html" }
           - { period: 4Q26, low: 10, high: 15, basis: forecast, published: 2026-09-30, url: "https://www.trendforce.com/presscenter/news/20260930-13258.html" }
+          # verify: 3-8% taken from search summaries of the 2026-12-29 release
+          - { period: 1Q27, low: 3, high: 8, basis: forecast, published: 2026-12-29, url: "https://www.trendforce.com/presscenter/news/20261229-13376.html" }
       - id: nand
         label: NAND flash
         points:
@@ -104,6 +106,8 @@ indicators:
           - { period: 2Q26, low: 70, high: 75, basis: forecast, published: 2026-03-31, url: "https://www.trendforce.com/presscenter/news/20260331-12995.html" }
           - { period: 3Q26, low: 10, high: 15, basis: forecast, published: 2026-07-03, url: "https://www.trendforce.com/presscenter/news/20260703-13134.html" }
           - { period: 4Q26, low: 15, high: 20, basis: forecast, published: 2026-09-30, url: "https://www.trendforce.com/presscenter/news/20260930-13258.html" }
+          # verify: a fall of 3-8% taken from search summaries of the 2026-12-29 release
+          - { period: 1Q27, low: -8, high: -3, basis: forecast, published: 2026-12-29, url: "https://www.trendforce.com/presscenter/news/20261229-13376.html" }
 
   - id: taiwan-chip-supply-chain
     name: Taiwan chip supply chain, monthly sales growth
@@ -145,10 +149,11 @@ indicators:
     layer: models
     nodes: [models/frontier-labs, models/china-models]
     kind: valuations
-    companies: [anthropic, openai, deepseek, moonshot, ssi, mistral, thinking-machines, stepfun, cohere]
+    companies: [openai, deepseek, moonshot, ssi, mistral, thinking-machines, stepfun, cohere]
     description: >-
       The latest valuation of each private model lab, from its most recent funding round or share sale, as
-      recorded on the company pages. Dates differ, so older figures may be stale.
+      recorded on the company pages. Dates differ, so older figures may be stale. Anthropic left this list
+      when it listed on Nasdaq in November 2026; its market value is on its company page.
 
   # ---- Applications -------------------------------------------------------------------------------
   - id: software-revenue-growth

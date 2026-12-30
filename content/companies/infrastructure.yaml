@@ -979,7 +979,8 @@ companies:
     website: tranetechnologies.com
     description: >-
       Commercial HVAC leader whose chillers, heat-rejection systems and controls cool large data
-      centers; extending into liquid-cooling and thermal-management solutions for AI facilities.
+      centers; extending into liquid cooling for AI facilities. Agreed in December 2026 to buy
+      cooling-tower maker Baltimore Aircoil for $6.75 billion.
 
   carrier:
     name: Carrier
@@ -1013,9 +1014,9 @@ companies:
       cool hyperscale and AI data centers; data centers are among its fastest-growing markets.
 
   modine:
-    name: Modine
-    nameZh: 摩丁
-    aliases: [MOD, Modine Manufacturing, Modine Manufacturing Company, Airedale]
+    name: Modexus Solutions
+    nameZh: Modexus（原摩丁）
+    aliases: [MOD, Modexus, Modine, Modine Manufacturing, Modine Manufacturing Company, Airedale, 摩丁]
     listing: listed
     tickers:
       - { symbol: MOD, exchange: NYSE, currency: USD }
@@ -1024,9 +1025,9 @@ companies:
     primary: infrastructure/thermal/facility-cooling
     website: modine.com
     description: >-
-      Thermal-management maker whose data-center business (Airedale chillers, CRAHs, coolant
-      distribution units) is its fastest-growing unit; it is separating its vehicle-focused
-      Performance Technologies segment through a deal with Gentherm.
+      Data-center cooling maker (Airedale chillers, CRAHs, coolant distribution units), renamed
+      from Modine in late 2026 after it spun off its vehicle business to Gentherm. Samsung
+      Electronics agreed in December 2026 to buy it for $267.35 a share in cash, about $14.5 billion.
 
   # --- Power delivery: UPS, PDUs & switchgear ---
   eaton:
@@ -1454,7 +1455,7 @@ companies:
     private:
       valuation: { usd: 5.9e9, date: 2025-11, round: "Series E" }   # verify (valuation not disclosed; reports cite about $6B)
       proxies: [nvidia]
-      note: "NVIDIA-backed; reportedly raising up to $4B at a $14.5B pre-money valuation, led by Blackstone and Coatue (WSJ, Oct 2026), ahead of a targeted 2027 IPO. No public IPO filing."
+      note: "NVIDIA-backed. The WSJ reported in October 2026 a raise of up to $4B at a $14.5B pre-money valuation led by Blackstone and Coatue; The Information reported in December that the two will no longer lead it. No close and no public IPO filing."
 
   crusoe:
     name: Crusoe

@@ -35,15 +35,17 @@ companies:
       subscriptions, API access and enterprise agents, and anchors the multi-gigawatt Stargate
       data-center buildout.
     private:
-      valuation: { usd: 1250e9, date: 2026-11, round: "First close of about $11B (reported)" }   # verify (Bloomberg, 2026-11-06; OpenAI has not confirmed it, and reports differ on pre- or post-money)
+      valuation: { usd: 1250e9, date: 2026-11, round: "First close of about $11B (reported)" }   # verify (Bloomberg, 2026-11-06; OpenAI has not confirmed it; its CFO told CNBC the figure is pre-money)
       proxies: [microsoft, softbank, amazon, nvidia]
-      note: "Microsoft and SoftBank are the largest outside holders. About $11B of a round of up to $20B was reported closed on 2026-11-06 at a $1.25T valuation (Bloomberg); the target had been cut from $30B. The March 2026 round valued it at $852B. Altman has ruled out a 2026 IPO."
+      note: "Microsoft and SoftBank are the largest outside holders. About $11B of a round of up to $20B was reported closed on 2026-11-06 at a $1.25T valuation (Bloomberg); the target had been cut from $30B. No further close had been confirmed by late December. The March 2026 round valued it at $852B."
 
   anthropic:
     name: Anthropic
     nameZh: Anthropic
-    aliases: [Claude, Claude Code, Anthropic PBC]
-    listing: private
+    aliases: [ANT, Claude, Claude Code, Anthropic PBC]
+    listing: listed
+    tickers:
+      - { symbol: ANT, exchange: NASDAQ, currency: USD }   # first trade 2026-11-19; IPO priced at $83 on 2026-11-18
     country: US
     tier: core
     primary: models/frontier-labs/closed-frontier
@@ -51,12 +53,8 @@ companies:
     website: anthropic.com
     description: >-
       Develops the Claude model family, sold mainly to businesses and developers through its API,
-      Claude Code and enterprise plans; a leading lab in AI coding and agents, training on AWS
-      Trainium, Google TPUs and NVIDIA GPUs.
-    private:
-      valuation: { usd: 965e9, date: 2026-05, round: "Series H" }
-      proxies: [amazon, alphabet]
-      note: "Filed a public S-1 on 2026-10-26 to list on Nasdaq as ANT and launched its IPO roadshow on 2026-11-10: 825M Class A shares at $70 to $78 each. Not priced yet. Amazon and Alphabet are major minority holders."
+      Claude Code and enterprise plans; trains on AWS Trainium, Google TPUs and NVIDIA GPUs.
+      Listed on Nasdaq in November 2026 at $83 a share, raising about $81 billion.
 
   xai:
     name: SpaceX (xAI)
@@ -107,9 +105,9 @@ companies:
       the North agent platform for enterprises and governments that need private, on-premises or
       sovereign deployment; combining with Germany's Aleph Alpha.
     private:
-      valuation: { usd: 7e9, date: 2025-09, round: "$600M 2025 round" }
+      valuation: { usd: 25.5e9, date: 2026-10, round: "Series E, initial close" }   # verify (C$35.7B; secondary sources)
       proxies: []
-      note: "Reported (Sep 2026) in advanced talks to raise $2-3B at ~$20B alongside its Aleph Alpha combination; management has signalled IPO ambitions."
+      note: "Announced on 2026-10-29 the initial close of a Series E of up to C$7B at C$35.7B (about US$25.5B), led by Schwarz Group. The combination with Aleph Alpha, signed in September 2026, awaits approvals; management has signalled IPO ambitions."
 
   thinking-machines:
     name: Thinking Machines Lab
@@ -180,7 +178,7 @@ companies:
     private:
       valuation: { usd: 550e9, date: 2026-02, round: "Secondary sale (reported)" }
       proxies: []
-      note: "Valuation from a reported General Atlantic secondary sale; owned by global institutional investors, founders and employees, with TikTok's US business in a separate US-majority joint venture."
+      note: "Valuation from a reported General Atlantic secondary sale. A company buyback of up to $6B at about $400B was reported in November 2026. Owned by global institutional investors, founders and employees, with TikTok's US business in a separate US-majority joint venture."
 
   baidu:
     name: Baidu
@@ -231,9 +229,9 @@ companies:
       open-weight V-series and R1 reasoning models reset global price-performance expectations,
       and newer versions support domestic Chinese accelerators.
     private:
-      valuation: { usd: 52e9, date: 2026-06, round: "First outside round (~CNY 50B)" }
+      valuation: { usd: 90e9, date: 2026-10, round: "Round of over CNY 100B (reported)" }   # verify (Reuters: valued at more than CNY 600B)
       proxies: [tencent]
-      note: "Founder Liang Wenfeng retains control; reported (Aug-Oct 2026) to be upsizing the round at a ~$74B valuation and preparing for a possible IPO."
+      note: "Founder Liang Wenfeng retains control. Reuters reported that the October 2026 round raised more than CNY 100B at more than CNY 600B (about $90B), with Tencent and CATL among the investors, and in December that it is weighing a Shanghai STAR Market IPO at about $250B, aiming to file by early February 2027."
 
   moonshot:
     name: Moonshot AI
@@ -249,9 +247,9 @@ companies:
       known for long-context and agentic coding performance and sold through consumer
       subscriptions and API.
     private:
-      valuation: { usd: 35e9, date: 2026-07, round: "$3.5B round" }
+      valuation: { usd: 50e9, date: 2026-10, round: "Last private round (reported)" }   # verify (Bloomberg; the date is not established)
       proxies: [alibaba, meituan, tencent]
-      note: "Alibaba is a major shareholder; Meituan's Long-Z led a round at about $20B in May 2026. Reported to be raising again at about $50B ahead of a planned Hong Kong IPO."
+      note: "Alibaba is a major shareholder. Reported to have closed its last private round at about $50B and to have filed confidentially for a Hong Kong IPO seeking $3B to $5B, possibly in early 2027. The July 2026 round valued it at $35B."
 
   zhipu:
     name: Zhipu AI (Z.ai)
@@ -349,9 +347,9 @@ companies:
       Developer of AI voice models for text-to-speech, voice cloning, dubbing and real-time
       conversational agents, sold via API and apps to media companies, developers and enterprises.
     private:
-      valuation: { usd: 11e9, date: 2026-02, round: "Series D" }
+      valuation: { usd: 22e9, date: 2026-09, round: "Employee tender offer" }   # verify (Bloomberg, 2026-11-25)
       proxies: []
-      note: "Backed by Sequoia, Andreessen Horowitz and ICONIQ; has run employee tender offers alongside its primary rounds."
+      note: "Backed by Sequoia, Andreessen Horowitz and ICONIQ. A September 2026 employee tender valued it at $22B, up from $11B at its Series D in February; Bloomberg reported early talks for a 2027 round at $33B."
 
   soundhound:
     name: SoundHound AI
@@ -382,9 +380,9 @@ companies:
       San Francisco startup building general-purpose robot foundation models, the π (pi)
       vision-language-action family, designed to control many kinds of robots across tasks.
     private:
-      valuation: { usd: 5.6e9, date: 2025-11, round: "CapitalG-led round" }   # verify (Mar 2026 reports: talks for ~$1B at over $11B; close not confirmed)
+      valuation: { usd: 20.6e9, date: 2026-12, round: "$1.5B round (reported)" }   # verify (Reuters, 2026-12-16; not announced by the company)
       proxies: [alphabet]
-      note: "Latest disclosed round led by Alphabet's CapitalG; backers include Thrive Capital, Lux Capital, Jeff Bezos and OpenAI."
+      note: "Raised more than $1.5B at $20.6B, led by Avenir and Lux Capital (Reuters, Dec 2026). Earlier backers include Alphabet's CapitalG, Thrive Capital, Jeff Bezos and OpenAI."
 
   skild-ai:
     name: Skild AI
@@ -407,18 +405,16 @@ companies:
     name: World Labs
     nameZh: World Labs
     aliases: [World Labs Technologies, Marble]
-    listing: private
+    listing: acquired
+    acquiredBy: amd   # completed 2026-11-16
     country: US
     tier: watch
     primary: models/multimodal/world-models
     website: worldlabs.ai
     description: >-
-      Spatial-intelligence startup co-founded by Fei-Fei Li that builds world models generating
-      persistent, explorable 3D environments, offered through its Marble product.
-    private:
-      valuation: { usd: 8.2e9, date: 2026-09, round: "AMD all-stock acquisition (pending)" }
-      proxies: [amd]
-      note: "AMD agreed on 2026-09-28 to acquire World Labs in an all-stock deal valued at about $8.2B, expected to close by the end of 2026 (CNBC)."
+      Spatial-intelligence developer co-founded by Fei-Fei Li that builds world models generating
+      persistent, explorable 3D environments, offered through its Marble product. AMD completed
+      its all-stock acquisition, announced at about $8.2 billion, in November 2026.
 
   scale-ai:
     name: Scale AI
@@ -532,9 +528,9 @@ companies:
       Inference platform for deploying and scaling open-source and custom models on dedicated GPU
       capacity across multiple clouds, used by AI application companies.
     private:
-      valuation: { usd: 13e9, date: 2026-06, round: "$1.5B round" }
+      valuation: { usd: 30e9, date: 2026-12, round: "Series G ($3B)" }   # verify (Bloomberg: two tranches, at $26B and $30B)
       proxies: []
-      note: "Sands Capital and Wellington led the June 2026 round, with some investors reportedly in at $11B; earlier backers include IVP, CapitalG, BOND and NVIDIA."
+      note: "Series G of $3B in two tranches, at $26B and $30B, co-led by Sands Capital and Altimeter with NVIDIA taking part (Bloomberg, Dec 2026). The June 2026 round valued it at $13B; earlier backers include IVP, CapitalG, BOND and Wellington."
 
   openrouter:
     name: OpenRouter
@@ -567,6 +563,6 @@ companies:
       The leading open hub for sharing AI models, datasets and demo apps, and maintainer of the
       Transformers library; sells enterprise hosting, inference and compute services.
     private:
-      valuation: { usd: 4.5e9, date: 2023-08, round: "Series D" }
-      proxies: []
-      note: "Strategic investors include Alphabet, Amazon, NVIDIA, Salesforce, AMD, Intel, IBM and Qualcomm."
+      valuation: { usd: 12.93e9, date: 2026-09, round: "Acquisition by NVIDIA (agreed)" }   # verify (announced 2026-09-03; whether it has closed is not confirmed)
+      proxies: [nvidia]
+      note: "NVIDIA agreed on 2026-09-03 to acquire Hugging Face for $12.93B and said the hub stays open to models from every builder. Its 2023 Series D valued it at $4.5B, with Alphabet, Amazon, NVIDIA, Salesforce, AMD, Intel, IBM and Qualcomm as investors."

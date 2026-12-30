@@ -1,4 +1,4 @@
-# Events from 2026-10-10 to 2027-06-30. Past entries stay for the calendar's "Past 60 days" view.
+# Events from 2026-10-10 to 2027-07-10. Past entries stay for the calendar's "Past 60 days" view.
 # Earnings dates here are a first guess: the site replaces them with the market-data date when it has one.
 # tentative: true = date estimated from prior-year timing or reported but not confirmed by the organizer.
 events:
@@ -48,7 +48,7 @@ events:
     location: Berlin
     nodes: [chips/compute/gpus]
     companies: [nvidia]
-    tentative: true
+    tentative: false
     note: "Watch for European AI-factory and sovereign-AI announcements."
 
   - id: tesla-q3-2026-earnings
@@ -113,7 +113,7 @@ events:
     location: Washington, DC
     nodes: []
     companies: []
-    tentative: true
+    tentative: false
     note: "Rate decision; moves long-duration AI equities and the cost of data-center debt financing."
 
   - id: microsoft-fy27-q1-earnings
@@ -300,6 +300,16 @@ events:
     tentative: false
     note: "HPC and AI systems showcase where the November TOP500 list is released."
 
+  - id: amd-world-labs-expected-close
+    name: AMD completes its purchase of World Labs
+    start: 2026-11-16
+    kind: macro
+    nodes: [models/multimodal/world-models]
+    companies: [amd, world-labs]
+    url: https://ir.amd.com/news-events/press-releases/detail/1306/amd-completes-acquisition-of-world-labs
+    tentative: false
+    note: "All-stock deal announced in September at about $8.2 billion; Fei-Fei Li joined AMD as chief scientist."
+
   - id: microsoft-ignite-2026
     name: Microsoft Ignite 2026
     start: 2026-11-17
@@ -320,14 +330,14 @@ events:
     note: "Data-center guidance and the Rubin ramp; the AI trade's key print of the quarter."
 
   - id: anthropic-ipo-pricing
-    name: Anthropic IPO pricing (reported)
+    name: Anthropic prices its IPO at $83 a share
     start: 2026-11-18
     kind: macro
     nodes: [models/frontier-labs/closed-frontier]
     companies: [anthropic]
-    url: https://www.cnbc.com/2026/11/10/anthropic-sets-price-range-of-70-to-78-in-upcoming-ipo.html
-    tentative: true
-    note: "Press reports expect pricing on Nov 18 and a first trade on Nov 19; the company has not given dates."
+    url: https://www.anthropic.com/news/anthropic-prices-initial-public-offering
+    tentative: false
+    note: "980 million Class A shares at $83, above the $70 to $78 range, raising about $81.3 billion. Trading on Nasdaq as ANT began on Nov 19."
 
   - id: sandisk-stock-split
     name: Sandisk trades split-adjusted (8-for-1)
@@ -390,15 +400,6 @@ events:
     tentative: false
     note: "Final rate decision of 2026 with updated projections."
 
-  - id: oracle-fq2-fy2027-earnings
-    name: Oracle FY2027 Q2 results
-    start: 2026-12-09
-    kind: earnings
-    nodes: [infrastructure/cloud/hyperscalers]
-    companies: [oracle]
-    tentative: true
-    note: "Remaining performance obligations, OCI growth and funding of the OpenAI-linked buildout."
-
   - id: broadcom-fq4-fy2026-earnings
     name: Broadcom FY2026 Q4 results
     start: 2026-12-09
@@ -429,24 +430,35 @@ events:
     tentative: false
     note: "Monthly sales for November; TSMC reports them around the 10th of the following month."
 
+  - id: oracle-fq2-fy2027-earnings
+    name: Oracle FY2027 Q2 results
+    start: 2026-12-14
+    kind: earnings
+    nodes: [infrastructure/cloud/hyperscalers]
+    companies: [oracle]
+    url: https://www.oracle.com/news/announcement/q2fy27-earnings-release-2026-12-14/
+    tentative: false
+    note: "Reported revenue of $22.1 billion and remaining performance obligations of $638 billion."
+
   - id: micron-fq1-fy2027-earnings
     name: Micron FY2027 Q1 results
-    start: 2026-12-23
+    start: 2026-12-17
     kind: earnings
     nodes: [chips/memory/dram-hbm]
     companies: [micron]
-    tentative: true
-    note: "Test of the roughly $61.5 billion revenue guide and HBM / DRAM pricing into 2027."
+    url: https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/default.aspx
+    tentative: false
+    note: "Reported revenue of $63.61 billion and guided to about $68.0 billion for the following quarter."
 
-  - id: amd-world-labs-expected-close
-    name: AMD's purchase of World Labs expected to close
-    start: 2026-12-31
-    kind: macro
-    nodes: [models/multimodal/world-models]
-    companies: [amd, world-labs]
-    url: https://ir.amd.com/news-events/press-releases/detail/1299/amd-to-acquire-world-labs-to-advance-the-future-of-ai-compute
+  - id: export-controls-modernization-act
+    name: Export Controls Modernization Act becomes law (reported)
+    start: 2027-01-01
+    kind: policy
+    nodes: [chips/compute/gpus, chips/equipment/lithography]
+    companies: [nvidia, amd, asml]
+    url: https://www.washingtontimes.com/news/2026/dec/27/donald-trump-says-wont-sign-chips-export-control-bill-become-law/
     tentative: true
-    note: "AMD expects the all-stock deal, about $8.2 billion, to close by the end of 2026."
+    note: "Becomes law without the president's signature once the ten-day window passes; AP reported January 1. It requires location verification for exported advanced chips and raises penalties."
 
   - id: ces-2027
     name: CES 2027
@@ -458,6 +470,48 @@ events:
     companies: []
     tentative: false
     note: "AI PCs, edge AI, autonomous driving and robotics launches."
+
+  - id: tsmc-q4-2026-earnings
+    name: TSMC Q4 2026 results
+    start: 2027-01-14
+    kind: earnings
+    nodes: [chips/foundry-packaging/leading-edge, chips/foundry-packaging/advanced-packaging]
+    companies: [tsmc]
+    url: https://investor.tsmc.com/english/quarterly-results/2026/q4
+    tentative: false
+    note: "Fourth-quarter results with the 2027 revenue and capex outlook."
+
+  - id: fomc-january-2027
+    name: FOMC meeting
+    start: 2027-01-26
+    end: 2027-01-27
+    kind: macro
+    location: Washington, DC
+    nodes: []
+    companies: []
+    url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm
+    tentative: false
+    note: "First rate decision of 2027, on the calendar the Federal Reserve revised in November 2026."
+
+  - id: nextera-dominion-south-carolina-order
+    name: NextEra and Dominion, South Carolina order expected
+    start: 2027-01-29
+    kind: policy
+    nodes: [energy/power-producers]
+    companies: [nextera, dominion]
+    url: https://newsroom.nexteraenergy.com/2026-12-08-NextEra-Energy-and-Dominion-Energy-reach-South-Carolina-Agreement-and-Stipulation-of-Settlement-to-end-V-C-Summer-surcharge-early-and-restore-SCE-G
+    tentative: true
+    note: "The companies expect the state commission's final order on their combination by this date, after a settlement in December 2026."
+
+  - id: doe-grid-supply-chain-applications
+    name: DOE grid supply chain funding, full applications due
+    start: 2027-02-08
+    kind: policy
+    nodes: [energy/grid]
+    companies: []
+    url: https://www.energy.gov/articles/energy-department-announces-over-230-million-funding-opportunity-strengthen-americas-grid
+    tentative: false
+    note: "Second stage of the $237 million round for US grid equipment supply chains."
 
   - id: isscc-2027
     name: ISSCC 2027
@@ -499,8 +553,21 @@ events:
     location: San Jose, CA
     nodes: [chips/compute/gpus, infrastructure/servers]
     companies: [nvidia]
-    tentative: true
-    note: "Nvidia's main annual roadmap event for GPUs, networking and rack-scale systems."
+    url: https://www.nvidia.com/gtc/
+    tentative: false
+    note: "Nvidia's main annual roadmap event for GPUs, networking and rack-scale systems; the keynote is on March 15."
+
+  - id: fomc-march-2027
+    name: FOMC meeting
+    start: 2027-03-16
+    end: 2027-03-17
+    kind: macro
+    location: Washington, DC
+    nodes: []
+    companies: []
+    url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm
+    tentative: false
+    note: "Rate decision with updated projections."
 
   - id: semicon-china-2027
     name: SEMICON China 2027
@@ -512,6 +579,18 @@ events:
     companies: []
     tentative: false
     note: "Gauge of China's domestic equipment push under export controls."
+
+  - id: fomc-april-2027
+    name: FOMC meeting
+    start: 2027-04-27
+    end: 2027-04-28
+    kind: macro
+    location: Washington, DC
+    nodes: []
+    companies: []
+    url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm
+    tentative: false
+    note: "Rate decision."
 
   - id: tsmc-technology-symposium-2027
     name: TSMC 2027 North America Technology Symposium
@@ -555,3 +634,25 @@ events:
     companies: [apple]
     tentative: true
     note: "Apple Intelligence and on-device model updates."
+
+  - id: fomc-june-2027
+    name: FOMC meeting
+    start: 2027-06-08
+    end: 2027-06-09
+    kind: macro
+    location: Washington, DC
+    nodes: []
+    companies: []
+    url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm
+    tentative: false
+    note: "Rate decision with updated projections."
+
+  - id: us-china-trade-truce-expiry
+    name: US-China trade truce runs out
+    start: 2027-07-10
+    kind: policy
+    nodes: [chips/compute/china-accelerators]
+    companies: []
+    url: https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html
+    tentative: false
+    note: "The truce was extended by six months in December 2026; export-control measures for chips are tied to it."

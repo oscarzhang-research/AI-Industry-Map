@@ -47,9 +47,9 @@ companies:
       AI answer engine that responds to queries with cited web sources, monetized through Pro and Max
       subscriptions, enterprise plans and the Sonar API; also offers the Comet AI browser.
     private:
-      valuation: { usd: 20e9, date: 2025-09, round: "$200M extension" }
+      valuation: { usd: 35e9, date: 2026-12, round: "Round with NVIDIA (size not disclosed)" }   # verify (the CEO's statement, TechCrunch, 2026-12-14)
       proxies: []
-      note: "Backers include IVP, NVIDIA, SoftBank Vision Fund 2 and Jeff Bezos; reported (Aug 2026) in talks to raise at over $30B."
+      note: "Its CEO said in December 2026 that it had closed a round at $35B with NVIDIA taking part; the amount was not disclosed. Other backers include IVP, SoftBank Vision Fund 2 and Jeff Bezos."
 
   salesforce:
     name: Salesforce
@@ -175,9 +175,9 @@ companies:
       offering Mosaic AI, Agent Bricks and the Lakebase Postgres database for building AI applications and
       agents on enterprise data.
     private:
-      valuation: { usd: 190e9, date: 2026-08, round: "Strategic round" }
+      valuation: { usd: 236e9, date: 2026-12, round: "$4B round" }
       proxies: []
-      note: "$5B round led by Coatue; no IPO filing, with 2027 reported as the earliest IPO window."
+      note: "$4B round announced on 2026-12-16 at $236B, led by TPG with Clearlake, J.P. Morgan Asset Management and T. Rowe Price; revenue run-rate above $8B. No IPO filing, with 2027 reported as the earliest IPO window."
 
   mongodb:
     name: MongoDB
@@ -284,9 +284,9 @@ companies:
       Builds Devin, an autonomous AI software engineer, and the Windsurf AI coding IDE, selling both to
       enterprise engineering teams.
     private:
-      valuation: { usd: 48e9, date: 2026-09, round: "Series E" }
+      valuation: { usd: 78e9, date: 2026-12, round: "$3B round" }
       proxies: []
-      note: "Series E led by Andreessen Horowitz and Accel; bought the Windsurf IDE (ex-Codeium) in 2025."
+      note: "Raised more than $3B at $78B post-money in December 2026, led by Founders Fund, General Catalyst, Lightspeed, Khosla Ventures and Avenir (Reuters); the September 2026 Series E valued it at $48B. Bought the Windsurf IDE (ex-Codeium) in 2025."
 
   replit:
     name: Replit
@@ -761,7 +761,7 @@ companies:
     description: >-
       Cloud-native cybersecurity platform (Falcon) spanning endpoint, cloud, identity and SIEM, using AI
       trained on its telemetry; sells Charlotte AI agents for security operations and protection for AI
-      models and agents.
+      models and agents. Agreed in November 2026 to buy Zscaler for about $43.9 billion in stock.
 
   palo-alto:
     name: Palo Alto Networks
@@ -793,7 +793,7 @@ companies:
     description: >-
       Cloud security platform (Zero Trust Exchange) that inspects enterprise internet and application
       traffic, used for zero-trust access, data protection and securing employee use of generative-AI apps
-      and agents.
+      and agents. CrowdStrike agreed in November 2026 to acquire it for about $43.9 billion in stock.
 
   cloudflare:
     name: Cloudflare
@@ -1032,7 +1032,7 @@ companies:
     private:
       valuation: { usd: 126e9, date: 2026-02, round: "$16B round" }
       proxies: [alphabet]
-      note: "Majority-owned by Alphabet (reported in Other Bets); the $16B round in February 2026 was led by Dragoneer, DST Global and Sequoia."
+      note: "Majority-owned by Alphabet (reported in Other Bets); the $16B round in February 2026 was led by Dragoneer, DST Global and Sequoia. Bloomberg reported in December 2026 talks on an employee tender at about $140B."
 
   pony-ai:
     name: Pony.ai

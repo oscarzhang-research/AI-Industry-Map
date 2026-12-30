@@ -30,7 +30,8 @@ companies:
     website: amd.com
     description: >-
       Designs Instinct GPU accelerators, EPYC server CPUs and Helios rack-scale systems; the main
-      merchant alternative to NVIDIA, with a multi-gigawatt GPU supply agreement with OpenAI.
+      merchant alternative to NVIDIA, with a multi-gigawatt GPU supply agreement with OpenAI. Bought
+      world-model developer World Labs in November 2026.
 
   intel:
     name: Intel
