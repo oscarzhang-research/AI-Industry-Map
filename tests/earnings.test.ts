@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { alignQuote, earningsMove, epsSurprise, impliedShares, parseValuationCsv, parseValuationSnapshots, rebaseValuation, revenueSurprise, smoothValuation, steadyMultiple, valuationNear } from '../src/lib/finance.ts';
-import { earningsFlag, fmtEps, onTodaysBasis, recentReports, reportTimeLabel, upcomingReports, withMarketDates } from '../src/lib/earnings.ts';
+import { dropDuplicateReports, earningsFlag, fmtEps, onTodaysBasis, recentReports, reportTimeLabel, upcomingReports, withMarketDates } from '../src/lib/earnings.ts';
 import type { EarningsFile, PriceSeries, Quote, SiteData } from '../src/lib/types.ts';
 
 const CSV = `date,pe,fpe,ev_ebitda,ps,mcap,tgt,tgt_hi,tgt_lo,analysts,rec
@@ -276,5 +276,25 @@ describe('earnings rows stored before a split', () => {
     expect(onTodaysBasis(rec, [['2026-10-01', 8]])).toBe(rec);
     expect(onTodaysBasis(rec, [['2026-11-02', 1.086]])).toBe(rec); // a spin-off, not a split
     expect(onTodaysBasis(rec, undefined)).toBe(rec);
+  });
+});
+
+describe('duplicate report rows', () => {
+  // Shaped like Kioxia: the same results listed on 2026-10-29 (date only) and 11-06 (with quarter and revenue).
+  const later = { date: '2026-11-06', epsActual: 836.03, epsEst: 1192.56, period: '2026-09-30', revActual: 2.48e12 };
+  const earlier = { date: '2026-10-29', epsActual: 836.03, epsEst: 1192.56 };
+  const before = { date: '2026-07-31', epsActual: 513.3, epsEst: 590.1, period: '2026-06-30' };
+
+  it('keeps the row with details', () => {
+    expect(dropDuplicateReports([later, earlier, before])).toEqual([later, before]);
+  });
+
+  it('otherwise keeps the earlier row, and leaves distinct or distant rows alone', () => {
+    const bare = { date: '2026-11-06', epsActual: 836.03, epsEst: 1192.56 };
+    expect(dropDuplicateReports([bare, earlier])).toEqual([earlier]);
+    const distinct = [later, { ...earlier, epsActual: 836 }];
+    expect(dropDuplicateReports(distinct)).toBe(distinct);
+    const apart = [later, { ...earlier, date: '2026-10-20' }]; // 17 days apart
+    expect(dropDuplicateReports(apart)).toBe(apart);
   });
 });

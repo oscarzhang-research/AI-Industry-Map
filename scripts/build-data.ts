@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { join } from 'node:path';
 import { loadContent, printIssues, ROOT } from './lib/load.ts';
 import { alignQuote, basketIndex, capWeightIndex, cleanValuation, computeQuote, earningsMove, epsSurprise, impliedShares, mixedCurrency, parsePriceCsv, parseValuationSnapshots, rebaseValuation, revenueSurprise, smoothValuation, AI_BASE_DATE, type Fundamentals } from '../src/lib/finance.ts';
-import { onTodaysBasis, withMarketDates } from '../src/lib/earnings.ts';
+import { dropDuplicateReports, onTodaysBasis, withMarketDates } from '../src/lib/earnings.ts';
 import { priceChunk, safeSymbol } from '../src/lib/symbols.ts';
 import { htmlToText, injectReaderShim } from '../src/lib/reportShim.ts';
 import { compileKpis, financialsFor, loadKpiData } from './lib/kpis.ts';
@@ -145,7 +145,7 @@ for (const [symbol, stored] of Object.entries(earningsRaw)) {
   if (!wanted.has(symbol) || !stored) continue;
   const rec = onTodaysBasis(stored, splits[symbol]);
   const s = series.get(symbol);
-  const history = (rec.history ?? []).filter((h) => h.date >= earningsFrom).map((h) => {
+  const history = dropDuplicateReports((rec.history ?? []).filter((h) => h.date >= earningsFrom)).map((h) => {
     const out = { ...h, surprise: epsSurprise(h), move: earningsMove(s, h.date), revSurprise: revenueSurprise(h) };
     if (out.surprise === undefined) delete out.surprise;
     if (h.revEst && h.revActual && out.revSurprise === undefined) delete out.revEst;

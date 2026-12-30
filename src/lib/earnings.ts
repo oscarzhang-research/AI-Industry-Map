@@ -155,3 +155,24 @@ export function onTodaysBasis(rec: EarningsRecord, splits: [string, number][] | 
   if (rec.next) out.next = row(rec.next);
   return out;
 }
+
+/**
+ * Drop a report row that repeats another: the feed listed Kioxia's results twice, on 2026-10-29 and 11-06,
+ * with the same EPS (836.03 against an estimate of 1,192.56). Two rows less than 15 days apart with identical
+ * actual and estimated EPS are one report; the row with a quarter end or revenue figures is kept, else the
+ * earlier one. Rows stay in their order.
+ */
+export function dropDuplicateReports(history: EarningsReport[]): EarningsReport[] {
+  const detail = (h: EarningsReport) => (h.period || h.revActual !== undefined || h.revEst !== undefined ? 1 : 0);
+  const drop = new Set<number>();
+  history.forEach((a, i) => {
+    history.forEach((b, j) => {
+      if (j <= i || drop.has(i) || drop.has(j)) return;
+      if (a.epsActual === undefined || a.epsEst === undefined || a.epsActual !== b.epsActual || a.epsEst !== b.epsEst) return;
+      if (Math.abs(daysBetween(a.date, b.date)) >= 15) return;
+      const keepA = detail(a) !== detail(b) ? detail(a) > detail(b) : a.date <= b.date;
+      drop.add(keepA ? j : i);
+    });
+  });
+  return drop.size ? history.filter((_, i) => !drop.has(i)) : history;
+}
