@@ -2,7 +2,6 @@
 // One scanner for the browser (upload dialog) and the maintenance scripts (ingest, inbox, validate).
 // It errs on the side of "keep it private": a flagged report can still be published after a person has
 // looked at it (npm run ingest -- <file> --force-public).
-import { parse as parseYaml } from 'yaml';
 
 /** Visible text of an HTML document (scripts, styles, comments and tags removed). */
 export function htmlText(html: string): string {
@@ -17,22 +16,80 @@ export function htmlText(html: string): string {
 export function scannableText(html: string): string {
   const parts = [htmlText(html)];
   for (const m of html.matchAll(/\s[\w:-]+\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) parts.push(m[1] ?? m[2] ?? '');
+  const STRING = /"((?:\\.|[^"\\\n])*)"|'((?:\\.|[^'\\\n])*)'|`((?:\\.|[^`\\])*)`/g;
   for (const s of html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)) {
-    for (const m of s[1].matchAll(/"((?:\\.|[^"\\\n])*)"|'((?:\\.|[^'\\\n])*)'|`((?:\\.|[^`\\])*)`/g)) parts.push(m[1] ?? m[2] ?? m[3] ?? '');
+    for (const m of s[1].matchAll(STRING)) parts.push(unescapeJs(m[1] ?? m[2] ?? m[3] ?? ''));
+  }
+  // Text a stylesheet prints: content: "…" in ::before and ::after rules.
+  for (const s of html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)) {
+    for (const m of s[1].matchAll(STRING)) parts.push(unescapeCss(m[1] ?? m[2] ?? m[3] ?? ''));
   }
   for (const m of html.matchAll(/<!--([\s\S]*?)-->/g)) parts.push(m[1]);
   return parts.join('\n');
 }
 
-const ENTITIES: Record<string, string> = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"' };
+/** The visible text with tags removed and nothing put in their place: "J<b>ane</b> Doe" reads "Jane Doe". */
+export function gluedText(html: string): string {
+  return html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/gi, ' ').replace(/<[^>]+>/g, '');
+}
 
-/** Decode the HTML entities a name could be hidden behind (&nbsp;, &amp;, &#24352;, &#x5f20;), in one pass. */
+const codePoint = (hex: string, all: string) => {
+  const code = parseInt(hex, 16);
+  return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : all;
+};
+/** A script string as it reads once run: "\u5f20\u4e09" is two characters. */
+function unescapeJs(text: string): string {
+  return text.replace(/\\u\{([0-9a-f]{1,6})\}|\\u([0-9a-f]{4})|\\x([0-9a-f]{2})/gi, (all, a: string | undefined, b: string | undefined, c: string | undefined) => codePoint(a ?? b ?? c!, all));
+}
+/** A stylesheet string as it prints: "\5f20 \4e09" is two characters. */
+function unescapeCss(text: string): string {
+  return text.replace(/\\([0-9a-f]{1,6})\s?/gi, (all, hex: string) => codePoint(hex, all));
+}
+
+const ENTITIES: Record<string, string> = { nbsp: ' ', ensp: ' ', emsp: ' ', thinsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", shy: '', zwnj: '', zwj: '' };
+
+/**
+ * Decode the HTML entities a name could be hidden behind (&nbsp;, &amp;, &#24352;, &#x5f20;). Browsers
+ * also accept the oldest names without their semicolon ("&nbsp"), and a page can encode twice
+ * ("&amp;nbsp;"), so the text is decoded a second time when the first pass changed it.
+ */
 export function decodeEntities(text: string): string {
-  return text.replace(/&(?:(nbsp|amp|lt|gt|quot)|#(\d{1,7})|#x([0-9a-f]{1,6}));/gi, (all, name: string | undefined, dec: string | undefined, hex: string | undefined) => {
-    if (name) return ENTITIES[name.toLowerCase()];
-    const code = dec ? Number(dec) : parseInt(hex!, 16);
-    return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : all;
-  });
+  const once = (t: string) =>
+    t.replace(/&(?:(nbsp|amp|lt|gt|quot|shy);?|(ensp|emsp|thinsp|apos|zwnj|zwj);|#(\d{1,7});|#x([0-9a-f]{1,6});)/gi, (all, legacy: string | undefined, name: string | undefined, dec: string | undefined, hex: string | undefined) => {
+      if (legacy || name) return ENTITIES[(legacy ?? name)!.toLowerCase()];
+      const code = dec ? Number(dec) : parseInt(hex!, 16);
+      return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : all;
+    });
+  const first = once(text);
+  return first === text ? first : once(first);
+}
+
+/** Characters that print nothing: a soft hyphen or a zero-width space inside a name leaves it readable. */
+const INVISIBLE = /[\u00ad\u200b-\u200d\u2060\ufeff]/g;
+
+/**
+ * Whether a text holds one of the owner's private terms. A name wrapped across lines, split by tags
+ * ("<b>Jane</b> <b>Doe</b>") or broken by invisible characters is still the name, so whitespace is
+ * collapsed and invisible characters are dropped first. `text` is already entity-decoded.
+ */
+export function privateTermFound(text: string, privateTerms: string[]): boolean {
+  if (!privateTerms.length) return false;
+  const lower = text.replace(INVISIBLE, '').toLowerCase().replace(/\s+/g, ' ');
+  let joined: string | undefined;
+  for (const raw of privateTerms) {
+    const term = String(raw ?? '').replace(INVISIBLE, '').trim().toLowerCase().replace(/\s+/g, ' ');
+    if (term.length < 2) continue;
+    if (/^[\x20-\x7e]+$/.test(term)) {
+      // Latin terms match whole words ("Lee" must not match "sleek").
+      const words = term.split(' ').map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+      if (new RegExp(`(?<![a-z0-9])${words.join('\\s+')}(?![a-z0-9])`).test(lower)) return true;
+    } else {
+      if (lower.includes(term)) return true;
+      // Chinese has no word breaks, so a tag or line break inside a name leaves a space to ignore.
+      if (!/[a-z]/.test(term) && (joined ??= lower.replace(/\s/g, '')).includes(term.replace(/\s/g, ''))) return true;
+    }
+  }
+  return false;
 }
 
 const NOT_AN_ADDRESS = /\.(png|jpe?g|gif|svg|webp|avif|ico|css|js|mjs|json|map|woff2?|ttf|otf)$/i;
@@ -58,25 +115,7 @@ export function privacyHits(rawText: string, privateTerms: string[] = []): strin
     [/女朋友|男朋友|老婆|老公|写给|寫給/, 'personal terms in Chinese'],
   ];
   for (const [re, label] of checks) if (re.test(text)) hits.add(label);
-  // A name wrapped across lines or split by tags ("<b>Jane</b> <b>Doe</b>") is still the name. Whitespace is
-  // collapsed only here: the checks above are tuned on the text as written.
-  const lower = text.toLowerCase().replace(/\s+/g, ' ');
-  let joined: string | undefined;
-  for (const raw of privateTerms) {
-    const term = String(raw ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
-    if (term.length < 2) continue;
-    let found: boolean;
-    if (/^[\x20-\x7e]+$/.test(term)) {
-      // Latin terms match whole words ("Lee" must not match "sleek").
-      const words = term.split(' ').map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-      found = new RegExp(`(?<![a-z0-9])${words.join('\\s+')}(?![a-z0-9])`).test(lower);
-    } else {
-      found = lower.includes(term);
-      // Chinese has no word breaks, so a tag or line break inside a name leaves a space to ignore.
-      if (!found && !/[a-z]/.test(term)) found = (joined ??= lower.replace(/\s/g, '')).includes(term.replace(/\s/g, ''));
-    }
-    if (found) hits.add('a term from your private list');
-  }
+  if (privateTermFound(text, privateTerms)) hits.add('a term from your private list');
   return [...hits];
 }
 
@@ -115,6 +154,10 @@ export function looksLikeBrokerResearch(text: string): boolean {
 export function reportConcerns(html: string, opts: { meta?: string; privateTerms?: string[] } = {}): string[] {
   const text = `${scannableText(html)}\n${opts.meta ?? ''}`;
   const out = privacyHits(text, opts.privateTerms);
+  // A name can also be split inside a word by a tag. Only the private terms are tested against the
+  // glued text: joining table cells would invent phone numbers for the other checks.
+  const TERM = 'a term from your private list';
+  if (!out.includes(TERM) && privateTermFound(decodeEntities(gluedText(html)), opts.privateTerms ?? [])) out.push(TERM);
   if (looksLikeBrokerResearch(text)) out.push("a broker's disclosures (third-party research)");
   return out;
 }
@@ -123,17 +166,41 @@ export function reportConcerns(html: string, opts: { meta?: string; privateTerms
 export function privateTermsFrom(settingsYaml: string | undefined): string[] {
   if (!settingsYaml) return [];
   const inline = /^privateTerms:\s*\[(.*)\]\s*(#.*)?$/m.exec(settingsYaml);
-  if (inline) {
-    // A quoted item can hold a comma ("Doe, Jane"), so read the list as YAML.
-    try {
-      const list = parseYaml(`[${inline[1]}]`) as unknown;
-      if (Array.isArray(list)) return list.map((x) => String(x ?? '').trim()).filter(Boolean);
-    } catch {
-      // fall through to a plain split
-    }
-    return inline[1].split(',').map((s) => s.trim().replace(/^["']|["']$/g, '')).filter(Boolean);
-  }
+  if (inline) return splitInlineList(inline[1]);
   const block = /^privateTerms:\s*(#.*)?\n((?:[ \t]+-[ \t]*.*\n?)+)/m.exec(settingsYaml);
   if (!block) return [];
   return block[2].split('\n').map((l) => l.replace(/^[ \t]+-[ \t]*/, '').replace(/\s+#.*$/, '').trim().replace(/^["']|["']$/g, '')).filter(Boolean);
+}
+
+/**
+ * The items of an inline list, each kept exactly as written. A YAML parser would turn `007` into 7,
+ * `Project: Falcon` into a mapping and `null` into nothing, and a term changed or dropped that way is no
+ * longer checked. Commas inside quotes belong to the item ("Doe, Jane"); a doubled quote inside single
+ * quotes and a backslashed quote inside double quotes are one quote.
+ */
+function splitInlineList(text: string): string[] {
+  const items: string[] = [];
+  let cur = '';
+  let quote = '';
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quote) {
+      if (quote === "'" && ch === "'" && text[i + 1] === "'") {
+        cur += "'";
+        i += 1;
+      } else if (quote === '"' && ch === '\\' && text[i + 1] === '"') {
+        cur += '"';
+        i += 1;
+      } else if (ch === quote) quote = '';
+      else cur += ch;
+    } else if ((ch === '"' || ch === "'") && cur.trim() === '') {
+      quote = ch;
+      cur = '';
+    } else if (ch === ',') {
+      items.push(cur);
+      cur = '';
+    } else cur += ch;
+  }
+  items.push(cur);
+  return items.map((x) => x.trim()).filter(Boolean);
 }

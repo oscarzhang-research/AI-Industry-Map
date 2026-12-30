@@ -195,15 +195,23 @@ export function translationState(rec: AnyRecord): TranslationState {
  * The stored translations that still belong to the record's text: the field must still exist and,
  * where its source was hashed, be unchanged. List items are keyed by position, so without this the
  * English of a deleted update would show on the next one. Translations stored before per-field
- * hashes keep every key whose field still exists.
+ * hashes keep every key whose field still exists, except that once such a record has changed, its
+ * keys addressed by list position are dropped: nothing says which item each one belonged to. The
+ * record then reads as stale and is translated again.
  */
 export function liveTranslationFields(rec: AnyRecord): Dict {
   const tr = rec.translation;
   if (!tr) return {};
   const source = translatableFields(rec);
   const fh = tr.fieldHashes;
-  return Object.fromEntries(Object.entries(tr.fields).filter(([k]) => k in source && (!fh || fh[k] === fnv1a(source[k]))));
+  const moved = !fh && tr.sourceHash !== sourceHash(source);
+  return Object.fromEntries(
+    Object.entries(tr.fields).filter(([k]) => k in source && (fh ? fh[k] === fnv1a(source[k]) : !(moved && BY_POSITION.test(k)))),
+  );
 }
+
+/** Translation keys that name a list item by its position (`updates.0.text`) rather than by an id. */
+const BY_POSITION = /^(updates|scenarios|related|versions)\.\d+\./;
 
 /** Return a copy with English text swapped in where a translation exists. */
 export function withTranslation<T extends AnyRecord>(rec: T): T {

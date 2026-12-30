@@ -4,7 +4,7 @@ import { Segmented } from '../components/ui.tsx';
 import { NoteItem } from '../components/NoteItem.tsx';
 import { isNote } from '../lib/views.ts';
 import { fmtMonth, LAYER_CODE, plural } from '../lib/format.ts';
-import { translatableFields } from '../lib/records.ts';
+import { liveTranslationFields, translatableFields } from '../lib/records.ts';
 import type { LayerId, NoteRecord } from '../lib/types.ts';
 import { openEditor } from '../App.tsx';
 
@@ -26,7 +26,7 @@ export default function NotesPage() {
         if (!needle) return true;
         const text = [
           ...Object.values(translatableFields(n)),
-          ...Object.values(n.translation?.fields ?? {}),
+          ...Object.values(liveTranslationFields(n)),
           ...(n.tags ?? []),
           ...(n.subjects ?? []).flatMap((s) => (s.company ? [site.companies[s.company]?.name, site.companies[s.company]?.symbol] : [s.node, s.theme])),
         ]

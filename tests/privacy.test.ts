@@ -81,3 +81,34 @@ describe('news items stay on the business', () => {
     expect(privateLifeWord('The board opened an independent review; shares fell 5%.')).toBeUndefined();
   });
 });
+
+describe('private terms that are hidden or mangled', () => {
+  const terms = ['Jane Doe', '张伟'];
+  const flagged = (html: string) => reportConcerns(html, { privateTerms: terms }).includes('a term from your private list');
+
+  it('finds a name behind invisible characters and unusual entities', () => {
+    expect(flagged('<p>Jane\u200b Doe</p>')).toBe(true); // zero-width space
+    expect(flagged('<p>Ja&shy;ne Doe</p>')).toBe(true); // soft hyphen
+    expect(flagged('<p>Jane&ensp;Doe</p>')).toBe(true);
+    expect(flagged('<p>Jane&nbsp Doe</p>')).toBe(true); // no semicolon: browsers still print a space
+    expect(flagged('<p>Jane&amp;nbsp;Doe</p>')).toBe(true); // encoded twice
+    expect(flagged('<p>张&#8203;伟</p>')).toBe(true);
+  });
+
+  it('finds a name split inside a word by a tag, in a script escape and in a stylesheet string', () => {
+    expect(flagged('<p>J<b>ane</b> Doe wrote this.</p>')).toBe(true);
+    expect(flagged('<script>const who = "\\u5f20\\u4f1f";</script>')).toBe(true);
+    expect(flagged('<style>h1::after { content: "\\5f20 \\4f1f"; }</style>')).toBe(true);
+  });
+
+  it('still leaves ordinary text and number tables alone', () => {
+    expect(flagged('<p>Janet Doherty covers the sector.</p>')).toBe(false);
+    expect(reportConcerns('<table><tr><td>+12</td><td>345</td><td>678</td><td>9012</td></tr></table>', { privateTerms: terms })).toEqual([]);
+  });
+
+  it('keeps every item of the private list as written', () => {
+    expect(privateTermsFrom(`privateTerms: [007, 1e3, Project: Falcon, null, "Doe, Jane", 'O''Brien', 0x1F]`)).toEqual(['007', '1e3', 'Project: Falcon', 'null', 'Doe, Jane', "O'Brien", '0x1F']);
+    expect(privateTermsFrom('tokenExpires: 2027-10-10\nprivateTerms: [Jane Doe, 张伟]   # never publish\n')).toEqual(['Jane Doe', '张伟']);
+    expect(privateTermsFrom('privateTerms:\n  - "Doe, Jane"\n  - 007\n  - Project: Falcon\n')).toEqual(['Doe, Jane', '007', 'Project: Falcon']);
+  });
+});

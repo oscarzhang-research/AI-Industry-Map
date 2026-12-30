@@ -133,14 +133,17 @@ describe('translation', () => {
     expect(translationState(edited)).toBe('stale');
   });
 
-  it('keeps translations stored before per-field hashes for fields that still exist', () => {
+  it('keeps translations stored before per-field hashes while the record is unchanged', () => {
     const t = tracked();
     t.translation = { lang: 'en', fields: english, sourceHash: sourceHash(translatableFields(t)), translatedAt: 'x' };
+    expect(liveTranslationFields(t)).toEqual(english);
+    // Once it changes, nothing says which list item each position-keyed entry belonged to (here the
+    // last update and the signals were removed), so only the fields named by key or id are kept.
     const edited = { ...t, updates: [t.updates![0]], signals: [] };
     expect(translationState(edited)).toBe('stale');
-    expect(liveTranslationFields(edited)).toEqual({ summary: 'Long', 'updates.0.text': 'Talked to a client' });
+    expect(liveTranslationFields(edited)).toEqual({ summary: 'Long' });
     const pub = publicProjection(edited, HIDDEN) as ThesisRecord;
-    expect(pub.translation?.fields).toEqual({ summary: 'Long', 'updates.0.text': 'Talked to a client' });
+    expect(pub.translation?.fields).toEqual({ summary: 'Long' });
   });
 });
 
@@ -209,5 +212,33 @@ describe('new record ids', () => {
     const evening = new Date('2026-12-31T01:30:00Z');
     expect(newRecordId('note', 'HBM pricing', evening, 'America/New_York')).toBe('nt-2026-12-30-hbm-pricing');
     expect(newRecordId('note', 'HBM pricing', evening, 'Asia/Shanghai')).toBe('nt-2026-12-31-hbm-pricing');
+  });
+});
+
+describe('translations stored before per-field hashes', () => {
+  it('drops position-keyed English once the record has changed', async () => {
+    const { liveTranslationFields, sourceHash, translatableFields, translationState } = await import('../src/lib/records.ts');
+    const thesis = {
+      id: 'th-2026-10-02-x-long',
+      type: 'thesis',
+      summary: '看多',
+      createdAt: '2026-10-02T14:00:00Z',
+      updatedAt: '2026-10-02T14:00:00Z',
+      visibility: 'private',
+      signals: [{ id: 's1', text: '订单增加' }],
+      updates: [
+        { date: '2026-10-05', text: '第一条' },
+        { date: '2026-10-09', text: '第二条' },
+      ],
+    } as unknown as AnyRecord;
+    const fields = { summary: 'Long', 'signals.s1.text': 'Orders up', 'updates.0.text': 'First', 'updates.1.text': 'Second' };
+    // As stored by the old code: a hash of the whole record only.
+    const old = { ...thesis, translation: { lang: 'en', fields, sourceHash: sourceHash(translatableFields(thesis)) } } as unknown as AnyRecord;
+    expect(liveTranslationFields(old)).toEqual(fields);
+
+    // The owner deletes the first update: the second one now sits at position 0.
+    const edited = { ...old, updates: [{ date: '2026-10-09', text: '第二条' }] } as unknown as AnyRecord;
+    expect(liveTranslationFields(edited)).toEqual({ summary: 'Long', 'signals.s1.text': 'Orders up' });
+    expect(translationState(edited)).toBe('stale');
   });
 });
