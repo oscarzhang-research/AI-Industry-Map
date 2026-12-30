@@ -14,6 +14,7 @@ describe('fact pack week', () => {
     expect(weekOf('2026-10-17')).toEqual({ start: '2026-10-12', end: '2026-10-16' }); // Saturday
     expect(weekOf('2026-10-18')).toEqual({ start: '2026-10-12', end: '2026-10-16' }); // Sunday
     expect(weekOf('2026-10-16')).toEqual({ start: '2026-10-12', end: '2026-10-16' }); // Friday
+    expect(weekOf('2026-10-19')).toEqual({ start: '2026-10-12', end: '2026-10-16' }); // Monday: the week just ended
   });
 });
 

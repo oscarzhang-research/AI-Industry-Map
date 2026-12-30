@@ -21,10 +21,13 @@ const DAY = 86400000;
 const iso = (t: number) => new Date(t).toISOString().slice(0, 10);
 const shift = (d: string, n: number) => iso(Date.parse(d) + n * DAY);
 
-/** Monday and Friday of the week a date falls in; on weekends and Monday mornings, the week just ended. */
+/**
+ * Monday and Friday of the week to write up. The weekly routine runs on Saturday mornings for the week just
+ * ended; a run on Sunday or Monday (a missed Saturday) gives that week too, Tuesday to Friday the current week.
+ */
 export function weekOf(day: string): { start: string; end: string } {
   const wd = new Date(`${day}T12:00:00Z`).getUTCDay(); // 0 Sunday .. 6 Saturday
-  const friday = wd === 6 ? shift(day, -1) : wd === 0 ? shift(day, -2) : shift(day, 5 - wd);
+  const friday = wd === 6 ? shift(day, -1) : wd === 0 ? shift(day, -2) : wd === 1 ? shift(day, -3) : shift(day, 5 - wd);
   return { start: shift(friday, -4), end: friday };
 }
 
