@@ -1,15 +1,13 @@
 {
  "000660.KS": {
-  "checkedAt": "2026-11-11T09:20+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
     "date": "2026-10-28",
     "epsActual": 54454.0,
-    "epsEst": 83401.84,
-    "period": "2026-06-30",
-    "revActual": 79318746000000.0,
-    "surprise": -34.71
+    "epsEst": 86216.03,
+    "surprise": -36.84
    },
    {
     "date": "2026-07-29",
@@ -65,15 +63,16 @@
    }
   ],
   "next": {
-   "asOf": "2026-11-11",
+   "asOf": "2026-12-30",
    "date": "2027-01-27",
-   "epsEst": 120252.05,
-   "epsN": 10,
+   "epsEst": 118226.82,
+   "epsN": 11,
    "estimated": true,
-   "revEst": 131521972530000.0,
-   "revN": 25
+   "revEst": 129961435120000.0,
+   "revN": 29,
+   "time": "amc"
   },
-  "updatedAt": "2026-11-11"
+  "updatedAt": "2026-12-30"
  },
  "000938.SZ": {
   "checkedAt": "2026-11-11T09:20+00:00",
@@ -993,15 +992,13 @@
   "updatedAt": "2026-11-11"
  },
  "005930.KS": {
-  "checkedAt": "2026-11-10T22:53+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
     "date": "2026-10-29",
     "epsActual": 11462.0,
     "epsEst": 13710.03,
-    "period": "2026-06-30",
-    "revActual": 171499470000000.0,
     "surprise": -16.4
    },
    {
@@ -1062,15 +1059,16 @@
    }
   ],
   "next": {
-   "asOf": "2026-11-10",
+   "asOf": "2026-12-30",
    "date": "2027-01-27",
-   "epsEst": 16478.95,
+   "epsEst": 16346.68,
    "epsN": 10,
    "estimated": true,
-   "revEst": 224573054730000.0,
-   "revN": 21
+   "revEst": 221790976300000.0,
+   "revN": 21,
+   "time": "amc"
   },
-  "updatedAt": "2026-11-10"
+  "updatedAt": "2026-12-30"
  },
  "007660.KS": {
   "checkedAt": "2026-11-23T11:54+00:00",
@@ -1398,7 +1396,7 @@
   "updatedAt": "2026-11-23"
  },
  "0522.HK": {
-  "checkedAt": "2026-11-11T11:57+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -1433,8 +1431,6 @@
     "date": "2025-10-28",
     "epsActual": 0.24,
     "epsEst": 0.39,
-    "period": "2025-06-30",
-    "revActual": 3401714000.0,
     "surprise": -39.02,
     "time": "amc"
    },
@@ -1463,18 +1459,19 @@
    }
   ],
   "next": {
-   "asOf": "2026-11-11",
+   "asOf": "2026-12-30",
    "date": "2027-03-10",
    "epsEst": 1.1,
    "epsN": 4,
-   "estimated": false,
-   "revEst": 5504683170.0,
-   "revN": 6
+   "estimated": true,
+   "revEst": 5521103170.0,
+   "revN": 6,
+   "time": "amc"
   },
-  "updatedAt": "2026-11-11"
+  "updatedAt": "2026-12-30"
  },
  "0700.HK": {
-  "checkedAt": "2026-11-18T21:43+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -1531,10 +1528,20 @@
     "surprise": 5.57
    }
   ],
-  "updatedAt": "2026-11-18"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-03-17",
+   "epsEst": 6.25,
+   "epsN": 12,
+   "estimated": true,
+   "revEst": 209081112380.0,
+   "revN": 17,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "0981.HK": {
-  "checkedAt": "2026-11-12T21:42+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -1594,18 +1601,28 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-11-12"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-11",
+   "epsEst": 0.05,
+   "epsN": 9,
+   "estimated": true,
+   "revEst": 3453939000.0,
+   "revN": 12,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "0992.HK": {
-  "checkedAt": "2026-11-19T21:43+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
     "date": "2026-11-19",
     "epsActual": 0.09,
-    "epsEst": 0.07,
+    "epsEst": 0.09,
     "revEst": 27874287900.0,
-    "surprise": 20.41
+    "surprise": -0.9
    },
    {
     "date": "2026-08-13",
@@ -1656,18 +1673,19 @@
    }
   ],
   "next": {
-   "asOf": "2026-11-19",
+   "asOf": "2026-12-30",
    "date": "2027-02-10",
-   "epsEst": 0.08,
-   "epsN": 5,
+   "epsEst": 0.09,
+   "epsN": 3,
    "estimated": true,
-   "revEst": 27874287900.0,
-   "revN": 8
+   "revEst": 30451129140.0,
+   "revN": 5,
+   "time": "amc"
   },
-  "updatedAt": "2026-11-19"
+  "updatedAt": "2026-12-30"
  },
  "1024.HK": {
-  "checkedAt": "2026-11-19T21:43+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -1726,10 +1744,20 @@
     "surprise": -2.05
    }
   ],
-  "updatedAt": "2026-11-19"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-03-24",
+   "epsEst": 0.07,
+   "epsN": 10,
+   "estimated": true,
+   "revEst": 34446139510.0,
+   "revN": 12,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "1347.HK": {
-  "checkedAt": "2026-11-11T11:57+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -1783,18 +1811,19 @@
    }
   ],
   "next": {
-   "asOf": "2026-11-11",
+   "asOf": "2026-12-30",
    "date": "2027-02-11",
-   "epsEst": 0.08,
-   "epsN": 5,
-   "estimated": false,
-   "revEst": 1088946980.0,
-   "revN": 6
+   "epsEst": 0.07,
+   "epsN": 7,
+   "estimated": true,
+   "revEst": 1082227390.0,
+   "revN": 8,
+   "time": "amc"
   },
-  "updatedAt": "2026-11-11"
+  "updatedAt": "2026-12-30"
  },
  "1810.HK": {
-  "checkedAt": "2026-11-24T21:42+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -1859,10 +1888,20 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-11-24"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-03-23",
+   "epsEst": 0.2,
+   "epsN": 9,
+   "estimated": true,
+   "revEst": 117526779970.0,
+   "revN": 12,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "2059.TW": {
-  "checkedAt": "2026-11-12T21:42+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -1931,7 +1970,17 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-11-12"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-25",
+   "epsEst": 94.59,
+   "epsN": 9,
+   "estimated": true,
+   "revEst": 14225962380.0,
+   "revN": 6,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "2228.HK": {
   "checkedAt": "2026-12-23T21:42+00:00",
@@ -2031,15 +2080,13 @@
   "updatedAt": "2026-11-11"
  },
  "2308.TW": {
-  "checkedAt": "2026-11-10T22:53+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
     "date": "2026-10-28",
     "epsActual": 9.03,
     "epsEst": 10.44,
-    "period": "2026-06-30",
-    "revActual": 183256080000.0,
     "revEst": 207067627360.0,
     "surprise": -13.51,
     "time": "amc"
@@ -2104,26 +2151,27 @@
    }
   ],
   "next": {
-   "asOf": "2026-11-10",
+   "asOf": "2026-12-30",
    "date": "2027-02-24",
-   "epsEst": 11.24,
-   "epsN": 16,
-   "estimated": false,
-   "revEst": 218930752310.0,
-   "revN": 14
+   "epsEst": 11.19,
+   "epsN": 14,
+   "estimated": true,
+   "revEst": 220235840190.0,
+   "revN": 12,
+   "time": "amc"
   },
-  "updatedAt": "2026-11-10"
+  "updatedAt": "2026-12-30"
  },
  "2317.TW": {
-  "checkedAt": "2026-11-13T21:42+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
     "date": "2026-11-13",
     "epsActual": 5.51,
-    "epsEst": 5.4,
+    "epsEst": 5.14,
     "revEst": 2870847106010.0,
-    "surprise": 2.04,
+    "surprise": 7.18,
     "time": "bmo"
    },
    {
@@ -2187,18 +2235,19 @@
    }
   ],
   "next": {
-   "asOf": "2026-11-13",
+   "asOf": "2026-12-30",
    "date": "2027-03-16",
-   "epsEst": 5.95,
-   "epsN": 15,
-   "estimated": false,
-   "revEst": 2870847106010.0,
-   "revN": 14
+   "epsEst": 6.14,
+   "epsN": 12,
+   "estimated": true,
+   "revEst": 3558987864670.0,
+   "revN": 13,
+   "time": "amc"
   },
-  "updatedAt": "2026-11-13"
+  "updatedAt": "2026-12-30"
  },
  "2345.TW": {
-  "checkedAt": "2026-11-12T21:42+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -2268,7 +2317,17 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-11-12"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-03-11",
+   "epsEst": 28.07,
+   "epsN": 10,
+   "estimated": true,
+   "revEst": 128908766400.0,
+   "revN": 9,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "2368.TW": {
   "checkedAt": "2026-11-23T11:54+00:00",
@@ -2355,7 +2414,7 @@
   "updatedAt": "2026-11-23"
  },
  "2382.TW": {
-  "checkedAt": "2026-11-11T21:43+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -2425,20 +2484,28 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-11-11"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-25",
+   "epsEst": 6.54,
+   "epsN": 13,
+   "estimated": true,
+   "revEst": 1143227264830.0,
+   "revN": 14,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "2383.TW": {
-  "checkedAt": "2026-11-10T22:53+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
     "date": "2026-10-28",
     "epsActual": 40.44,
-    "epsEst": 35.56,
-    "period": "2026-06-30",
-    "revActual": 47275194000.0,
+    "epsEst": 35.14,
     "revEst": 56763299150.0,
-    "surprise": 13.72,
+    "surprise": 15.09,
     "time": "amc"
    },
    {
@@ -2502,15 +2569,16 @@
    }
   ],
   "next": {
-   "asOf": "2026-11-10",
+   "asOf": "2026-12-30",
    "date": "2027-03-10",
-   "epsEst": 52.16,
-   "epsN": 11,
-   "estimated": false,
-   "revEst": 72659993720.0,
-   "revN": 10
+   "epsEst": 51.62,
+   "epsN": 14,
+   "estimated": true,
+   "revEst": 72361077890.0,
+   "revN": 13,
+   "time": "amc"
   },
-  "updatedAt": "2026-11-10"
+  "updatedAt": "2026-12-30"
  },
  "2408.TW": {
   "checkedAt": "2026-12-29T21:42+00:00",
@@ -2600,14 +2668,14 @@
   "updatedAt": "2026-12-29"
  },
  "2449.TW": {
-  "checkedAt": "2026-11-11T11:57+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
     "date": "2026-11-10",
     "epsActual": 2.06,
-    "epsEst": 2.08,
-    "surprise": -1.18,
+    "epsEst": 2.15,
+    "surprise": -4.21,
     "time": "amc"
    },
    {
@@ -2671,18 +2739,19 @@
    }
   ],
   "next": {
-   "asOf": "2026-11-11",
+   "asOf": "2026-12-30",
    "date": "2027-03-05",
-   "epsEst": 2.2,
-   "epsN": 5,
-   "estimated": false,
-   "revEst": 12149964750.0,
-   "revN": 4
+   "epsEst": 2.23,
+   "epsN": 11,
+   "estimated": true,
+   "revEst": 13271046340.0,
+   "revN": 10,
+   "time": "amc"
   },
-  "updatedAt": "2026-11-11"
+  "updatedAt": "2026-12-30"
  },
  "2454.TW": {
-  "checkedAt": "2026-11-10T22:53+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -2752,15 +2821,16 @@
    }
   ],
   "next": {
-   "asOf": "2026-11-10",
+   "asOf": "2026-12-30",
    "date": "2027-02-11",
    "epsEst": 25.41,
-   "epsN": 15,
-   "estimated": false,
-   "revEst": 219606158010.0,
-   "revN": 16
+   "epsN": 16,
+   "estimated": true,
+   "revEst": 220148533010.0,
+   "revN": 16,
+   "time": "amc"
   },
-  "updatedAt": "2026-11-10"
+  "updatedAt": "2026-12-30"
  },
  "2513.HK": {
   "checkedAt": "2026-12-23T21:42+00:00",
@@ -3595,15 +3665,15 @@
   "updatedAt": "2026-11-11"
  },
  "3017.TW": {
-  "checkedAt": "2026-11-11T09:20+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
     "date": "2026-11-10",
     "epsActual": 29.32,
-    "epsEst": 28.1,
+    "epsEst": 28.01,
     "revEst": 57802789850.0,
-    "surprise": 4.33,
+    "surprise": 4.66,
     "time": "amc"
    },
    {
@@ -3665,7 +3735,17 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-11-11"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-03-10",
+   "epsEst": 33.89,
+   "epsN": 12,
+   "estimated": true,
+   "revEst": 66914587400.0,
+   "revN": 11,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "3037.TW": {
   "checkedAt": "2026-11-11T11:57+00:00",
@@ -3969,7 +4049,7 @@
   "updatedAt": "2026-11-18"
  },
  "3436.T": {
-  "checkedAt": "2026-11-11T21:43+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -4032,7 +4112,17 @@
     "surprise": -6.22
    }
   ],
-  "updatedAt": "2026-11-11"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-10",
+   "epsEst": 4.03,
+   "epsN": 2,
+   "estimated": false,
+   "revEst": 115513142860.0,
+   "revN": 7,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "3443.TW": {
   "checkedAt": "2026-11-11T11:57+00:00",
@@ -4421,15 +4511,13 @@
   "updatedAt": "2026-12-25"
  },
  "4062.T": {
-  "checkedAt": "2026-11-10T22:53+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
     "date": "2026-10-29",
     "epsActual": 36.56,
     "epsEst": 39.95,
-    "period": "2026-06-30",
-    "revActual": 123219000000.0,
     "surprise": -8.47
    },
    {
@@ -4486,18 +4574,19 @@
    }
   ],
   "next": {
-   "asOf": "2026-11-10",
+   "asOf": "2026-12-30",
    "date": "2027-02-03",
    "epsEst": 18.49,
    "epsN": 4,
-   "estimated": false,
-   "revEst": 144121432630.0,
-   "revN": 8
+   "estimated": true,
+   "revEst": 147960850000.0,
+   "revN": 8,
+   "time": "amc"
   },
-  "updatedAt": "2026-11-10"
+  "updatedAt": "2026-12-30"
  },
  "4063.T": {
-  "checkedAt": "2026-11-10T22:53+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -4511,8 +4600,6 @@
     "date": "2026-07-24",
     "epsActual": 70.39,
     "epsEst": 67.7,
-    "period": "2026-03-31",
-    "revActual": 639969000000.0,
     "surprise": 3.98
    },
    {
@@ -4563,15 +4650,16 @@
    }
   ],
   "next": {
-   "asOf": "2026-11-10",
-   "date": "2027-01-26",
+   "asOf": "2026-12-30",
+   "date": "2027-01-27",
    "epsEst": 79.95,
    "epsN": 1,
-   "estimated": true,
-   "revEst": 740685333330.0,
-   "revN": 6
+   "estimated": false,
+   "revEst": 750082400000.0,
+   "revN": 5,
+   "time": "amc"
   },
-  "updatedAt": "2026-11-10"
+  "updatedAt": "2026-12-30"
  },
  "4186.T": {
   "checkedAt": "2026-11-11T11:57+00:00",
@@ -4779,7 +4867,7 @@
   "updatedAt": "2026-11-20"
  },
  "5706.T": {
-  "checkedAt": "2026-11-11T11:57+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -4842,17 +4930,18 @@
    }
   ],
   "next": {
-   "asOf": "2026-11-11",
+   "asOf": "2026-12-30",
    "date": "2027-02-10",
    "epsEst": 34.12,
-   "estimated": true,
-   "revEst": 214420978640.0,
-   "revN": 5
+   "estimated": false,
+   "revEst": 213507500000.0,
+   "revN": 2,
+   "time": "amc"
   },
-  "updatedAt": "2026-11-11"
+  "updatedAt": "2026-12-30"
  },
  "5801.T": {
-  "checkedAt": "2026-11-11T11:57+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -4916,14 +5005,16 @@
    }
   ],
   "next": {
-   "asOf": "2026-11-11",
+   "asOf": "2026-12-30",
    "date": "2027-02-08",
    "epsEst": 15.25,
+   "epsN": 2,
    "estimated": false,
-   "revEst": 404118000000.0,
-   "revN": 3
+   "revEst": 400812625000.0,
+   "revN": 4,
+   "time": "amc"
   },
-  "updatedAt": "2026-11-11"
+  "updatedAt": "2026-12-30"
  },
  "5802.T": {
   "checkedAt": "2026-11-11T11:57+00:00",
@@ -5000,7 +5091,7 @@
   "updatedAt": "2026-11-11"
  },
  "5803.T": {
-  "checkedAt": "2026-11-11T09:20+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -5063,7 +5154,17 @@
     "surprise": 57.4
    }
   ],
-  "updatedAt": "2026-11-11"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-09",
+   "epsEst": 23.95,
+   "epsN": 2,
+   "estimated": true,
+   "revEst": 457189879810.0,
+   "revN": 3,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "600089.SS": {
   "checkedAt": "2026-12-25T01:47+00:00",
@@ -5642,7 +5743,7 @@
   "updatedAt": "2026-11-10"
  },
  "6268.T": {
-  "checkedAt": "2026-11-13T21:42+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -5707,7 +5808,17 @@
     "surprise": -66.84
    }
   ],
-  "updatedAt": "2026-11-13"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-12",
+   "epsEst": 75.51,
+   "epsN": 1,
+   "estimated": true,
+   "revEst": 94046368700.0,
+   "revN": 4,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "6324.T": {
   "checkedAt": "2026-12-25T11:53+00:00",
@@ -5783,7 +5894,7 @@
   "updatedAt": "2026-12-25"
  },
  "6488.TWO": {
-  "checkedAt": "2026-11-11T21:43+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -5851,18 +5962,16 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-11-11"
+  "updatedAt": "2026-12-30"
  },
  "6501.T": {
-  "checkedAt": "2026-11-10T23:00+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
     "date": "2026-10-28",
     "epsActual": 50.96,
     "epsEst": 54.72,
-    "period": "2026-06-30",
-    "revActual": 2709586000000.0,
     "revEst": 2962780636620.0,
     "surprise": -6.88
    },
@@ -5920,15 +6029,16 @@
    }
   ],
   "next": {
-   "asOf": "2026-11-10",
+   "asOf": "2026-12-30",
    "date": "2027-01-28",
    "epsEst": 39.36,
-   "epsN": 4,
+   "epsN": 3,
    "estimated": true,
-   "revEst": 2962155636620.0,
-   "revN": 8
+   "revEst": 2991428908570.0,
+   "revN": 7,
+   "time": "amc"
   },
-  "updatedAt": "2026-11-10"
+  "updatedAt": "2026-12-30"
  },
  "6506.T": {
   "checkedAt": "2026-12-29T21:42+00:00",
@@ -6172,15 +6282,13 @@
   "updatedAt": "2026-11-25"
  },
  "6857.T": {
-  "checkedAt": "2026-11-10T23:00+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
     "date": "2026-10-28",
     "epsActual": 267.72,
     "epsEst": 214.92,
-    "period": "2026-06-30",
-    "revActual": 367473000000.0,
     "surprise": 24.57
    },
    {
@@ -6237,15 +6345,16 @@
    }
   ],
   "next": {
-   "asOf": "2026-11-10",
+   "asOf": "2026-12-30",
    "date": "2027-01-27",
    "epsEst": 76.73,
    "epsN": 5,
-   "estimated": true,
-   "revEst": 496904864920.0,
-   "revN": 5
+   "estimated": false,
+   "revEst": 500565540580.0,
+   "revN": 8,
+   "time": "amc"
   },
-  "updatedAt": "2026-11-10"
+  "updatedAt": "2026-12-30"
  },
  "688008.SS": {
   "checkedAt": "2026-11-11T09:20+00:00",
@@ -7071,7 +7180,7 @@
   "updatedAt": "2026-11-10"
  },
  "7735.T": {
-  "checkedAt": "2026-11-11T21:43+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -7134,18 +7243,19 @@
    }
   ],
   "next": {
-   "asOf": "2026-11-11",
+   "asOf": "2026-12-30",
    "date": "2027-01-29",
-   "epsEst": 181.1,
-   "epsN": 3,
-   "estimated": true,
-   "revEst": 205100000000.0,
-   "revN": 3
+   "epsEst": 173.66,
+   "epsN": 4,
+   "estimated": false,
+   "revEst": 202670545900.0,
+   "revN": 8,
+   "time": "amc"
   },
-  "updatedAt": "2026-11-11"
+  "updatedAt": "2026-12-30"
  },
  "8035.T": {
-  "checkedAt": "2026-11-10T23:00+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -7214,18 +7324,19 @@
    }
   ],
   "next": {
-   "asOf": "2026-11-10",
+   "asOf": "2026-12-30",
    "date": "2027-02-05",
-   "epsEst": 92.9,
+   "epsEst": 101.05,
    "epsN": 3,
    "estimated": false,
-   "revEst": 924874431800.0,
-   "revN": 7
+   "revEst": 959493802510.0,
+   "revN": 9,
+   "time": "amc"
   },
-  "updatedAt": "2026-11-10"
+  "updatedAt": "2026-12-30"
  },
  "8046.TW": {
-  "checkedAt": "2026-11-11T21:43+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -7293,10 +7404,10 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-11-11"
+  "updatedAt": "2026-12-30"
  },
  "8299.TWO": {
-  "checkedAt": "2026-11-11T21:43+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -7365,7 +7476,7 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-11-11"
+  "updatedAt": "2026-12-30"
  },
  "9660.HK": {
   "checkedAt": "2026-12-23T21:42+00:00",
@@ -7380,7 +7491,7 @@
   "updatedAt": "2026-12-23"
  },
  "9984.T": {
-  "checkedAt": "2026-11-11T09:20+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -7432,7 +7543,17 @@
     "surprise": -1040.06
    }
   ],
-  "updatedAt": "2026-11-11"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-11",
+   "epsEst": 215.0,
+   "epsN": 4,
+   "estimated": true,
+   "revEst": 2155488100000.0,
+   "revN": 5,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "AAOI": {
   "checkedAt": "2026-11-15T11:54+00:00",
@@ -7520,14 +7641,15 @@
   "updatedAt": "2026-11-15"
  },
  "AAPL": {
-  "checkedAt": "2026-11-03T03:06+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-02",
     "epsActual": 2.1,
-    "epsEst": 1.99,
+    "epsEst": 1.98,
     "revEst": 113350453600.0,
-    "surprise": 5.75,
+    "surprise": 5.8,
     "time": "amc"
    },
    {
@@ -7554,7 +7676,7 @@
     "epsEst": 2.67,
     "period": "2025-12-31",
     "revActual": 143756000000.0,
-    "surprise": 6.34,
+    "surprise": 6.25,
     "time": "amc"
    },
    {
@@ -7572,7 +7694,7 @@
     "epsEst": 1.43,
     "period": "2025-06-30",
     "revActual": 94036000000.0,
-    "surprise": 10.12,
+    "surprise": 9.48,
     "time": "amc"
    },
    {
@@ -7585,23 +7707,31 @@
    {
     "date": "2025-01-30",
     "epsActual": 2.4,
-    "epsEst": 2.34,
-    "surprise": 2.52,
+    "epsEst": 2.35,
+    "surprise": 2.26,
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-11-03"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-01-28",
+   "epsEst": 2.92,
+   "epsN": 25,
+   "estimated": true,
+   "revEst": 156576228620.0,
+   "revN": 23,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "ABBN.SW": {
-  "checkedAt": "2026-11-10T23:00+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
     "date": "2026-10-20",
     "epsActual": 0.75,
     "epsEst": 0.83,
-    "period": "2026-06-30",
-    "revActual": 9475000000.0,
     "revEst": 9755280190.0,
     "surprise": -9.21,
     "time": "bmo"
@@ -7637,8 +7767,6 @@
     "date": "2025-10-16",
     "epsActual": 0.69,
     "epsEst": 0.7,
-    "period": "2025-06-30",
-    "revActual": 8295000000.0,
     "surprise": -1.4,
     "time": "bmo"
    },
@@ -7669,18 +7797,19 @@
    }
   ],
   "next": {
-   "asOf": "2026-11-10",
+   "asOf": "2026-12-30",
    "date": "2027-01-28",
-   "epsEst": 0.99,
+   "epsEst": 1.0,
    "epsN": 3,
    "estimated": false,
-   "revEst": 10386714050.0,
-   "revN": 11
+   "revEst": 10370133480.0,
+   "revN": 8
   },
-  "updatedAt": "2026-11-10"
+  "updatedAt": "2026-12-30"
  },
  "ACMR": {
-  "checkedAt": "2026-11-06T01:50+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-05",
@@ -7750,10 +7879,20 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-11-06"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-25",
+   "epsEst": 0.63,
+   "epsN": 4,
+   "estimated": true,
+   "revEst": 367229000.0,
+   "revN": 7,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "ADBE": {
-  "checkedAt": "2026-12-10T10:00+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -7824,7 +7963,17 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-12-10"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-03-11",
+   "epsEst": 7.32,
+   "epsN": 29,
+   "estimated": true,
+   "revEst": 7323197510.0,
+   "revN": 26,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "ADSK": {
   "checkedAt": "2026-11-25T04:36+00:00",
@@ -7903,14 +8052,13 @@
   "updatedAt": "2026-11-25"
  },
  "AEP": {
-  "checkedAt": "2026-10-29T01:16+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-28",
     "epsActual": 2.23,
     "epsEst": 2.04,
-    "period": "2026-06-30",
-    "revActual": 5445000000.0,
     "revEst": 6531923510.0,
     "surprise": 9.35,
     "time": "bmo"
@@ -7975,7 +8123,17 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-10-29"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-25",
+   "epsEst": 1.31,
+   "epsN": 10,
+   "estimated": false,
+   "revEst": 5219627170.0,
+   "revN": 5,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "ALAB": {
   "checkedAt": "2026-11-13T02:09+00:00",
@@ -8063,15 +8221,13 @@
   "updatedAt": "2026-11-13"
  },
  "AMAT": {
-  "checkedAt": "2026-11-13T02:09+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
     "date": "2026-11-12",
     "epsActual": 4.16,
     "epsEst": 4.05,
-    "period": "2026-07-31",
-    "revActual": 9115000000.0,
     "revEst": 10297511440.0,
     "surprise": 2.6,
     "time": "amc"
@@ -8136,7 +8292,17 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-11-13"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-11",
+   "epsEst": 4.37,
+   "epsN": 28,
+   "estimated": true,
+   "revEst": 11121643790.0,
+   "revN": 27,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "AMD": {
   "checkedAt": "2026-11-13T02:09+00:00",
@@ -8224,14 +8390,13 @@
   "updatedAt": "2026-11-13"
  },
  "AMKR": {
-  "checkedAt": "2026-10-27T00:49+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-26",
     "epsActual": 0.76,
     "epsEst": 0.78,
-    "period": "2026-06-30",
-    "revActual": 1897965000.0,
     "revEst": 2039297480.0,
     "surprise": -3.11,
     "time": "amc"
@@ -8296,17 +8461,28 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-10-27"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-08",
+   "epsEst": 0.72,
+   "epsN": 8,
+   "estimated": true,
+   "revEst": 1955339280.0,
+   "revN": 8,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "AMZN": {
-  "checkedAt": "2026-10-30T01:23+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-29",
     "epsActual": 1.89,
     "epsEst": 1.96,
     "revEst": 202264872830.0,
-    "surprise": -3.54,
+    "surprise": -3.47,
     "time": "amc"
    },
    {
@@ -8369,7 +8545,17 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-10-30"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-04",
+   "epsEst": 2.39,
+   "epsN": 45,
+   "estimated": true,
+   "revEst": 245001670860.0,
+   "revN": 48,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "ANET": {
   "checkedAt": "2026-11-13T02:09+00:00",
@@ -8463,7 +8649,8 @@
   "updatedAt": "2026-12-30"
  },
  "APH": {
-  "checkedAt": "2026-10-29T01:16+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-28",
@@ -8475,17 +8662,15 @@
    },
    {
     "date": "2026-07-29",
-    "epsActual": 0.68,
-    "epsEst": 0.6,
-    "period": "2026-03-31",
-    "revActual": 7620100000.0,
+    "epsActual": 1.35,
+    "epsEst": 1.19,
     "surprise": 13.19,
     "time": "bmo"
    },
    {
     "date": "2026-04-29",
-    "epsActual": 0.53,
-    "epsEst": 0.47,
+    "epsActual": 1.06,
+    "epsEst": 0.95,
     "period": "2026-03-31",
     "revActual": 7620100000.0,
     "surprise": 11.96,
@@ -8493,8 +8678,8 @@
    },
    {
     "date": "2026-01-28",
-    "epsActual": 0.49,
-    "epsEst": 0.47,
+    "epsActual": 0.97,
+    "epsEst": 0.94,
     "period": "2025-12-31",
     "revActual": 6439000000.0,
     "surprise": 3.07,
@@ -8502,17 +8687,17 @@
    },
    {
     "date": "2025-10-22",
-    "epsActual": 0.47,
-    "epsEst": 0.4,
+    "epsActual": 0.93,
+    "epsEst": 0.8,
     "period": "2025-09-30",
     "revActual": 6194400000.0,
-    "surprise": 16.49,
+    "surprise": 16.48,
     "time": "bmo"
    },
    {
     "date": "2025-07-23",
-    "epsActual": 0.41,
-    "epsEst": 0.33,
+    "epsActual": 0.81,
+    "epsEst": 0.67,
     "period": "2025-06-30",
     "revActual": 5650300000.0,
     "surprise": 21.66,
@@ -8520,8 +8705,8 @@
    },
    {
     "date": "2025-04-23",
-    "epsActual": 0.32,
-    "epsEst": 0.26,
+    "epsActual": 0.63,
+    "epsEst": 0.52,
     "period": "2025-03-31",
     "revActual": 4811000000.0,
     "surprise": 20.96,
@@ -8529,13 +8714,23 @@
    },
    {
     "date": "2025-01-22",
-    "epsActual": 0.28,
-    "epsEst": 0.25,
+    "epsActual": 0.55,
+    "epsEst": 0.5,
     "surprise": 9.23,
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-10-29"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-01-27",
+   "epsEst": 0.83,
+   "epsN": 14,
+   "estimated": false,
+   "revEst": 10569648810.0,
+   "revN": 13,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "APLD": {
   "checkedAt": "2026-12-29T21:42+00:00",
@@ -8619,14 +8814,15 @@
   "updatedAt": "2026-12-29"
  },
  "APP": {
-  "checkedAt": "2026-11-05T01:49+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-04",
     "epsActual": 4.3,
     "epsEst": 4.03,
     "revEst": 2073809650.0,
-    "surprise": 6.65,
+    "surprise": 6.68,
     "time": "amc"
    },
    {
@@ -8689,7 +8885,17 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-11-05"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-10",
+   "epsEst": 4.73,
+   "epsN": 21,
+   "estimated": true,
+   "revEst": 2391189960.0,
+   "revN": 25,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "APX.AX": {
   "checkedAt": "2026-12-25T01:47+00:00",
@@ -8706,14 +8912,15 @@
   "updatedAt": "2026-12-25"
  },
  "ARM": {
-  "checkedAt": "2026-11-05T01:49+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-04",
-    "epsActual": 0.12,
-    "epsEst": 0.23,
+    "epsActual": 0.52,
+    "epsEst": 0.48,
     "revEst": 1378098370.0,
-    "surprise": -47.18,
+    "surprise": 9.33,
     "time": "amc"
    },
    {
@@ -8776,7 +8983,17 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-11-05"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-03",
+   "epsEst": 0.56,
+   "epsN": 31,
+   "estimated": false,
+   "revEst": 1538284740.0,
+   "revN": 30,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "ASM.AS": {
   "checkedAt": "2026-12-23T21:42+00:00",
@@ -8862,14 +9079,13 @@
   "updatedAt": "2026-12-23"
  },
  "ASML": {
-  "checkedAt": "2026-10-15T00:08+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-14",
     "epsActual": 11.82,
     "epsEst": 10.76,
-    "period": "2026-06-30",
-    "revActual": 9326500000.0,
     "revEst": 11716143870.0,
     "surprise": 9.86,
     "time": "bmo"
@@ -8934,7 +9150,17 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-10-15"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-01-27",
+   "epsEst": 15.39,
+   "epsN": 7,
+   "estimated": false,
+   "revEst": 14815131580.0,
+   "revN": 18,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "ASX": {
   "checkedAt": "2026-12-23T21:42+00:00",
@@ -9020,7 +9246,7 @@
   "updatedAt": "2026-12-23"
  },
  "AVGO": {
-  "checkedAt": "2026-12-10T10:00+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -9091,10 +9317,20 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-12-10"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-03-03",
+   "epsEst": 4.26,
+   "epsN": 40,
+   "estimated": false,
+   "revEst": 38800472370.0,
+   "revN": 31,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "BABA": {
-  "checkedAt": "2026-11-19T21:43+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -9165,7 +9401,17 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-11-19"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-17",
+   "epsEst": 15.01,
+   "epsN": 17,
+   "estimated": true,
+   "revEst": 304496174520.0,
+   "revN": 18,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "BE": {
   "checkedAt": "2026-11-10T22:01+00:00",
@@ -9252,15 +9498,13 @@
   "updatedAt": "2026-11-10"
  },
  "BESI.AS": {
-  "checkedAt": "2026-11-11T01:31+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
     "date": "2026-10-22",
     "epsActual": 1.33,
     "epsEst": 1.31,
-    "period": "2026-06-30",
-    "revActual": 249866000.0,
     "revEst": 283378910.0,
     "surprise": 1.89,
     "time": "bmo"
@@ -9296,8 +9540,6 @@
     "date": "2025-10-23",
     "epsActual": 0.32,
     "epsEst": 0.31,
-    "period": "2025-06-30",
-    "revActual": 148101000.0,
     "surprise": 1.9
    },
    {
@@ -9324,18 +9566,18 @@
    }
   ],
   "next": {
-   "asOf": "2026-11-11",
+   "asOf": "2026-12-30",
    "date": "2027-02-25",
    "epsEst": 1.3,
-   "epsN": 7,
+   "epsN": 6,
    "estimated": false,
-   "revEst": 282967560.0,
-   "revN": 8
+   "revEst": 284677220.0,
+   "revN": 7
   },
-  "updatedAt": "2026-11-11"
+  "updatedAt": "2026-12-30"
  },
  "BIDU": {
-  "checkedAt": "2026-11-16T21:43+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -9406,17 +9648,28 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-11-16"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-25",
+   "epsEst": 5.33,
+   "epsN": 15,
+   "estimated": true,
+   "revEst": 32328960960.0,
+   "revN": 15,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "BWXT": {
-  "checkedAt": "2026-11-03T03:06+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-02",
     "epsActual": 1.26,
-    "epsEst": 1.19,
+    "epsEst": 1.2,
     "revEst": 972418300.0,
-    "surprise": 5.69,
+    "surprise": 5.17,
     "time": "amc"
    },
    {
@@ -9479,10 +9732,21 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-11-03"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-22",
+   "epsEst": 1.3,
+   "epsN": 12,
+   "estimated": true,
+   "revEst": 1079419810.0,
+   "revN": 13,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "CARR": {
-  "checkedAt": "2026-10-30T01:23+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-29",
@@ -9552,10 +9816,21 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-10-30"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-04",
+   "epsEst": 0.56,
+   "epsN": 22,
+   "estimated": true,
+   "revEst": 5911364810.0,
+   "revN": 21,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "CAT": {
-  "checkedAt": "2026-10-30T01:23+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-29",
@@ -9625,10 +9900,20 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-10-30"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-02",
+   "epsEst": 6.48,
+   "epsN": 21,
+   "estimated": false,
+   "revEst": 20743064820.0,
+   "revN": 12,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "CBRS": {
-  "checkedAt": "2026-11-13T21:42+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -9659,16 +9944,16 @@
    }
   ],
   "next": {
-   "asOf": "2026-11-13",
+   "asOf": "2026-12-30",
    "date": "2027-03-18",
-   "epsEst": -0.21,
+   "epsEst": 0.07,
    "epsN": 10,
-   "estimated": false,
-   "revEst": 214702940.0,
-   "revN": 9,
+   "estimated": true,
+   "revEst": 320413160.0,
+   "revN": 10,
    "time": "amc"
   },
-  "updatedAt": "2026-11-13"
+  "updatedAt": "2026-12-30"
  },
  "CCJ": {
   "checkedAt": "2026-12-23T21:42+00:00",
@@ -9756,14 +10041,13 @@
   "updatedAt": "2026-12-23"
  },
  "CDNS": {
-  "checkedAt": "2026-10-27T00:49+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-26",
     "epsActual": 2.11,
     "epsEst": 2.05,
-    "period": "2026-06-30",
-    "revActual": 1584451000.0,
     "revEst": 1615109250.0,
     "surprise": 2.77,
     "time": "amc"
@@ -9828,10 +10112,21 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-10-27"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-18",
+   "epsEst": 2.23,
+   "epsN": 17,
+   "estimated": true,
+   "revEst": 1715335040.0,
+   "revN": 17,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "CEG": {
-  "checkedAt": "2026-11-10T03:50+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-09",
@@ -9901,10 +10196,20 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-11-10"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-24",
+   "epsEst": 2.39,
+   "epsN": 11,
+   "estimated": true,
+   "revEst": 8860769540.0,
+   "revN": 7,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "CIEN": {
-  "checkedAt": "2026-12-10T16:49+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -9975,10 +10280,21 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-12-10"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-03-11",
+   "epsEst": 2.36,
+   "epsN": 6,
+   "estimated": true,
+   "revEst": 1856483280.0,
+   "revN": 15,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "CIFR": {
-  "checkedAt": "2026-11-03T03:06+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-02",
@@ -10048,17 +10364,26 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-11-03"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-23",
+   "epsEst": -0.12,
+   "epsN": 6,
+   "estimated": true,
+   "revEst": 63807320.0,
+   "revN": 17,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "CLS": {
-  "checkedAt": "2026-10-27T00:49+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-26",
     "epsActual": 3.3,
     "epsEst": 2.96,
-    "period": "2026-06-30",
-    "revActual": 4698600000.0,
     "revEst": 5465714840.0,
     "surprise": 11.5,
     "time": "amc"
@@ -10075,19 +10400,19 @@
    {
     "date": "2026-04-27",
     "epsActual": 2.16,
-    "epsEst": 2.07,
+    "epsEst": 2.08,
     "period": "2026-03-31",
     "revActual": 4047000000.0,
-    "surprise": 4.39,
+    "surprise": 3.99,
     "time": "amc"
    },
    {
     "date": "2026-01-28",
     "epsActual": 1.89,
-    "epsEst": 1.76,
+    "epsEst": 1.84,
     "period": "2025-12-31",
     "revActual": 3654900000.0,
-    "surprise": 7.27,
+    "surprise": 2.72,
     "time": "amc"
    },
    {
@@ -10123,10 +10448,21 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-10-27"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-01-27",
+   "epsEst": 3.54,
+   "epsN": 7,
+   "estimated": true,
+   "revEst": 6486554280.0,
+   "revN": 17,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "CMI": {
-  "checkedAt": "2026-11-06T01:50+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-05",
@@ -10198,10 +10534,21 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-11-06"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-04",
+   "epsEst": 7.66,
+   "epsN": 8,
+   "estimated": true,
+   "revEst": 9803188920.0,
+   "revN": 14,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "COHR": {
-  "checkedAt": "2026-11-05T01:49+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-04",
@@ -10271,16 +10618,28 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-11-05"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-03",
+   "epsEst": 2.4,
+   "epsN": 22,
+   "estimated": true,
+   "revEst": 2653813360.0,
+   "revN": 18,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "CORZ": {
-  "checkedAt": "2026-11-06T01:50+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-05",
     "epsActual": 0.36,
+    "epsEst": 0.01,
     "revEst": 193223300.0,
-    "surprise": 8837.23,
+    "surprise": 3109.12,
     "time": "bmo"
    },
    {
@@ -10343,10 +10702,20 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-11-06"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-03-01",
+   "epsEst": 0.08,
+   "epsN": 3,
+   "estimated": true,
+   "revEst": 250527240.0,
+   "revN": 18,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "CRDO": {
-  "checkedAt": "2026-12-02T11:55+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -10418,19 +10787,19 @@
    }
   ],
   "next": {
-   "asOf": "2026-12-02",
+   "asOf": "2026-12-30",
    "date": "2027-03-03",
    "epsEst": 1.61,
-   "epsN": 8,
+   "epsN": 19,
    "estimated": true,
-   "revEst": 645111400.0,
-   "revN": 16,
+   "revEst": 650327020.0,
+   "revN": 18,
    "time": "amc"
   },
-  "updatedAt": "2026-12-02"
+  "updatedAt": "2026-12-30"
  },
  "CRM": {
-  "checkedAt": "2026-12-03T11:54+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -10502,28 +10871,26 @@
    }
   ],
   "next": {
-   "asOf": "2026-12-03",
+   "asOf": "2026-12-30",
    "date": "2027-02-24",
-   "epsEst": 3.56,
-   "epsN": 40,
+   "epsEst": 3.43,
+   "epsN": 42,
    "estimated": true,
-   "revEst": 12344668100.0,
-   "revN": 39,
+   "revEst": 12231136960.0,
+   "revN": 38,
    "time": "amc"
   },
-  "updatedAt": "2026-12-03"
+  "updatedAt": "2026-12-30"
  },
  "CRWD": {
-  "checkedAt": "2026-11-24T05:33+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
     "date": "2026-11-23",
     "epsActual": 0.34,
     "epsEst": 0.31,
-    "period": "2026-07-31",
-    "revActual": 1470897000.0,
-    "surprise": 9.17,
+    "surprise": 9.18,
     "time": "bmo"
    },
    {
@@ -10586,10 +10953,20 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-11-24"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-03-02",
+   "epsEst": 0.36,
+   "epsN": 44,
+   "estimated": true,
+   "revEst": 1643453330.0,
+   "revN": 42,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "CRWV": {
-  "checkedAt": "2026-11-11T01:31+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -10597,7 +10974,7 @@
     "epsActual": -1.27,
     "epsEst": -1.55,
     "revEst": 4697249380.0,
-    "surprise": 18.18,
+    "surprise": 18.21,
     "time": "amc"
    },
    {
@@ -10611,11 +10988,11 @@
    },
    {
     "date": "2026-05-07",
-    "epsActual": -1.4,
-    "epsEst": -1.2,
+    "epsActual": -1.12,
+    "epsEst": -0.91,
     "period": "2026-03-31",
     "revActual": 2078000000.0,
-    "surprise": -16.26,
+    "surprise": -22.36,
     "time": "amc"
    },
    {
@@ -10638,11 +11015,11 @@
    },
    {
     "date": "2025-08-12",
-    "epsActual": -0.27,
-    "epsEst": -0.21,
+    "epsActual": -0.6,
+    "epsEst": -0.49,
     "period": "2025-06-30",
     "revActual": 1212000000.0,
-    "surprise": -29.81,
+    "surprise": -21.68,
     "time": "amc"
    },
    {
@@ -10653,20 +11030,28 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-11-11"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-25",
+   "epsEst": -0.88,
+   "epsN": 20,
+   "estimated": true,
+   "revEst": 4844690590.0,
+   "revN": 36,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "CSCO": {
-  "checkedAt": "2026-11-13T02:09+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
     "date": "2026-11-12",
     "epsActual": 1.4,
-    "epsEst": 1.33,
-    "period": "2026-07-31",
-    "revActual": 17252000000.0,
+    "epsEst": 1.32,
     "revEst": 18130450990.0,
-    "surprise": 5.64,
+    "surprise": 5.68,
     "time": "amc"
    },
    {
@@ -10729,10 +11114,21 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-11-13"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-10",
+   "epsEst": 1.35,
+   "epsN": 23,
+   "estimated": false,
+   "revEst": 18162232460.0,
+   "revN": 20,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "D": {
-  "checkedAt": "2026-10-31T01:04+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-30",
@@ -10804,10 +11200,21 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-10-31"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-22",
+   "epsEst": 0.63,
+   "epsN": 9,
+   "estimated": true,
+   "revEst": 4285989750.0,
+   "revN": 4,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "DDOG": {
-  "checkedAt": "2026-11-05T01:49+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-04",
@@ -10877,18 +11284,26 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-11-05"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-11",
+   "epsEst": 0.7,
+   "epsN": 39,
+   "estimated": true,
+   "revEst": 1201370000.0,
+   "revN": 39,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "DELL": {
-  "checkedAt": "2026-11-25T04:36+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
     "date": "2026-11-24",
     "epsActual": 9.45,
     "epsEst": 6.59,
-    "period": "2026-07-31",
-    "revActual": 46971000000.0,
     "revEst": 49273922220.0,
     "surprise": 43.46,
     "time": "amc"
@@ -10953,10 +11368,21 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-11-25"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-25",
+   "epsEst": 8.58,
+   "epsN": 25,
+   "estimated": true,
+   "revEst": 56806732480.0,
+   "revN": 22,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "DLR": {
-  "checkedAt": "2026-10-30T01:23+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-29",
@@ -10970,8 +11396,6 @@
     "date": "2026-07-23",
     "epsActual": 0.62,
     "epsEst": 0.73,
-    "period": "2026-03-31",
-    "revActual": 1635173000.0,
     "surprise": -15.0,
     "time": "amc"
    },
@@ -11028,7 +11452,17 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-10-30"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-11",
+   "epsEst": 0.43,
+   "epsN": 1,
+   "estimated": true,
+   "revEst": 1852510630.0,
+   "revN": 23,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "DSY.PA": {
   "checkedAt": "2026-11-11T21:43+00:00",
@@ -11116,7 +11550,8 @@
   "updatedAt": "2026-11-11"
  },
  "DUK": {
-  "checkedAt": "2026-11-06T01:50+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-05",
@@ -11188,7 +11623,17 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-11-06"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-09",
+   "epsEst": 1.43,
+   "epsN": 12,
+   "estimated": true,
+   "revEst": 8086946490.0,
+   "revN": 8,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "DUOL": {
   "checkedAt": "2026-11-14T01:46+00:00",
@@ -11289,14 +11734,15 @@
   "updatedAt": "2026-12-23"
  },
  "EME": {
-  "checkedAt": "2026-10-30T01:23+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-29",
     "epsActual": 9.6,
-    "epsEst": 8.35,
+    "epsEst": 8.36,
     "revEst": 5189766050.0,
-    "surprise": 14.99,
+    "surprise": 14.88,
     "time": "bmo"
    },
    {
@@ -11359,10 +11805,20 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-10-30"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-25",
+   "epsEst": 9.5,
+   "epsN": 11,
+   "estimated": true,
+   "revEst": 5585980690.0,
+   "revN": 10,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "ENR.DE": {
-  "checkedAt": "2026-11-11T21:43+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -11433,10 +11889,20 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-11-11"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-11",
+   "epsEst": 1.62,
+   "epsN": 2,
+   "estimated": false,
+   "revEst": 11309189670.0,
+   "revN": 3
+  },
+  "updatedAt": "2026-12-30"
  },
  "ENTG": {
-  "checkedAt": "2026-10-30T01:23+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-29",
@@ -11508,17 +11974,26 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-10-30"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-04",
+   "epsEst": 1.37,
+   "epsN": 14,
+   "estimated": true,
+   "revEst": 1043594590.0,
+   "revN": 12,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "EQIX": {
-  "checkedAt": "2026-10-29T01:16+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-28",
     "epsActual": 5.22,
     "epsEst": 3.96,
-    "period": "2026-06-30",
-    "revActual": 2625000000.0,
     "revEst": 2562240690.0,
     "surprise": 31.85,
     "time": "amc"
@@ -11583,17 +12058,26 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-10-29"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-10",
+   "epsEst": 4.28,
+   "epsN": 5,
+   "estimated": true,
+   "revEst": 2702738680.0,
+   "revN": 25,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "EQT": {
-  "checkedAt": "2026-10-28T00:47+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-27",
     "epsActual": 0.42,
     "epsEst": 0.36,
-    "period": "2026-06-30",
-    "revActual": 1765300000.0,
     "revEst": 1811241020.0,
     "surprise": 16.18,
     "time": "amc"
@@ -11658,7 +12142,17 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-10-28"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-23",
+   "epsEst": 0.6,
+   "epsN": 21,
+   "estimated": true,
+   "revEst": 2004795160.0,
+   "revN": 10,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "ESTC": {
   "checkedAt": "2026-11-20T02:37+00:00",
@@ -11737,7 +12231,8 @@
   "updatedAt": "2026-11-20"
  },
  "ETN": {
-  "checkedAt": "2026-11-04T01:41+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-03",
@@ -11809,10 +12304,21 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-11-04"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-02",
+   "epsEst": 4.14,
+   "epsN": 23,
+   "estimated": true,
+   "revEst": 8807487600.0,
+   "revN": 20,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "ETR": {
-  "checkedAt": "2026-11-03T03:06+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-02",
@@ -11826,8 +12332,6 @@
     "date": "2026-07-29",
     "epsActual": 1.03,
     "epsEst": 1.01,
-    "period": "2026-03-31",
-    "revActual": 3187626000.0,
     "surprise": 2.39,
     "time": "bmo"
    },
@@ -11884,7 +12388,17 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-11-03"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-11",
+   "epsEst": 0.65,
+   "epsN": 12,
+   "estimated": true,
+   "revEst": 3222923330.0,
+   "revN": 7,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "EXE": {
   "checkedAt": "2026-10-28T00:47+00:00",
@@ -12192,7 +12706,7 @@
   "updatedAt": "2026-11-10"
  },
  "FLNC": {
-  "checkedAt": "2026-11-24T05:33+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -12263,10 +12777,21 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-11-24"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-03",
+   "epsEst": -0.27,
+   "epsN": 4,
+   "estimated": true,
+   "revEst": 577630120.0,
+   "revN": 14,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "FN": {
-  "checkedAt": "2026-11-03T03:06+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-02",
@@ -12336,10 +12861,21 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-11-03"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-01",
+   "epsEst": 4.86,
+   "epsN": 9,
+   "estimated": true,
+   "revEst": 1626742000.0,
+   "revN": 7,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "FSLR": {
-  "checkedAt": "2026-10-30T01:23+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-29",
@@ -12409,7 +12945,17 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-10-30"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-23",
+   "epsEst": 5.13,
+   "epsN": 25,
+   "estimated": true,
+   "revEst": 1430705190.0,
+   "revN": 26,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "FTNT": {
   "checkedAt": "2026-10-29T01:16+00:00",
@@ -12487,7 +13033,7 @@
   "updatedAt": "2026-10-29"
  },
  "GDS": {
-  "checkedAt": "2026-11-25T21:42+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -12558,17 +13104,26 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-11-25"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-03-23",
+   "epsEst": -2.7,
+   "epsN": 1,
+   "estimated": true,
+   "revEst": 3189121690.0,
+   "revN": 6,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "GEV": {
-  "checkedAt": "2026-10-29T01:16+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-28",
     "epsActual": 4.81,
     "epsEst": 4.01,
-    "period": "2026-06-30",
-    "revActual": 11104000000.0,
     "revEst": 12004512780.0,
     "surprise": 19.88,
     "time": "bmo"
@@ -12584,20 +13139,20 @@
    },
    {
     "date": "2026-04-22",
-    "epsActual": 17.44,
-    "epsEst": 2.0,
+    "epsActual": 2.01,
+    "epsEst": 1.67,
     "period": "2026-03-31",
     "revActual": 9338000000.0,
-    "surprise": 771.56,
+    "surprise": 20.38,
     "time": "bmo"
    },
    {
     "date": "2026-01-28",
-    "epsActual": 13.39,
-    "epsEst": 3.22,
+    "epsActual": 12.91,
+    "epsEst": 3.14,
     "period": "2025-12-31",
     "revActual": 10956000000.0,
-    "surprise": 316.08,
+    "surprise": 310.91,
     "time": "bmo"
    },
    {
@@ -12627,16 +13182,27 @@
    },
    {
     "date": "2025-01-22",
-    "epsActual": 1.73,
-    "epsEst": 2.49,
-    "surprise": -30.6,
+    "epsActual": 1.33,
+    "epsEst": 2.37,
+    "surprise": -43.95,
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-10-29"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-01-27",
+   "epsEst": 6.98,
+   "epsN": 14,
+   "estimated": false,
+   "revEst": 14030985080.0,
+   "revN": 20,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "GFS": {
-  "checkedAt": "2026-11-05T01:49+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-04",
@@ -12706,7 +13272,17 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-11-05"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-10",
+   "epsEst": 0.59,
+   "epsN": 17,
+   "estimated": true,
+   "revEst": 2003506390.0,
+   "revN": 18,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "GLW": {
   "checkedAt": "2026-10-28T00:47+00:00",
@@ -12934,16 +13510,15 @@
   "updatedAt": "2026-10-29"
  },
  "GOOGL": {
-  "checkedAt": "2026-10-29T01:16+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-28",
     "epsActual": 2.12,
     "epsEst": 3.01,
-    "period": "2026-06-30",
-    "revActual": 119796000000.0,
     "revEst": 127913936970.0,
-    "surprise": -29.52,
+    "surprise": -29.54,
     "time": "amc"
    },
    {
@@ -12995,7 +13570,7 @@
     "date": "2025-04-24",
     "epsActual": 2.81,
     "epsEst": 2.01,
-    "surprise": 40.1,
+    "surprise": 39.84,
     "time": "amc"
    },
    {
@@ -13006,10 +13581,20 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-10-29"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-03",
+   "epsEst": 3.19,
+   "epsN": 42,
+   "estimated": true,
+   "revEst": 142259825570.0,
+   "revN": 39,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "GTLB": {
-  "checkedAt": "2026-12-02T11:55+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -13081,16 +13666,16 @@
    }
   ],
   "next": {
-   "asOf": "2026-12-02",
+   "asOf": "2026-12-30",
    "date": "2027-03-02",
-   "epsEst": 0.19,
-   "epsN": 21,
+   "epsEst": 0.2,
+   "epsN": 26,
    "estimated": true,
-   "revEst": 301670160.0,
-   "revN": 24,
+   "revEst": 313967780.0,
+   "revN": 25,
    "time": "amc"
   },
-  "updatedAt": "2026-12-02"
+  "updatedAt": "2026-12-30"
  },
  "HPE": {
   "checkedAt": "2026-11-24T05:33+00:00",
@@ -13320,7 +13905,8 @@
   "updatedAt": "2026-10-28"
  },
  "HUBS": {
-  "checkedAt": "2026-11-05T01:49+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-04",
@@ -13390,10 +13976,21 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-11-05"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-10",
+   "epsEst": 3.86,
+   "epsN": 31,
+   "estimated": true,
+   "revEst": 946975160.0,
+   "revN": 29,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "HWM": {
-  "checkedAt": "2026-10-30T01:23+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-29",
@@ -13463,17 +14060,27 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-10-30"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-18",
+   "epsEst": 1.5,
+   "epsN": 18,
+   "estimated": true,
+   "revEst": 2757834880.0,
+   "revN": 18,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "IFX.DE": {
-  "checkedAt": "2026-11-11T09:20+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
     "date": "2026-11-10",
     "epsActual": 0.6,
-    "epsEst": 0.62,
-    "surprise": -3.94,
+    "epsEst": 0.63,
+    "surprise": -4.21,
     "time": "bmo"
    },
    {
@@ -13533,7 +14140,16 @@
     "surprise": 30.37
    }
   ],
-  "updatedAt": "2026-11-11"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-03",
+   "epsEst": 0.6,
+   "epsN": 7,
+   "estimated": false,
+   "revEst": 4626065040.0,
+   "revN": 8
+  },
+  "updatedAt": "2026-12-30"
  },
  "INOD": {
   "checkedAt": "2026-11-15T11:54+00:00",
@@ -13621,14 +14237,15 @@
   "updatedAt": "2026-11-15"
  },
  "INTC": {
-  "checkedAt": "2026-10-30T01:23+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-29",
     "epsActual": 0.52,
     "epsEst": 0.4,
     "revEst": 16486699590.0,
-    "surprise": 30.47,
+    "surprise": 30.29,
     "time": "amc"
    },
    {
@@ -13690,7 +14307,17 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-10-30"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-01-28",
+   "epsEst": 0.25,
+   "epsN": 34,
+   "estimated": true,
+   "revEst": 15617278600.0,
+   "revN": 35,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "INTU": {
   "checkedAt": "2026-11-20T02:37+00:00",
@@ -13854,7 +14481,7 @@
   "updatedAt": "2026-12-06"
  },
  "JBL": {
-  "checkedAt": "2026-12-17T01:58+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -13925,7 +14552,17 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-12-17"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-03-17",
+   "epsEst": 5.16,
+   "epsN": 8,
+   "estimated": true,
+   "revEst": 12100639250.0,
+   "revN": 7,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "JCI": {
   "checkedAt": "2026-10-28T00:47+00:00",
@@ -14003,7 +14640,7 @@
   "updatedAt": "2026-10-28"
  },
  "KAP.L": {
-  "checkedAt": "2026-11-30T11:53+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -14069,17 +14706,16 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-11-30"
+  "updatedAt": "2026-12-30"
  },
  "KLAC": {
-  "checkedAt": "2026-10-29T01:16+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-28",
     "epsActual": 1.22,
     "epsEst": 1.18,
-    "period": "2026-06-30",
-    "revActual": 3657556000.0,
     "revEst": 4038185350.0,
     "surprise": 3.55,
     "time": "amc"
@@ -14144,7 +14780,17 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-10-29"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-01-28",
+   "epsEst": 1.45,
+   "epsN": 22,
+   "estimated": true,
+   "revEst": 4720182520.0,
+   "revN": 20,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "KMI": {
   "checkedAt": "2026-11-11T21:43+00:00",
@@ -14317,7 +14963,8 @@
   "updatedAt": "2026-11-14"
  },
  "LITE": {
-  "checkedAt": "2026-11-03T03:06+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-02",
@@ -14386,7 +15033,17 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-11-03"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-02",
+   "epsEst": 6.04,
+   "epsN": 19,
+   "estimated": true,
+   "revEst": 1597910740.0,
+   "revN": 18,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "LR.PA": {
   "checkedAt": "2026-11-11T21:43+00:00",
@@ -14557,7 +15214,8 @@
   "updatedAt": "2026-11-10"
  },
  "MBLY": {
-  "checkedAt": "2026-10-30T01:23+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-29",
@@ -14627,10 +15285,20 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-10-30"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-01-28",
+   "epsEst": 0.08,
+   "epsN": 20,
+   "estimated": true,
+   "revEst": 455280200.0,
+   "revN": 20,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "MDB": {
-  "checkedAt": "2026-12-02T11:55+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -14702,16 +15370,16 @@
    }
   ],
   "next": {
-   "asOf": "2026-12-02",
+   "asOf": "2026-12-30",
    "date": "2027-03-02",
-   "epsEst": 1.76,
-   "epsN": 9,
+   "epsEst": 1.78,
+   "epsN": 36,
    "estimated": true,
-   "revEst": 804823830.0,
-   "revN": 27,
+   "revEst": 819407500.0,
+   "revN": 33,
    "time": "amc"
   },
-  "updatedAt": "2026-12-02"
+  "updatedAt": "2026-12-30"
  },
  "META": {
   "checkedAt": "2026-11-10T22:01+00:00",
@@ -14798,14 +15466,15 @@
   "updatedAt": "2026-11-10"
  },
  "MKSI": {
-  "checkedAt": "2026-11-05T01:49+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-04",
     "epsActual": 4.18,
     "epsEst": 3.65,
     "revEst": 1358610830.0,
-    "surprise": 14.57,
+    "surprise": 14.65,
     "time": "amc"
    },
    {
@@ -14868,7 +15537,17 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-11-05"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-16",
+   "epsEst": 5.06,
+   "epsN": 13,
+   "estimated": true,
+   "revEst": 1495666830.0,
+   "revN": 12,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "MOD": {
   "checkedAt": "2026-11-11T21:43+00:00",
@@ -15040,7 +15719,7 @@
   "updatedAt": "2026-11-10"
  },
  "MRVL": {
-  "checkedAt": "2026-12-02T11:55+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -15112,26 +15791,25 @@
    }
   ],
   "next": {
-   "asOf": "2026-12-02",
+   "asOf": "2026-12-30",
    "date": "2027-03-04",
-   "epsEst": 1.37,
-   "epsN": 30,
+   "epsEst": 1.47,
+   "epsN": 29,
    "estimated": true,
-   "revEst": 3773478830.0,
-   "revN": 29,
+   "revEst": 3895483880.0,
+   "revN": 30,
    "time": "amc"
   },
-  "updatedAt": "2026-12-02"
+  "updatedAt": "2026-12-30"
  },
  "MSFT": {
-  "checkedAt": "2026-10-29T01:16+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-28",
     "epsActual": 4.89,
     "epsEst": 4.72,
-    "period": "2026-06-30",
-    "revActual": 90007000000.0,
     "revEst": 90736182420.0,
     "surprise": 3.59,
     "time": "amc"
@@ -15196,7 +15874,17 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-10-29"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-01-27",
+   "epsEst": 4.85,
+   "epsN": 24,
+   "estimated": true,
+   "revEst": 96641584920.0,
+   "revN": 39,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "MTZ": {
   "checkedAt": "2026-11-11T21:43+00:00",
@@ -15284,7 +15972,7 @@
   "updatedAt": "2026-11-11"
  },
  "MU": {
-  "checkedAt": "2026-12-18T01:01+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -15355,10 +16043,20 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-12-18"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-03-24",
+   "epsEst": 43.59,
+   "epsN": 27,
+   "estimated": true,
+   "revEst": 68548971780.0,
+   "revN": 30,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "NBIS": {
-  "checkedAt": "2026-11-12T21:42+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -15428,19 +16126,28 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-11-12"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-11",
+   "epsEst": -1.06,
+   "epsN": 5,
+   "estimated": true,
+   "revEst": 1204957290.0,
+   "revN": 17,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "NEE": {
-  "checkedAt": "2026-10-22T00:14+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-21",
     "epsActual": 1.24,
     "epsEst": 1.19,
-    "period": "2026-06-30",
-    "revActual": 7534000000.0,
     "revEst": 8668847500.0,
-    "surprise": 4.09,
+    "surprise": 4.15,
     "time": "bmo"
    },
    {
@@ -15503,7 +16210,17 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-10-22"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-01-27",
+   "epsEst": 0.56,
+   "epsN": 12,
+   "estimated": true,
+   "revEst": 7836139710.0,
+   "revN": 7,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "NET": {
   "checkedAt": "2026-11-15T11:54+00:00",
@@ -15689,7 +16406,7 @@
   "updatedAt": "2026-12-29"
  },
  "NKT.CO": {
-  "checkedAt": "2026-11-19T21:43+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -15759,7 +16476,16 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-11-19"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-12",
+   "epsEst": 1.33,
+   "epsN": 3,
+   "estimated": false,
+   "revEst": 1017559680.0,
+   "revN": 4
+  },
+  "updatedAt": "2026-12-30"
  },
  "NOK": {
   "checkedAt": "2026-11-10T22:19+00:00",
@@ -15846,14 +16572,13 @@
   "updatedAt": "2026-11-10"
  },
  "NOW": {
-  "checkedAt": "2026-10-29T01:16+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-28",
     "epsActual": 1.0,
     "epsEst": 1.02,
-    "period": "2026-06-30",
-    "revActual": 3987000000.0,
     "revEst": 4094810350.0,
     "surprise": -2.26,
     "time": "amc"
@@ -15918,10 +16643,21 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-10-29"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-01-27",
+   "epsEst": 1.07,
+   "epsN": 38,
+   "estimated": true,
+   "revEst": 4370528970.0,
+   "revN": 35,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "NRG": {
-  "checkedAt": "2026-11-10T03:50+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-09",
@@ -15991,10 +16727,20 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-11-10"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-24",
+   "epsEst": 1.61,
+   "epsN": 3,
+   "estimated": true,
+   "revEst": 8482819920.0,
+   "revN": 5,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "NTAP": {
-  "checkedAt": "2026-12-02T11:55+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -16066,29 +16812,27 @@
    }
   ],
   "next": {
-   "asOf": "2026-12-02",
+   "asOf": "2026-12-30",
    "date": "2027-03-04",
-   "epsEst": 2.41,
-   "epsN": 18,
+   "epsEst": 2.91,
+   "epsN": 19,
    "estimated": true,
-   "revEst": 2023275770.0,
+   "revEst": 2328348420.0,
    "revN": 17,
    "time": "amc"
   },
-  "updatedAt": "2026-12-02"
+  "updatedAt": "2026-12-30"
  },
  "NVDA": {
-  "checkedAt": "2026-11-18T03:10+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
     "date": "2026-11-17",
     "epsActual": 2.68,
-    "epsEst": 2.47,
-    "period": "2026-07-31",
-    "revActual": 96221000000.0,
+    "epsEst": 2.48,
     "revEst": 108710527430.0,
-    "surprise": 8.36,
+    "surprise": 8.28,
     "time": "amc"
    },
    {
@@ -16151,7 +16895,17 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-11-18"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-24",
+   "epsEst": 2.87,
+   "epsN": 44,
+   "estimated": true,
+   "revEst": 130445035360.0,
+   "revN": 43,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "NVMI": {
   "checkedAt": "2026-11-15T11:54+00:00",
@@ -16239,7 +16993,8 @@
   "updatedAt": "2026-11-15"
  },
  "NVT": {
-  "checkedAt": "2026-10-31T01:04+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-30",
@@ -16309,7 +17064,17 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-10-31"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-05",
+   "epsEst": 1.34,
+   "epsN": 17,
+   "estimated": true,
+   "revEst": 1578543030.0,
+   "revN": 17,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "NVTS": {
   "checkedAt": "2026-11-11T21:43+00:00",
@@ -16397,13 +17162,14 @@
   "updatedAt": "2026-11-11"
  },
  "NXE": {
-  "checkedAt": "2026-11-10T03:50+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-08",
     "epsActual": -0.07,
     "epsEst": -0.04,
-    "surprise": -65.85,
+    "surprise": -74.15,
     "time": "amc"
    },
    {
@@ -16466,10 +17232,21 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-11-10"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-03-02",
+   "epsEst": -0.02,
+   "epsN": 1,
+   "estimated": true,
+   "revEst": 0.0,
+   "revN": 1,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "OKLO": {
-  "checkedAt": "2026-11-07T01:14+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-06",
@@ -16537,7 +17314,17 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-11-07"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-03-16",
+   "epsEst": -0.28,
+   "epsN": 14,
+   "estimated": true,
+   "revEst": 1349200.0,
+   "revN": 14,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "ONTO": {
   "checkedAt": "2026-11-17T04:13+00:00",
@@ -16625,7 +17412,7 @@
   "updatedAt": "2026-11-17"
  },
  "ORCL": {
-  "checkedAt": "2026-12-15T11:54+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -16697,16 +17484,16 @@
    }
   ],
   "next": {
-   "asOf": "2026-12-15",
+   "asOf": "2026-12-30",
    "date": "2027-03-11",
-   "epsEst": 2.06,
-   "epsN": 28,
+   "epsEst": 2.07,
+   "epsN": 31,
    "estimated": true,
-   "revEst": 23783744270.0,
-   "revN": 22,
+   "revEst": 23833286250.0,
+   "revN": 29,
    "time": "amc"
   },
-  "updatedAt": "2026-12-15"
+  "updatedAt": "2026-12-30"
  },
  "P": {
   "checkedAt": "2026-11-19T02:49+00:00",
@@ -16861,7 +17648,7 @@
   "updatedAt": "2026-11-19"
  },
  "PATH": {
-  "checkedAt": "2026-12-04T03:08+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -16932,10 +17719,20 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-12-04"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-03-10",
+   "epsEst": 0.27,
+   "epsN": 19,
+   "estimated": true,
+   "revEst": 504643650.0,
+   "revN": 17,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "PDD": {
-  "checkedAt": "2026-11-19T21:43+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -17006,7 +17803,17 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-11-19"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-03-25",
+   "epsEst": 21.68,
+   "epsN": 10,
+   "estimated": true,
+   "revEst": 121458065960.0,
+   "revN": 12,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "PINS": {
   "checkedAt": "2026-11-13T02:09+00:00",
@@ -17094,14 +17901,15 @@
   "updatedAt": "2026-11-13"
  },
  "PLTR": {
-  "checkedAt": "2026-11-03T03:06+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-02",
     "epsActual": 0.44,
     "epsEst": 0.41,
     "revEst": 2180359530.0,
-    "surprise": 8.09,
+    "surprise": 8.41,
     "time": "amc"
    },
    {
@@ -17164,10 +17972,20 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-11-03"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-01",
+   "epsEst": 0.52,
+   "epsN": 27,
+   "estimated": true,
+   "revEst": 2673354110.0,
+   "revN": 28,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "PONY": {
-  "checkedAt": "2026-11-18T21:43+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -17206,7 +18024,17 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-11-18"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-03-23",
+   "epsEst": -0.18,
+   "epsN": 2,
+   "estimated": true,
+   "revEst": 51723280.0,
+   "revN": 2,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "PRY.MI": {
   "checkedAt": "2026-11-11T09:20+00:00",
@@ -17291,7 +18119,8 @@
   "updatedAt": "2026-11-11"
  },
  "PTC": {
-  "checkedAt": "2026-11-05T01:49+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-04",
@@ -17361,10 +18190,21 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-11-05"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-09",
+   "epsEst": 2.04,
+   "epsN": 11,
+   "estimated": true,
+   "revEst": 698218020.0,
+   "revN": 10,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "PWR": {
-  "checkedAt": "2026-10-30T01:23+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-29",
@@ -17434,10 +18274,21 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-10-30"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-18",
+   "epsEst": 5.21,
+   "epsN": 22,
+   "estimated": true,
+   "revEst": 12059714060.0,
+   "revN": 21,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "QCOM": {
-  "checkedAt": "2026-11-05T01:49+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-04",
@@ -17507,10 +18358,21 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-11-05"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-03",
+   "epsEst": 2.27,
+   "epsN": 27,
+   "estimated": true,
+   "revEst": 10832793650.0,
+   "revN": 26,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "RDDT": {
-  "checkedAt": "2026-10-30T01:23+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-29",
@@ -17580,7 +18442,17 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-10-30"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-04",
+   "epsEst": 1.83,
+   "epsN": 23,
+   "estimated": true,
+   "revEst": 1021933090.0,
+   "revN": 26,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "RELX": {
   "checkedAt": "2026-12-25T01:47+00:00",
@@ -17680,7 +18552,8 @@
   "updatedAt": "2026-10-27"
  },
  "ROK": {
-  "checkedAt": "2026-11-06T01:50+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-05",
@@ -17750,7 +18623,17 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-11-06"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-04",
+   "epsEst": 3.02,
+   "epsN": 19,
+   "estimated": true,
+   "revEst": 2179949050.0,
+   "revN": 19,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "RR.L": {
   "checkedAt": "2026-12-25T01:47+00:00",
@@ -17946,7 +18829,8 @@
   "updatedAt": "2026-11-10"
  },
  "SHOP": {
-  "checkedAt": "2026-11-04T01:41+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-03",
@@ -18016,18 +18900,28 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-11-04"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-10",
+   "epsEst": 0.62,
+   "epsN": 33,
+   "estimated": true,
+   "revEst": 4818869810.0,
+   "revN": 44,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "SIE.DE": {
-  "checkedAt": "2026-11-12T21:42+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
     "date": "2026-11-12",
     "epsActual": 3.01,
-    "epsEst": 2.81,
+    "epsEst": 2.84,
     "revEst": 21715638000.0,
-    "surprise": 7.02,
+    "surprise": 5.97,
     "time": "bmo"
    },
    {
@@ -18089,7 +18983,16 @@
     "surprise": 128.85
    }
   ],
-  "updatedAt": "2026-11-12"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-11",
+   "epsEst": 2.33,
+   "epsN": 3,
+   "estimated": false,
+   "revEst": 15465110890.0,
+   "revN": 5
+  },
+  "updatedAt": "2026-12-30"
  },
  "SIMO": {
   "checkedAt": "2026-11-12T02:33+00:00",
@@ -18347,20 +19250,21 @@
   "updatedAt": "2026-11-14"
  },
  "SNDK": {
-  "checkedAt": "2026-10-30T01:23+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-29",
-    "epsActual": 49.51,
-    "epsEst": 46.41,
+    "epsActual": 6.19,
+    "epsEst": 5.8,
     "revEst": 10700329480.0,
     "surprise": 6.69,
     "time": "amc"
    },
    {
     "date": "2026-08-05",
-    "epsActual": 39.25,
-    "epsEst": 34.52,
+    "epsActual": 4.91,
+    "epsEst": 4.31,
     "period": "2026-06-30",
     "revActual": 8965000000.0,
     "surprise": 13.72,
@@ -18368,8 +19272,8 @@
    },
    {
     "date": "2026-04-30",
-    "epsActual": 23.41,
-    "epsEst": 14.66,
+    "epsActual": 2.93,
+    "epsEst": 1.83,
     "period": "2026-03-31",
     "revActual": 5950000000.0,
     "surprise": 59.67,
@@ -18377,17 +19281,17 @@
    },
    {
     "date": "2026-01-29",
-    "epsActual": 6.2,
-    "epsEst": 3.54,
+    "epsActual": 0.78,
+    "epsEst": 0.44,
     "period": "2025-12-31",
     "revActual": 3025000000.0,
-    "surprise": 74.97,
+    "surprise": 74.98,
     "time": "amc"
    },
    {
     "date": "2025-11-06",
-    "epsActual": 1.22,
-    "epsEst": 0.89,
+    "epsActual": 0.15,
+    "epsEst": 0.11,
     "period": "2025-09-30",
     "revActual": 2308000000.0,
     "surprise": 36.89,
@@ -18395,25 +19299,35 @@
    },
    {
     "date": "2025-08-14",
-    "epsActual": 0.29,
+    "epsActual": 0.04,
     "epsEst": 0.03,
     "period": "2025-06-30",
     "revActual": 1901000000.0,
-    "surprise": 771.13,
+    "surprise": 771.39,
     "time": "amc"
    },
    {
     "date": "2025-05-07",
-    "epsActual": -0.3,
-    "epsEst": -0.39,
+    "epsActual": -0.04,
+    "epsEst": -0.05,
     "surprise": 22.38,
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-10-30"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-10",
+   "epsEst": 7.12,
+   "epsN": 17,
+   "estimated": true,
+   "revEst": 12468370610.0,
+   "revN": 16,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "SNOW": {
-  "checkedAt": "2026-12-03T11:54+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -18485,19 +19399,19 @@
    }
   ],
   "next": {
-   "asOf": "2026-12-03",
+   "asOf": "2026-12-30",
    "date": "2027-02-24",
-   "epsEst": 0.62,
-   "epsN": 40,
+   "epsEst": 0.63,
+   "epsN": 41,
    "estimated": true,
-   "revEst": 1721433800.0,
-   "revN": 39,
+   "revEst": 1785558820.0,
+   "revN": 38,
    "time": "amc"
   },
-  "updatedAt": "2026-12-03"
+  "updatedAt": "2026-12-30"
  },
  "SNPS": {
-  "checkedAt": "2026-12-09T06:09+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -18568,17 +19482,28 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-12-09"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-24",
+   "epsEst": 5.29,
+   "epsN": 17,
+   "estimated": true,
+   "revEst": 2563072130.0,
+   "revN": 16,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "SO": {
-  "checkedAt": "2026-11-06T01:50+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-05",
     "epsActual": 1.94,
     "epsEst": 1.71,
     "revEst": 8409643389.0,
-    "surprise": 13.44,
+    "surprise": 13.68,
     "time": "bmo"
    },
    {
@@ -18641,16 +19566,28 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-11-06"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-25",
+   "epsEst": 0.34,
+   "epsN": 11,
+   "estimated": true,
+   "revEst": 7025533140.0,
+   "revN": 8,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "SOUN": {
-  "checkedAt": "2026-11-06T01:50+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-05",
     "epsActual": -0.05,
-    "epsEst": -0.05,
+    "epsEst": -0.04,
     "revEst": 62177500.0,
+    "surprise": -15.39,
     "time": "amc"
    },
    {
@@ -18713,7 +19650,17 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-11-06"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-25",
+   "epsEst": -0.04,
+   "epsN": 3,
+   "estimated": true,
+   "revEst": 86967200.0,
+   "revN": 5,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "SPCX": {
   "checkedAt": "2026-11-13T02:09+00:00",
@@ -18911,14 +19858,13 @@
   "updatedAt": "2026-11-12"
  },
  "STX": {
-  "checkedAt": "2026-10-28T00:47+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-27",
     "epsActual": 7.68,
     "epsEst": 7.43,
-    "period": "2026-06-30",
-    "revActual": 3629000000.0,
     "revEst": 4150716950.0,
     "surprise": 3.36,
     "time": "amc"
@@ -18983,7 +19929,17 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-10-28"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-01-26",
+   "epsEst": 9.27,
+   "epsN": 19,
+   "estimated": true,
+   "revEst": 4822736120.0,
+   "revN": 18,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "SU.PA": {
   "checkedAt": "2026-12-23T21:42+00:00",
@@ -19217,7 +20173,8 @@
   "updatedAt": "2026-12-30"
  },
  "TEM": {
-  "checkedAt": "2026-11-03T03:06+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-02",
@@ -19287,7 +20244,17 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-11-03"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-23",
+   "epsEst": 0.04,
+   "epsN": 15,
+   "estimated": true,
+   "revEst": 459298180.0,
+   "revN": 20,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "TER": {
   "checkedAt": "2026-10-28T00:47+00:00",
@@ -19365,7 +20332,8 @@
   "updatedAt": "2026-10-28"
  },
  "TLN": {
-  "checkedAt": "2026-11-04T01:41+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-03",
@@ -19435,10 +20403,21 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-11-04"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-25",
+   "epsEst": 8.99,
+   "epsN": 2,
+   "estimated": true,
+   "revEst": 1187152660.0,
+   "revN": 7,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "TRI": {
-  "checkedAt": "2026-11-04T01:41+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-03",
@@ -19508,10 +20487,21 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-11-04"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-04",
+   "epsEst": 1.17,
+   "epsN": 15,
+   "estimated": true,
+   "revEst": 2035895460.0,
+   "revN": 13,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "TSEM": {
-  "checkedAt": "2026-11-03T03:06+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-02",
@@ -19581,7 +20571,17 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-11-03"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-10",
+   "epsEst": 1.38,
+   "epsN": 8,
+   "estimated": true,
+   "revEst": 601651460.0,
+   "revN": 8,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "TSLA": {
   "checkedAt": "2026-11-10T22:01+00:00",
@@ -19753,7 +20753,8 @@
   "updatedAt": "2026-12-29"
  },
  "TT": {
-  "checkedAt": "2026-10-30T01:23+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-29",
@@ -19823,10 +20824,21 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-10-30"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-01-28",
+   "epsEst": 3.49,
+   "epsN": 21,
+   "estimated": true,
+   "revEst": 6060678560.0,
+   "revN": 19,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "TTD": {
-  "checkedAt": "2026-11-10T03:50+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-09",
@@ -19896,7 +20908,17 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-11-10"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-25",
+   "epsEst": 0.41,
+   "epsN": 20,
+   "estimated": true,
+   "revEst": 756880400.0,
+   "revN": 32,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "TTMI": {
   "checkedAt": "2026-10-28T02:25+00:00",
@@ -20068,14 +21090,15 @@
   "updatedAt": "2026-10-28"
  },
  "UBER": {
-  "checkedAt": "2026-11-05T01:49+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-04",
     "epsActual": 0.25,
     "epsEst": 0.9,
     "revEst": 14673582540.0,
-    "surprise": -72.32,
+    "surprise": -72.35,
     "time": "bmo"
    },
    {
@@ -20138,7 +21161,17 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-11-05"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-03",
+   "epsEst": 1.0,
+   "epsN": 31,
+   "estimated": true,
+   "revEst": 15653218150.0,
+   "revN": 40,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "UCTT": {
   "checkedAt": "2026-10-28T02:25+00:00",
@@ -20472,14 +21505,13 @@
   "updatedAt": "2026-11-24"
  },
  "VRT": {
-  "checkedAt": "2026-10-29T01:16+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-28",
     "epsActual": 2.21,
     "epsEst": 1.82,
-    "period": "2026-06-30",
-    "revActual": 3274300000.0,
     "revEst": 3762379600.0,
     "surprise": 21.18,
     "time": "bmo"
@@ -20544,7 +21576,17 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-10-29"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-10",
+   "epsEst": 2.29,
+   "epsN": 26,
+   "estimated": true,
+   "revEst": 4488780850.0,
+   "revN": 25,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "VST": {
   "checkedAt": "2026-11-19T02:49+00:00",
@@ -20708,14 +21750,13 @@
   "updatedAt": "2026-11-25"
  },
  "WDC": {
-  "checkedAt": "2026-10-23T00:11+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-10-22",
     "epsActual": 4.64,
     "epsEst": 4.1,
-    "period": "2026-06-30",
-    "revActual": 3747000000.0,
     "revEst": 4145113980.0,
     "surprise": 13.23,
     "time": "amc"
@@ -20780,7 +21821,17 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-10-23"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-01-28",
+   "epsEst": 5.87,
+   "epsN": 20,
+   "estimated": true,
+   "revEst": 5126915500.0,
+   "revN": 18,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "WKL.AS": {
   "checkedAt": "2026-12-25T01:47+00:00",
@@ -20853,7 +21904,8 @@
   "updatedAt": "2026-12-25"
  },
  "WMB": {
-  "checkedAt": "2026-11-03T03:06+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-02",
@@ -20923,10 +21975,20 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-11-03"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-09",
+   "epsEst": 0.6,
+   "epsN": 11,
+   "estimated": true,
+   "revEst": 3387561560.0,
+   "revN": 6,
+   "time": "amc"
+  },
+  "updatedAt": "2026-12-30"
  },
  "WRD": {
-  "checkedAt": "2026-11-20T21:42+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
   "dates": "local",
   "history": [
    {
@@ -20965,7 +22027,17 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-11-20"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-03-23",
+   "epsEst": -0.73,
+   "epsN": 1,
+   "estimated": true,
+   "revEst": 444610480.0,
+   "revN": 3,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "WRT1V.HE": {
   "checkedAt": "2026-11-12T02:33+00:00",
@@ -21054,7 +22126,8 @@
   "updatedAt": "2026-11-12"
  },
  "WULF": {
-  "checkedAt": "2026-11-07T01:14+00:00",
+  "checkedAt": "2026-12-30T01:33+00:00",
+  "dates": "local",
   "history": [
    {
     "date": "2026-11-06",
@@ -21124,7 +22197,17 @@
     "time": "bmo"
    }
   ],
-  "updatedAt": "2026-11-07"
+  "next": {
+   "asOf": "2026-12-30",
+   "date": "2027-02-25",
+   "epsEst": -0.15,
+   "epsN": 5,
+   "estimated": true,
+   "revEst": 90822200.0,
+   "revN": 20,
+   "time": "bmo"
+  },
+  "updatedAt": "2026-12-30"
  },
  "XPEV": {
   "checkedAt": "2026-11-16T21:43+00:00",

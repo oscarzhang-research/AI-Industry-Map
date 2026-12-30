@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-26T08:36:13+00:00",
+ "fetchedAt": "2026-12-30T01:37:03+00:00",
  "source": "https://www.sec.gov/files/company_tickers.json",
  "tickers": {
   "AAOI": {
@@ -49,6 +49,10 @@
   "ANET": {
    "cik": 1596532,
    "name": "Arista Networks, Inc."
+  },
+  "ANT": {
+   "cik": 2130357,
+   "name": "Anthropic, PBC"
   },
   "APH": {
    "cik": 820313,

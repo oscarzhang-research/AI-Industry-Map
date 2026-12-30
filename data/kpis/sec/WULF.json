@@ -3,7 +3,7 @@
  "cik": "0001083301",
  "name": "TERAWULF INC.",
  "company": "terawulf",
- "updatedAt": "2026-11-07T01:16:11+00:00",
+ "updatedAt": "2026-12-30T01:37:03+00:00",
  "revenue": [
   {"start": "2017-01-01", "end": "2017-03-31", "value": 3628992, "fy": 2017, "fp": "Q1", "form": "10-Q", "filed": "2018-05-14", "derived": false, "concept": "RevenueFromContractWithCustomerExcludingAssessedTax"},
   {"start": "2017-04-01", "end": "2017-06-30", "value": 4685361, "fy": 2017, "fp": "Q2", "form": "10-Q", "filed": "2018-08-13", "derived": false, "concept": "RevenueFromContractWithCustomerExcludingAssessedTax"},
@@ -45,6 +45,8 @@
   {"start": "2026-07-01", "end": "2026-09-30", "value": 76230000, "fy": 2026, "fp": "Q3", "form": "10-Q", "filed": "2026-11-06", "derived": false, "concept": "Revenues"}
  ],
  "capex": [
+  {"start": "2015-07-01", "end": "2015-09-30", "value": 628262, "fy": 2015, "fp": "Q3", "form": "10-Q", "filed": "2016-11-14", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
+  {"start": "2015-10-01", "end": "2015-12-31", "value": 1670831, "fy": 2015, "fp": "Q4", "form": "10-K", "filed": "2017-03-03", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2016-01-01", "end": "2016-03-31", "value": 1017857, "fy": 2016, "fp": "Q1", "form": "10-Q", "filed": "2017-05-10", "derived": false, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2016-04-01", "end": "2016-06-30", "value": 826022, "fy": 2016, "fp": "Q2", "form": "10-Q", "filed": "2017-08-14", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2016-07-01", "end": "2016-09-30", "value": 122271, "fy": 2016, "fp": "Q3", "form": "10-Q", "filed": "2017-11-14", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
@@ -63,8 +65,6 @@
   {"start": "2019-10-01", "end": "2019-12-31", "value": 144818, "fy": 2019, "fp": "Q4", "form": "10-K", "filed": "2021-03-03", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2020-01-01", "end": "2020-03-31", "value": 135125, "fy": 2020, "fp": "Q1", "form": "10-Q", "filed": "2021-05-13", "derived": false, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2020-04-01", "end": "2020-06-30", "value": 14791, "fy": 2020, "fp": "Q2", "form": "10-Q", "filed": "2021-08-12", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
-  {"start": "2020-07-01", "end": "2020-09-30", "value": 0, "fy": 2020, "fp": "Q3", "form": "10-Q", "filed": "2021-11-15", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
-  {"start": "2020-10-01", "end": "2020-12-31", "value": 0, "fy": 2020, "fp": "Q4", "form": "10-Q", "filed": "2021-11-15", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2021-07-01", "end": "2021-09-30", "value": 2601, "fy": 2021, "fp": "Q3", "form": "10-Q", "filed": "2021-11-15", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2022-01-01", "end": "2022-03-31", "value": 27745000, "fy": 2022, "fp": "Q1", "form": "10-Q", "filed": "2023-05-15", "derived": false, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2022-04-01", "end": "2022-06-30", "value": 17724000, "fy": 2022, "fp": "Q2", "form": "10-Q", "filed": "2023-08-14", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
