@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import type { PriceSeries, SiteData, ThesisRecord } from '../lib/types.ts';
 import { thesisPerformance } from '../lib/finance.ts';
-import { fmtDate, fmtPct, STATUS_LABEL } from '../lib/format.ts';
+import { fmtDate, fmtPct, STATUS_LABEL, todayISO } from '../lib/format.ts';
 import { Change, Conviction, DirectionBadge, ExampleBadge, PrivateBadge } from './ui.tsx';
 import { display, subjectLabel } from '../lib/views.ts';
 import { translationState } from '../lib/records.ts';
@@ -21,7 +21,8 @@ export function ViewCard({
   nodeName: (p: string) => string | undefined;
 }) {
   const t = display(thesis);
-  const perf = thesisPerformance(t, series, bench);
+  // The same day as the thesis page, so "expired" agrees with it.
+  const perf = thesisPerformance(t, series, bench, todayISO(site.config.site.timezone), site.config.site.timezone);
   const company = t.subject?.company ? site.companies[t.subject.company] : undefined;
   const showTarget = t.target?.price !== undefined;
   const tr = translationState(thesis);
