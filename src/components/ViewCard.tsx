@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import type { PriceSeries, SiteData, ThesisRecord } from '../lib/types.ts';
 import { thesisPerformance } from '../lib/finance.ts';
-import { fmtDate, fmtPct, STATUS_LABEL, todayISO } from '../lib/format.ts';
+import { dayISO, fmtDate, fmtPct, STATUS_LABEL, todayISO } from '../lib/format.ts';
 import { Change, Conviction, DirectionBadge, ExampleBadge, PrivateBadge } from './ui.tsx';
 import { display, subjectLabel } from '../lib/views.ts';
 import { translationState } from '../lib/records.ts';
@@ -48,7 +48,7 @@ export function ViewCard({
       </div>
       <div className="metrics">
         <div className="stat">
-          <span className="label">Since {fmtDate(t.createdAt, false)}</span>
+          <span className="label">Since {fmtDate(dayISO(t.createdAt, site.config.site.timezone), false)}</span>
           <span className="value">
             <Change value={perf.ret} />
           </span>

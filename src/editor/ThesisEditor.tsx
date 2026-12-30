@@ -124,7 +124,7 @@ export default function ThesisEditor({ id, preset, onClose }: { id?: string; pre
   return (
     <Modal
       title={existing ? 'Edit view' : 'New view'}
-      sub={existing ? `Opened ${fmtDate(existing.createdAt)} · ${existing.visibility === 'public' ? 'public' : 'private'}` : 'Structured fields up top; everything below is optional. Chinese is fine; it is translated for the public site.'}
+      sub={existing ? `Opened ${fmtDate(dayISO(existing.createdAt, site.config.site.timezone))} · ${existing.visibility === 'public' ? 'public' : 'private'}` : 'Structured fields up top; everything below is optional. Chinese is fine; it is translated for the public site.'}
       dirty={dirty}
       onClose={onClose}
       footer={

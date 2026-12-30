@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { benchmarkIdFor, marketOf, safeSymbol } from '../src/lib/symbols.ts';
 import { htmlToText, injectReaderShim, withReaderLang } from '../src/lib/reportShim.ts';
 import { periodFor, prune, uniqueId } from '../src/editor/util.ts';
-import { fmtPct, fmtPrice } from '../src/lib/format.ts';
+import { dayISO, fmtPct, fmtPrice } from '../src/lib/format.ts';
 import { setSiteFlag } from '../src/lib/configEdit.ts';
 import type { AnyRecord } from '../src/lib/types.ts';
 
@@ -102,5 +102,13 @@ describe('site config switches', () => {
   it('adds the flag when the site block lacks it', () => {
     const out = setSiteFlag(yaml, 'experimental', false);
     expect(out.split('\n')[2]).toBe('  experimental: false');
+  });
+});
+
+describe('dayISO', () => {
+  it("gives a timestamp's day in the site's time zone and keeps bare dates", () => {
+    expect(dayISO('2026-12-31T01:30:00.000Z', 'America/New_York')).toBe('2026-12-30'); // 8:30pm on Dec 30 in New York
+    expect(dayISO('2026-12-30T21:30:00.000Z', 'America/New_York')).toBe('2026-12-30');
+    expect(dayISO('2026-12-31', 'America/New_York')).toBe('2026-12-31');
   });
 });

@@ -139,7 +139,7 @@ export default function ThesisPage() {
               </p>
             ) : null}
             <p className="muted" style={{ marginTop: 10, fontSize: 'var(--step--1)' }}>
-              Opened {fmtDate(t.createdAt)}
+              Opened {fmtDate(thesisDays(t, site.config.site.timezone).created)}
               {horizonEnd ? ` · horizon to ${fmtDate(horizonEnd)} (${relativeDays(horizonEnd, today)})` : ''}
               {t.updatedAt && t.updatedAt.slice(0, 10) !== t.createdAt.slice(0, 10) ? ` · updated ${fmtDate(t.updatedAt)}` : ''}
             </p>
@@ -523,7 +523,7 @@ export default function ThesisPage() {
                 <dt>Horizon</dt>
                 <dd>{t.horizonMonths ? `${t.horizonMonths} months` : horizonEnd ? `to ${fmtDate(horizonEnd)}` : 'Open-ended'}</dd>
                 <dt>Opened</dt>
-                <dd>{fmtDate(t.createdAt)}</dd>
+                <dd>{fmtDate(thesisDays(t, site.config.site.timezone).created)}</dd>
                 {t.refClose?.price && t.basePrice?.price && Math.abs(t.refClose.price / t.basePrice.price - 1) > 0.002 ? (
                   <>
                     <dt>Close that day</dt>

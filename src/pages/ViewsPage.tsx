@@ -7,7 +7,7 @@ import { RiskRewardScatter, type ScatterPoint } from '../components/charts.tsx';
 import { useThesisSeries } from '../lib/useThesis.ts';
 import { thesisPerformance, type ThesisPerformance } from '../lib/finance.ts';
 import { display, subjectLabel, theses as thesesOf } from '../lib/views.ts';
-import { fmtDate, fmtPct, LAYER_CODE, STATUS_LABEL, todayISO } from '../lib/format.ts';
+import { dayISO, fmtDate, fmtPct, LAYER_CODE, STATUS_LABEL, todayISO } from '../lib/format.ts';
 import type { Direction, LayerId, ThesisRecord } from '../lib/types.ts';
 import { openEditor } from '../App.tsx';
 
@@ -196,7 +196,7 @@ export default function ViewsPage() {
                       <td>
                         <Conviction value={t.conviction} />
                       </td>
-                      <td className="num">{fmtDate(t.createdAt)}</td>
+                      <td className="num">{fmtDate(dayISO(t.createdAt, site.config.site.timezone))}</td>
                       <td className="n">
                         <Change value={perf.ret} />
                       </td>
