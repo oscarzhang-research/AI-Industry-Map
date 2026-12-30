@@ -94,7 +94,7 @@ export function ValuationHistory({ series, ccy }: { series: PriceSeries; ccy?: s
         <div>
           <div className="eyebrow">Valuation over time</div>
           <div className="muted" style={{ fontSize: 'var(--step--2)' }}>
-            Yahoo Finance multiples and analyst targets, recorded daily since {fmtDate(val.d[0])} and set against each day's close. One-day jumps in the feed are smoothed.
+            Yahoo Finance multiples and analyst targets, recorded daily since {fmtDate(val.d[0])} and set against each day's close. Earnings figures the feed shows for one day only are smoothed out.
           </div>
         </div>
         {option && available.length > 1 ? (
