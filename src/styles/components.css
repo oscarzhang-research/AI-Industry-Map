@@ -199,6 +199,28 @@
     display: none;
   }
 }
+/* On a phone the signed-in header (search, New view, badge, Menu) was wider than the screen and pushed
+   Menu out of reach. The badge goes: the menu's last line says who is signed in. The name can shrink. */
+@media (max-width: 560px) {
+  .site-header.editing .header-tools .badge {
+    display: none;
+  }
+  .site-header.editing .wrap {
+    gap: 10px;
+  }
+  .site-header.editing .header-tools {
+    gap: 6px;
+  }
+  .site-header .brand {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .site-header .brand-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
 .mobile-nav {
   border-top: 1px solid var(--rule);
   background: var(--sheet);

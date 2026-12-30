@@ -209,7 +209,7 @@ export function Header({ onSearch, onWrite }: { onSearch: () => void; onWrite: (
               </Link>
             ))}
             <Link to="/themes">Themes</Link>
-            <Link to="/settings">{mode === 'owner' ? 'Settings' : 'Sign in & settings'}</Link>
+            <Link to="/settings">{mode === 'owner' ? `Settings · signed in as ${owner?.login ?? 'the owner'}` : mode === 'demo' ? 'Sign in & settings · demo mode is on' : 'Sign in & settings'}</Link>
           </div>
         </div>
       ) : null}
