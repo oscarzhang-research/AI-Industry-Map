@@ -640,8 +640,37 @@ def earnings_record(prev: dict, rows: list[dict], estimates: tuple, estimated: b
         history[r["date"]] = h
     if exp_day is not None and not matched and (today - exp_day).days <= EARN_PENDING_DAYS:
         rec["pending"] = {k: expected[k] for k in ("date", "time", "epsEst", "epsN", "revEst", "revN", "asOf") if k in expected}
-    rec["history"] = sorted(history.values(), key=lambda h: h["date"], reverse=True)[:EARN_HISTORY]
+    rec["history"] = sorted(merge_repeated_reports(list(history.values())), key=lambda h: h["date"], reverse=True)[:EARN_HISTORY]
     return rec
+
+
+def merge_repeated_reports(rows: list[dict]) -> list[dict]:
+    """One row per report: Yahoo sometimes lists a report twice, days apart, with the same EPS figures.
+
+    Rows less than 15 days apart with identical actual and estimated EPS are the same report. The row with a
+    period or revenue figures is kept (else the earlier date), with anything only the other row has.
+    """
+    def has_revenue(h: dict) -> bool:
+        return any(h.get(k) is not None for k in ("period", "revActual", "revEst"))
+
+    out: list[dict] = []
+    for h in sorted(rows, key=lambda h: h["date"]):
+        last = out[-1] if out else None
+        if (
+            last is not None
+            and h.get("epsActual") is not None
+            and h.get("epsEst") is not None
+            and h.get("epsActual") == last.get("epsActual")
+            and h.get("epsEst") == last.get("epsEst")
+            and parse_day(h["date"]) is not None
+            and parse_day(last["date"]) is not None
+            and (parse_day(h["date"]) - parse_day(last["date"])).days < 15
+        ):
+            keep, other = (h, last) if has_revenue(h) and not has_revenue(last) else (last, h)
+            out[-1] = {**other, **keep}
+        else:
+            out.append(h)
+    return out
 
 
 def fetch_earnings(symbols: list[str], fundamentals: dict, previous: dict, tiers: dict[str, str], splits: dict | None = None) -> tuple[dict, list[str]]:

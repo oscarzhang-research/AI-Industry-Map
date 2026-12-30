@@ -184,6 +184,20 @@ class EarningsTests(unittest.TestCase):
         after = dict(rec, checkedAt="2026-12-29T21:50+00:00")
         self.assertEqual(fp.earnings_due(["SNDK"], {}, {"SNDK": after}, {}, now, splits), [])
 
+    def test_a_report_listed_twice_is_one_row(self):
+        # Kioxia: Yahoo lists 10-29 and 11-06 with the same EPS.
+        rows = [row("2026-11-06", 1192.56, 836.03), row("2026-10-29", 1192.56, 836.03), row("2026-08-12", 900.0, 950.0)]
+        rec = fp.earnings_record({}, rows, ESTIMATES, False, utc("2026-12-30 21:41"), NO_REVENUE)
+        self.assertEqual([h["date"] for h in rec["history"]], ["2026-10-29", "2026-08-12"])  # the earlier date
+        revenue = lambda day: (4.1e11, "2026-09-30") if day == "2026-11-06" else (None, None)  # noqa: E731
+        rec = fp.earnings_record({}, rows, ESTIMATES, False, utc("2026-12-30 21:41"), revenue)
+        self.assertEqual([h["date"] for h in rec["history"]], ["2026-11-06", "2026-08-12"])  # the row with revenue
+        self.assertEqual(rec["history"][0]["period"], "2026-09-30")
+        # A different report three weeks later, or with other figures, stays separate.
+        rows = [row("2026-11-20", 1192.56, 836.03), row("2026-10-29", 1192.56, 836.03), row("2026-10-25", 1.0, 2.0)]
+        rec = fp.earnings_record({}, rows, ESTIMATES, False, utc("2026-12-30 21:41"), NO_REVENUE)
+        self.assertEqual([h["date"] for h in rec["history"]], ["2026-11-20", "2026-10-29", "2026-10-25"])
+
     def test_names_checked_this_morning_do_not_fill_the_cap(self):
         # Earnings season: 200 names inside the window, the first 160 refreshed two hours ago.
         now = utc("2026-10-28 21:41")
