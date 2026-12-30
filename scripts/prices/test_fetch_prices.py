@@ -173,6 +173,22 @@ class EarningsTests(unittest.TestCase):
         fundamentals["S199"] = {"nextEarnings": "2026-10-28"}  # reports today: first, ahead of core names
         self.assertEqual(fp.earnings_due(symbols, fundamentals, previous, tiers, now)[:2], ["S199", "S000"])
 
+    def test_a_failed_name_waits_like_one_with_nothing_new(self):
+        class Boom:
+            def __init__(self, sym):
+                raise RuntimeError("Too Many Requests")
+
+        fake = type(sys)("yfinance")
+        fake.Ticker = Boom
+        old = {"history": [{"date": "2026-08-05", "epsActual": 1.0}], "dates": "local"}
+        with mock.patch.dict(sys.modules, {"yfinance": fake}), mock.patch.object(fp.time, "sleep"):
+            result, failed = fp.fetch_earnings(["NEW", "OLD"], {}, {"OLD": old}, {})
+        self.assertEqual(failed, ["NEW", "OLD"])
+        self.assertEqual(set(result["NEW"]), {"checkedAt"})
+        self.assertEqual(result["OLD"]["history"], old["history"])
+        now = datetime.now(timezone.utc)
+        self.assertEqual(fp.earnings_due(["NEW", "OLD"], {}, result, {}, now), [])
+
 
 class Stamp(datetime):
     """Enough of a pandas Timestamp for earnings_rows: tz_convert, strftime, hour and minute."""

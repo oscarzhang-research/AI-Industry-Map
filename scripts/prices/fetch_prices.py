@@ -621,6 +621,9 @@ def fetch_earnings(symbols: list[str], fundamentals: dict, previous: dict, tiers
         except Exception as exc:
             print(f"  earnings {sym}: {exc}", file=sys.stderr)
             failed.append(sym)
+            # Mark the name as checked, or it would take a catch-up slot ahead of the others on every run;
+            # it is asked again on the usual schedule. A record with no report is not shown on the site.
+            result[sym] = {**prev, "checkedAt": now.isoformat(timespec="minutes")}
             time.sleep(1.0)
             continue
         estimated = bool((fundamentals.get(sym) or {}).get("earningsEstimated", False))
