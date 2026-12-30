@@ -78,13 +78,15 @@ export function shiftMonth(m: string, n: number): string {
   return `${y + Math.floor(k / 12)}-${String((((k % 12) + 12) % 12) + 1).padStart(2, '0')}`;
 }
 
-// A quarter below this share of the median of its neighbours (up to NEIGHBOURS on each side, at least
-// MIN_NEIGHBOURS of them) is treated as missing. Revenue and capex swing by a factor of two or three
-// between quarters, not ten; a tenth points to another line item or a tagging slip (Entergy's 2023Q2
-// capex read 30M between quarters of about 1B). A missing quarter costs less than a wrong one.
+// A quarter below this share of what is usual both before and after it (the median of up to NEIGHBOURS quarters,
+// at least MIN_NEIGHBOURS, and TYPICAL or more) is treated as missing. A large business's revenue and capex swing
+// by a factor of two or three between quarters, not ten; a tenth points to another line item or a tagging slip
+// (Entergy's 2023Q2 capex read 30M between quarters of about 1B). Small amounts do swing that much (GitLab spends
+// a few hundred thousand dollars a quarter), and the newest quarters can be a real change: those are kept.
 const FAR_BELOW = 0.1;
 const NEIGHBOURS = 4;
-const MIN_NEIGHBOURS = 3;
+const MIN_NEIGHBOURS = 2;
+const TYPICAL = 50e6;
 
 /** Quarterly values by calendar quarter. Periods of 70-105 days only; the latest filing wins. Zero,
  *  negative and far-too-low values are left out (see FAR_BELOW), so a bad figure shows as a gap. */
@@ -103,8 +105,8 @@ export function byQuarter(facts: SecFact[] | undefined): Map<string, { value: nu
   return new Map(
     sorted
       .filter(([, v], i) => {
-        const around = [...values.slice(Math.max(0, i - NEIGHBOURS), i), ...values.slice(i + 1, i + 1 + NEIGHBOURS)];
-        return around.length < MIN_NEIGHBOURS || v.value >= FAR_BELOW * median(around);
+        const farBelow = (side: number[]) => side.length >= MIN_NEIGHBOURS && median(side) >= TYPICAL && v.value < FAR_BELOW * median(side);
+        return !(farBelow(values.slice(Math.max(0, i - NEIGHBOURS), i)) && farBelow(values.slice(i + 1, i + 1 + NEIGHBOURS)));
       })
       .map(([q, v]) => [q, { value: v.value, end: v.end }]),
   );
@@ -350,12 +352,13 @@ function quarterKey(p: string): string {
 
 /**
  * The quarterly revenue a listing's company filed: from the SEC, or the sum of a quarter's three monthly
- * reports for a Taiwan listing. Empty when neither source covers it.
+ * reports for a company listed in Taiwan (also for its ADR, whose figures the feed gives in Taiwan dollars).
+ * Empty when neither source covers it.
  */
-export function filedQuarters(symbol: string, data: Pick<KpiData, 'sec' | 'tw'>): FiledQuarter[] {
+export function filedQuarters(symbol: string, data: Pick<KpiData, 'sec' | 'tw'>, company?: Company): FiledQuarter[] {
   const sec = data.sec.get(symbol);
   if (sec) return (sec.revenue ?? []).filter((r) => r.value > 0).map((r) => ({ end: r.end, value: r.value }));
-  const code = /^(\d{4})\.TWO?$/.exec(symbol)?.[1];
+  const code = /^(\d{4})\.TWO?$/.exec(symbol)?.[1] ?? twCode(company);
   const months = new Map((code ? (data.tw.get(code) ?? []) : []).map((m) => [m.month, m.revenue]));
   const out: FiledQuarter[] = [];
   for (const month of months.keys()) {

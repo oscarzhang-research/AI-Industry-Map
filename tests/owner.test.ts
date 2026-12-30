@@ -67,6 +67,17 @@ describe('sell-side calls', () => {
     expect(stats[0]).toMatchObject({ broker: 'HSBC', calls: 1, reached: 0, hitRate: 0 });
   });
 
+  it("compares pounds in a report with pence on the exchange", () => {
+    const london: PriceSeries = { s: 'RR.L', d: ['2026-01-02', '2026-03-02'], c: [1200, 1502.2], h: [], l: [] };
+    const pounds = call({ targetPrice: { value: 17.5, currency: 'GBP' }, priceAtReport: { value: 12, currency: 'GBP', date: '2026-01-02' } });
+    const o = callOutcome(pounds, london, '2026-04-01');
+    expect([o.ccy, o.target, o.then]).toEqual(['GBp', 1750, 1200]);
+    expect(o.toGo).toBeCloseTo(0.165, 3);
+    // A target already given in pence, whichever way its currency is written.
+    expect(callOutcome(call({ targetPrice: { value: 1750, currency: 'GBP' } }), london, '2026-04-01').target).toBe(1750);
+    expect(callOutcome(call({ targetPrice: { value: 1750, currency: 'GBp' } }), london, '2026-04-01').target).toBe(1750);
+  });
+
   it('counts a split between the quoted price and the report for the price only', () => {
     // Report dated the split day (2-for-1 on 01-05), quoting the 01-02 close as traded; its target is post-split.
     const split: PriceSeries = { s: '000660.KS', d: ['2026-01-02', '2026-01-05', '2026-03-02'], c: [50, 52, 74], h: [], l: [], splits: [['2026-01-05', 2]] };

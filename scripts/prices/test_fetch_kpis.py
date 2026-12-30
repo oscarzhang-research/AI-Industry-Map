@@ -336,9 +336,25 @@ class SecCombinedUtilityTests(unittest.TestCase):
         quarters.append(k.Quarter(date(2022, 10, 1), date(2022, 12, 28), 0.0, "10-K", "2023-02-01", True))
         revenue[quarters[-1].end] = 2 * B
         self.assertEqual(k.minor_line_runs(quarters, revenue), [])
+        # Two slips in five years of real figures lose only their quarters.
+        long = [k.Quarter(date(2017 + i // 4, 1 + 3 * (i % 4), 1), date(2017 + i // 4, 3 + 3 * (i % 4), 28), 0.0 if i in (2, 3) else 5.0, "10-Q", "2022-01-01", False)
+                for i in range(20)]
+        self.assertEqual(len(k.minor_line_runs(long, {q.end: 2 * B for q in long})), 20)
         # A stretch after a gap of more than a year is judged on its own.
         later = k.Quarter(date(2024, 1, 1), date(2024, 3, 31), 7.0, "10-Q", "2024-05-01", False)
         self.assertEqual(k.minor_line_runs(quarters + [later], revenue), [later])
+
+
+class RoundedFigureTests(unittest.TestCase):
+    def test_a_figure_repeated_in_round_numbers_is_one_figure(self):
+        self.assertEqual(k.unrounded({8_945_000_000, 8_900_000_000}), 8_945_000_000)
+        self.assertEqual(k.unrounded({1_244_000_000, 1_200_000_000}), 1_244_000_000)
+        self.assertEqual(k.unrounded({5_000_000_000}), 5_000_000_000)
+        self.assertIsNone(k.unrounded({8_945_000_000, 1_400_000_000}))  # a parent and its subsidiary
+        self.assertIsNone(k.unrounded({8_945_000_000, 8_500_000_000}))
+        fact = lambda val: k.Fact(date(2026, 7, 1), date(2026, 9, 30), val, 2026, "Q3", "10-Q", "2026-11-05", "a-1")  # noqa: E731
+        self.assertEqual([q.value for q in k.quarterly_series([fact(8_945_000_000), fact(8_900_000_000)])], [8_945_000_000])
+        self.assertEqual(k.quarterly_series([fact(8_945_000_000), fact(1_400_000_000)]), [])
 
 
 def submissions(*rows) -> dict:
@@ -663,6 +679,23 @@ class SecRunTests(unittest.TestCase):
             http3 = FakeHttp(self.routes())
             k.run_sec(targets[:1], http3, tmp, NOW + timedelta(days=8), log=quiet)
             self.assertIn(k.SEC_TICKERS_URL, http3.calls)
+
+    def test_goes_on_without_a_filing_index_that_does_not_answer(self):
+        """With its retries every try takes half a minute: a hundred companies would run past the step's limit."""
+        http = FakeHttp(fallback=lambda url: self.answer(url))
+        with tempfile.TemporaryDirectory() as tmp:
+            status, healthy = k.run_sec([k.SecTarget(f"T{i}") for i in range(8)], http, tmp, NOW, log=quiet)
+        self.assertTrue(healthy)
+        self.assertEqual(status["ok"], 8)
+        self.assertEqual(sum("/submissions/" in c for c in http.calls), k.SEC_MAX_INDEX_FAILURES)
+
+    @staticmethod
+    def answer(url):
+        if url == k.SEC_TICKERS_URL:
+            return json.dumps({str(i): {"cik_str": 10 + i, "ticker": f"T{i}", "title": "X"} for i in range(8)}).encode()
+        if "/submissions/" in url:
+            raise k.HttpError(url, 503)
+        return fixture("companyfacts_fiscal_july.json")
 
     def test_stops_after_repeated_403(self):
         targets = [k.SecTarget(s) for s in ("EXFC", "NODATA", "BRK-B", "ZZZ")]

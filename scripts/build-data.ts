@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { join } from 'node:path';
 import { loadContent, printIssues, ROOT } from './lib/load.ts';
 import { alignQuote, basketIndex, capWeightIndex, cleanValuation, computeQuote, earningsMove, epsSurprise, impliedShares, mixedCurrency, parsePriceCsv, parseValuationSnapshots, rebaseValuation, revenueSurprise, smoothValuation, AI_BASE_DATE, type Fundamentals } from '../src/lib/finance.ts';
-import { dropCopiedPeriods, dropDuplicateReports, dropRolledEstimates, fillFiledRevenue, fixUnsplitActuals, onTodaysBasis, withMarketDates } from '../src/lib/earnings.ts';
+import { dropCumulativeRevenue, dropDuplicateReports, dropLastYearsEstimate, dropRolledEstimates, fillFiledRevenue, fixUnsplitRows, onTodaysBasis, settleQuarters, withMarketDates } from '../src/lib/earnings.ts';
 import { priceChunk, safeSymbol } from '../src/lib/symbols.ts';
 import { htmlToText, injectReaderShim } from '../src/lib/reportShim.ts';
 import { compileKpis, filedQuarters, financialsFor, loadKpiData } from './lib/kpis.ts';
@@ -102,7 +102,7 @@ if (existsSync(priceDir)) {
       const snap = parseValuationSnapshots(readFileSync(valFile, 'utf8'));
       if (snap.d.length) {
         // Snapshots are put on the close of their own date; the latest implied share count also aligns the quote.
-        s.val = smoothValuation(cleanValuation(rebaseValuation(snap, s), mixedCurrency(fundamentals[symbol], currencyOf.get(symbol))));
+        s.val = smoothValuation(cleanValuation(rebaseValuation(snap, s), mixedCurrency(fundamentals[symbol], currencyOf.get(symbol))), s);
         const lastDay = s.d[s.d.length - 1];
         if (snap.d[snap.d.length - 1] >= addDaysISO(lastDay, -7)) sharesOf.set(symbol, impliedShares(snap, s).at(-1) ?? null);
       }
@@ -126,8 +126,8 @@ for (const [symbol, s] of series) {
   const raw = computeQuote(s, fundamentals[symbol], fx, currencyOf.get(symbol));
   if (!raw) continue;
   const q = alignQuote(raw, sharesOf.get(symbol));
-  // The multiples come from the same snapshot as the chart's newest point; take that point, which passes over
-  // a one-day flip of the feed's figures (steadyMultiple), so the page and the chart agree.
+  // The multiples come from the same snapshot as the chart's newest point; take that point, so the page and the
+  // chart agree, blanks included (a price/sales whose market value fits no close).
   if (s.val && s.val.d.at(-1) === q.d) {
     for (const k of ['pe', 'fpe', 'ps'] as const) {
       const v = s.val[k].at(-1);
@@ -152,8 +152,8 @@ for (const [symbol, stored] of Object.entries(earningsRaw)) {
   if (!wanted.has(symbol) || !stored) continue;
   const rec = onTodaysBasis(stored, splits[symbol]);
   const s = series.get(symbol);
-  const cleaned = dropDuplicateReports(dropCopiedPeriods(fixUnsplitActuals(rec.history ?? [], splits[symbol])).filter((h) => h.date >= earningsFrom));
-  const reports = dropRolledEstimates(fillFiledRevenue(cleaned, filedQuarters(symbol, kpiData)), rec.next);
+  const cleaned = dropCumulativeRevenue(settleQuarters(dropDuplicateReports(fixUnsplitRows(rec.history ?? [], splits[symbol])))).filter((h) => h.date >= earningsFrom);
+  const reports = dropRolledEstimates(fillFiledRevenue(cleaned, filedQuarters(symbol, kpiData, companyOf.get(symbol))), rec.next);
   const history = reports.map((h) => {
     const out = { ...h, surprise: epsSurprise(h), move: earningsMove(s, h.date), revSurprise: revenueSurprise(h) };
     if (out.surprise === undefined) delete out.surprise;
@@ -163,7 +163,7 @@ for (const [symbol, stored] of Object.entries(earningsRaw)) {
   if (!history.length && !rec.next) continue; // asked, and Yahoo has no report dates for this listing
   const out: EarningsRecord = { updatedAt: rec.updatedAt, ccy: fundamentals[symbol]?.financialCurrency, history };
   if (rec.next) {
-    out.next = { ...rec.next };
+    out.next = { ...dropLastYearsEstimate(rec.next, rec.history ?? [], symbol)! };
     const lastRev = history.find((h) => h.revActual)?.revActual;
     if (out.next.revEst && lastRev && !(out.next.revEst / lastRev > 0.4 && out.next.revEst / lastRev < 2.5)) delete out.next.revEst;
   }

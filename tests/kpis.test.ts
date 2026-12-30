@@ -36,6 +36,12 @@ describe('SEC quarters', () => {
     const values = [1.0e9, 1.1e9, 0, 1.05e9, 0.03e9, 1.2e9, -5e6, 1.15e9];
     const q = byQuarter(values.map((value, i) => ({ start: `${2023 + Math.floor(i / 4)}-${starts[i % 4]}`, end: `${2023 + Math.floor(i / 4)}-${ends[i % 4]}`, value, filed: '2025-01-01' })));
     expect([...q.keys()]).toEqual(['2023Q1', '2023Q2', '2023Q4', '2024Q2', '2024Q4']);
+    // A small amount that swings is real (GitLab's capex: 213K and 95K after a million or two), and so may be
+    // the newest quarter, with nothing after it to compare.
+    const small = [2.1e6, 1.8e6, 1.6e6, 0.095e6, 1.9e6, 2.2e6];
+    const row = (value: number, i: number) => ({ start: `${2023 + Math.floor(i / 4)}-${starts[i % 4]}`, end: `${2023 + Math.floor(i / 4)}-${ends[i % 4]}`, value, filed: '2025-01-01' });
+    expect(byQuarter(small.map(row)).size).toBe(6);
+    expect(byQuarter([1e9, 1.1e9, 1.05e9, 1.2e9, 0.09e9].map(row)).size).toBe(5);
     // A series too short to judge is kept as it is.
     const two = byQuarter([
       { start: '2024-01-01', end: '2024-03-31', value: 1e6 },

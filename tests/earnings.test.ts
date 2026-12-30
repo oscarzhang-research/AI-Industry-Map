@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { alignQuote, earningsMove, epsSurprise, impliedShares, parseValuationCsv, parseValuationSnapshots, rebaseValuation, revenueSurprise, smoothValuation, steadyMultiple, valuationNear } from '../src/lib/finance.ts';
-import { dropCopiedPeriods, dropDuplicateReports, earningsFlag, fixUnsplitActuals, fmtEps, nextReport, onTodaysBasis, recentReports, reportTimeLabel, upcomingReports, withMarketDates } from '../src/lib/earnings.ts';
+import { alignQuote, earningsMove, epsSurprise, impliedShares, parseValuationCsv, parseValuationSnapshots, rebaseValuation, revenueSurprise, smoothValuation, valuationNear } from '../src/lib/finance.ts';
+import { dropCumulativeRevenue, dropDuplicateReports, dropLastYearsEstimate, earningsFlag, fixUnsplitRows, fmtEps, nextReport, onTodaysBasis, recentReports, reportTimeLabel, settleQuarters, upcomingReports, withMarketDates } from '../src/lib/earnings.ts';
 import type { EarningsFile, PriceSeries, Quote, SiteData } from '../src/lib/types.ts';
 
 const CSV = `date,pe,fpe,ev_ebitda,ps,mcap,tgt,tgt_hi,tgt_lo,analysts,rec
@@ -235,23 +235,33 @@ describe('valuation snapshots around a split', () => {
 });
 
 describe('multiples that flip for a day', () => {
-  const val = (fpe: (number | null)[]) => ({ d: fpe.map((_, i) => `2026-12-${String(i + 10).padStart(2, '0')}`), pe: fpe.map(() => null), fpe, ev: fpe, ps: fpe, tgt: fpe, hi: fpe, lo: fpe, n: fpe, rec: fpe.map(() => null) });
+  const day = (i: number) => `2026-12-${String(i + 10).padStart(2, '0')}`;
+  const val = (fpe: (number | null)[]) => ({ d: fpe.map((_, i) => day(i)), pe: fpe.map(() => null), fpe, ev: fpe, ps: fpe, tgt: fpe, hi: fpe, lo: fpe, n: fpe, rec: fpe.map(() => null) });
+  const closes = (c: number[]) => ({ d: c.map((_, i) => day(i)), c });
 
-  it('takes out a one-day spike and keeps the first point', () => {
-    // IREN's forward P/E: 46.9 on 2026-12-23 between 27.4 and 30.5.
-    const v = smoothValuation(val([30, 27.4, 46.9, 30.5, 31.0, 31.4]));
-    expect(v.fpe).toEqual([30, 30, 30.5, 31.0, 31.0, 31.4]);
-    expect(v.tgt).toEqual([30, 27.4, 46.9, 30.5, 31.0, 31.4]); // targets are not touched
-    expect(smoothValuation(val([60.8, 40.3, null, 39.8])).fpe).toEqual([60.8, 40.3, null, 39.8]);
+  it('takes out a figure seen on one day only', () => {
+    // Marvell's shape: a flat price, and earnings per share of 2, 2, 1, 2, 2.
+    const v = smoothValuation(val([50, 50, 100, 50, 50]), closes([100, 100, 100, 100, 100]));
+    expect(v.fpe).toEqual([50, 50, 50, 50, 50]);
+    expect(v.tgt).toEqual([50, 50, 100, 50, 50]); // targets are not touched
   });
 
-  it('shows the newest multiple unless it is far from the last five', () => {
-    expect(steadyMultiple([101, 103.5, 100.5, 101.2, 99.8])).toBe(99.8);
-    expect(steadyMultiple([92.2, 93.2, 99.5, 93.0, 54.9])).toBe(93.0); // Marvell's trailing P/E flipped to the other basis
-    expect(steadyMultiple([50, 92])).toBe(92); // too little to go on
-    expect(steadyMultiple([50, 51, null])).toBeNull();
-    // The chart's newest point is the same figure.
-    expect(smoothValuation(val([92.2, 93.2, 99.5, 93.0, 54.9])).fpe.at(-1)).toBe(93.0);
+  it("keeps a day's share price move, which moves the multiple too", () => {
+    // NVIDIA on 2026-11-20: the price fell for a day, the earnings behind the multiple did not change.
+    const v = smoothValuation(val([15.7, 13.5, 15.5, 15.6]), closes([157, 135, 155, 156]));
+    expect(v.fpe).toEqual([15.7, 13.5, 15.5, 15.6]);
+  });
+
+  it('shows new earnings at once and for good', () => {
+    // MongoDB's shape in December 2026: a report turns a P/E of 440 into 180.
+    const v = smoothValuation(val([441, 440, 180, 182]), closes([300, 300, 306, 309]));
+    expect(v.fpe).toEqual([441, 440, 180, 182]);
+    expect(smoothValuation(val([441, 440, 180]), closes([300, 300, 306])).fpe.at(-1)).toBe(180);
+  });
+
+  it('leaves gaps and days without a close alone', () => {
+    expect(smoothValuation(val([60.8, 40.3, null, 39.8]), closes([100, 100, 100, 100])).fpe).toEqual([60.8, 40.3, null, 39.8]);
+    expect(smoothValuation(val([50, 100, 50]), closes([100])).fpe).toEqual([50, 100, 50]);
   });
 });
 
@@ -273,6 +283,7 @@ describe('earnings rows stored before a split', () => {
     expect(out.history[0].revEst).toBe(10.7e9); // revenue is not per share
     expect(out.next?.epsEst).toBe(7);
     expect(rec.history[0].epsActual).toBe(49.52); // the stored record is not changed
+    expect(onTodaysBasis(rec, [['2026-11-20', 0.1]]).history[0].epsActual).toBeCloseTo(495.2); // a 1-for-10 consolidation
   });
 
   it('leaves splits before the check and other adjustments alone', () => {
@@ -302,7 +313,7 @@ describe('duplicate report rows', () => {
   });
 });
 
-describe('an actual EPS left on the pre-split basis', () => {
+describe('EPS left on the pre-split basis', () => {
   // Shaped like LS Electric: 5-for-1 split on 2026-04-13, and the next report's actual not divided by 5.
   const splits: [string, number][] = [['2026-04-13', 5]];
   const rows = [
@@ -311,16 +322,70 @@ describe('an actual EPS left on the pre-split basis', () => {
     { date: '2026-03-18', epsActual: 560.2, epsEst: 485.53 },
   ];
 
-  it('divides it by the split', () => {
-    expect(fixUnsplitActuals(rows, splits).map((h) => h.epsActual)).toEqual([790, 810.4, 560.2]);
+  it('divides an actual by the split', () => {
+    expect(fixUnsplitRows(rows, splits).map((h) => h.epsActual)).toEqual([790, 810.4, 560.2]);
   });
 
-  it('leaves a real beat, an old split and other adjustments alone', () => {
+  it('divides an estimate by the split', () => {
+    // SoftBank: 4-for-1 on 2025-12-29. Its results swing too much to judge by; the estimates around it do not.
+    const softbank = [
+      { date: '2026-05-13', epsActual: 320.04, epsEst: 54.12 },
+      { date: '2026-02-12', epsActual: 42.62, epsEst: 215 },
+      { date: '2025-11-11', epsActual: 437.45, epsEst: 41.19 },
+    ];
+    expect(fixUnsplitRows(softbank, [['2025-12-29', 4]])[1]).toEqual({ date: '2026-02-12', epsActual: 42.62, epsEst: 53.75 });
+    // SCREEN: the estimate is exactly twice the result after a 2-for-1 split.
+    const screen = [{ date: '2026-07-28', epsActual: 55.47, epsEst: 111.18 }, { date: '2026-05-13', epsActual: 196, epsEst: 173.29 }];
+    expect(fixUnsplitRows(screen, [['2026-03-30', 2]]).map((h) => h.epsEst)).toEqual([55.59, 173.29]);
+  });
+
+  it('divides a whole row from before the split', () => {
+    const nittobo = [
+      { date: '2026-05-12', epsActual: 36.58, epsEst: 20.19 },
+      { date: '2026-02-05', epsActual: 155.1, epsEst: 152.29 },
+      { date: '2025-05-09', epsActual: 18.77, epsEst: 15.58 },
+    ];
+    const out = fixUnsplitRows(nittobo, [['2026-06-29', 5]]);
+    expect(out[1].epsActual).toBeCloseTo(31.02);
+    expect(out[1].epsEst).toBeCloseTo(30.458);
+    expect([out[0], out[2]]).toEqual([nittobo[0], nittobo[2]]);
+    // Sumitomo Electric's March quarter is its strongest: two or three times its neighbours, no trace of the split.
+    const season = [
+      { date: '2026-07-31', epsActual: 21.29, epsEst: 21.72 },
+      { date: '2026-05-12', epsActual: 61.64, epsEst: 45.06 },
+      { date: '2026-02-03', epsActual: 25.41, epsEst: 20.95 },
+    ];
+    expect(fixUnsplitRows(season, [['2026-06-29', 4]])).toBe(season);
+  });
+
+  it('leaves real beats and misses, old splits and other adjustments alone', () => {
     // Twice the estimate after a 2-for-1 split, in line with the quarters around it: a real beat.
     const beat = [{ date: '2026-05-14', epsActual: 1.2, epsEst: 0.6 }, { date: '2026-02-14', epsActual: 1.1, epsEst: 1 }];
-    expect(fixUnsplitActuals(beat, [['2026-04-13', 2]])).toBe(beat);
-    expect(fixUnsplitActuals(rows, [['2025-10-01', 5]])).toBe(rows); // more than 120 days before
-    expect(fixUnsplitActuals(rows, [['2026-04-13', 1.086]])).toBe(rows);
+    expect(fixUnsplitRows(beat, [['2026-04-13', 2]])).toBe(beat);
+    // An 8% beat on 30% growth after a 3-for-2 split.
+    const small = [{ date: '2026-05-14', epsActual: 1.3, epsEst: 1.2 }, { date: '2026-02-14', epsActual: 1, epsEst: 1 }];
+    expect(fixUnsplitRows(small, [['2026-04-13', 1.5]])).toBe(small);
+    // Kioxia: 836 against 1,193 after a 3-for-1 split is a miss.
+    const miss = [{ date: '2026-11-06', epsActual: 836.03, epsEst: 1192.56 }, { date: '2026-07-31', epsActual: 513.3, epsEst: 590.1 }];
+    expect(fixUnsplitRows(miss, [['2026-09-29', 3]])).toBe(miss);
+    expect(fixUnsplitRows(rows, [['2025-10-01', 5]])).toBe(rows); // more than 120 days before
+    expect(fixUnsplitRows(rows, [['2026-04-13', 1.086]])).toBe(rows);
+  });
+});
+
+describe("last year's estimate in the calendar", () => {
+  // Shaped like Kioxia: the next report's "consensus" is the estimate of the same quarter a year before.
+  const history = [{ date: '2026-11-06', epsActual: 836.03, epsEst: 1192.56 }, { date: '2026-02-12', epsActual: 54.14, epsEst: 58.93 }];
+  const next = { date: '2027-01-28', epsEst: 58.93, epsN: 5, revEst: 2.6e12 };
+
+  it('is no consensus for a Tokyo listing', () => {
+    expect(dropLastYearsEstimate(next, history, '285A.T')).toEqual({ date: '2027-01-28', revEst: 2.6e12 });
+    expect(dropLastYearsEstimate({ ...next, epsEst: 990 }, history, '285A.T')).toEqual({ ...next, epsEst: 990 });
+  });
+
+  it('can be a coincidence elsewhere', () => {
+    expect(dropLastYearsEstimate(next, history, 'FIG')).toBe(next);
+    expect(dropLastYearsEstimate(undefined, history, '285A.T')).toBeUndefined();
   });
 });
 
@@ -331,6 +396,17 @@ describe('next report date', () => {
     expect(nextReport(rec, { earn: '2027-02-09' }, today)).toEqual({ date: '2027-02-12', estimated: false, next: rec.next });
     expect(nextReport({ next: { date: '2026-11-01' } }, { earn: '2027-02-09', earnEst: true }, today)).toEqual({ date: '2027-02-09', estimated: true, next: undefined });
     expect(nextReport(undefined, undefined, today)).toBeUndefined();
+    expect(nextReport(undefined, { earn: '2026-12-17' }, today)).toBeUndefined(); // a date that has passed
+  });
+
+  it('takes the date read later when a company moves its report', () => {
+    // Kokusai (6525.T): 02-12 read on 2026-11-11, moved to 02-09 since.
+    const rec = { next: { date: '2027-02-12', epsEst: 67.02, asOf: '2026-11-11' } };
+    expect(nextReport(rec, { earn: '2027-02-09', d: '2026-12-29' }, today)).toEqual({ date: '2027-02-09', estimated: false, next: rec.next });
+    // A record as fresh as the quote keeps its date.
+    expect(nextReport({ next: { ...rec.next, asOf: '2026-12-30' } }, { earn: '2027-02-09', d: '2026-12-29' }, today)?.date).toBe('2027-02-12');
+    // Dates a quarter apart are two different reports: the consensus does not carry over.
+    expect(nextReport(rec, { earn: '2027-05-12', d: '2026-12-29' }, today)).toEqual({ date: '2027-05-12', estimated: false, next: undefined });
   });
 
   it("takes the quote's confirmed date over the record's projected one", () => {
@@ -342,18 +418,69 @@ describe('next report date', () => {
   });
 });
 
-describe('a report row that repeats the previous quarter', () => {
+describe('which report a quarter belongs to', () => {
   // Shaped like NVIDIA: the 2026-11-17 row carried the quarter to Jul 31 and the revenue of the 08-26 row.
   const older = { date: '2026-08-26', epsActual: 2.22, epsEst: 2.09, period: '2026-07-31', revActual: 96.2e9 };
   const copied = { date: '2026-11-17', epsActual: 2.68, epsEst: 2.47, period: '2026-07-31', revActual: 96.2e9, revEst: 108.7e9 };
 
-  it('drops the quarter and revenue and keeps the EPS and the revenue consensus', () => {
-    expect(dropCopiedPeriods([copied, older])).toEqual([{ date: '2026-11-17', epsActual: 2.68, epsEst: 2.47, revEst: 108.7e9 }, older]);
+  it('drops a quarter copied from the previous report and keeps the EPS and the revenue consensus', () => {
+    expect(settleQuarters([copied, older])).toEqual([{ date: '2026-11-17', epsActual: 2.68, epsEst: 2.47, revEst: 108.7e9 }, older]);
   });
 
   it('leaves rows with their own quarter alone', () => {
     const rows = [{ ...copied, period: '2026-10-31', revActual: 120e9 }, older];
-    expect(dropCopiedPeriods(rows)).toBe(rows);
+    expect(settleQuarters(rows)).toBe(rows);
+  });
+
+  // Shaped like Inspur: the annual report on 04-11, the first quarter's on 04-30, both with the March quarter.
+  const q1 = { date: '2026-04-30', epsActual: 0.4, epsEst: 0.25, period: '2026-03-31', revActual: 35.5e9 };
+  const annual = { date: '2026-04-11', epsActual: 0.5, epsEst: 0.51, period: '2026-03-31', revActual: 35.5e9 };
+
+  it('gives the March quarter to the report of the first quarter, not to the annual report before it', () => {
+    const bare = { date: '2026-04-11', epsActual: 0.5, epsEst: 0.51 };
+    expect(settleQuarters([q1, annual])).toEqual([q1, bare]);
+    // Also when the first quarter's row lost it (TBEA, 600089.SS).
+    expect(settleQuarters([{ date: '2026-04-30', epsActual: 0.4, epsEst: 0.25 }, annual])).toEqual([q1, bare]);
+  });
+
+  it('keeps the year-end quarter of an annual report late in April', () => {
+    const rows = [q1, { ...annual, date: '2026-04-25', period: '2025-12-31', revActual: 41e9 }]; // 115 days
+    expect(settleQuarters(rows)).toBe(rows);
+  });
+
+  it('drops a quarter that ended too long before the report', () => {
+    // Hygon (688041.SS): the June quarter on the report of 2025-10-15.
+    const hygon = [{ date: '2025-10-15', epsActual: 0.32, period: '2025-06-30', revActual: 3.06e9 }];
+    expect(settleQuarters(hygon)).toEqual([{ date: '2025-10-15', epsActual: 0.32 }]);
+  });
+
+  it('does not move a quarter between ordinary reports', () => {
+    // A February report and an April one whose revenue is not posted yet.
+    const rows = [{ date: '2026-04-05', epsActual: 1.1 }, { date: '2026-02-26', epsActual: 1, period: '2025-12-31', revActual: 5e9 }];
+    expect(settleQuarters(rows)).toBe(rows);
+  });
+});
+
+describe('nine months given as one quarter', () => {
+  const rows = (values: number[]) =>
+    values.map((revActual, i) => ({ date: `2026-0${i + 1}-15`, epsActual: 1, period: ['2025-06-30', '2025-09-30', '2025-12-31', '2026-03-31', '2026-06-30'][i], revActual })).reverse();
+
+  it('drops that figure and the one left over for the next quarter', () => {
+    const kioxia = dropCumulativeRevenue(rows([342.8e9, 448.35e9, 1334.78e9, 211.71e9, 1767.12e9]));
+    expect(kioxia.map((h) => h.revActual)).toEqual([1767.12e9, undefined, undefined, 448.35e9, 342.8e9]);
+    expect(kioxia[1].period).toBe('2026-03-31');
+  });
+
+  it('leaves seasonal businesses alone', () => {
+    for (const values of [
+      [3.28e9, 3.96e9, 7.75e9, 3.83e9, 3.88e9], // Intuit, tax season
+      [127e6, 171e6, 314e6, 114e6, 230e6], // WeRide, a strong fourth quarter
+      [150e6, 70e6, 150e6, 70e6, 150e6], // Centrus, lumpy deliveries
+      [13e9, 8.7e9, 28.4e9, 10.4e9, 10e9], // Galaxy, trading volume
+    ]) {
+      const h = rows(values);
+      expect(dropCumulativeRevenue(h)).toBe(h);
+    }
   });
 });
 

@@ -65,6 +65,9 @@ EARN_REVENUE_DAYS = 30  # keep asking this long after a report for the revenue Y
 EARN_REVENUE_LAG_DAYS = 100  # a report's quarter ended at most this long before it
 EARN_REPAIR = 30  # names per run whose newest report repeats the previous quarter's revenue
 EARN_FAILING_DAYS = 3  # a name whose calls failed this recently waits behind the other catch-up names
+EARN_SPLIT_DAYS = 2  # a name is still asked about this many days after a split
+EARN_ANNUAL_LAG_DAYS = 125  # mainland annual reports come up to four months after the year ends
+EARN_FOLLOWED_DAYS = 45  # and the first quarter's report within this many days of them
 START = "2022-10-01"  # a few weeks before ChatGPT's launch: covers the whole AI cycle
 ASIA_SUFFIXES = (".T", ".KS", ".KQ", ".HK", ".SS", ".SZ", ".TW", ".TWO", ".AX")
 ASIA_INDICES = {"^TWII", "^KS11", "^N225", "^HSI"}
@@ -455,13 +458,15 @@ def quarter_estimate(frame) -> tuple[float | None, int | None]:
     return num(row.get("avg")), int(n) if n is not None else None
 
 
-def latest_revenue(ticker, report_day: str) -> tuple[float | None, str | None]:
-    """Total revenue of the quarter a report covers: the latest quarter ending 0-100 days before the report.
+def latest_revenue(ticker, report_day: str, reach: int | None = None, taken=()) -> tuple[float | None, str | None]:
+    """Total revenue of the quarter a report covers: the latest quarter ending at most `reach` days before the
+    report (EARN_REVENUE_LAG_DAYS) that is not in `taken`, the quarters of later reports.
 
     A report comes 2 to 13 weeks after its quarter ends, and the quarter before ended at least 14 weeks
     earlier. On report day Yahoo often has not posted the new quarter yet; a longer reach then took the
     previous quarter's revenue for the new report.
     """
+    reach = EARN_REVENUE_LAG_DAYS if reach is None else reach
     try:
         q = ticker.quarterly_income_stmt
     except Exception:
@@ -476,7 +481,7 @@ def latest_revenue(ticker, report_day: str) -> tuple[float | None, str | None]:
         except AttributeError:
             continue
         lag = (rd - end).days
-        if 0 <= lag <= EARN_REVENUE_LAG_DAYS and (best is None or end > best[0]):
+        if 0 <= lag <= reach and end.isoformat() not in taken and (best is None or end > best[0]):
             v = num(q.loc["Total Revenue", col])
             if v is not None:
                 best = (end, v)
@@ -513,23 +518,56 @@ def recently_checked(prev: dict, now: datetime) -> bool:
     return not around and now - max(tried) < timedelta(hours=EARN_REFRESH_HOURS)
 
 
-def split_since(splits: list | None, checked: datetime | None) -> date | None:
-    """The newest real split (ratio 1.5 or more either way) on or after the day a record was checked.
+def share_splits(splits: list | None, least: float = 1.5) -> list[tuple[date, float]]:
+    """(day, ratio) of the share splits and consolidations of at least `least` either way.
 
     data/splits.json also carries small spin-off adjustments (MOD 1.086), which leave EPS comparable.
     """
-    if checked is None:
-        return None
-    found = None
+    out = []
     for day, ratio in splits or []:
         d = parse_day(day)
         try:
             r = float(ratio)
         except (TypeError, ValueError):
             continue
-        if d is not None and d >= checked.date() and r > 0 and (r >= 1.5 or r <= 1 / 1.5):
-            found = d if found is None or d > found else found
-    return found
+        if d is not None and r > 0 and (r >= least or r <= 1 / least):
+            out.append((d, r))
+    return out
+
+
+def split_since(symbol: str, splits: list | None, checked: datetime | None) -> date | None:
+    """The newest split a record has not been checked after, with two days to spare: Yahoo can take that long to
+    restate the earnings. In mainland China and Taiwan, bonus issues and stock dividends of a few percent restate
+    them too."""
+    if checked is None:
+        return None
+    least = 1.04 if symbol.endswith((".SS", ".SZ", ".TW", ".TWO")) else 1.5
+    days = [d for d, _ in share_splits(splits, least) if d >= checked.date() - timedelta(days=EARN_SPLIT_DAYS)]
+    return max(days, default=None)
+
+
+def on_todays_basis(prev: dict, splits: list | None) -> dict:
+    """A stored record with its EPS figures divided by the splits since it was checked.
+
+    Yahoo's rows replace the stored ones when it answers, but not always all of them, and a row left behind on
+    the old share count reads as many times the others.
+    """
+    checked = parse_time(prev.get("checkedAt"))
+    factor = 1.0
+    for day, ratio in share_splits(splits):
+        if checked is not None and day > checked.date():
+            factor *= ratio
+    if factor == 1.0:
+        return prev
+
+    def row(h: dict | None) -> dict | None:
+        return h and {k: (v / factor if k in ("epsActual", "epsEst") and v is not None else v) for k, v in h.items()}
+
+    out = {**prev, "history": [row(h) for h in prev.get("history") or []]}
+    for key in ("next", "pending"):
+        if prev.get(key):
+            out[key] = row(prev[key])
+    return out
 
 
 def earnings_due(symbols: list[str], fundamentals: dict, previous: dict, tiers: dict[str, str], now: datetime, splits: dict | None = None) -> list[str]:
@@ -585,7 +623,7 @@ def earnings_due(symbols: list[str], fundamentals: dict, previous: dict, tiers: 
             and (age < EARN_REVENUE_DAYS or checked_at is None or now - checked_at >= timedelta(days=EARN_RETRY_DAYS))
         ):
             days.append(age)
-        split_day = split_since((splits or {}).get(sym), checked_at)
+        split_day = split_since(sym, (splits or {}).get(sym), checked_at)
         if split_day is not None:
             days.append(abs((today - split_day).days))
         if days:
@@ -615,7 +653,7 @@ def earnings_due(symbols: list[str], fundamentals: dict, previous: dict, tiers: 
     )
 
 
-def earnings_record(prev: dict, rows: list[dict], estimates: tuple, estimated: bool, now: datetime, revenue_of) -> dict:
+def earnings_record(prev: dict, rows: list[dict], estimates: tuple, estimated: bool, now: datetime, revenue_of, symbol: str = "") -> dict:
     """The stored record for one name, from Yahoo's report rows and what the last run stored.
 
     Yahoo's quarter estimates roll forward once a company reports, so the consensus is frozen from the
@@ -633,7 +671,8 @@ def earnings_record(prev: dict, rows: list[dict], estimates: tuple, estimated: b
         nxt = dict(future[0])
         nxt.pop("epsActual", None)
         nxt.pop("surprise", None)
-        if nxt.get("epsEst") is None:
+        # For Tokyo listings Yahoo's calendar repeats the estimate of the same quarter a year before.
+        if nxt.get("epsEst") is None or symbol.endswith(".T"):
             nxt["epsEst"] = eps_est0
         nxt.update({"epsN": eps_n, "revEst": rev_est, "revN": rev_n, "asOf": today_s, "estimated": estimated})
         rec["next"] = {k: v for k, v in nxt.items() if v is not None}
@@ -668,31 +707,44 @@ def earnings_record(prev: dict, rows: list[dict], estimates: tuple, estimated: b
         history[r["date"]] = h
     if exp_day is not None and not matched and (today - exp_day).days <= EARN_PENDING_DAYS:
         rec["pending"] = {k: expected[k] for k in ("date", "time", "epsEst", "epsN", "revEst", "revN", "asOf") if k in expected}
-    rec["history"] = sorted(merge_repeated_reports(with_revenue(list(history.values()), revenue_of)), key=lambda h: h["date"], reverse=True)[:EARN_HISTORY]
+    rec["history"] = with_revenue(merge_repeated_reports(list(history.values())), revenue_of)[:EARN_HISTORY]
     return rec
 
 
 def with_revenue(rows: list[dict], revenue_of) -> list[dict]:
-    """Rows with the revenue of the quarter each report covers, oldest first.
+    """Rows with the revenue of the quarter each report covers, newest first.
 
-    A report never covers a quarter an older report already does: a row carrying an older row's period got
-    the previous quarter's revenue (looked up before Yahoo had the new quarter), so it loses it and is asked
-    about again, and a lookup that returns such a period is not taken.
+    revenue_of(day, reach, taken) looks it up: the latest quarter ending at most `reach` days before the report
+    that no later report has.
+
+    Two kinds of wrong quarter are taken away first (settleQuarters in src/lib/earnings.ts does the same for the
+    site). A row looked up before Yahoo had the new quarter carries the previous one, which ended more than 100
+    days before it. And mainland companies publish the annual report in April and the first quarter's days later:
+    by the time Yahoo has the March quarter it is the latest one before both, and it belongs to the later report.
     """
-    seen: set[str] = set()
-    out = []
-    for h in sorted(rows, key=lambda h: h["date"]):
-        h = dict(h)
-        if h.get("period") in seen:
-            h.pop("period", None)
-            h.pop("revActual", None)
+    out = [dict(h) for h in sorted(rows, key=lambda h: h["date"], reverse=True)]
+    taken: set[str] = set()
+    for i, h in enumerate(out):
+        day = parse_day(h["date"])
+        newer = out[i - 1] if i else None
+        followed = newer is not None and (parse_day(newer["date"]) - day).days <= EARN_FOLLOWED_DAYS
+        reach = EARN_ANNUAL_LAG_DAYS if followed else EARN_REVENUE_LAG_DAYS
+        end = parse_day(h.get("period"))
+        if end is not None:
+            lag = (day - end).days
+            if followed and lag <= 31 and not newer.get("period") and newer.get("epsActual") is not None and h["period"] not in taken:
+                newer["period"], newer["revActual"] = h["period"], h.get("revActual")
+                taken.add(h["period"])
+            if h["period"] in taken or lag > reach:
+                h.pop("period", None)
+                h.pop("revActual", None)
         if "revActual" not in h and h.get("epsActual") is not None:
-            rev, period = revenue_of(h["date"])
-            if rev is not None and period not in seen:
+            rev, period = revenue_of(h["date"], reach, taken)
+            end = parse_day(period)
+            if rev is not None and end is not None and period not in taken and 0 <= (day - end).days <= reach:
                 h["revActual"], h["period"] = rev, period
         if h.get("period"):
-            seen.add(h["period"])
-        out.append(h)
+            taken.add(h["period"])
     return out
 
 
@@ -737,6 +789,9 @@ def fetch_earnings(symbols: list[str], fundamentals: dict, previous: dict, tiers
         try:
             t = yf.Ticker(sym)
             rows = earnings_rows(t, *session_of(sym))
+            if not rows and prev.get("history"):
+                # It had reports before, so an empty answer is a failure and not news: the record stays as it is.
+                raise ValueError("no report rows")
             estimates = quarter_estimate(t.revenue_estimate) + quarter_estimate(t.earnings_estimate)
         except Exception as exc:
             print(f"  earnings {sym}: {exc}", file=sys.stderr)
@@ -748,7 +803,8 @@ def fetch_earnings(symbols: list[str], fundamentals: dict, previous: dict, tiers
             time.sleep(1.0)
             continue
         estimated = bool((fundamentals.get(sym) or {}).get("earningsEstimated", False))
-        result[sym] = earnings_record(prev, rows, estimates, estimated, now, lambda day, t=t: latest_revenue(t, day))
+        stored = on_todays_basis(prev, (splits or {}).get(sym))
+        result[sym] = earnings_record(stored, rows, estimates, estimated, now, lambda day, reach, taken, t=t: latest_revenue(t, day, reach, taken), sym)
         time.sleep(0.6)
     return result, failed
 

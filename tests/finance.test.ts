@@ -140,6 +140,24 @@ describe('capWeightIndex', () => {
   });
 });
 
+describe('returns left out of the indices', () => {
+  const quiet = (n: number, from = 5) => Array.from({ length: n }, (_, i) => [`2026-01-${String(from + i).padStart(2, '0')}`, 100] as [string, number]);
+  const others = Array.from({ length: 9 }, () => series(quiet(8)));
+
+  it('takes out a bad tick that lasts more than a day', () => {
+    // Ten times the price for two days, then back: the basket must not move for good.
+    const bad = series([['2026-01-05', 100], ['2026-01-06', 1000], ['2026-01-07', 1000], ['2026-01-08', 101], ['2026-01-09', 101], ['2026-01-10', 101], ['2026-01-11', 101], ['2026-01-12', 101]]);
+    expect(basketIndex([bad, ...others], '2026-01-05').v.at(-1)).toBe(100);
+    expect(capWeightIndex([bad, ...others].map((x) => ({ series: x, mcap: 100 })), '2026-01-05').v.at(-1)).toBeCloseTo(100, 0);
+  });
+
+  it('takes out a close not yet adjusted for a split recorded that day, and keeps a real fall', () => {
+    const points: [string, number][] = [['2026-01-05', 100], ['2026-01-06', 100], ['2026-01-07', 12.6]];
+    expect(basketIndex([series(points, [['2026-01-07', 8]]), ...others], '2026-01-05').v.at(-1)).toBe(100);
+    expect(basketIndex([series(points), ...others], '2026-01-05').v.at(-1)).toBeCloseTo(91.26, 1);
+  });
+});
+
 describe('quote target', () => {
   const s = series([['2026-12-28', 160], ['2026-12-29', 161]]);
   it('shows a target within three times the price either way', () => {
@@ -154,28 +172,40 @@ describe('quote target', () => {
     expect(computeQuote(relx, { currency: 'GBp' }, {}, 'GBP')?.ccy).toBe('GBp');
   });
 
-  it('drops a target too far from the price to be a forecast', () => {
-    // Shaped like 300502.SZ: a mean target of 559.8 against a close of 161.
-    const q = computeQuote(s, { targetMean: 559.8, analysts: 12 }, {});
+  it('keeps a target far above a share price that fell, away from splits', () => {
+    // Shaped like 300502.SZ: a mean target of 559.8 against a close of 161 after a long fall.
+    expect(computeQuote(s, { targetMean: 559.8, analysts: 12 }, {})?.tgt).toBe(559.8);
+    expect(computeQuote({ ...s, splits: [['2026-06-11', 4]] }, { targetMean: 559.8 }, {})?.tgt).toBe(559.8);
+  });
+
+  it('drops a target on the wrong side of a recent split', () => {
+    const q = computeQuote({ ...s, splits: [['2026-12-28', 8]] }, { targetMean: 1600, analysts: 12 }, {});
     expect(q?.tgt).toBeUndefined();
     expect(q?.tgtN).toBe(12);
-    expect(computeQuote(s, { targetMean: 50 }, {})?.tgt).toBeUndefined();
+    // Already on the new share count while the price is not, before the split is on record.
+    expect(computeQuote(s, { targetMean: 25 }, {})?.tgt).toBeUndefined();
   });
 });
 
 describe('analyst targets across a split', () => {
   // Shaped like Sandisk's 8-for-1 split on 2026-11-20: the feed already showed the new target on 11-19.
   const splits: [string, number][] = [['2026-11-20', 8]];
-  const val = { d: ['2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20', '2026-11-24'], tgt: [2047.4, 2047.4, 255.9, 248.2, 247.1] };
+  const d = ['2026-11-10', '2026-11-18', '2026-11-19', '2026-11-20', '2026-12-01'];
 
   it('leaves a target that is already on the new basis as it is', () => {
-    expect(targetSplitBasis(val, splits)).toEqual([8, 8, 1, 1, 1]);
+    expect(targetSplitBasis({ d, tgt: [2040, 2047.4, 255.9, 248.2, 247.1] }, splits)).toEqual([8, 8, 1, 1, 1]);
+  });
+
+  it('divides a target still on the old basis after the split, and only that one', () => {
+    expect(targetSplitBasis({ d, tgt: [2040, 2047.4, 2047.4, 2047.4, 247.1] }, splits)).toEqual([8, 8, 8, 8, 1]);
+    // On the evening of the split nothing later is known: the earlier targets decide.
+    expect(targetSplitBasis({ d: d.slice(0, 4), tgt: [2040, 2047.4, 2047.4, 2047.4] }, splits)).toEqual([8, 8, 8, 8]);
   });
 
   it('divides pre-split targets by the split, including a target change on the day', () => {
-    expect(targetSplitBasis({ ...val, tgt: [2047.4, 2047.4, 2100, 248.2, 247.1] }, splits)).toEqual([8, 8, 8, 1, 1]);
-    expect(targetSplitBasis({ ...val, tgt: [2047.4, null, 2047.4, 255.9, 247.1] }, splits)).toEqual([8, 8, 8, 1, 1]);
-    expect(targetSplitBasis(val, undefined)).toEqual([1, 1, 1, 1, 1]);
+    expect(targetSplitBasis({ d, tgt: [2047.4, 2047.4, 2100, 248.2, 247.1] }, splits)).toEqual([8, 8, 8, 1, 1]);
+    expect(targetSplitBasis({ d, tgt: [2047.4, null, 2047.4, 255.9, 247.1] }, splits)).toEqual([8, 8, 8, 1, 1]);
+    expect(targetSplitBasis({ d, tgt: [2047.4, 2047.4, 255.9, 248.2, 247.1] }, undefined)).toEqual([1, 1, 1, 1, 1]);
   });
 });
 

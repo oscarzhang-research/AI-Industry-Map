@@ -39,6 +39,11 @@ export function isPence(ccy: string | undefined): boolean {
   return ccy === 'GBp' || ccy?.toUpperCase() === 'GBX';
 }
 
+/** The currency a listing is quoted in: pence for a London listing recorded in pounds. */
+export function quotedIn(symbol: string | undefined, ccy: string | undefined): string | undefined {
+  return symbol?.endsWith('.L') && ccy === 'GBP' ? 'GBp' : ccy;
+}
+
 export function fmtPrice(x: number | undefined | null, ccy?: string): string {
   if (x === undefined || x === null || !Number.isFinite(x)) return '—';
   const pence = isPence(ccy);

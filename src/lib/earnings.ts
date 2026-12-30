@@ -1,7 +1,7 @@
 // Earnings calendar and results, combined from the quotes (next report date for every listed company)
 // and generated/earnings.json (consensus and results for names reporting around now). Pure functions.
 import type { Company, EarningsFile, EarningsNext, EarningsRecord, EarningsReport, EventItem, Quote, SiteData, Tier } from './types.ts';
-import { daysBetween } from './finance.ts';
+import { daysBetween, isShareSplit } from './finance.ts';
 import { marketOf } from './symbols.ts';
 
 export interface UpcomingReport {
@@ -34,17 +34,28 @@ export interface NextReport {
 }
 
 /**
- * The next report date for a listing, for every page that shows one. The earnings record's calendar entry is
- * preferred when it is today or later; otherwise the quote's. One exception: the record is read less often
- * than the quote, and when its date is only projected while the quote has a confirmed one, the confirmed date
- * wins (Mitsubishi Heavy, 7011.T: an estimated 2027-02-03 read on 2026-11-10, against a confirmed 2027-02-10).
+ * The next report date for a listing, for every page that shows one. The quote and the earnings record both carry
+ * one. The record's comes with the time and the consensus, so it is used when the two agree or it is as fresh;
+ * but it is read less often than the quote, and companies move their dates. So the quote's date wins when the
+ * record was read earlier (Kokusai, 6525.T: 2027-02-12 read on 2026-11-11, since moved to 02-09), and when it is
+ * confirmed while the record's is only projected. A date that has passed is not a next report.
  */
-export function nextReport(rec: Pick<EarningsRecord, 'next'> | undefined, quote: Pick<Quote, 'earn' | 'earnEst'> | undefined, today: string): NextReport | undefined {
+export function nextReport(
+  rec: Pick<EarningsRecord, 'next'> | undefined,
+  quote: (Pick<Quote, 'earn' | 'earnEst'> & Partial<Pick<Quote, 'd'>>) | undefined,
+  today: string,
+): NextReport | undefined {
   const next = rec?.next && rec.next.date >= today ? rec.next : undefined;
-  const confirmedQuote = quote?.earn && quote.earn >= today && !quote.earnEst ? quote.earn : undefined;
-  if (next && !(next.estimated && confirmedQuote)) return { date: next.date, estimated: !!next.estimated, next };
-  if (quote?.earn) return { date: quote.earn, estimated: !!quote.earnEst, next };
-  return undefined;
+  const quoted = quote?.earn && quote.earn >= today ? quote.earn : undefined;
+  if (quoted) {
+    const older = !!next?.asOf && !!quote?.d && next.asOf < quote.d;
+    if (!next || (quoted !== next.date && (older || (!!next.estimated && !quote?.earnEst)))) {
+      // The consensus stays with it when the two dates are for the same report.
+      const same = next && Math.abs(daysBetween(next.date, quoted)) <= 30 ? next : undefined;
+      return { date: quoted, estimated: !!quote?.earnEst, next: same };
+    }
+  }
+  return next ? { date: next.date, estimated: !!next.estimated, next } : undefined;
 }
 
 /** Reports due between `from` and `to` (inclusive), soonest first, larger and core names first within a day. */
@@ -158,13 +169,13 @@ export function withMarketDates(
  * Put a stored earnings record on today's share basis. data/earnings.json keeps the report rows as Yahoo gave
  * them when the record was last checked; a split after that day leaves them on the old basis until the next
  * refresh. Sandisk's record was checked on 2026-10-30, before its 8-for-1 split of 11-20, and read EPS of 49.51
- * next to a share price of about 86. Splits before the check are already reflected. Ratios below 1.5 are other
- * price adjustments (Modine's 1.086 for a spin-off), not share splits, and leave per-share figures alone.
+ * next to a share price of about 86. Splits before the check are already reflected, and small ratios are other
+ * price adjustments (see isShareSplit).
  */
 export function onTodaysBasis(rec: EarningsRecord, splits: [string, number][] | undefined): EarningsRecord {
   const checked = (rec.checkedAt ?? rec.updatedAt ?? '').slice(0, 10);
   if (!checked) return rec;
-  const f = (splits ?? []).reduce((acc, [day, r]) => (day > checked && r >= 1.5 ? acc * r : acc), 1);
+  const f = (splits ?? []).reduce((acc, [day, r]) => (day > checked && isShareSplit(r) ? acc * r : acc), 1);
   if (f === 1) return rec;
   const div = (x: number | undefined) => (x === undefined ? undefined : x / f);
   const row = <T extends { epsActual?: number; epsEst?: number }>(h: T): T => {
@@ -200,36 +211,74 @@ export function dropDuplicateReports(history: EarningsReport[]): EarningsReport[
 }
 
 /**
- * Divide an actual EPS that the feed left on the pre-split basis by the split. LS Electric split 5-for-1 on
- * 2026-04-13; its row of 2026-05-14 reads 4,052 against an estimate of 623.86, while the quarters around it
- * are 560, 790 and 949. A row is changed when a split of ratio R (at least 1.5) took effect in the 120 days
- * before it, actual / estimate is within a factor of 1.4 of R (LS Electric: 6.5 against 5, a beat on top of
- * the split), and the actual divided by R is closer to the nearest other quarter's actual than the figure as
- * given, so that a real beat soon after a split is not mistaken for one.
+ * Divide EPS figures that the feed left on the pre-split basis by the split. It adjusts most rows after a split of
+ * ratio R, but misses some, in three shapes:
+ *
+ * - the actual only: LS Electric split 5-for-1 on 2026-04-13, and its row of 05-14 reads 4,052 against an estimate
+ *   of 623.86, while the quarters around it are 560, 790 and 949;
+ * - the estimate only: SoftBank split 4-for-1 at the end of 2025, and its row of 2026-02-12 sets 42.62 against an
+ *   estimate of 215, between estimates of 41 and 54 (SCREEN's of 2026-07-28 is 111.18 against 55.47, after 2-for-1);
+ * - a whole row from before the split: Nittobo's of 2026-02-05 reads 155.1 between 18.77 and 36.58, before 5-for-1.
+ *
+ * The first two need a split in the 120 days before the report, figures that are apart by about R (within a factor
+ * of 1.4, and by more than its square root, so an ordinary beat after a small split does not count), and neighbours
+ * that fit the divided figure better. The third has no such gap inside the row, so both its actual and its estimate
+ * must be at least 0.7 R times those of the reports before and after it, with R of 4 or more: a strong season alone
+ * is a factor of two or three (Sumitomo Electric earns 61.64 between 25.41 and 21.29, around a 4-for-1 split).
  */
-export function fixUnsplitActuals(history: EarningsReport[], splits: [string, number][] | undefined): EarningsReport[] {
+export function fixUnsplitRows(history: EarningsReport[], splits: [string, number][] | undefined): EarningsReport[] {
   const big = (splits ?? []).filter(([, r]) => r >= 1.5);
   if (!big.length) return history;
+  const rows = [...history].sort((a, b) => (a.date < b.date ? -1 : 1));
+  const positive = (x: number | undefined): x is number => x !== undefined && x > 0;
+  const apart = (a: number, b: number) => Math.abs(Math.log(a / b));
+  /** The nearest other rows' figures, older and newer. */
+  const around = (h: EarningsReport, k: 'epsActual' | 'epsEst') => {
+    const i = rows.indexOf(h);
+    return [rows.slice(0, i).reverse(), rows.slice(i + 1)].map((side) => side.find((o) => positive(o[k]))?.[k]).filter(positive);
+  };
+  const fits = (x: number, r: number, others: number[]) => others.length > 0 && others.every((n) => apart(x / r, n) < apart(x, n));
   let changed = false;
-  const out = history.map((h, i) => {
+  const out = history.map((h) => {
     const { epsActual: a, epsEst: e } = h;
-    if (a === undefined || e === undefined || !(a > 0) || !(e > 0)) return h;
-    const nearest = history
-      .filter((o, j) => j !== i && o.epsActual !== undefined && o.epsActual > 0)
-      .sort((x, y) => Math.abs(daysBetween(x.date, h.date)) - Math.abs(daysBetween(y.date, h.date)))[0]?.epsActual;
-    if (nearest === undefined) return h;
+    if (!positive(a) || !positive(e)) return h;
     for (const [day, r] of big) {
       const gap = daysBetween(day, h.date);
-      if (gap < 0 || gap > 120) continue;
-      const ratio = a / e;
-      if (ratio < r / 1.4 || ratio > r * 1.4) continue;
-      if (Math.abs(Math.log(a / r / nearest)) >= Math.abs(Math.log(a / nearest))) continue;
-      changed = true;
-      return { ...h, epsActual: a / r };
+      if (gap >= 0 && gap <= 120) {
+        const about = (x: number) => x > Math.sqrt(r) && x > r / 1.4 && x < r * 1.4;
+        if (about(a / e) && fits(a, r, around(h, 'epsActual').slice(0, 1))) {
+          changed = true;
+          return { ...h, epsActual: a / r };
+        }
+        // An estimate almost exactly R times the result needs no other sign.
+        if (about(e / a) && (Math.abs(e / a / r - 1) <= 0.05 || fits(e, r, around(h, 'epsEst')))) {
+          changed = true;
+          return { ...h, epsEst: e / r };
+        }
+      } else if (gap < 0 && r >= 4) {
+        const far = (x: number, others: number[]) => others.length === 2 && others.every((n) => x / n >= 0.7 * r);
+        if (far(a, around(h, 'epsActual')) && far(e, around(h, 'epsEst'))) {
+          changed = true;
+          return { ...h, epsActual: a / r, epsEst: e / r };
+        }
+      }
     }
     return h;
   });
   return changed ? out : history;
+}
+
+/**
+ * Drop an EPS consensus for the next report that is last year's. For Tokyo listings the feed's calendar repeats the
+ * estimate of the same quarter a year before: Kioxia's showed 58.93, the estimate of its report of 2026-02-12, after
+ * a quarter that earned 836.
+ */
+export function dropLastYearsEstimate(next: EarningsNext | undefined, history: EarningsReport[], symbol: string): EarningsNext | undefined {
+  if (!next || next.epsEst === undefined || marketOf(symbol) !== 'JP') return next;
+  const repeated = history.some((h) => h.epsEst === next.epsEst && Math.abs(daysBetween(h.date, next.date) - 365) <= 65);
+  if (!repeated) return next;
+  const { epsEst: _est, epsN: _n, ...rest } = next;
+  return rest;
 }
 
 /**
@@ -248,6 +297,31 @@ export function dropRolledEstimates(history: EarningsReport[], next: Pick<Earnin
   });
 }
 
+/**
+ * Drop revenue the feed gives for nine months as if it were one quarter's. Kioxia's December quarter of 2025 read
+ * 1,334.8B yen, the sum of its three quarters so far (342.8, 448.3 and 543.6), and the March quarter 211.7B, what the
+ * year's total then left over. Both figures go when moving the two earlier quarters from the one to the other gives
+ * a series without the jump.
+ */
+export function dropCumulativeRevenue(history: EarningsReport[]): EarningsReport[] {
+  const quarters = history.filter((h) => h.period && h.revActual).sort((a, b) => (a.period! < b.period! ? -1 : 1));
+  const near = (p: number, q: number) => p / q > 0.5 && p / q < 2;
+  const wrong = new Set<EarningsReport>();
+  for (let i = 2; i + 1 < quarters.length; i++) {
+    const run = quarters.slice(i - 2, i + 2);
+    if (run.some((h, k) => k > 0 && Math.abs(daysBetween(run[k - 1].period!, h.period!) - 91) > 12)) continue;
+    const [a, b, x, c] = run.map((h) => h.revActual!);
+    const [alone, rest] = [x - a - b, c + a + b];
+    if (x > 1.8 * b && x > 1.8 * c && near(alone, b) && near(rest, alone)) wrong.add(run[2]).add(run[3]);
+  }
+  if (!wrong.size) return history;
+  return history.map((h) => {
+    if (!wrong.has(h)) return h;
+    const { revActual: _rev, revSurprise: _surprise, ...out } = h;
+    return out;
+  });
+}
+
 /** A quarter's revenue as the company itself reported it: an SEC filing, or three monthly reports in Taiwan. */
 export interface FiledQuarter {
   end: string;
@@ -261,8 +335,8 @@ export interface FiledQuarter {
  *
  * Only for a company whose filed figures match the feed's in every earlier quarter both have, within 1.5%. For
  * a few the filed line is a narrower measure (Duke Energy, NetApp, Talen), and set against the consensus it
- * would invent a surprise. A row takes the latest quarter that ended up to 100 days before it and that no
- * other row reports.
+ * would invent a surprise. Newest first, a row takes the latest quarter that ended up to 100 days before it and
+ * that no other row reports.
  */
 export function fillFiledRevenue(history: EarningsReport[], filed: FiledQuarter[]): EarningsReport[] {
   if (!filed.length) return history;
@@ -274,7 +348,7 @@ export function fillFiledRevenue(history: EarningsReport[], filed: FiledQuarter[
   if (!pairs.length || pairs.some((r) => Math.abs(r - 1) > 0.015)) return history;
   const taken = history.flatMap((h) => (h.period ? [h.period] : []));
   const filledIn = new Map<string, FiledQuarter>();
-  for (const h of [...history].sort((a, b) => (a.date < b.date ? -1 : 1))) {
+  for (const h of [...history].sort((a, b) => (a.date < b.date ? 1 : -1))) {
     if (h.epsActual === undefined || h.revActual !== undefined || h.period) continue;
     const q = filed
       .filter((x) => x.value > 0 && daysBetween(x.end, h.date) >= 0 && daysBetween(x.end, h.date) <= 100 && !taken.some((p) => near(p, x.end)))
@@ -287,18 +361,41 @@ export function fillFiledRevenue(history: EarningsReport[], filed: FiledQuarter[
 }
 
 /**
- * Drop the quarter end and reported revenue a row copied from an older row. On report day the feed sometimes
- * gives the previous quarter's: SK hynix's row of 2026-10-28 said "quarter to Jun 30" with revenue of 79.3T won,
- * the figures of its 2026-07-29 row, and NVIDIA's 2026-11-17 row repeated 2026-08-26's quarter to Jul 31. Such a
- * row keeps its EPS and its revenue consensus; the revenue surprise, worked out from the revenue, goes with it.
+ * Leave each quarter's end and revenue with the report they belong to, and drop them from the others.
+ *
+ * On report day the feed sometimes gives the previous quarter's: SK hynix's row of 2026-10-28 said "quarter to
+ * Jun 30" with revenue of 79.3T won, the figures of its 07-29 row, and NVIDIA's of 2026-11-17 repeated 08-26's
+ * quarter to Jul 31. A report comes at most 100 days after its quarter ends, so those rows lose them.
+ *
+ * Mainland companies publish the annual report in April and the first quarter's days later, and the feed gives the
+ * annual report the March quarter as well: Inspur's rows of 2026-04-11 and 04-30 both read 35.5B yuan "to Mar 31".
+ * That quarter belongs to the later report, whether or not its own row has it. The annual report, 125 days after
+ * the year's end at most, is recognised by the next one following within 45 days.
+ *
+ * A row that loses them keeps its EPS and its revenue consensus; the revenue surprise goes with the revenue.
  */
-export function dropCopiedPeriods(history: EarningsReport[]): EarningsReport[] {
-  let changed = false;
-  const out = history.map((h) => {
-    if (!h.period || !history.some((o) => o.date < h.date && o.period === h.period)) return h;
-    changed = true;
+export function settleQuarters(history: EarningsReport[]): EarningsReport[] {
+  const rows = [...history].sort((a, b) => (a.date < b.date ? 1 : -1)); // newest first
+  const out = new Map(rows.map((h) => [h, h]));
+  const taken = new Set<string>();
+  rows.forEach((row, i) => {
+    const h = out.get(row)!;
+    if (!h.period) return;
+    const newer = i ? rows[i - 1] : undefined;
+    const followed = !!newer && daysBetween(h.date, newer.date) <= 45;
+    const lag = daysBetween(h.period, h.date);
+    const next = newer && out.get(newer)!;
+    // The quarter had only just ended when this report came, and the report that followed has none of its own.
+    const belongsToNext = followed && lag <= 31 && !!next && !next.period && next.epsActual !== undefined;
+    if (belongsToNext && !taken.has(h.period)) {
+      out.set(newer!, { ...next!, period: h.period, revActual: h.revActual });
+      taken.add(h.period);
+    } else if (!taken.has(h.period) && lag <= (followed ? 125 : 100)) {
+      taken.add(h.period);
+      return;
+    }
     const { period: _period, revActual: _rev, revSurprise: _surprise, ...rest } = h;
-    return rest;
+    out.set(row, rest);
   });
-  return changed ? out : history;
+  return history.some((h) => out.get(h) !== h) ? history.map((h) => out.get(h)!) : history;
 }

@@ -91,7 +91,7 @@ def row(day, est=None, actual=None):
     return {"date": day, "time": "amc", "epsEst": est, "epsActual": actual, "surprise": None}
 
 
-NO_REVENUE = lambda day: (None, None)  # noqa: E731
+NO_REVENUE = lambda day, *_: (None, None)  # noqa: E731
 ESTIMATES = (120.0, 30, 2.5, 28)  # revenue estimate, analysts, EPS estimate, analysts
 
 
@@ -116,7 +116,7 @@ class EarningsTests(unittest.TestCase):
         now = utc("2026-11-05 21:50")
         self.assertEqual(fp.earnings_due(["META"], fundamentals, {"META": rec}, {"META": "core"}, now), ["META"])
         rows = [row("2027-01-27", 2.5), row("2026-10-28", 2.0, 2.2), row("2026-07-29", 1.8, 1.9)]
-        rec2 = fp.earnings_record(rec, rows, ESTIMATES, True, now, lambda day: (104.0, "2026-09-30") if day == "2026-10-28" else (None, None))
+        rec2 = fp.earnings_record(rec, rows, ESTIMATES, True, now, lambda day, *_: (104.0, "2026-09-30") if day == "2026-10-28" else (None, None))
         self.assertNotIn("pending", rec2)
         self.assertEqual(rec2["history"][0], {"date": "2026-10-28", "time": "amc", "epsEst": 2.0, "epsActual": 2.2,
                                               "revEst": 100.0, "revActual": 104.0, "period": "2026-09-30"})
@@ -167,7 +167,7 @@ class EarningsTests(unittest.TestCase):
         now = utc("2026-12-30 21:41")
         self.assertEqual(fp.earnings_due(["MU"], {}, {"MU": rec}, {"MU": "core"}, now), ["MU"])
         self.assertEqual(fp.earnings_due(["MU"], {}, {"MU": dict(rec, checkedAt="2026-12-30T19:41+00:00")}, {}, now), [])  # once per refresh
-        rec2 = fp.earnings_record(rec, rows, ESTIMATES, False, now, lambda day: (13.6, "2026-11-27") if day == "2026-12-17" else (None, None))
+        rec2 = fp.earnings_record(rec, rows, ESTIMATES, False, now, lambda day, *_: (13.6, "2026-11-27") if day == "2026-12-17" else (None, None))
         self.assertEqual([h["date"] for h in rec2["history"]], ["2026-12-17", "2026-09-23"])
         self.assertEqual((rec2["history"][0]["revActual"], rec2["history"][0]["period"]), (13.6, "2026-11-27"))
         self.assertEqual(fp.earnings_due(["MU"], {}, {"MU": rec2}, {}, now), [])  # nothing left to wait for
@@ -191,10 +191,10 @@ class EarningsTests(unittest.TestCase):
         rows = [row("2026-11-06", 1192.56, 836.03), row("2026-10-29", 1192.56, 836.03), row("2026-08-12", 900.0, 950.0)]
         rec = fp.earnings_record({}, rows, ESTIMATES, False, utc("2026-12-30 21:41"), NO_REVENUE)
         self.assertEqual([h["date"] for h in rec["history"]], ["2026-10-29", "2026-08-12"])  # the earlier date
-        revenue = lambda day: (4.1e11, "2026-09-30") if day == "2026-11-06" else (None, None)  # noqa: E731
-        rec = fp.earnings_record({}, rows, ESTIMATES, False, utc("2026-12-30 21:41"), revenue)
-        self.assertEqual([h["date"] for h in rec["history"]], ["2026-11-06", "2026-08-12"])  # the row with revenue
-        self.assertEqual(rec["history"][0]["period"], "2026-09-30")
+        # A stored row with the revenue keeps its date at the next refresh.
+        stored = {"history": [{"date": "2026-11-06", "epsEst": 1192.56, "epsActual": 836.03, "revActual": 2.48e12, "period": "2026-09-30"}]}
+        rec = fp.earnings_record(stored, rows, ESTIMATES, False, utc("2026-12-30 21:41"), lambda day, *_: (2.48e12, "2026-09-30"))
+        self.assertEqual([(h["date"], h.get("period")) for h in rec["history"]], [("2026-11-06", "2026-09-30"), ("2026-08-12", None)])
         # A different report three weeks later, or with other figures, stays separate.
         rows = [row("2026-11-20", 1192.56, 836.03), row("2026-10-29", 1192.56, 836.03), row("2026-10-25", 1.0, 2.0)]
         rec = fp.earnings_record({}, rows, ESTIMATES, False, utc("2026-12-30 21:41"), NO_REVENUE)
@@ -299,7 +299,7 @@ class RevenueTests(unittest.TestCase):
         self.assertEqual(fp.latest_revenue(new, "2026-10-28"), (104.6e12, "2026-09-30"))
 
     def test_a_row_repeating_the_previous_quarter_is_repaired(self):
-        stale = lambda day: (79.3e12, "2026-06-30")  # noqa: E731  a lookup that still finds only the old quarter
+        stale = lambda day, *_: (79.3e12, "2026-06-30")  # noqa: E731  a lookup that still finds only the old quarter
         rec = fp.earnings_record(self.hynix_prev, self.hynix_rows, ESTIMATES, False, utc("2026-12-30 21:41"), stale)
         newest, older = rec["history"]
         self.assertEqual(newest["date"], "2026-10-28")
@@ -307,7 +307,7 @@ class RevenueTests(unittest.TestCase):
         self.assertNotIn("period", newest)
         self.assertEqual((older["revActual"], older["period"]), (79.3e12, "2026-06-30"))
         self.assertEqual(self.hynix_prev["history"][0]["period"], "2026-06-30")  # the stored record is not changed in place
-        fresh = lambda day: (104.6e12, "2026-09-30") if day == "2026-10-28" else (79.3e12, "2026-06-30")  # noqa: E731
+        fresh = lambda day, *_: (104.6e12, "2026-09-30") if day == "2026-10-28" else (79.3e12, "2026-06-30")  # noqa: E731
         rec = fp.earnings_record(rec, self.hynix_rows, ESTIMATES, False, utc("2027-01-06 21:41"), fresh)
         self.assertEqual((rec["history"][0]["revActual"], rec["history"][0]["period"]), (104.6e12, "2026-09-30"))
 
@@ -321,10 +321,89 @@ class RevenueTests(unittest.TestCase):
         self.assertEqual(due, symbols[20:] + symbols[:10])  # 30 a run, core and focus first
 
     def test_a_repaired_row_is_asked_about_weekly_after_a_month(self):
-        stale = lambda day: (79.3e12, "2026-06-30")  # noqa: E731
+        stale = lambda day, *_: (79.3e12, "2026-06-30")  # noqa: E731
         rec = fp.earnings_record(self.hynix_prev, self.hynix_rows, ESTIMATES, False, utc("2026-12-30 21:41"), stale)
         self.assertEqual(fp.earnings_due(["H"], {}, {"H": rec}, {}, utc("2027-01-02 21:41")), [])  # checked three days ago
         self.assertEqual(fp.earnings_due(["H"], {}, {"H": rec}, {}, utc("2027-01-06 21:41")), ["H"])  # a week later
+
+
+class MainlandQuarterTests(unittest.TestCase):
+    """Annual report in April, first quarter's report days later (Inspur 000977.SZ, TBEA 600089.SS)."""
+    ENDS = {"2026-09-30": 44.9e9, "2026-12-31": 50.0e9, "2027-03-31": 38.0e9}
+
+    def lookup(self, posted: list[str]):
+        ticker = type("T", (), {"quarterly_income_stmt": Statement({d: self.ENDS[d] for d in posted})})()
+        return lambda day, reach, taken: fp.latest_revenue(ticker, day, reach, taken)
+
+    def test_the_march_quarter_goes_to_the_first_quarters_report(self):
+        rows = [{"date": "2027-04-15", "epsActual": 0.5, "epsEst": 0.51}, {"date": "2026-10-28", "epsActual": 0.7, "period": "2026-09-30", "revActual": 44.9e9}]
+        # The annual report is out, Yahoo has nothing newer than September: no revenue yet (the year ended 105 days ago).
+        rows = fp.with_revenue(rows, self.lookup(["2026-09-30"]))
+        self.assertNotIn("period", rows[0])
+        # Yahoo posts both quarters; the first quarter's report is out as well.
+        rows = fp.with_revenue([{"date": "2027-04-29", "epsActual": 0.2, "epsEst": 0.25}] + rows, self.lookup(["2026-09-30", "2026-12-31", "2027-03-31"]))
+        self.assertEqual([(h["date"], h.get("period")) for h in rows],
+                         [("2027-04-29", "2027-03-31"), ("2027-04-15", "2026-12-31"), ("2026-10-28", "2026-09-30")])
+        self.assertEqual(rows[1]["revActual"], 50.0e9)
+
+    def test_a_stored_annual_report_gives_it_back(self):
+        annual = {"date": "2026-04-16", "epsActual": 0.12, "period": "2026-03-31", "revActual": 25.0e9}
+        for first in ({"date": "2026-04-29", "epsActual": 0.29}, {"date": "2026-04-29", "epsActual": 0.29, "period": "2026-03-31", "revActual": 25.0e9}):
+            rows = fp.with_revenue([first, annual], NO_REVENUE)
+            self.assertEqual([(h["date"], h.get("period"), h.get("revActual")) for h in rows],
+                             [("2026-04-29", "2026-03-31", 25.0e9), ("2026-04-16", None, None)])
+
+    def test_ordinary_reports_keep_their_quarters(self):
+        rows = [{"date": "2026-04-05", "epsActual": 1.1}, {"date": "2026-02-26", "epsActual": 1.0, "period": "2025-12-31", "revActual": 5e9}]
+        self.assertEqual(fp.with_revenue(rows, NO_REVENUE), rows)
+
+
+class SplitTests(unittest.TestCase):
+    SPLITS = {"SNDK": [["2026-11-20", 8.0]]}
+    PREV = {"checkedAt": "2026-10-30T01:23+00:00", "dates": "local", "next": {"date": "2027-01-28", "epsEst": 56.0},
+            "history": [{"date": "2026-10-29", "epsActual": 49.52, "epsEst": 46.4, "revEst": 10.7e9}, {"date": "2023-08-05", "epsActual": 8.0}]}
+
+    def fetch(self, rows, prev):
+        fake = type(sys)("yfinance")
+        fake.Ticker = lambda sym: type("T", (), {"revenue_estimate": None, "earnings_estimate": None, "quarterly_income_stmt": None})()
+        with mock.patch.dict(sys.modules, {"yfinance": fake}), mock.patch.object(fp.time, "sleep"), mock.patch.object(fp, "earnings_rows", lambda *_: rows):
+            return fp.fetch_earnings(["SNDK"], {}, {"SNDK": prev}, {}, self.SPLITS)
+
+    def test_rows_yahoo_leaves_out_are_put_on_the_new_basis(self):
+        result, failed = self.fetch([row("2026-10-29", 5.8, 6.19)], self.PREV)
+        self.assertEqual(failed, [])
+        self.assertEqual([h["epsActual"] for h in result["SNDK"]["history"]], [6.19, 1.0])
+        self.assertEqual(self.PREV["history"][1]["epsActual"], 8.0)
+
+    def test_an_empty_answer_leaves_the_record_and_its_check_date(self):
+        result, failed = self.fetch([], self.PREV)
+        self.assertEqual(failed, ["SNDK"])
+        self.assertEqual(result["SNDK"]["checkedAt"], self.PREV["checkedAt"])
+        self.assertEqual(result["SNDK"]["history"], self.PREV["history"])
+        later = datetime.now(timezone.utc) + timedelta(hours=10)
+        self.assertEqual(fp.earnings_due(["SNDK"], {}, result, {}, later, self.SPLITS), ["SNDK"])  # still due for the split
+
+    def test_a_name_stays_due_for_two_days_after_a_split(self):
+        day = lambda text: fp.split_since("SNDK", self.SPLITS["SNDK"], utc(text))  # noqa: E731
+        self.assertEqual(day("2026-11-21 02:00"), fp.date(2026, 11, 20))
+        self.assertIsNone(day("2026-11-23 02:00"))
+
+    def test_bonus_issues_count_in_mainland_china_and_taiwan(self):
+        issue = [["2027-05-20", 1.2]]
+        checked = utc("2027-05-01 02:00")
+        self.assertIsNotNone(fp.split_since("688012.SS", issue, checked))
+        self.assertIsNotNone(fp.split_since("2449.TW", issue, checked))
+        self.assertIsNone(fp.split_since("MOD", issue, checked))
+        # They only bring the refresh forward: Yahoo's own figures are taken as they come.
+        self.assertEqual(fp.on_todays_basis(self.PREV, [["2026-12-20", 1.2]]), self.PREV)
+
+
+class TokyoEstimateTests(unittest.TestCase):
+    def test_the_quarter_estimate_replaces_last_years_figure(self):
+        rows = [row("2027-01-28", 58.93), row("2026-11-06", 1192.56, 836.03)]
+        rec = lambda sym: fp.earnings_record({}, rows, (2.6e12, 8, 990.0, 5), False, utc("2026-12-30 21:41"), NO_REVENUE, sym)["next"]  # noqa: E731
+        self.assertEqual(rec("285A.T")["epsEst"], 990.0)
+        self.assertEqual(rec("NVDA")["epsEst"], 58.93)  # elsewhere the calendar's own figure stands
 
 
 class Stamp(datetime):

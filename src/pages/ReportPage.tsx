@@ -7,7 +7,10 @@ import { vaultFileUrl } from '../lib/vault.ts';
 import { injectReaderShim, withReaderLang } from '../lib/reportShim.ts';
 import { industryLink } from '../lib/nodes.ts';
 import { isThesis } from '../lib/views.ts';
-import { fmtDate, fmtPrice } from '../lib/format.ts';
+import { fmtDate, fmtPrice, todayISO } from '../lib/format.ts';
+import { callOutcome, callSymbol, onQuoteScale } from '../lib/calls.ts';
+import { splitFactorSince } from '../lib/finance.ts';
+import { useSeries } from '../lib/hooks.ts';
 import type { ReportMeta } from '../lib/types.ts';
 
 type Lang = 'en' | 'zh';
@@ -234,10 +237,19 @@ export default function ReportPage({ full = false }: { full?: boolean }) {
 function Details({ r, summary, lang, citing }: { r: ReportMeta; summary?: string[]; lang?: Lang; citing: { id: string; label: string }[] }) {
   const { site, quotes, index } = useStore();
   const quote = r.priceRef?.symbol ? quotes.quotes[r.priceRef.symbol] : undefined;
-  const mainCo = r.companies[0] ? site.companies[r.companies[0]] : undefined;
-  const coQuote = mainCo?.symbol ? quotes.quotes[mainCo.symbol] : undefined;
   const tp = r.targetPrice;
   const pAt = r.priceAtReport;
+  // The report's prices are as printed; against today's they are adjusted for later splits (and pounds for pence),
+  // on the listing quoted in the target's currency.
+  const coSymbol = tp ? callSymbol(r, site) : undefined;
+  const coQuote = coSymbol ? quotes.quotes[coSymbol] : undefined;
+  const { series: coSeries } = useSeries(coSymbol);
+  const call = tp && coQuote && coSeries && coSeries.s === coSymbol ? callOutcome(r, coSeries, todayISO(site.config.site.timezone)) : undefined;
+  const { series: refSeries } = useSeries(r.priceRef?.price ? r.priceRef.symbol : undefined);
+  const refPrice =
+    r.priceRef?.price && quote && refSeries && refSeries.s === r.priceRef.symbol
+      ? onQuoteScale(r.priceRef.price, r.priceRef.currency, r.priceRef.symbol, quote.c) / splitFactorSince(refSeries.splits, (r.priceRef.date ?? r.date).slice(0, 10))
+      : undefined;
   return (
     <div className="grid cols-2" style={{ '--gap': '16px' } as React.CSSProperties}>
       <div className="card min0">
@@ -292,15 +304,15 @@ function Details({ r, summary, lang, citing }: { r: ReportMeta; summary?: string
                   </dd>
                 </>
               ) : null}
-              {tp && coQuote ? (
+              {coQuote && call?.target && call.last ? (
                 <>
                   <dt>Now</dt>
                   <dd>
-                    {fmtPrice(coQuote.c, coQuote.ccy)} · <Change value={tp.value / coQuote.c - 1} /> to target
-                    {pAt ? (
+                    {fmtPrice(call.last, coQuote.ccy)} · <Change value={call.target / call.last - 1} /> to target
+                    {pAt && call.since !== undefined ? (
                       <span className="muted">
                         {' '}
-                        · <Change value={coQuote.c / pAt.value - 1} /> since the report
+                        · <Change value={call.since} /> since the report
                       </span>
                     ) : null}
                   </dd>
@@ -308,7 +320,7 @@ function Details({ r, summary, lang, citing }: { r: ReportMeta; summary?: string
               ) : null}
             </dl>
           </div>
-        ) : r.priceRef?.price && quote ? (
+        ) : r.priceRef?.price && refPrice && quote ? (
           <div className="card">
             <dl className="kv">
               <dt>Price in report</dt>
@@ -317,7 +329,7 @@ function Details({ r, summary, lang, citing }: { r: ReportMeta; summary?: string
               </dd>
               <dt>Since then</dt>
               <dd>
-                {fmtPrice(quote.c, quote.ccy)} · <Change value={quote.c / r.priceRef.price - 1} />
+                {fmtPrice(quote.c, quote.ccy)} · <Change value={quote.c / refPrice - 1} />
               </dd>
             </dl>
           </div>

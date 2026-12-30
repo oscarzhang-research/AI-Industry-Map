@@ -1,4 +1,4 @@
-import { dayISO } from './format.ts';
+import { dayISO, quotedIn } from './format.ts';
 import type { EarningsReport, PriceSeries, Quote, Returns, ThesisRecord, ThesisStatus, ValuationSeries } from './types.ts';
 
 export const AI_BASE_DATE = '2022-12-30'; // last close before the 2023 AI rally; ChatGPT launched 2022-11-30
@@ -83,32 +83,27 @@ const median = (xs: number[]) => {
 };
 
 /**
- * The multiple to show for today: the newest snapshot's, unless it is more than 30% from the median of the
- * last five snapshots, in which case that median. Yahoo's trailing P/E for Marvell flipped between about 50
- * and 100 from one day to the next in December 2026, and single days spike (IREN's forward P/E of 46.9 on
- * 2026-12-23 between 27.4 and 30.5).
+ * Take out figures the feed showed on one day only. Marvell's trailing P/E flipped between about 50 and 100 from
+ * one day to the next in December 2026, because the feed had two different earnings figures for it. The median of
+ * three neighbouring days is taken through close / multiple, the earnings (or sales, or EBITDA) per share behind
+ * the multiple, and put back on each day's close, so a day's share price move always shows. Differences within 3%
+ * stay. So do the first and the newest snapshot: a new figure right after a report looks like a flip until the
+ * next day.
  */
-export function steadyMultiple(xs: (number | null)[]): number | null {
-  const last = xs[xs.length - 1] ?? null;
-  if (last === null) return null;
-  const recent = xs.slice(-5).filter((x): x is number => x !== null);
-  if (recent.length < 3) return last;
-  const m = median(recent);
-  return Math.abs(last / m - 1) > 0.3 ? m : last;
-}
-
-/**
- * A three-point median through each multiple, so that a value seen on one day only (Core Scientific's forward
- * P/E of 60.8 on 2026-11-18 between 40.3 and 39.8) does not draw a spike. The first snapshot stays as it is and
- * the newest takes steadyMultiple, the figure the company page shows next to the chart.
- */
-export function smoothValuation(val: ValuationSeries): ValuationSeries {
-  const smooth = (xs: (number | null)[]) =>
-    xs.map((x, i) => {
-      if (i === xs.length - 1) return steadyMultiple(xs);
-      if (x === null || i === 0 || xs[i - 1] === null || xs[i + 1] === null) return x;
-      return median([xs[i - 1]!, x, xs[i + 1]!]);
+export function smoothValuation(val: ValuationSeries, closes: Pick<PriceSeries, 'd' | 'c'>): ValuationSeries {
+  const closeOn = new Map(closes.d.map((d, i) => [d, closes.c[i]]));
+  const smooth = (xs: (number | null)[]) => {
+    const per = xs.map((x, i) => {
+      const c = closeOn.get(val.d[i]);
+      return c && x ? c / x : null;
     });
+    return xs.map((x, i) => {
+      const [before, own, after] = [per[i - 1], per[i], per[i + 1]];
+      if (!before || !own || !after) return x;
+      const m = median([before, own, after]);
+      return Math.abs(own / m - 1) <= 0.03 ? x : Math.round((closeOn.get(val.d[i])! / m) * 1e4) / 1e4;
+    });
+  };
   return { ...val, pe: smooth(val.pe), fpe: smooth(val.fpe), ps: smooth(val.ps), ev: smooth(val.ev) };
 }
 
@@ -222,7 +217,7 @@ export function rebaseValuation(snap: ValuationSnapshots, closes: Pick<PriceSeri
  * or EBITDA per share) then differs from both neighbouring snapshots by about the split ratio.
  */
 function blankMixedSplitRows(val: ValuationSeries, closes: Pick<PriceSeries, 'd' | 'c'> & Pick<Partial<PriceSeries>, 'splits'>): ValuationSeries {
-  const splits = (closes.splits ?? []).filter(([, r]) => r >= 1.5 || (r > 0 && r <= 1 / 1.5));
+  const splits = (closes.splits ?? []).filter(([, r]) => isShareSplit(r));
   if (!splits.length) return val;
   const closeOn = new Map(closes.d.map((d, i) => [d, closes.c[i]]));
   const near = new Set<string>(); // the sessions before, on and after each split
@@ -384,7 +379,7 @@ export function computeQuote(
   const window = series.c.slice(Math.max(0, n - 252));
   // Without fundamentals the company record's currency is used. London listings are recorded as GBP but
   // quoted in pence (RELX, REL.L, closes at 3361), so the price is labelled as pence.
-  const ccy = fundamentals?.currency || (series.s.endsWith('.L') && fallbackCurrency?.toUpperCase() === 'GBP' ? 'GBp' : fallbackCurrency);
+  const ccy = fundamentals?.currency || quotedIn(series.s, fallbackCurrency);
   const q: Quote = {
     s: series.s,
     d: series.d[n - 1],
@@ -404,10 +399,12 @@ export function computeQuote(
     q.pe = plausibleMultiple('pe', fundamentals.trailingPE);
     q.fpe = plausibleMultiple('fpe', fundamentals.forwardPE);
     if (!mixedCurrency(fundamentals, ccy)) q.ps = plausibleMultiple('ps', fundamentals.priceToSales);
-    // A mean target more than three times the price or under a third of it is not a forecast: 300502.SZ showed
-    // 559.8 against a close of 161 (+248%), several such targets predating a bonus issue or split.
+    // Around a split the feed's target can still be on the old share count (or already on the new one). Away from
+    // splits a target far above the price is real: after falls of 70 to 85% analysts cut theirs more slowly.
     const t = fundamentals.targetMean;
-    if (t && t > 0 && t / q.c <= 3 && t / q.c >= 1 / 3) q.tgt = t;
+    const ratio = t && t > 0 ? t / q.c : undefined;
+    const splitLately = (series.splits ?? []).some(([day, r]) => isShareSplit(r) && day <= q.d && daysBetween(day, q.d) <= 30);
+    if (ratio !== undefined && ratio >= 1 / 3 && (ratio <= 3 || !splitLately)) q.tgt = t;
     if (fundamentals.analysts) q.tgtN = fundamentals.analysts;
     if (fundamentals.recommendation) q.rec = fundamentals.recommendation;
     if (fundamentals.nextEarnings) {
@@ -418,20 +415,44 @@ export function computeQuote(
   return q;
 }
 
-/**
- * True when the close at `i` is a bad tick: more than 80% from the close before it, and the next close goes
- * back to within 25% of that earlier close. A large move that holds is real (Navitas +164% on 2025-05-22,
- * Innodata +86% on 2026-05-08), and so is one on the last bar, which nothing has reversed yet.
- */
-function badTick(c: number[], i: number): boolean {
-  if (i < 1 || i + 1 >= c.length) return false;
-  return Math.abs(c[i] / c[i - 1] - 1) > 0.8 && Math.abs(c[i + 1] / c[i - 1] - 1) <= 0.25;
+/** A share split or consolidation, as opposed to the small price adjustments for spin-offs (Modine's 1.086). */
+export function isShareSplit(ratio: number): boolean {
+  return ratio >= 1.5 || (ratio > 0 && ratio <= 1 / 1.5);
 }
 
-/** The return from close i-1 to close i, or undefined when either close is a bad tick. */
-function sessionReturn(c: number[], i: number): number | undefined {
-  const r = c[i] / c[i - 1] - 1;
-  return Number.isFinite(r) && !badTick(c, i) && !badTick(c, i - 1) ? r : undefined;
+const BIG_MOVE = 0.8;
+const TICK_DAYS = 5;
+
+/**
+ * Session-to-session returns, by index, without those a data error made. A close more than 80% from the one before
+ * it is a bad tick when one of the next five closes is back within 25% of that earlier close: the move there and
+ * the move back are left out. A large move that holds is real (Navitas +164% on 2025-05-22, Innodata +86% on
+ * 2026-05-08), and so is one on the last bar, which nothing has reversed yet, unless a split recorded for that
+ * day explains it (a close not yet adjusted for the split).
+ */
+export function sessionReturns(s: Pick<PriceSeries, 'd' | 'c'> & Partial<Pick<PriceSeries, 'splits'>>): (number | undefined)[] {
+  const { d, c } = s;
+  const out: (number | undefined)[] = c.map((x, i) => {
+    const r = i ? x / c[i - 1] - 1 : undefined;
+    return r !== undefined && Number.isFinite(r) ? r : undefined;
+  });
+  const splitOn = new Map((s.splits ?? []).filter(([, r]) => isShareSplit(r)));
+  for (let i = 1; i < c.length; i++) {
+    const r = out[i];
+    if (r === undefined || (Math.abs(r) <= BIG_MOVE && r > -1 + 1 / (1 + BIG_MOVE))) continue;
+    const ratio = splitOn.get(d[i]);
+    if (ratio && [ratio, 1 / ratio].some((x) => Math.abs((1 + r) / x - 1) <= 0.25)) {
+      out[i] = undefined;
+      continue;
+    }
+    for (let j = i + 1; j <= Math.min(i + TICK_DAYS, c.length - 1); j++) {
+      if (Math.abs(c[j] / c[i - 1] - 1) > 0.25) continue;
+      out[i] = undefined;
+      out[j] = undefined;
+      break;
+    }
+  }
+  return out;
 }
 
 /**
@@ -444,10 +465,11 @@ export function basketIndex(seriesList: PriceSeries[], base: string): { d: strin
   if (!usable.length) return { d: [], v: [] };
   const returnsByDate = new Map<string, { sum: number; n: number }>();
   for (const s of usable) {
+    const returns = sessionReturns(s);
     for (let i = 1; i < s.d.length; i++) {
       const date = s.d[i];
       if (date <= base) continue;
-      const r = sessionReturn(s.c, i);
+      const r = returns[i];
       if (r === undefined) continue;
       const cur = returnsByDate.get(date) || { sum: 0, n: 0 };
       cur.sum += r;
@@ -485,6 +507,7 @@ export function capWeightIndex(members: { series: PriceSeries; mcap: number }[],
     return i >= 0 ? m.series.c[i] : undefined;
   });
   const pos = usable.map((m) => indexOnOrBefore(m.series.d, base) + 1);
+  const returns = usable.map((m) => sessionReturns(m.series));
   const last = usable.map((m) => m.series.d[m.series.d.length - 1]);
   const d = [base];
   const v = [100];
@@ -502,7 +525,7 @@ export function capWeightIndex(members: { series: PriceSeries; mcap: number }[],
       const w = units[k] * p;
       wSum += w;
       if (today !== undefined) {
-        const r = sessionReturn(s.c, pos[k]);
+        const r = returns[k][pos[k]];
         if (r !== undefined) wRet += w * r;
       }
     });
@@ -535,27 +558,26 @@ export function splitFactorSince(splits: [string, number][] | undefined, date: s
 
 /**
  * What to divide each snapshot's analyst targets by to put them on today's split-adjusted basis. Targets are
- * stored as published, so normally that is the ratio of the splits after the snapshot's date. But the feed can
- * switch to the new basis a session early: Sandisk's target on 2026-11-19, the day before its 8-for-1 split,
- * was already 255.9 (2,047 the day before), and dividing it by 8 drew a dip to 32. Working back from the newest
- * snapshot, a target is taken to be on the basis of the next one when the two are closer than its own date's
- * basis would make them.
+ * stored as published, so normally that is the ratio of the splits after the snapshot's date. The feed can switch
+ * a few sessions early or late, though: Sandisk's target on 2026-11-19, the day before its 8-for-1 split, was
+ * already 255.9 (2,047 the day before), and dividing it by 8 drew a dip to 32. So a snapshot within a week of a
+ * split takes whichever side of it brings its target closest to the nearest one further away.
  */
 export function targetSplitBasis(val: Pick<ValuationSeries, 'd' | 'tgt'>, splits: [string, number][] | undefined): number[] {
   const own = val.d.map((d) => splitFactorSince(splits, d));
-  const out = own.slice();
-  let next = -1; // the nearest later snapshot with a target
-  for (let i = val.d.length - 1; i >= 0; i--) {
+  const big = (splits ?? []).filter(([, r]) => isShareSplit(r));
+  if (!big.length) return own;
+  const beside = val.d.map((d) => big.filter(([day]) => Math.abs(daysBetween(day, d)) <= 7));
+  const known = val.d.flatMap((d, i) => (beside[i].length || !val.tgt[i] ? [] : [{ d, target: val.tgt[i]! / own[i] }]));
+  return own.map((f, i) => {
     const t = val.tgt[i];
-    if (t === null || t <= 0) continue;
-    if (next >= 0 && own[i] !== out[next]) {
-      const gap = Math.abs(Math.log(t / val.tgt[next]!)); // as published, both
-      const ifOwn = Math.abs(Math.log(t / val.tgt[next]! / (own[i] / out[next])));
-      if (gap < ifOwn) out[i] = out[next];
-    }
-    next = i;
-  }
-  return out;
+    if (!t || !beside[i].length || !known.length) return f;
+    const ref = known.reduce((a, b) => (Math.abs(daysBetween(b.d, val.d[i])) < Math.abs(daysBetween(a.d, val.d[i])) ? b : a)).target;
+    // The other side of each split near by: still to come for this date, or already behind it.
+    const sides = [f, ...beside[i].map(([day, r]) => (day > val.d[i] ? f / r : f * r))];
+    const off = (x: number) => Math.abs(Math.log(t / x / ref));
+    return sides.reduce((a, b) => (off(b) < off(a) ? b : a));
+  });
 }
 
 export interface ThesisPerformance {

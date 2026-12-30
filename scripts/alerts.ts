@@ -12,7 +12,7 @@ import { daysBetween, thesisPerformance } from '../src/lib/finance.ts';
 import { earningsFlag, fmtEps } from '../src/lib/earnings.ts';
 import { thesisSeriesFrom } from '../src/lib/thesisSeries.ts';
 import { display, subjectLabel } from '../src/lib/views.ts';
-import { fmtDate, fmtPct, fmtPrice, STATUS_LABEL, todayISO } from '../src/lib/format.ts';
+import { fmtDate, fmtPct, fmtPrice, quotedIn, STATUS_LABEL, todayISO } from '../src/lib/format.ts';
 import type { ThesisRecord } from '../src/lib/types.ts';
 import { loadGenerated } from './lib/generated.ts';
 import { arg, readRecords, siteConfig, vaultDir } from './lib/vaultfs.ts';
@@ -70,7 +70,7 @@ export function viewAlerts(theses: ThesisRecord[], g: ReturnType<typeof loadGene
     const { series, bench, symbol } = thesisSeriesFrom(t, g.site, g.indices, g.series);
     const perf = thesisPerformance(t, series, bench, today, g.site.config.site.timezone);
     const label = `${subjectLabel(t, g.site, nodeName)}${symbol ? ` (${symbol})` : ''}`;
-    const ccy = t.basePrice?.currency;
+    const ccy = quotedIn(symbol, t.basePrice?.currency);
     if (perf.suggested) {
       out.push({
         kind: 'price-check',

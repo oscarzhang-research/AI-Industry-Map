@@ -232,11 +232,12 @@ export function EarningsAside({ symbol, quote }: { symbol: string; quote?: Quote
   const earnings = useEarnings();
   const rec = earnings[symbol];
   const today = todayISO(site.config.site.timezone);
-  const next = rec?.next && rec.next.date >= today ? rec.next : undefined;
-  const nextDate = next?.date ?? (quote?.earn && quote.earn >= today ? quote.earn : undefined);
+  const due = nextReport(rec, quote, today);
+  const next = due?.next;
+  const nextDate = due?.date;
   const last = rec?.history.find((h) => h.epsActual !== undefined || h.revActual !== undefined);
   if (!nextDate && !last) return null;
-  const time = reportTimeLabel(symbol, next?.time);
+  const time = next?.date === nextDate ? reportTimeLabel(symbol, next?.time) : undefined;
   return (
     <div className="card">
       <div className="eyebrow">Earnings</div>
@@ -247,7 +248,7 @@ export function EarningsAside({ symbol, quote }: { symbol: string; quote?: Quote
             <dd>
               {fmtDate(nextDate)}
               <div className="faint" style={{ fontSize: 'var(--step--2)' }}>
-                {[relativeDays(nextDate, today), time, next?.estimated || (!next && quote?.earnEst) ? 'date estimated' : '', next?.epsEst !== undefined ? `EPS est. ${fmtEps(next.epsEst)}` : '']
+                {[relativeDays(nextDate, today), time, due?.estimated ? 'date estimated' : '', next?.epsEst !== undefined ? `EPS est. ${fmtEps(next.epsEst)}` : '']
                   .filter(Boolean)
                   .join(' · ')}
               </div>

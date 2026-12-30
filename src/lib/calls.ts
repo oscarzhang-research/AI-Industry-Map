@@ -1,6 +1,7 @@
 // Sell-side calls (owner only): a broker report's rating and target checked against daily closes.
 import type { Company, PriceSeries, ReportMeta, SiteData } from './types.ts';
 import { daysBetween, indexOnOrBefore, splitFactorSince } from './finance.ts';
+import { quotedIn } from './format.ts';
 
 const HORIZON_DAYS = 365; // broker targets are usually 12-month targets
 
@@ -27,20 +28,31 @@ export interface CallRow extends CallOutcome {
 export function callSymbol(r: ReportMeta, site: SiteData): string | undefined {
   const c = site.companies[r.companies?.[0] ?? ''];
   if (!c || c.listing !== 'listed') return undefined;
-  const ccy = r.targetPrice?.currency?.toUpperCase();
+  const ccy = r.targetPrice?.currency?.toUpperCase().replace('GBX', 'GBP');
   if (!ccy) return c.symbol;
   return c.tickers.find((t) => t.currency?.toUpperCase() === ccy)?.symbol;
 }
 
+/**
+ * A price from a report on the scale of the listing's quotes. London listings are quoted in pence, and a report may
+ * say £17.50 or 1,750p: a figure in GBP counts as pounds when a hundred times it is closer to the share price.
+ */
+export function onQuoteScale(value: number, ccy: string | undefined, symbol: string | undefined, price: number | undefined): number {
+  if (!symbol?.endsWith('.L') || ccy !== 'GBP' || !price || value <= 0) return value;
+  const off = (x: number) => Math.abs(Math.log(x / price));
+  return off(value * 100) < off(value) ? value * 100 : value;
+}
+
 export function callOutcome(r: ReportMeta, s: PriceSeries | undefined, today: string): CallOutcome {
-  const ccy = r.targetPrice?.currency;
+  const ccy = quotedIn(s?.s, r.targetPrice?.currency);
   if (!s?.c.length || !r.targetPrice?.value) return { ccy, status: 'no-price' };
   const date = (r.priceAtReport?.date ?? r.date).slice(0, 10);
   const i0 = indexOnOrBefore(s.d, date);
   // The price is as traded on its own date; the target is set on the report's date, which can be after a split.
-  const then = r.priceAtReport?.value ? r.priceAtReport.value / splitFactorSince(s.splits, date) : i0 >= 0 ? s.c[i0] : undefined;
-  const target = r.targetPrice.value / splitFactorSince(s.splits, r.date.slice(0, 10));
   const last = s.c[s.c.length - 1];
+  const quoted = (p: { value: number; currency?: string }) => onQuoteScale(p.value, p.currency, s.s, last);
+  const then = r.priceAtReport?.value ? quoted(r.priceAtReport) / splitFactorSince(s.splits, date) : i0 >= 0 ? s.c[i0] : undefined;
+  const target = quoted(r.targetPrice) / splitFactorSince(s.splits, r.date.slice(0, 10));
   const lastDate = s.d[s.d.length - 1];
   const dir = then === undefined || target >= then ? 1 : -1; // a target below the price is a call for a fall
   const end = new Date(Date.parse(date) + HORIZON_DAYS * 86400000).toISOString().slice(0, 10);

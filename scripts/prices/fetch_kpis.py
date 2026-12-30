@@ -86,6 +86,7 @@ GAPS = {"sec": 1 / 8, "mops": 2.5, "default": 0.5}
 MOPS_MAX_FAILURES = 5  # consecutive failed MOPS pages in one market before its backfill stops
 MOPS_MIN_ROWS = 100  # a summary page lists hundreds of companies; only a full page proves an absence
 SEC_MAX_FORBIDDEN = 3  # consecutive HTTP 403s before the SEC run stops (User-Agent refused)
+SEC_MAX_INDEX_FAILURES = 3  # consecutive failures of the filing index before a run stops asking for it
 
 # ---- SEC -----------------------------------------------------------------------------------------
 US_EXCHANGES = {"NASDAQ", "NYSE", "NYSE AMERICAN"}
@@ -134,7 +135,7 @@ FILER_CAPEX = {"D": {"PaymentsToAcquirePropertyPlantAndEquipmentIncludingNuclear
 # Stored with each full SEC run: a run made with other concept lists does not hold off the next one,
 # so a newly added tag reaches the site on the next market-data run. SEC_RULES goes up when the way
 # quarters are derived changes, for the same reason.
-SEC_RULES = 3
+SEC_RULES = 4
 SEC_CONCEPTS = frozenset(REVENUE_CONCEPTS + CAPEX_CONCEPTS + tuple(c for own in OWN_CAPEX.values() for c in own))
 SEC_CONCEPTS_KEY = format(zlib.crc32(json.dumps(
     [REVENUE_CONCEPTS, CAPEX_CONCEPTS, RETAGGED_CAPEX, RETAGGED_SINCE, OWN_CAPEX, FILER_CAPEX, SEC_RULES]).encode()), "08x")
@@ -153,6 +154,7 @@ HINTS = {
 # quarters mark a capex concept's stretch as a minor line (one zero can be a slip).
 SUBLINE_REVENUE = 500e6
 SUBLINE_ZEROS = 2
+SUBLINE_SHARE = 0.15  # and at least this share of the stretch: two slips in ten years are not a minor line
 # Duration in days (end - start) of a fact by the number of quarters it covers; the bounds allow
 # 52/53-week years and 13/14-week quarters.
 SPAN_DAYS = {1: (80, 100), 2: (170, 190), 3: (260, 285), 4: (350, 380)}
@@ -642,6 +644,17 @@ def newer(a: Fact, b: Fact | None) -> bool:
     return (a.filed, a.form.endswith("/A"), a.accn) > (b.filed, b.form.endswith("/A"), b.accn)
 
 
+def unrounded(values: set[float]) -> float | None:
+    """The exact one of several values when the others are that value in round numbers (8.9 billion for 8,945
+    million), else None: company facts do not say how precise a figure is, so its trailing zeros have to."""
+    def zeros(v: float) -> int:
+        digits = str(abs(int(v)))
+        return len(digits) - len(digits.rstrip("0")) if int(v) else 0
+
+    exact = min(values, key=zeros)
+    return exact if all(abs(v - exact) <= 0.5005 * 10 ** zeros(v) for v in values if v != exact) else None
+
+
 def quarterly_series(facts: list[Fact], concept: str = "", rank: int = 0) -> list[Quarter]:
     """Quarterly values from one concept's facts.
 
@@ -656,12 +669,13 @@ def quarterly_series(facts: list[Fact], concept: str = "", rank: int = 0) -> lis
     combined reports, where one filing covers a parent and its subsidiaries (utilities, REITs with an
     operating partnership): company facts do not say which registrant a value belongs to, so taking
     either could put a subsidiary's figure in the parent's series. Another filing's value for the
-    period, if there is one, is used instead.
+    period, if there is one, is used instead. The same figure given again in round numbers is no second value.
     """
     values: dict[tuple[str, date, date], set[float]] = defaultdict(set)
     for f in facts:
         values[(f.accn, f.start, f.end)].add(f.val)
-    facts = [f for f in facts if len(values[(f.accn, f.start, f.end)]) == 1]
+    one = {key: unrounded(vals) for key, vals in values.items()}
+    facts = [f for f in facts if f.val == one[(f.accn, f.start, f.end)]]
     latest: dict[tuple[date, date], Fact] = {}
     for f in facts:
         if newer(f, latest.get((f.start, f.end))):
@@ -757,8 +771,8 @@ def minor_line_runs(quarters: list[Quarter], revenue: dict[date, float]) -> list
     spends billions a quarter) or Entergy's, which filled its third quarters with 0 and 30M while
     PaymentsForCapitalImprovements held the real figures. Such a concept's values in between are
     wrong too, so the whole stretch goes: the concept's quarters with no gap longer than a year, when
-    SUBLINE_ZEROS or more of them are zero. A single zero (Palo Alto Networks, fiscal 2022 Q3) is a
-    tagging slip and only that quarter is lost (see merged_series).
+    SUBLINE_ZEROS or more of them, and at least SUBLINE_SHARE, are zero. A single zero (Palo Alto Networks,
+    fiscal 2022 Q3) is a tagging slip and only that quarter is lost (see merged_series).
     """
     runs: list[list[Quarter]] = []
     for q in sorted(quarters, key=lambda q: q.end):
@@ -769,7 +783,7 @@ def minor_line_runs(quarters: list[Quarter], revenue: dict[date, float]) -> list
     kept = []
     for run in runs:
         zeros = sum(1 for q in run if q.value <= 0 and revenue.get(q.end, 0) >= SUBLINE_REVENUE)
-        if zeros < SUBLINE_ZEROS:
+        if zeros < SUBLINE_ZEROS or zeros < SUBLINE_SHARE * len(run):
             kept.extend(run)
     return kept
 
@@ -1176,6 +1190,7 @@ def run_sec(
     ok, changed, failed, skipped = 0, 0, [], []
     lagging: dict[str, list[dict]] = {}
     forbidden = 0
+    index_failures = 0
     for i, target in enumerate(targets):
         if (i + 1) % 20 == 0:
             log(f"  sec {i + 1}/{len(targets)}")
@@ -1208,12 +1223,18 @@ def run_sec(
             continue
         forbidden = 0
         # The filing index says which 10-Qs and 10-Ks exist; without it the series are built as before.
+        # When it keeps failing it is left out for the rest of the run: every try takes half a minute with its retries.
         reports: dict[str, Report] | None = None
-        try:
-            reports = parse_reports(json.loads(
-                http.get(SEC_SUBMISSIONS_URL.format(cik=f"{int(entry['cik']):010d}"), group="sec")))
-        except (HttpError, ValueError) as exc:
-            log(f"  {target.symbol}: no filing index ({exc})")
+        if index_failures < SEC_MAX_INDEX_FAILURES:
+            try:
+                reports = parse_reports(json.loads(
+                    http.get(SEC_SUBMISSIONS_URL.format(cik=f"{int(entry['cik']):010d}"), group="sec")))
+                index_failures = 0
+            except (HttpError, ValueError) as exc:
+                index_failures += 1
+                log(f"  {target.symbol}: no filing index ({exc})")
+                if index_failures == SEC_MAX_INDEX_FAILURES:
+                    log("  ! the SEC's filing index is not answering; the rest of this run goes without it")
         path = os.path.join(sec_dir, safe_symbol(target.symbol) + ".json")
         try:
             stored = load_json(path, {})
