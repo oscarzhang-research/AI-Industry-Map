@@ -8,15 +8,21 @@ export { htmlText, looksLikeBrokerResearch, privacyHits, reportConcerns, scannab
 let warned = false;
 
 /**
- * The owner's private terms (names, a school, an employer) from the vault clone's settings; [] without a clone.
- * Says so once on stderr unless `quiet` (validate runs in CI, where there is never a vault).
+ * The owner's private terms (names, a school, an employer) from the vault clone's settings; [] when there are none.
+ * Says once on stderr why names are not checked, unless `quiet` (validate runs in CI, where there is never a
+ * vault): a missing clone is a mistake to fix, an owner who has not listed any terms is not.
  */
 export function privateTerms(vault: string | undefined, { quiet = false } = {}): string[] {
-  const file = vault ? join(vault, 'vault', 'settings.yaml') : '';
-  if (file && existsSync(file)) return privateTermsFrom(readFileSync(file, 'utf8'));
-  if (!quiet && !warned) {
+  const dir = vault ? join(vault, 'vault') : '';
+  const file = dir ? join(dir, 'settings.yaml') : '';
+  const terms = file && existsSync(file) ? privateTermsFrom(readFileSync(file, 'utf8')) : [];
+  if (!terms.length && !quiet && !warned) {
     warned = true;
-    console.warn(`Warning: no vault settings file${file ? ` at ${file}` : ' (vault clone not found)'}, so the check for the owner's private terms was skipped. Clone the vault next to this repository or pass --vault <dir>.`);
+    console.warn(
+      dir && existsSync(dir)
+        ? 'Note: the owner has not listed private terms (privateTerms in the vault\'s vault/settings.yaml), so names, schools and employers are not checked: read the report for them.'
+        : "Warning: vault clone not found, so the check for the owner's private terms was skipped. Clone the vault next to this repository or pass --vault <dir>.",
+    );
   }
-  return [];
+  return terms;
 }
