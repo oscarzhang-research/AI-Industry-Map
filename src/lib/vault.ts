@@ -102,23 +102,28 @@ export async function loadVault(token: string, config: SiteConfig, onProgress?: 
   };
 }
 
-/** Save a record to the vault and publish/unpublish its sanitized copy in the public repo. */
+/** Where a record lives under `root`: the path it was loaded from (a file's name can differ from its id), else the id's path. */
+function pathIn(rec: AnyRecord, root: 'vault' | 'content/views'): string {
+  return rec.path?.startsWith(`${root}/`) ? rec.path : recordPath(rec, root);
+}
+
+/** Save a record to the vault and publish/unpublish its sanitized copy in the public repo. Returns the vault path written. */
 export async function saveRecordToGitHub(
   token: string,
   config: SiteConfig,
   rec: AnyRecord,
   data: VaultData,
   previous?: AnyRecord,
-): Promise<void> {
+): Promise<string> {
   const clean = { ...rec };
   delete (clean as { origin?: string }).origin;
   delete (clean as { path?: string }).path;
-  const vaultPath = recordPath(clean, 'vault');
+  // Write back to the file the record came from, or a save would leave the original next to a new copy.
+  const loaded = previous ?? rec;
+  const loadedPath = pathIn(loaded, 'vault');
+  const vaultPath = loaded.type === clean.type ? loadedPath : recordPath(clean, 'vault');
   const vchanges: FileChange[] = [{ path: vaultPath, text: serializeRecord(clean) }];
-  if (previous && previous.type !== clean.type) {
-    const old = recordPath(previous, 'vault');
-    if (old !== vaultPath && data.vaultPaths.has(old)) vchanges.push({ path: old, delete: true });
-  }
+  if (loadedPath !== vaultPath && data.vaultPaths.has(loadedPath)) vchanges.push({ path: loadedPath, delete: true });
   await commitFiles(token, config.repos.vault, vchanges, `${clean.type}: ${clean.title || clean.id}`);
   data.vaultPaths.set(vaultPath, 'pending');
 
@@ -135,15 +140,16 @@ export async function saveRecordToGitHub(
     await commitFiles(token, config.repos.public, [{ path: pubPath, delete: true }], `unpublish ${clean.type}: ${clean.id}`);
     data.publicPaths.delete(pubPath);
   }
+  return vaultPath;
 }
 
 export async function deleteRecordFromGitHub(token: string, config: SiteConfig, rec: AnyRecord, data: VaultData): Promise<void> {
-  const vaultPath = recordPath(rec, 'vault');
+  const vaultPath = pathIn(rec, 'vault');
   if (data.vaultPaths.has(vaultPath)) {
     await commitFiles(token, config.repos.vault, [{ path: vaultPath, delete: true }], `delete ${rec.type}: ${rec.id}`);
     data.vaultPaths.delete(vaultPath);
   }
-  const pubPath = recordPath(rec, 'content/views');
+  const pubPath = pathIn(rec, 'content/views');
   if (data.publicPaths.has(pubPath)) {
     await commitFiles(token, config.repos.public, [{ path: pubPath, delete: true }], `unpublish ${rec.type}: ${rec.id}`);
     data.publicPaths.delete(pubPath);

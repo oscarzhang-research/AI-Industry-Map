@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { commitFiles } from '../src/lib/github.ts';
 import { loadVault, saveRecordToGitHub, deleteRecordFromGitHub, uploadReport } from '../src/lib/vault.ts';
+import { serializeRecord } from '../src/lib/records.ts';
 import type { RepoRef, SiteConfig, ThesisRecord } from '../src/lib/types.ts';
 
 type Files = Map<string, Uint8Array>;
@@ -206,6 +207,21 @@ describe('vault records', () => {
     expect(again.records.map((r) => r.id)).toEqual(['th-2026-10-10-nvda-long']);
     await deleteRecordFromGitHub('t', config, again.records[0], again);
     expect(read(repos['o/vault'], 'vault/theses/th-2026-10-10-nvda-long.md')).toBeUndefined();
+  });
+});
+
+describe('records whose file name differs from their id', () => {
+  it('saves to and deletes the file the record was loaded from', async () => {
+    await commitFiles('t', vault, [{ path: 'vault/theses/nvda.md', text: serializeRecord(thesis) }], 'by hand');
+    const data = await loadVault('t', config);
+    const loaded = data.records[0];
+    expect(loaded.path).toBe('vault/theses/nvda.md');
+    await saveRecordToGitHub('t', config, { ...loaded, summary: 'Edited.' } as ThesisRecord, data, loaded);
+    expect([...filesAt(repos['o/vault']).keys()]).toEqual(['vault/theses/nvda.md']); // no duplicate under the id
+    expect(read(repos['o/vault'], 'vault/theses/nvda.md')).toContain('summary: Edited.');
+    const again = await loadVault('t', config);
+    await deleteRecordFromGitHub('t', config, again.records[0], again);
+    expect([...filesAt(repos['o/vault']).keys()]).toEqual([]);
   });
 });
 
