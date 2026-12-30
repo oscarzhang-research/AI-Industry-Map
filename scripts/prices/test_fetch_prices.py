@@ -153,9 +153,25 @@ class EarningsTests(unittest.TestCase):
         symbols = ["NEW", "WIN", "OLD", "FRESH", "TRIED", "RETRY", "SOON"]
         fundamentals = {"SOON": {"nextEarnings": "2026-11-20"}}
         tiers = {"OLD": "core", "NEW": "focus", "WIN": "watch", "SOON": "focus", "RETRY": "watch"}
-        self.assertEqual(fp.earnings_due(symbols, fundamentals, previous, tiers, now), ["SOON", "WIN", "OLD", "NEW", "RETRY"])
+        self.assertEqual(fp.earnings_due(symbols, fundamentals, previous, tiers, now), ["WIN", "SOON", "OLD", "NEW", "RETRY"])
         with mock.patch.object(fp, "EARN_CATCH_UP", 1):
-            self.assertEqual(fp.earnings_due(symbols, fundamentals, previous, tiers, now), ["SOON", "WIN", "OLD"])
+            self.assertEqual(fp.earnings_due(symbols, fundamentals, previous, tiers, now), ["WIN", "SOON", "OLD"])
+
+    def test_names_checked_this_morning_do_not_fill_the_cap(self):
+        # Earnings season: 200 names inside the window, the first 160 refreshed two hours ago.
+        now = utc("2026-10-28 21:41")
+        symbols = [f"S{i:03d}" for i in range(200)]
+        tiers = {s: "core" if i < 100 else "watch" for i, s in enumerate(symbols)}
+        fundamentals = {s: {"nextEarnings": "2026-11-05"} for s in symbols}
+        previous = {s: {"next": {"date": "2026-11-05"}, "history": [{"date": "2026-08-05"}], "dates": "local"} for s in symbols}
+        for s in symbols[:160]:
+            previous[s]["checkedAt"] = "2026-10-28T19:41+00:00"
+        previous["S000"] = {"checkedAt": "2026-10-28T19:41+00:00", "next": {"date": "2026-10-29"}, "history": [], "dates": "local"}
+        due = fp.earnings_due(symbols, fundamentals, previous, tiers, now)
+        # S000 reports tomorrow, so it is asked again; the 40 never asked come next.
+        self.assertEqual(due, ["S000"] + symbols[160:])
+        fundamentals["S199"] = {"nextEarnings": "2026-10-28"}  # reports today: first, ahead of core names
+        self.assertEqual(fp.earnings_due(symbols, fundamentals, previous, tiers, now)[:2], ["S199", "S000"])
 
 
 class Stamp(datetime):

@@ -481,13 +481,27 @@ def parse_day(text) -> date | None:
         return None
 
 
+def recently_checked(prev: dict, now: datetime) -> bool:
+    """Refreshed in the last EARN_REFRESH_HOURS, with no report due within a day either side."""
+    try:
+        at = datetime.fromisoformat(prev.get("checkedAt", ""))
+    except ValueError:
+        return False
+    nxt = parse_day((prev.get("next") or {}).get("date"))
+    around = nxt is not None and abs((nxt - now.date()).days) <= 1
+    return not around and now - at < timedelta(hours=EARN_REFRESH_HOURS)
+
+
 def earnings_due(symbols: list[str], fundamentals: dict, previous: dict, tiers: dict[str, str], now: datetime) -> list[str]:
     """Names to ask Yahoo about, most important first.
 
     First the names with a report inside the window (by Yahoo's next date or the one stored), and the
-    names whose report date has passed without results (`pending`). Then a limited catch-up: names with
-    no record, or whose newest stored report is old, which means a report was missed or the name was
-    never inside the window. A catch-up name that still has nothing new is asked again a week later.
+    names whose report date has passed without results (`pending`), the nearest report first. Then a
+    limited catch-up: names with no record, or whose newest stored report is old, which means a report
+    was missed or the name was never inside the window. A catch-up name that still has nothing new is
+    asked again a week later. Names refreshed in the last few hours are left out before the caps: in
+    earnings season the window holds more names than the cap, and the same ones would otherwise fill it
+    on every run while the rest were never asked.
     """
     today = now.date()
     lo, hi = today - timedelta(days=EARN_DAYS_BACK), today + timedelta(days=EARN_DAYS_AHEAD)
@@ -499,13 +513,22 @@ def earnings_due(symbols: list[str], fundamentals: dict, previous: dict, tiers: 
     rank = {"core": 0, "focus": 1, "watch": 2}
     order = lambda s: (rank.get(tiers.get(s, "watch"), 3), s)  # noqa: E731
     window, catch_up = [], []
+    distance: dict[str, int] = {}  # days between today and the name's nearest report inside the window
     for sym in symbols:
         prev = previous.get(sym) or {}
-        if (
-            within((fundamentals.get(sym) or {}).get("nextEarnings"))
-            or within((prev.get("next") or {}).get("date"))
-            or within((prev.get("pending") or {}).get("date"), today - timedelta(days=EARN_PENDING_DAYS), today)
-        ):
+        if recently_checked(prev, now):
+            continue
+        days = [
+            abs((parse_day(d) - today).days)
+            for d, start, end in (
+                ((fundamentals.get(sym) or {}).get("nextEarnings"), lo, hi),
+                ((prev.get("next") or {}).get("date"), lo, hi),
+                ((prev.get("pending") or {}).get("date"), today - timedelta(days=EARN_PENDING_DAYS), today),
+            )
+            if within(d, start, end)
+        ]
+        if days:
+            distance[sym] = min(days)
             window.append(sym)
             continue
         newest = parse_day(((prev.get("history") or [{}])[0]).get("date"))
@@ -518,7 +541,7 @@ def earnings_due(symbols: list[str], fundamentals: dict, previous: dict, tiers: 
                 checked = None
             if checked is None or old_dates or now - checked >= timedelta(days=EARN_RETRY_DAYS):
                 catch_up.append(sym)
-    return sorted(window, key=order)[:EARN_MAX_SYMBOLS] + sorted(catch_up, key=order)[:EARN_CATCH_UP]
+    return sorted(window, key=lambda s: (distance[s], *order(s)))[:EARN_MAX_SYMBOLS] + sorted(catch_up, key=order)[:EARN_CATCH_UP]
 
 
 def earnings_record(prev: dict, rows: list[dict], estimates: tuple, estimated: bool, now: datetime, revenue_of) -> dict:
@@ -587,24 +610,10 @@ def fetch_earnings(symbols: list[str], fundamentals: dict, previous: dict, tiers
     import yfinance as yf
 
     now = datetime.now(timezone.utc)
-    today = now.date()
-
-    def recent(prev: dict) -> bool:
-        """Refreshed in the last EARN_REFRESH_HOURS, with no report due within a day either side."""
-        try:
-            at = datetime.fromisoformat(prev.get("checkedAt", ""))
-        except ValueError:
-            return False
-        nxt = parse_day((prev.get("next") or {}).get("date"))
-        around = nxt is not None and abs((nxt - today).days) <= 1
-        return not around and now - at < timedelta(hours=EARN_REFRESH_HOURS)
-
     result = {s: v for s, v in previous.items() if s in symbols}
     failed = []
     for sym in earnings_due(symbols, fundamentals, previous, tiers, now):
         prev = previous.get(sym) or {}
-        if recent(prev):
-            continue
         try:
             t = yf.Ticker(sym)
             rows = earnings_rows(t, *session_of(sym))
