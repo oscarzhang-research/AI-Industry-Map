@@ -2,13 +2,13 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { LogoMark } from './Logo.tsx';
 import { useStore } from '../lib/store.tsx';
-import { fmtDate, fmtDateTime } from '../lib/format.ts';
+import { fmtDate, fmtDateTime, todayISO } from '../lib/format.ts';
 import { daysToExpiry, knownExpiry, WARN_DAYS } from '../lib/tokenExpiry.ts';
 
 /** Owner only: the sign-in token is about to expire (or has). */
 export function TokenRibbon() {
-  const { mode } = useStore();
-  const days = mode === 'owner' ? daysToExpiry() : undefined;
+  const { mode, site } = useStore();
+  const days = mode === 'owner' ? daysToExpiry(todayISO(site.config.site.timezone)) : undefined;
   if (days === undefined || days > WARN_DAYS) return null;
   return (
     <div className="preview-ribbon warn" role="status">

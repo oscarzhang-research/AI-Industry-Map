@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { EventItem, NewsItem, Quote, ReportMeta, SiteData, ThesisRecord } from '../lib/types.ts';
-import { fmtDate, relativeDays, plural } from '../lib/format.ts';
+import { fmtDate, relativeDays, plural, todayISO } from '../lib/format.ts';
 import { CompanyChip, LayerBadge, PrivateBadge } from './ui.tsx';
 import type { LayerId } from '../lib/types.ts';
 
@@ -131,8 +131,9 @@ export interface Catalyst {
 /** Upcoming earnings (from market data), industry events and thesis catalysts in one list. */
 export function useCatalysts(site: SiteData, quotes: Record<string, Quote>, theses: ThesisRecord[], days = 45, companyFilter?: Set<string>): Catalyst[] {
   return useMemo(() => {
-    const today = new Date().toISOString().slice(0, 10);
-    const end = new Date(Date.now() + days * 86400000).toISOString().slice(0, 10);
+    // The site's day, not UTC's: after 7pm in New York the UTC date is already tomorrow.
+    const today = todayISO(site.config.site.timezone);
+    const end = new Date(Date.parse(today) + days * 86400000).toISOString().slice(0, 10);
     const out: Catalyst[] = [];
     const seenEarn = new Set<string>();
     for (const e of site.events) {
@@ -158,7 +159,7 @@ export function useCatalysts(site: SiteData, quotes: Record<string, Quote>, thes
   }, [site, quotes, theses, days, companyFilter]);
 }
 
-export function CatalystList({ items, limit = 10 }: { items: Catalyst[]; limit?: number }) {
+export function CatalystList({ items, limit = 10, today }: { items: Catalyst[]; limit?: number; today: string }) {
   if (!items.length) return <div className="empty">Nothing scheduled in this window.</div>;
   return (
     <div className="list">
@@ -166,7 +167,7 @@ export function CatalystList({ items, limit = 10 }: { items: Catalyst[]; limit?:
         <div key={`${c.date}-${i}`} className="list-item">
           <div className="when">
             {fmtDate(c.date, false)}
-            <div className="faint">{relativeDays(c.date)}</div>
+            <div className="faint">{relativeDays(c.date, today)}</div>
           </div>
           <div className="min0">
             <div className="title">

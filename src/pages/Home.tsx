@@ -11,7 +11,7 @@ import { EarningsWeek } from '../components/earnings.tsx';
 import { useIndices } from '../lib/hooks.ts';
 import { useThesisSeries } from '../lib/useThesis.ts';
 import { activeTheses, display, latestOutlook, viewByCompany } from '../lib/views.ts';
-import { fmtDate, fmtDateTime, LAYER_CODE } from '../lib/format.ts';
+import { fmtDate, fmtDateTime, LAYER_CODE, todayISO } from '../lib/format.ts';
 import type { HeatPeriod } from '../components/heat.ts';
 import type { LayerId } from '../lib/types.ts';
 import { industryLink } from '../lib/nodes.ts';
@@ -286,7 +286,7 @@ export default function Home() {
               </Link>
             </div>
             <div className="card">
-              <CatalystList items={catalysts} limit={9} />
+              <CatalystList items={catalysts} limit={9} today={todayISO(site.config.site.timezone)} />
             </div>
           </div>
           <div className="min0">

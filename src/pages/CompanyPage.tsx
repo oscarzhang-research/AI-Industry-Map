@@ -12,7 +12,7 @@ import { useSeries } from '../lib/hooks.ts';
 import { industryLink, newsForCompany, recordsForCompany, reportsForCompany } from '../lib/nodes.ts';
 import { display, isThesis, viewByCompany } from '../lib/views.ts';
 import { MARKET_LABEL, marketOf } from '../lib/symbols.ts';
-import { fmtCompact, fmtDate, fmtMultiple, fmtPrice, POSITION_LABEL, TIER_LABEL } from '../lib/format.ts';
+import { fmtCompact, fmtDate, fmtMultiple, fmtPrice, POSITION_LABEL, TIER_LABEL, todayISO } from '../lib/format.ts';
 import type { Company, ThesisRecord } from '../lib/types.ts';
 
 const REC_LABEL: Record<string, string> = {
@@ -239,7 +239,7 @@ export default function CompanyPage() {
             <div className="card">
               <div className="eyebrow">Coming up</div>
               <div style={{ marginTop: 4 }}>
-                <CatalystList items={catalysts} limit={6} />
+                <CatalystList items={catalysts} limit={6} today={todayISO(site.config.site.timezone)} />
               </div>
             </div>
           </aside>
