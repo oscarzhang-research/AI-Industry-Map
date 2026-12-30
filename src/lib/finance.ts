@@ -414,6 +414,22 @@ export function computeQuote(
 }
 
 /**
+ * True when the close at `i` is a bad tick: more than 80% from the close before it, and the next close goes
+ * back to within 25% of that earlier close. A large move that holds is real (Navitas +164% on 2025-05-22,
+ * Innodata +86% on 2026-05-08), and so is one on the last bar, which nothing has reversed yet.
+ */
+function badTick(c: number[], i: number): boolean {
+  if (i < 1 || i + 1 >= c.length) return false;
+  return Math.abs(c[i] / c[i - 1] - 1) > 0.8 && Math.abs(c[i + 1] / c[i - 1] - 1) <= 0.25;
+}
+
+/** The return from close i-1 to close i, or undefined when either close is a bad tick. */
+function sessionReturn(c: number[], i: number): number | undefined {
+  const r = c[i] / c[i - 1] - 1;
+  return Number.isFinite(r) && !badTick(c, i) && !badTick(c, i - 1) ? r : undefined;
+}
+
+/**
  * Equal-weighted price index of several series, rebased to 100 at `base` (or the first common date after it).
  * Each member contributes its own session-to-session return on the dates it traded, so markets with
  * different holidays can be mixed. Members join the basket on their first available date.
@@ -426,8 +442,8 @@ export function basketIndex(seriesList: PriceSeries[], base: string): { d: strin
     for (let i = 1; i < s.d.length; i++) {
       const date = s.d[i];
       if (date <= base) continue;
-      const r = s.c[i] / s.c[i - 1] - 1;
-      if (!Number.isFinite(r) || Math.abs(r) > 0.8) continue; // ignore bad ticks / unadjusted splits
+      const r = sessionReturn(s.c, i);
+      if (r === undefined) continue;
       const cur = returnsByDate.get(date) || { sum: 0, n: 0 };
       cur.sum += r;
       cur.n += 1;
@@ -481,8 +497,8 @@ export function capWeightIndex(members: { series: PriceSeries; mcap: number }[],
       const w = units[k] * p;
       wSum += w;
       if (today !== undefined) {
-        const r = today / p - 1;
-        if (Number.isFinite(r) && Math.abs(r) <= 0.8) wRet += w * r; // ignore bad ticks
+        const r = sessionReturn(s.c, pos[k]);
+        if (r !== undefined) wRet += w * r;
       }
     });
     for (const [k, close] of traded) {

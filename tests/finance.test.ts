@@ -38,21 +38,38 @@ describe('computeReturns', () => {
 });
 
 describe('basketIndex', () => {
-  it('averages daily returns and ignores implausible jumps', () => {
+  it('averages daily returns and ignores a bad tick that reverses', () => {
     const a = series([
       ['2026-01-01', 100],
       ['2026-01-02', 110],
       ['2026-01-05', 110],
+      ['2026-01-06', 110],
     ]);
     const b = series([
       ['2026-01-01', 50],
       ['2026-01-02', 50],
-      ['2026-01-05', 500], // +900%: a bad tick, skipped
+      ['2026-01-05', 500], // +900% and back the next day: a bad tick, both days skipped
+      ['2026-01-06', 50],
     ]);
     const idx = basketIndex([a, b], '2026-01-01');
-    expect(idx.d).toEqual(['2026-01-01', '2026-01-02', '2026-01-05']);
+    expect(idx.d).toEqual(['2026-01-01', '2026-01-02', '2026-01-05', '2026-01-06']);
     expect(idx.v[1]).toBeCloseTo(105);
     expect(idx.v[2]).toBeCloseTo(105);
+    expect(idx.v[3]).toBeCloseTo(105);
+  });
+
+  it('counts a large move that holds, and one on the last bar', () => {
+    // Shaped like Navitas on 2025-05-22: +164% and higher again the next day.
+    const jump = series([
+      ['2026-01-01', 1],
+      ['2026-01-02', 2.64],
+      ['2026-01-05', 2.31],
+    ]);
+    const idx = basketIndex([jump], '2026-01-01');
+    expect(idx.v[1]).toBeCloseTo(264);
+    expect(idx.v[2]).toBeCloseTo(231);
+    const last = basketIndex([series([['2026-01-01', 10], ['2026-01-02', 18.6]])], '2026-01-01'); // Innodata +86%, last bar
+    expect(last.v[1]).toBeCloseTo(186);
   });
 });
 
@@ -89,6 +106,23 @@ describe('capWeightIndex', () => {
     expect(idx.v[1]).toBeCloseTo(100); // the IPO day only sets its starting price
     // Next day: A +10% with weight 100, the IPO flat with weight 10000.
     expect(idx.v[2]).toBeCloseTo(100 * (1 + (100 * 0.1) / (100 + 10000)), 2);
+  });
+
+  it('counts a large move that holds and skips a bad tick that reverses', () => {
+    const jump = series([
+      ['2026-01-01', 10],
+      ['2026-01-02', 18.8], // +88%, and it holds (like 9880.HK on 2024-03-06)
+      ['2026-01-05', 18.9],
+    ]);
+    const tick = series([
+      ['2026-01-01', 10],
+      ['2026-01-02', 1], // -90% for a day
+      ['2026-01-05', 10],
+    ]);
+    const idx = capWeightIndex([{ series: jump, mcap: 189 }, { series: tick, mcap: 100 }], '2026-01-01');
+    // Equal weights at the base (both 100): +88% on half the weight; the bad tick counts as no change.
+    expect(idx.v[1]).toBeCloseTo(144);
+    expect(idx.v[2]).toBeCloseTo(144 * (1 + (188 * (18.9 / 18.8 - 1)) / (188 + 10)), 1);
   });
 
   it('counts a member that does not trade on a day as unchanged', () => {
