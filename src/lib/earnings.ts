@@ -27,6 +27,26 @@ function byWeight(quotes: Record<string, Quote>) {
     TIER_RANK[a.company.tier] - TIER_RANK[b.company.tier] || (quotes[b.symbol]?.mcapUsd ?? 0) - (quotes[a.symbol]?.mcapUsd ?? 0);
 }
 
+export interface NextReport {
+  date: string;
+  estimated: boolean;
+  next?: EarningsNext; // the earnings record's next report (time, consensus), when it is today or later
+}
+
+/**
+ * The next report date for a listing, for every page that shows one. The earnings record's calendar entry is
+ * preferred when it is today or later; otherwise the quote's. One exception: the record is read less often
+ * than the quote, and when its date is only projected while the quote has a confirmed one, the confirmed date
+ * wins (Mitsubishi Heavy, 7011.T: an estimated 2027-02-03 read on 2026-11-10, against a confirmed 2027-02-10).
+ */
+export function nextReport(rec: Pick<EarningsRecord, 'next'> | undefined, quote: Pick<Quote, 'earn' | 'earnEst'> | undefined, today: string): NextReport | undefined {
+  const next = rec?.next && rec.next.date >= today ? rec.next : undefined;
+  const confirmedQuote = quote?.earn && quote.earn >= today && !quote.earnEst ? quote.earn : undefined;
+  if (next && !(next.estimated && confirmedQuote)) return { date: next.date, estimated: !!next.estimated, next };
+  if (quote?.earn) return { date: quote.earn, estimated: !!quote.earnEst, next };
+  return undefined;
+}
+
 /** Reports due between `from` and `to` (inclusive), soonest first, larger and core names first within a day. */
 export function upcomingReports(site: SiteData, quotes: Record<string, Quote>, earnings: EarningsFile, from: string, to: string): UpcomingReport[] {
   const out: UpcomingReport[] = [];
@@ -34,11 +54,9 @@ export function upcomingReports(site: SiteData, quotes: Record<string, Quote>, e
     if (c.listing !== 'listed' || !c.symbol) continue;
     const q = quotes[c.symbol];
     const rec = earnings[c.symbol];
-    // The calendar entry from the earnings feed is more precise than the quote's date, when it is current.
-    const next = rec?.next && rec.next.date >= from ? rec.next : undefined;
-    const date = next?.date ?? q?.earn;
-    if (!date || date < from || date > to) continue;
-    out.push({ company: c, symbol: c.symbol, date, next, estimated: next ? next.estimated : q?.earnEst, ccy: rec?.ccy });
+    const due = nextReport(rec, q, from);
+    if (!due || due.date < from || due.date > to) continue;
+    out.push({ company: c, symbol: c.symbol, date: due.date, next: due.next, estimated: due.estimated, ccy: rec?.ccy });
   }
   const weight = byWeight(quotes);
   return out.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : weight(a, b)));
@@ -85,7 +103,7 @@ export function earningsFlag(
   if (last && last.date <= today && daysBetween(last.date, today) <= pastDays && (last.epsActual !== undefined || last.revActual !== undefined)) {
     return { kind: 'reported', date: last.date, days: daysBetween(last.date, today), report: last };
   }
-  const date = rec?.next && rec.next.date >= today ? rec.next.date : quote?.earn;
+  const date = nextReport(rec, quote, today)?.date;
   if (date && date >= today && daysBetween(today, date) <= aheadDays) return { kind: 'upcoming', date, days: daysBetween(today, date) };
   return undefined;
 }

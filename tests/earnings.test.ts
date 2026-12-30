@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { alignQuote, earningsMove, epsSurprise, impliedShares, parseValuationCsv, parseValuationSnapshots, rebaseValuation, revenueSurprise, smoothValuation, steadyMultiple, valuationNear } from '../src/lib/finance.ts';
-import { dropDuplicateReports, earningsFlag, fixUnsplitActuals, fmtEps, onTodaysBasis, recentReports, reportTimeLabel, upcomingReports, withMarketDates } from '../src/lib/earnings.ts';
+import { dropDuplicateReports, earningsFlag, fixUnsplitActuals, fmtEps, nextReport, onTodaysBasis, recentReports, reportTimeLabel, upcomingReports, withMarketDates } from '../src/lib/earnings.ts';
 import type { EarningsFile, PriceSeries, Quote, SiteData } from '../src/lib/types.ts';
 
 const CSV = `date,pe,fpe,ev_ebitda,ps,mcap,tgt,tgt_hi,tgt_lo,analysts,rec
@@ -318,5 +318,23 @@ describe('an actual EPS left on the pre-split basis', () => {
     expect(fixUnsplitActuals(beat, [['2026-04-13', 2]])).toBe(beat);
     expect(fixUnsplitActuals(rows, [['2025-10-01', 5]])).toBe(rows); // more than 120 days before
     expect(fixUnsplitActuals(rows, [['2026-04-13', 1.086]])).toBe(rows);
+  });
+});
+
+describe('next report date', () => {
+  const today = '2026-12-30';
+  it("prefers the earnings record's date when it is current", () => {
+    const rec = { next: { date: '2027-02-12', epsEst: 50 } };
+    expect(nextReport(rec, { earn: '2027-02-09' }, today)).toEqual({ date: '2027-02-12', estimated: false, next: rec.next });
+    expect(nextReport({ next: { date: '2026-11-01' } }, { earn: '2027-02-09', earnEst: true }, today)).toEqual({ date: '2027-02-09', estimated: true, next: undefined });
+    expect(nextReport(undefined, undefined, today)).toBeUndefined();
+  });
+
+  it("takes the quote's confirmed date over the record's projected one", () => {
+    // Shaped like 7011.T: the record's 2027-02-03 was projected on 2026-11-10; the quote's 2027-02-10 is confirmed.
+    const rec = { next: { date: '2027-02-03', estimated: true, epsEst: 20.64 } };
+    const due = nextReport(rec, { earn: '2027-02-10' }, today);
+    expect([due?.date, due?.estimated, due?.next?.epsEst]).toEqual(['2027-02-10', false, 20.64]);
+    expect(nextReport(rec, { earn: '2027-02-10', earnEst: true }, today)?.date).toBe('2027-02-03');
   });
 });

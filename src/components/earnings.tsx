@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import type { EarningsRecord, Quote } from '../lib/types.ts';
 import { useStore } from '../lib/store.tsx';
 import { useEarnings } from '../lib/hooks.ts';
-import { earningsFlag, fmtEps, recentReports, reportTimeLabel, upcomingReports, type EarningsFlag } from '../lib/earnings.ts';
+import { earningsFlag, fmtEps, nextReport, recentReports, reportTimeLabel, upcomingReports, type EarningsFlag } from '../lib/earnings.ts';
 import { fmtCompact, fmtDate, fmtPct, plural, relativeDays, todayISO } from '../lib/format.ts';
 import { Change, Section } from './ui.tsx';
 
@@ -165,19 +165,20 @@ export function EarningsSection({ symbol, quote }: { symbol: string; quote?: Quo
   const earnings = useEarnings();
   const rec: EarningsRecord | undefined = earnings[symbol];
   const today = todayISO(site.config.site.timezone);
-  const next = rec?.next && rec.next.date >= today ? rec.next : undefined;
-  const nextDate = next?.date ?? (quote?.earn && quote.earn >= today ? quote.earn : undefined);
+  const due = nextReport(rec, quote, today);
+  const next = due?.next;
+  const nextDate = due && due.date >= today ? due.date : undefined;
   const history = rec?.history.filter((h) => h.epsActual !== undefined || h.revActual !== undefined) ?? [];
   if (!nextDate && !history.length) return null;
   const ccy = rec?.ccy;
-  const time = reportTimeLabel(symbol, next?.time);
+  const time = next?.date === nextDate ? reportTimeLabel(symbol, next?.time) : undefined;
   return (
     <Section eyebrow="Earnings" title="Results against consensus" sub={`${SOURCE_NOTE} ${MOVE_NOTE}`}>
       {nextDate ? (
         <div className="note-callout" style={{ marginBottom: 12 }}>
           <b>Next report · </b>
           {fmtDate(nextDate)} ({relativeDays(nextDate, today)}){time ? `, ${time}` : ''}
-          {next?.estimated || (!next && quote?.earnEst) ? ', date estimated' : ''}.
+          {due?.estimated ? ', date estimated' : ''}.
           {next?.epsEst !== undefined ? ` Consensus EPS ${fmtEps(next.epsEst)}${next.epsN ? ` (${plural(next.epsN, 'analyst')})` : ''}.` : ''}
           {next?.revEst ? ` Revenue ${fmtCompact(next.revEst, ccy)}${next.revN ? ` (${plural(next.revN, 'analyst')})` : ''}.` : ''}
         </div>

@@ -8,7 +8,8 @@ import { EarningsSection } from '../components/earnings.tsx';
 import { ReportedFigures } from '../components/kpis.tsx';
 import { NodeContent, splitRecords } from '../components/NodeContent.tsx';
 import { CatalystList, useCatalysts } from '../components/lists.tsx';
-import { useSeries } from '../lib/hooks.ts';
+import { useEarnings, useSeries } from '../lib/hooks.ts';
+import { nextReport } from '../lib/earnings.ts';
 import { industryLink, newsForCompany, recordsForCompany, reportsForCompany } from '../lib/nodes.ts';
 import { display, isThesis, viewByCompany } from '../lib/views.ts';
 import { MARKET_LABEL, marketOf } from '../lib/symbols.ts';
@@ -61,6 +62,7 @@ export default function CompanyPage() {
   );
 
   const timeline = useMemo(() => buildTimeline(company, records, reports, coNews), [company, records, reports, coNews]);
+  const earnings = useEarnings();
 
   if (!company) {
     return (
@@ -76,6 +78,7 @@ export default function CompanyPage() {
   }
 
   const q = activeSymbol ? quotes.quotes[activeSymbol] : undefined;
+  const due = activeSymbol ? nextReport(earnings[activeSymbol], q, todayISO(site.config.site.timezone)) : undefined;
   const primary = index.nodes.get(company.primary);
   const layer = index.layerById.get(company.primaryLayer)!;
   const peers = primary?.segment
@@ -202,10 +205,10 @@ export default function CompanyPage() {
                     </span>
                     {q.rec ? <span>Street: {REC_LABEL[q.rec] ?? q.rec}</span> : null}
                     {q.ps ? <span>P/S {fmtMultiple(q.ps)}</span> : null}
-                    {q.earn ? (
+                    {due ? (
                       <span>
-                        Next earnings {fmtDate(q.earn)}
-                        {q.earnEst ? ' (est.)' : ''}
+                        Next earnings {fmtDate(due.date)}
+                        {due.estimated ? ' (est.)' : ''}
                       </span>
                     ) : null}
                   </div>

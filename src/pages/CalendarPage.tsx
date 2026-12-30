@@ -4,6 +4,8 @@ import { useStore } from '../lib/store.tsx';
 import { CompanyChip, LayerBadge, Segmented } from '../components/ui.tsx';
 import { fmtDate, LAYER_CODE, plural, relativeDays, todayISO } from '../lib/format.ts';
 import { theses } from '../lib/views.ts';
+import { useEarnings } from '../lib/hooks.ts';
+import { nextReport } from '../lib/earnings.ts';
 import type { LayerId } from '../lib/types.ts';
 
 interface CalItem {
@@ -35,6 +37,7 @@ const KIND_LABEL: Record<string, string> = {
 export default function CalendarPage() {
   const { site, quotes, allRecords } = useStore();
   const today = todayISO(site.config.site.timezone);
+  const earnings = useEarnings();
   const [win, setWin] = useState<Win>('90');
   const [kind, setKind] = useState<KindFilter>('all');
   const [layer, setLayer] = useState<'all' | LayerId>('all');
@@ -62,15 +65,15 @@ export default function CalendarPage() {
     }
     for (const c of Object.values(site.companies)) {
       if (c.listing !== 'listed' || !c.symbol) continue;
-      const q = quotes.quotes[c.symbol];
-      if (!q?.earn) continue;
-      if ((earnCovered.get(c.id) ?? []).some((d) => Math.abs(Date.parse(d) - Date.parse(q.earn!)) < 8 * 86400000)) continue;
+      const due = nextReport(earnings[c.symbol], quotes.quotes[c.symbol], today);
+      if (!due) continue;
+      if ((earnCovered.get(c.id) ?? []).some((d) => Math.abs(Date.parse(d) - Date.parse(due.date)) < 8 * 86400000)) continue;
       out.push({
-        date: q.earn,
+        date: due.date,
         label: `${c.name} earnings`,
         kind: 'earnings',
         href: `/company/${c.id}`,
-        tentative: q.earnEst,
+        tentative: due.estimated || undefined,
         companies: [c.id],
         layer: c.primaryLayer,
         note: c.tier === 'watch' ? 'watchlist' : undefined,
@@ -93,7 +96,7 @@ export default function CalendarPage() {
       }
     }
     return out;
-  }, [site, quotes, allRecords]);
+  }, [site, quotes, allRecords, earnings, today]);
 
   const shown = useMemo(() => {
     const lo = win === 'past' ? shift(today, -60) : today;
