@@ -108,11 +108,15 @@ export function earningsFlag(
   return undefined;
 }
 
-/** EPS figures as reported (per share, reporting currency): two decimals, or three below 0.1. */
+/**
+ * EPS figures as reported (per share, reporting currency): two decimals, or three below 0.1, and none from
+ * 1,000 up, with thousands separators (SK hynix's consensus of 120252.05 won reads 120,252).
+ */
 export function fmtEps(x: number | undefined): string {
   if (x === undefined || !Number.isFinite(x)) return '—';
-  const digits = Math.abs(x) < 0.1 && x !== 0 ? 3 : 2;
-  return x.toFixed(digits).replace('-', '−');
+  const abs = Math.abs(x);
+  const digits = abs >= 1000 ? 0 : abs < 0.1 && x !== 0 ? 3 : 2;
+  return x.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits }).replace('-', '−');
 }
 
 /**

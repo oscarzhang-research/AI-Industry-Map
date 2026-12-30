@@ -178,6 +178,9 @@ describe('earnings calendar', () => {
     expect(reportTimeLabel('2330.TW', 'bmo')).toBeUndefined();
     expect(fmtEps(-0.054)).toBe('−0.054');
     expect(fmtEps(1.234)).toBe('1.23');
+    expect(fmtEps(120252.05)).toBe('120,252'); // SK hynix's consensus, won
+    expect(fmtEps(-54454)).toBe('−54,454');
+    expect(fmtEps(999.5)).toBe('999.50');
   });
 });
 
