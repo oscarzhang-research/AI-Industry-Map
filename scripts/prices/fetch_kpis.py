@@ -122,13 +122,22 @@ RETAGGED_CAPEX = {
     "AAOI": ("PaymentsToAcquireOtherPropertyPlantAndEquipment", "PaymentsToAcquirePropertyPlantAndEquipment"),
 }
 RETAGGED_SINCE = "2026-07-01"  # filing date: both changed with their June 10-Q
+# A company whose capital-spending line is a us-gaap concept that is minor or absent elsewhere: it comes before
+# CAPEX_CONCEPTS, which hold only small lines for it. American Electric Power's "construction expenditures"
+# were 9,107M in the nine months to 2026-09-30; the purchases of productive assets we read before were a few hundred.
+OWN_CAPEX = {"AEP": ("PaymentsForConstructionInProcess",)}
+# A capital-spending line under the filer's own concept, which company facts never carry but the filing's XBRL
+# does: symbol -> {own concept: the one of CAPEX_CONCEPTS it continues}. Dominion's 10-Q for 2026-09-30 has "plant
+# construction and other property additions (including nuclear fuel)" of 8,576M there, against 5,807M for the
+# first half under the old concept.
+FILER_CAPEX = {"D": {"PaymentsToAcquirePropertyPlantAndEquipmentIncludingNuclearFuel": "PaymentsForProceedsFromProductiveAssets"}}
 # Stored with each full SEC run: a run made with other concept lists does not hold off the next one,
 # so a newly added tag reaches the site on the next market-data run. SEC_RULES goes up when the way
 # quarters are derived changes, for the same reason.
 SEC_RULES = 3
-SEC_CONCEPTS = frozenset(REVENUE_CONCEPTS + CAPEX_CONCEPTS)
+SEC_CONCEPTS = frozenset(REVENUE_CONCEPTS + CAPEX_CONCEPTS + tuple(c for own in OWN_CAPEX.values() for c in own))
 SEC_CONCEPTS_KEY = format(zlib.crc32(json.dumps(
-    [REVENUE_CONCEPTS, CAPEX_CONCEPTS, RETAGGED_CAPEX, RETAGGED_SINCE, SEC_RULES]).encode()), "08x")
+    [REVENUE_CONCEPTS, CAPEX_CONCEPTS, RETAGGED_CAPEX, RETAGGED_SINCE, OWN_CAPEX, FILER_CAPEX, SEC_RULES]).encode()), "08x")
 MAX_QUARTERS = 40
 # Filings read from their own XBRL instance per company and run; a longer backlog takes several runs.
 MAX_INSTANCES = 3
@@ -803,13 +812,14 @@ def continue_retagged_capex(facts: dict[str, list[Fact]], symbol: str, doc: dict
 def build_sec_doc(doc: dict, symbol: str, cik: int, company: str | None, now: datetime,
                   reports: dict[str, Report] | None = None) -> dict | None:
     """The data/kpis/sec file for one company, or None when it has neither series."""
-    facts = {c: concept_facts(doc, c, reports) for c in REVENUE_CONCEPTS + CAPEX_CONCEPTS}
+    capex_concepts = OWN_CAPEX.get(symbol, ()) + CAPEX_CONCEPTS
+    facts = {c: concept_facts(doc, c, reports) for c in REVENUE_CONCEPTS + capex_concepts}
     continue_retagged_capex(facts, symbol, doc, reports)
     labels = period_labels([f for fs in facts.values() for f in fs])
     revenue_all = merged_series(facts, REVENUE_CONCEPTS, labels, limit=None)
     revenue = [q.to_json() for q in revenue_all[-MAX_QUARTERS:]]
     by_end = {q.end: q.value for q in revenue_all}
-    capex = [q.to_json() for q in merged_series(facts, CAPEX_CONCEPTS, labels, revenue=by_end)]
+    capex = [q.to_json() for q in merged_series(facts, capex_concepts, labels, revenue=by_end)]
     if not revenue and not capex:
         return None
     out = {"symbol": symbol, "cik": f"{int(cik):010d}", "name": str(doc.get("entityName") or "")}
@@ -840,8 +850,10 @@ def one_value(rows: list[tuple[float, float]]) -> list[float]:
     return [exact]
 
 
-def parse_instance(raw: bytes, cik: int, period: date, concepts) -> dict:
+def parse_instance(raw: bytes, cik: int, period: date, concepts, own: dict[str, str] | None = None) -> dict:
     """Figures of one filing from its XBRL instance: {fy, fp, facts, candidates}.
+
+    `own` maps concepts of the filer's own taxonomy to the us-gaap concept their figures continue (FILER_CAPEX).
 
     facts are the USD values of the us-gaap `concepts` with a start and end date, including the prior-year
     comparatives. Only contexts of this company without a segment or scenario count: a combined
@@ -890,7 +902,7 @@ def parse_instance(raw: bytes, cik: int, period: date, concepts) -> dict:
                 focus[name] = (item.text or "").strip()
         elif item.get("contextRef") and item.get("unitRef") and item.get(XSI_NIL) not in ("true", "1"):
             taxonomy = "us-gaap" if GAAP_RE.match(uri) else ""
-            if (taxonomy and name in concepts) or any(h.search(name) for h in HINTS.values()):
+            if (taxonomy and name in concepts) or name in (own or {}) or any(h.search(name) for h in HINTS.values()):
                 value = parse_number(item.text)
                 try:
                     decimals = float(item.get("decimals") or "-inf")  # "INF" is exact
@@ -901,13 +913,20 @@ def parse_instance(raw: bytes, cik: int, period: date, concepts) -> dict:
                     rows.append((taxonomy, name, label, item.get("contextRef"), value, decimals))
                     units.append(item.get("unitRef"))
         root.clear()
+    # The filer's own line stands in for its us-gaap concept only in a filing that has no figure under that
+    # concept: with both, the period would have two values and be dropped.
+    direct = {name for (taxonomy, name, _, context, _, _), unit in zip(rows, units)
+              if taxonomy and context in contexts and unit in usd}
+    stand_in = {name: concept for name, concept in (own or {}).items() if concept not in direct}
     found: dict[tuple[str, date, date], list[tuple[float, float]]] = defaultdict(list)
     seen: dict[str, dict[str, float]] = {metric: {} for metric in HINTS}
     for (taxonomy, name, label, context, value, decimals), unit in zip(rows, units):
         if context not in contexts or unit not in usd:
             continue
         start, end = contexts[context]
-        if taxonomy and name in concepts:
+        if not taxonomy and name in stand_in:
+            found[(stand_in[name], start, end)].append((value, decimals))
+        elif taxonomy and name in concepts:
             found[(name, start, end)].append((value, decimals))
         elif end == period and value > 0:
             for metric, hint in HINTS.items():
@@ -957,6 +976,7 @@ def facts_accessions(doc: dict) -> dict[str, tuple[str, str]]:
 
 def missing_filings(
     doc: dict, reports: dict[str, Report] | None, stored, http: Http, cik: int, log: Log = print,
+    own: dict[str, str] | None = None,
 ) -> tuple[list[dict], dict[str, str]]:
     """Figures of the 10-Qs and 10-Ks that company facts lack, as (records, errors by accession).
 
@@ -978,7 +998,7 @@ def missing_filings(
                         key=lambda r: (r.period, r.filed))
         for report in wanted[:MAX_INSTANCES]:
             try:
-                parsed = parse_instance(fetch_instance(http, cik, report), cik, report.period, SEC_CONCEPTS)
+                parsed = parse_instance(fetch_instance(http, cik, report), cik, report.period, SEC_CONCEPTS, own)
             except (HttpError, ValueError, ET.ParseError, AttributeError) as exc:
                 errors[report.accn] = str(exc) or type(exc).__name__  # an earlier copy, if any, stays in use
                 continue
@@ -1033,6 +1053,8 @@ def report_gaps(doc: dict, reports: dict[str, Report], out: dict | None, records
         read = set(concepts)
         if metric == "capex" and (out or {}).get("symbol") in RETAGGED_CAPEX:
             read.add(RETAGGED_CAPEX[out["symbol"]][0])
+        if metric == "capex":
+            read.update(OWN_CAPEX.get((out or {}).get("symbol") or "", ()))
         ours = sorted({name for name, _ in in_filing if name in read})
         if not in_filing and record is None:
             gap["reason"] = "the filing is not in the SEC's company facts"
@@ -1196,7 +1218,8 @@ def run_sec(
         try:
             stored = load_json(path, {})
             records, errors = missing_filings(doc, reports, stored.get("filings") if isinstance(stored, dict) else None,
-                                              http, int(entry["cik"]), lambda line: log(f"  {target.symbol}:{line[1:]}"))
+                                              http, int(entry["cik"]), lambda line: log(f"  {target.symbol}:{line[1:]}"),
+                                              FILER_CAPEX.get(target.symbol))
             add_filings(doc, records)
             out = build_sec_doc(doc, target.symbol, entry["cik"], target.company, now, reports)
             if out is not None and records:

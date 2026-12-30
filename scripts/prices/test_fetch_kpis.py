@@ -566,6 +566,30 @@ class SecInstanceTests(unittest.TestCase):
         periods = [c.split("/")[-2] for c in archive if c.endswith("_htm.xml")]
         self.assertEqual(periods, ["000055555526000020", "000055555526000030", "000055555527000010"])
 
+    def test_a_line_under_the_filers_own_concept_continues_the_series(self):
+        """Dominion's shape: the September 10-Q moves the capital-spending line to the filer's own concept."""
+        text = self.september.decode()
+        lines = [x for x in text.splitlines() if "PaymentsToAcquirePropertyPlantAndEquipment" not in x]
+        self.september = "\n".join(lines).replace(">2600000000<", ">4000000000<").encode()
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(
+                k.FILER_CAPEX, {"EXU": {"ConstructionExpendituresIncludingFuel": self.PPE}}):
+            _, out, _, _ = self.run_once(tmp, self.routes(self.Q3, self.Q2, self.Q1))
+        self.assertEqual([(q["end"], q["value"]) for q in out["capex"]][-3:],
+                         [("2026-03-31", 1_200_000_000), ("2026-06-30", 1_300_000_000), ("2026-09-30", 1_500_000_000)])
+        # Without the mapping the figure is only a candidate for the log.
+        parsed = k.parse_instance(self.september, 555555, date(2026, 9, 30), k.SEC_CONCEPTS)
+        self.assertNotIn(self.PPE, {f["concept"] for f in parsed["facts"]})
+        self.assertEqual(parsed["candidates"]["capex"], {"exu:ConstructionExpendituresIncludingFuel": 4_000_000_000})
+
+    def test_a_companys_own_us_gaap_line_comes_first(self):
+        """American Electric Power's shape: construction spending under a concept that is minor elsewhere."""
+        doc = self.company_facts(concept="PaymentsToAcquireProductiveAssets", capex=300_000_000)
+        rows = doc["facts"]["us-gaap"]["PaymentsToAcquireProductiveAssets"]["units"]["USD"]
+        doc["facts"]["us-gaap"]["PaymentsForConstructionInProcess"] = {"units": {"USD": [dict(rows[0], val=2_900_000_000)]}}
+        build = lambda symbol: [q["value"] for q in k.build_sec_doc(doc, symbol, 555555, None, NOW)["capex"]]  # noqa: E731
+        self.assertEqual(build("AEP"), [2_900_000_000])
+        self.assertEqual(build("EXU"), [300_000_000])
+
     def test_the_folder_index_names_the_instance_when_the_usual_name_is_missing(self):
         routes = self.routes(self.Q2, self.Q1)
         folder = self.FOLDER + "000055555526000020/"
