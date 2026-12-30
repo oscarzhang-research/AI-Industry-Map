@@ -461,6 +461,31 @@ export function splitFactorSince(splits: [string, number][] | undefined, date: s
   return f;
 }
 
+/**
+ * What to divide each snapshot's analyst targets by to put them on today's split-adjusted basis. Targets are
+ * stored as published, so normally that is the ratio of the splits after the snapshot's date. But the feed can
+ * switch to the new basis a session early: Sandisk's target on 2026-11-19, the day before its 8-for-1 split,
+ * was already 255.9 (2,047 the day before), and dividing it by 8 drew a dip to 32. Working back from the newest
+ * snapshot, a target is taken to be on the basis of the next one when the two are closer than its own date's
+ * basis would make them.
+ */
+export function targetSplitBasis(val: Pick<ValuationSeries, 'd' | 'tgt'>, splits: [string, number][] | undefined): number[] {
+  const own = val.d.map((d) => splitFactorSince(splits, d));
+  const out = own.slice();
+  let next = -1; // the nearest later snapshot with a target
+  for (let i = val.d.length - 1; i >= 0; i--) {
+    const t = val.tgt[i];
+    if (t === null || t <= 0) continue;
+    if (next >= 0 && own[i] !== out[next]) {
+      const gap = Math.abs(Math.log(t / val.tgt[next]!)); // as published, both
+      const ifOwn = Math.abs(Math.log(t / val.tgt[next]! / (own[i] / out[next])));
+      if (gap < ifOwn) out[i] = out[next];
+    }
+    next = i;
+  }
+  return out;
+}
+
 export interface ThesisPerformance {
   start?: string; // first trading day used
   base?: number; // split-adjusted base price

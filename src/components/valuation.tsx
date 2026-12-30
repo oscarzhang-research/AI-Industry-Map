@@ -6,7 +6,7 @@ import type { PriceSeries, Quote, ValuationSeries } from '../lib/types.ts';
 import { EChart, chartTheme, tooltipBase } from './EChart.tsx';
 import { Change, Segmented } from './ui.tsx';
 import { useThemeVersion } from '../lib/hooks.ts';
-import { indexOnOrBefore, splitFactorSince, valuationNear } from '../lib/finance.ts';
+import { indexOnOrBefore, splitFactorSince, targetSplitBasis, valuationNear } from '../lib/finance.ts';
 import { fmtDate, fmtMultiple, fmtPrice } from '../lib/format.ts';
 
 type Metric = 'fpe' | 'pe' | 'ev' | 'ps' | 'tgt';
@@ -44,7 +44,8 @@ export function ValuationHistory({ series, ccy }: { series: PriceSeries; ccy?: s
     let yFormat: (v: number) => string;
     if (metric === 'tgt') {
       // Targets are as published; divide earlier ones by later splits so they match the adjusted closes.
-      const adj = (xs: (number | null)[]) => xs.map((x, i) => (x === null ? null : x / splitFactorSince(series.splits, val.d[i])));
+      const basis = targetSplitBasis(val, series.splits);
+      const adj = (xs: (number | null)[]) => xs.map((x, i) => (x === null ? null : x / basis[i]));
       const i0 = Math.max(0, indexOnOrBefore(series.d, val.d[0]));
       const price = series.d.slice(i0).map((d, i) => [d, series.c[i0 + i]]);
       lines = [
@@ -152,11 +153,14 @@ export function ValuationThenNow({ series, quote, from, to, ccy }: { series?: Pr
   const val = series?.val;
   const iThen = valuationNear(val, from.slice(0, 10));
   const thenSnap = iThen >= 0 && val && val.d[iThen] >= addDays(from.slice(0, 10), -7) ? pickAt(val, iThen) : undefined;
-  const nowSnap = to ? pickAt(val, valuationNear(val, to.slice(0, 10))) : pickAt(val, (val?.d.length ?? 0) - 1);
+  const iNow = to ? valuationNear(val, to.slice(0, 10)) : (val?.d.length ?? 0) - 1;
+  const nowSnap = pickAt(val, iNow);
   const now = nowSnap ?? (quote && !to ? { d: quote.d, pe: quote.pe ?? null, fpe: quote.fpe ?? null, ev: null, ps: quote.ps ?? null, tgt: quote.tgt ?? null, n: quote.tgtN ?? null, rec: quote.rec ?? null } : undefined);
   if (!now && !thenSnap) return null;
   // Targets: divide the earlier one by any split since, so the change is like for like.
-  const tgtThen = thenSnap?.tgt != null ? thenSnap.tgt / (splitFactorSince(series?.splits, thenSnap.d) / splitFactorSince(series?.splits, now?.d ?? thenSnap.d)) : null;
+  const basis = val ? targetSplitBasis(val, series?.splits) : [];
+  const basisNow = nowSnap ? basis[iNow] : splitFactorSince(series?.splits, now?.d ?? thenSnap!.d);
+  const tgtThen = thenSnap?.tgt != null ? thenSnap.tgt / (basis[iThen] / basisNow) : null;
   const rows: Row[] = [
     { label: 'Forward P/E', then: thenSnap?.fpe, now: now?.fpe, kind: 'multiple' },
     { label: 'Trailing P/E', then: thenSnap?.pe, now: now?.pe, kind: 'multiple' },

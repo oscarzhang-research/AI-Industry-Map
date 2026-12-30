@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addMonths, basketIndex, capWeightIndex, computeReturns, parsePriceCsv, scenarioStats, splitFactorSince, thesisDays, thesisPerformance } from '../src/lib/finance.ts';
+import { addMonths, basketIndex, capWeightIndex, computeReturns, parsePriceCsv, scenarioStats, splitFactorSince, targetSplitBasis, thesisDays, thesisPerformance } from '../src/lib/finance.ts';
 import type { PriceSeries, ThesisRecord } from '../src/lib/types.ts';
 
 function series(points: [string, number][], splits?: [string, number][]): PriceSeries {
@@ -103,6 +103,22 @@ describe('capWeightIndex', () => {
     const idx = capWeightIndex([{ series: us, mcap: 110 }, { series: asia, mcap: 100 }], '2026-01-01');
     expect(idx.d).toEqual(['2026-01-01', '2026-01-02', '2026-01-05']);
     expect(idx.v[1]).toBeCloseTo(105); // +10% on half the weight
+  });
+});
+
+describe('analyst targets across a split', () => {
+  // Shaped like Sandisk's 8-for-1 split on 2026-11-20: the feed already showed the new target on 11-19.
+  const splits: [string, number][] = [['2026-11-20', 8]];
+  const val = { d: ['2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20', '2026-11-24'], tgt: [2047.4, 2047.4, 255.9, 248.2, 247.1] };
+
+  it('leaves a target that is already on the new basis as it is', () => {
+    expect(targetSplitBasis(val, splits)).toEqual([8, 8, 1, 1, 1]);
+  });
+
+  it('divides pre-split targets by the split, including a target change on the day', () => {
+    expect(targetSplitBasis({ ...val, tgt: [2047.4, 2047.4, 2100, 248.2, 247.1] }, splits)).toEqual([8, 8, 8, 1, 1]);
+    expect(targetSplitBasis({ ...val, tgt: [2047.4, null, 2047.4, 255.9, 247.1] }, splits)).toEqual([8, 8, 8, 1, 1]);
+    expect(targetSplitBasis(val, undefined)).toEqual([1, 1, 1, 1, 1]);
   });
 });
 
