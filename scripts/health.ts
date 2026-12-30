@@ -7,8 +7,8 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { safeSymbol } from '../src/lib/symbols.ts';
-import { closeRefresh, type WorkflowRun } from './lib/health.ts';
+import { marketOf, safeSymbol } from '../src/lib/symbols.ts';
+import { closeRefresh, laggingSymbols, type WorkflowRun } from './lib/health.ts';
 import { loadContent, ROOT } from './lib/load.ts';
 import { arg } from './lib/vaultfs.ts';
 
@@ -62,10 +62,21 @@ const watched = new Set(
 const priceDir = join(DATA, 'prices');
 if (existsSync(priceDir)) {
   const last = new Map<string, string>();
+  const tails = new Map<string, string[]>();
   for (const f of readdirSync(priceDir).filter((x) => x.endsWith('.csv') && watched.has(x.slice(0, -4)))) {
     const lines = readFileSync(join(priceDir, f), 'utf8').trim().split('\n');
     const d = lines[lines.length - 1]?.split(',')[0];
     if (d && /^\d{4}-\d{2}-\d{2}$/.test(d)) last.set(f.slice(0, -4), d);
+    tails.set(f.slice(0, -4), lines.slice(-8).map((l) => l.split(',')[0]).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x)));
+  }
+  // A core or focus company that has missed two sessions of its own market while its peers moved on:
+  // the ticker changed, the listing ended, or Yahoo stopped answering for it. The week-long check below
+  // would say so too late for a company the site leans on.
+  const tierOf = new Map(Object.values(content.companies).flatMap((c) => (c.tickers[0] ? [[safeSymbol(c.tickers[0].symbol), c.tier] as const] : [])));
+  const lagging = laggingSymbols(tails, (s) => marketOf(s)).filter((x) => tierOf.get(x.symbol) === 'core' || tierOf.get(x.symbol) === 'focus');
+  if (lagging.length) {
+    const core = lagging.filter((x) => tierOf.get(x.symbol) === 'core' && x.behind >= 3);
+    add('Market data', core.length ? 'problem' : 'warn', `Prices are behind their market for ${list(lagging.map((x) => `${x.symbol} (${x.last}, ${x.behind} sessions)`))}.`);
   }
   const newest = [...last.values()].sort().pop();
   if (newest) {
@@ -118,6 +129,24 @@ if (kpi) {
   const kf = [...(kpi.sec?.failed ?? []), ...(kpi.tw?.failed ?? [])];
   if (kf.length) add('Indicators', 'warn', `Failed: ${list(kf)}.`);
   if (typeof kpi.sec?.skipped === 'string') add('Indicators', 'warn', 'SEC figures are off until the repository secret SEC_USER_AGENT is set.');
+}
+
+// SEC figures per company: a file whose newest quarter ended more than about 170 days ago has missed at
+// least one quarterly filing (a 10-Q is due within 45 days of the quarter's end, a 10-K within 75).
+const secDir = join(DATA, 'kpis', 'sec');
+if (existsSync(secDir)) {
+  const behind: string[] = [];
+  let files = 0;
+  for (const f of readdirSync(secDir).filter((x) => x.endsWith('.json'))) {
+    const doc = readJson<{ symbol?: string; revenue?: { end?: string }[]; capex?: { end?: string }[] }>(join(secDir, f));
+    const ends = [...(doc?.revenue ?? []), ...(doc?.capex ?? [])].map((r) => r.end ?? '').filter(Boolean).sort();
+    const newest = ends[ends.length - 1];
+    if (!newest) continue;
+    files += 1;
+    if ((now.getTime() - new Date(`${newest}T00:00:00Z`).getTime()) / 864e5 > 170) behind.push(`${doc?.symbol ?? f.slice(0, -5)} (${newest})`);
+  }
+  if (behind.length > files / 4) add('Indicators', 'problem', `SEC figures are a quarter or more behind for ${behind.length} of ${files} companies: ${list(behind)}.`);
+  else if (behind.length) add('Indicators', 'warn', `SEC figures are a quarter or more behind for ${list(behind)}.`);
 }
 
 // ---- Workflows ---------------------------------------------------------------------------------

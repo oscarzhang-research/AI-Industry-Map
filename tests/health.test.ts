@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { closeRefresh, lastUsCloseDay, usCloseOf, type WorkflowRun } from '../scripts/lib/health.ts';
+import { closeRefresh, laggingSymbols, lastUsCloseDay, usCloseOf, type WorkflowRun } from '../scripts/lib/health.ts';
 
 const run = (createdAt: string, event = 'workflow_dispatch', name = 'Market data'): WorkflowRun => ({ name, event, createdAt, conclusion: 'success', url: 'https://example.test/run' });
 
@@ -39,5 +39,20 @@ describe('price refresh after the US close', () => {
     // A run list that begins after the close cannot say whether the refresh happened.
     expect(closeRefresh([run('2026-12-30T11:49:30Z', 'push')], now).covered).toBe(false);
     expect(closeRefresh([], now).covered).toBe(false);
+  });
+});
+
+
+describe('prices behind their market', () => {
+  const market = (s: string) => (s.endsWith('.T') ? 'JP' : 'US');
+  it('counts sessions of the same market only', () => {
+    const tails = new Map<string, string[]>([
+      ['AAA', ['2026-12-24', '2026-12-28', '2026-12-29']],
+      ['BBB', ['2026-12-23', '2026-12-24']], // two US sessions behind
+      ['CCC', ['2026-12-28']], // one behind: not reported
+      ['7000.T', ['2026-12-25', '2026-12-28']], // Japan traded on the 25th and is closed on the 29th here
+      ['7001.T', ['2026-12-25', '2026-12-28']],
+    ]);
+    expect(laggingSymbols(tails, market)).toEqual([{ symbol: 'BBB', last: '2026-12-24', behind: 2 }]);
   });
 });

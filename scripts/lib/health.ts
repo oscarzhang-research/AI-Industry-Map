@@ -23,6 +23,28 @@ function newYork(at: Date): { day: string; hour: number; weekday: string } {
   return { day: `${p.year}-${p.month}-${p.day}`, hour: Number(p.hour), weekday: p.weekday };
 }
 
+/**
+ * Symbols whose newest price is at least `sessions` trading days behind their own market. A market's
+ * trading days are the dates its symbols carry, so a holiday or a weekend never counts as a lag.
+ * `lastDates` maps each symbol to the dates of its last few rows, oldest first.
+ */
+export function laggingSymbols(lastDates: Map<string, string[]>, marketOf: (symbol: string) => string, sessions = 2): { symbol: string; last: string; behind: number }[] {
+  const days = new Map<string, Set<string>>();
+  for (const [symbol, dates] of lastDates) {
+    const m = marketOf(symbol);
+    if (!days.has(m)) days.set(m, new Set());
+    for (const d of dates) days.get(m)!.add(d);
+  }
+  const out: { symbol: string; last: string; behind: number }[] = [];
+  for (const [symbol, dates] of lastDates) {
+    const last = dates[dates.length - 1];
+    if (!last) continue;
+    const behind = [...days.get(marketOf(symbol))!].filter((d) => d > last).length;
+    if (behind >= sessions) out.push({ symbol, last, behind });
+  }
+  return out.sort((a, b) => b.behind - a.behind || a.symbol.localeCompare(b.symbol));
+}
+
 /** The instant of 4pm in New York on a calendar day (20:00 UTC in summer, 21:00 UTC in winter). */
 export function usCloseOf(day: string): Date {
   const [y, m, d] = day.split('-').map(Number);
