@@ -106,6 +106,10 @@ CAPEX_CONCEPTS = (
 # so a newly added tag reaches the site on the next market-data run.
 SEC_CONCEPTS_KEY = format(zlib.crc32(json.dumps([REVENUE_CONCEPTS, CAPEX_CONCEPTS]).encode()), "08x")
 MAX_QUARTERS = 40
+# See minor_line_runs: quarterly revenue above which zero capex is impossible, and how many such zero
+# quarters mark a capex concept's stretch as a minor line (one zero can be a slip).
+SUBLINE_REVENUE = 500e6
+SUBLINE_ZEROS = 2
 # Duration in days (end - start) of a fact by the number of quarters it covers; the bounds allow
 # 52/53-week years and 13/14-week quarters.
 SPAN_DAYS = {1: (80, 100), 2: (170, 190), 3: (260, 285), 4: (350, 380)}
@@ -570,7 +574,17 @@ def quarterly_series(facts: list[Fact], concept: str = "", rank: int = 0) -> lis
     items such as capex are only reported year-to-date, and Q4 revenue only through the annual total.
     A direct three-month fact beats a derived value for the same quarter. Derived values that come
     out negative are dropped: the two facts were not reported on the same basis.
+
+    A filing that gives one period two different values is not used for that period. That happens in
+    combined reports, where one filing covers a parent and its subsidiaries (utilities, REITs with an
+    operating partnership): company facts do not say which registrant a value belongs to, so taking
+    either could put a subsidiary's figure in the parent's series. Another filing's value for the
+    period, if there is one, is used instead.
     """
+    values: dict[tuple[str, date, date], set[float]] = defaultdict(set)
+    for f in facts:
+        values[(f.accn, f.start, f.end)].add(f.val)
+    facts = [f for f in facts if len(values[(f.accn, f.start, f.end)]) == 1]
     latest: dict[tuple[date, date], Fact] = {}
     for f in facts:
         if newer(f, latest.get((f.start, f.end))):
@@ -656,23 +670,63 @@ def apply_labels(quarters: list[Quarter], labels: dict[date, tuple[int, int]]) -
         q.fy, q.fp = index // 4, f"Q{index % 4 + 1}"
 
 
-def merged_series(facts_by_concept: dict[str, list[Fact]], concepts, labels) -> list[Quarter]:
-    """One quarterly series from concepts in priority order (first concept with a quarter wins)."""
+def minor_line_runs(quarters: list[Quarter], revenue: dict[date, float]) -> list[Quarter]:
+    """Drop the stretches of one capex concept that hold a minor line rather than the company's
+    capital spending.
+
+    A company with SUBLINE_REVENUE or more of quarterly revenue always buys some plant or equipment,
+    so a capex concept that reports zero for such a quarter is tagging something else: AEP's
+    PaymentsToAcquireProductiveAssets (0, 399M, 0, 1.36B, 298M, 1.80B, 965M from 2024Q3, while it
+    spends billions a quarter) or Entergy's, which filled its third quarters with 0 and 30M while
+    PaymentsForCapitalImprovements held the real figures. Such a concept's values in between are
+    wrong too, so the whole stretch goes: the concept's quarters with no gap longer than a year, when
+    SUBLINE_ZEROS or more of them are zero. A single zero (Palo Alto Networks, fiscal 2022 Q3) is a
+    tagging slip and only that quarter is lost (see merged_series).
+    """
+    runs: list[list[Quarter]] = []
+    for q in sorted(quarters, key=lambda q: q.end):
+        if runs and (q.start - runs[-1][-1].end).days <= 366:
+            runs[-1].append(q)
+        else:
+            runs.append([q])
+    kept = []
+    for run in runs:
+        zeros = sum(1 for q in run if q.value <= 0 and revenue.get(q.end, 0) >= SUBLINE_REVENUE)
+        if zeros < SUBLINE_ZEROS:
+            kept.extend(run)
+    return kept
+
+
+def merged_series(facts_by_concept: dict[str, list[Fact]], concepts, labels,
+                  revenue: dict[date, float] | None = None, limit: int | None = MAX_QUARTERS) -> list[Quarter]:
+    """One quarterly series from concepts in priority order (first concept with a quarter wins).
+
+    Zero and negative quarters are left out, so a lower-priority concept can fill them: revenue or
+    capex of zero is a placeholder or a tagging slip (a SPAC before its merger, a derivative loss
+    tagged as revenue), and showing it would make a period look complete. With `revenue` (quarterly
+    revenue by end date) the concepts are capex, and minor_line_runs drops the stretches that hold a
+    minor line."""
     by_end: dict[date, Quarter] = {}
     for rank, concept in enumerate(concepts):
-        for q in quarterly_series(facts_by_concept.get(concept) or [], concept, rank):
-            by_end.setdefault(q.end, q)
+        quarters = quarterly_series(facts_by_concept.get(concept) or [], concept, rank)
+        if revenue is not None:
+            quarters = minor_line_runs(quarters, revenue)
+        for q in quarters:
+            if q.value > 0:
+                by_end.setdefault(q.end, q)
     quarters = drop_overlaps(list(by_end.values()))
     apply_labels(quarters, labels)
-    return quarters[-MAX_QUARTERS:]
+    return quarters[-limit:] if limit else quarters
 
 
 def build_sec_doc(doc: dict, symbol: str, cik: int, company: str | None, now: datetime) -> dict | None:
     """The data/kpis/sec file for one company, or None when it has neither series."""
     facts = {c: concept_facts(doc, c) for c in REVENUE_CONCEPTS + CAPEX_CONCEPTS}
     labels = period_labels([f for fs in facts.values() for f in fs])
-    revenue = [q.to_json() for q in merged_series(facts, REVENUE_CONCEPTS, labels)]
-    capex = [q.to_json() for q in merged_series(facts, CAPEX_CONCEPTS, labels)]
+    revenue_all = merged_series(facts, REVENUE_CONCEPTS, labels, limit=None)
+    revenue = [q.to_json() for q in revenue_all[-MAX_QUARTERS:]]
+    by_end = {q.end: q.value for q in revenue_all}
+    capex = [q.to_json() for q in merged_series(facts, CAPEX_CONCEPTS, labels, revenue=by_end)]
     if not revenue and not capex:
         return None
     out = {"symbol": symbol, "cik": f"{int(cik):010d}", "name": str(doc.get("entityName") or "")}

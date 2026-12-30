@@ -4,6 +4,7 @@
 
 The fixtures in scripts/prices/fixtures/ are hand-made samples in the real formats, with synthetic
 values: companyfacts_fiscal_july.json (SEC companyfacts for a company with a July-June fiscal year),
+companyfacts_combined_utility.json (a utility filing a combined report, with a minor capex line),
 twse_t187ap05_L.json (TWSE OpenAPI monthly revenue) and mops_t21sc03_115_8_0.html (a MOPS monthly
 summary page for 2026-08, Big5-encoded). No test touches the network.
 """
@@ -240,6 +241,16 @@ class SecSeriesTests(unittest.TestCase):
         self.assertEqual([(q["end"], round(q["value"] / B, 2)) for q in doc["capex"]],
                          [("2025-03-31", 3.0), ("2025-06-30", 3.4), ("2025-09-30", 2.87), ("2025-12-31", 3.38)])
 
+    def test_zero_and_negative_quarters_are_left_out(self):
+        by_concept = {
+            "A": facts(("2024-01-01", "2024-03-31", 0), ("2024-04-01", "2024-06-30", -5),
+                       ("2024-07-01", "2024-09-30", 7)),
+            "B": facts(("2024-01-01", "2024-03-31", 4)),
+        }
+        series = k.merged_series(by_concept, ("A", "B"), {})
+        self.assertEqual([(q.end.isoformat(), q.value, q.concept) for q in series],
+                         [("2024-03-31", 4, "B"), ("2024-09-30", 7, "A")])
+
     def test_keeps_the_last_40_quarters(self):
         rows, start = [], date(2010, 1, 1)
         for i in range(45):
@@ -263,6 +274,70 @@ class SecSeriesTests(unittest.TestCase):
             changed = dict(later, revenue=self.doc["revenue"][1:])
             self.assertTrue(k.write_sec_doc(path, changed))
             self.assertEqual(load(path)["updatedAt"], "2026-10-14T21:40:00+00:00")
+
+
+class SecCombinedUtilityTests(unittest.TestCase):
+    """companyfacts_combined_utility.json: a utility whose capital spending is tagged
+    PaymentsForCapitalImprovements, with a minor line (0, 30.4M, 0) under the higher-priority
+    PaymentsToAcquireProductiveAssets, as Entergy's filings have it, and two periods that one filing
+    reports twice (parent and subsidiary)."""
+
+    @classmethod
+    def setUpClass(cls):
+        raw = json.loads(fixture("companyfacts_combined_utility.json"))
+        cls.doc = k.build_sec_doc(raw, "EXU", 555555, None, NOW)
+
+    def values(self, series):
+        return [(q["end"], round(q["value"] / B, 4)) for q in self.doc[series]]
+
+    def test_minor_line_does_not_replace_the_capex_line(self):
+        self.assertEqual(self.values("capex"), [
+            ("2024-03-31", 1.0), ("2024-06-30", 1.1), ("2024-09-30", 1.05), ("2024-12-31", 1.2),
+            ("2025-03-31", 1.1), ("2025-06-30", 1.15)])
+        self.assertEqual({q["concept"] for q in self.doc["capex"]}, {"PaymentsForCapitalImprovements"})
+
+    def test_a_period_reported_twice_in_one_filing_is_not_used(self):
+        # The Q2 10-Q gives Q2 revenue as 3.33B and 0.91B: Q2 comes from the six months in the Q3 10-Q.
+        q2 = {q["end"]: q for q in self.doc["revenue"]}["2025-06-30"]
+        self.assertEqual((q2["value"], q2["derived"], q2["filed"]), (int(3.33 * B), True, "2025-10-31"))
+        # Nine-month capex is reported twice and nothing else gives Q3: the quarter is missing.
+        self.assertNotIn("2025-09-30", {q["end"] for q in self.doc["capex"]})
+
+    def test_a_concept_that_only_holds_a_minor_line_gives_no_capex(self):
+        # AEP-like: the only capex concept is zero in two quarters of a large business.
+        def fact(start, end, val, fp, accn, filed, form="10-Q"):
+            return {"start": start, "end": end, "val": val, "fy": 2025, "fp": fp, "form": form,
+                    "filed": filed, "accn": accn}
+        revenue = [fact(s, e, 5 * B, fp, f"0000000004-25-00000{i}", filed) for i, (s, e, fp, filed) in enumerate([
+            ("2025-01-01", "2025-03-31", "Q1", "2025-05-01"), ("2025-04-01", "2025-06-30", "Q2", "2025-07-30"),
+            ("2025-07-01", "2025-09-30", "Q3", "2025-10-29")])]
+        productive = [
+            fact("2025-01-01", "2025-03-31", 0, "Q1", "0000000004-25-000000", "2025-05-01"),
+            fact("2025-01-01", "2025-06-30", 1.36 * B, "Q2", "0000000004-25-000001", "2025-07-30"),
+            fact("2025-01-01", "2025-09-30", 1.36 * B, "Q3", "0000000004-25-000002", "2025-10-29")]
+        raw = {"entityName": "Example Power", "facts": {"us-gaap": {
+            "Revenues": {"units": {"USD": revenue}},
+            "PaymentsToAcquireProductiveAssets": {"units": {"USD": productive}}}}}
+        doc = k.build_sec_doc(raw, "EXP", 4, None, NOW)
+        self.assertEqual(len(doc["revenue"]), 3)
+        self.assertEqual(doc["capex"], [])
+        # The same line at a small company (revenue below 500M a quarter) is taken as it is.
+        for f in revenue:
+            f["val"] = 50_000_000
+        small = k.build_sec_doc(raw, "EXP", 4, None, NOW)
+        self.assertEqual([q["value"] for q in small["capex"]], [int(1.36 * B)])
+
+    def test_a_single_zero_loses_only_its_quarter(self):
+        quarters = [k.Quarter(date(2022, m, 1), date(2022, m + 2, 28), v, "10-Q", "2022-06-01", False)
+                    for m, v in ((1, 5.0), (4, 0.0), (7, 6.0))]
+        revenue = {q.end: 2 * B for q in quarters}
+        self.assertEqual(len(k.minor_line_runs(quarters, revenue)), 3)
+        quarters.append(k.Quarter(date(2022, 10, 1), date(2022, 12, 28), 0.0, "10-K", "2023-02-01", True))
+        revenue[quarters[-1].end] = 2 * B
+        self.assertEqual(k.minor_line_runs(quarters, revenue), [])
+        # A stretch after a gap of more than a year is judged on its own.
+        later = k.Quarter(date(2024, 1, 1), date(2024, 3, 31), 7.0, "10-Q", "2024-05-01", False)
+        self.assertEqual(k.minor_line_runs(quarters + [later], revenue), [later])
 
 
 class SecRunTests(unittest.TestCase):
