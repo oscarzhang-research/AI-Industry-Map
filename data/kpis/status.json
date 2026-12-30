@@ -1,7 +1,7 @@
 {
  "sec": {
-  "at": "2026-12-30T01:56:58+00:00",
-  "concepts": "801f0c74",
+  "at": "2026-12-30T02:17:58+00:00",
+  "concepts": "cf5e9ab3",
   "failed": [],
   "lagging": {
    "APP": [
@@ -52,7 +52,7 @@
   "skipped": 2,
   "targets": 123
  },
- "seconds": 54.1,
+ "seconds": 60.5,
  "tw": {
   "backfilled": 0,
   "failed": [],
@@ -60,5 +60,5 @@
   "ok": 25,
   "targets": 25
  },
- "updatedAt": "2026-12-30T01:56:58+00:00"
+ "updatedAt": "2026-12-30T02:17:58+00:00"
 }
