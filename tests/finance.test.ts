@@ -146,6 +146,14 @@ describe('quote target', () => {
     expect(computeQuote(s, { targetMean: 300, analysts: 12 }, {})?.tgt).toBe(300);
     expect(computeQuote(s, { targetMean: 60 }, {})?.tgt).toBe(60);
   });
+  it('labels a London listing without fundamentals as pence', () => {
+    // RELX (REL.L): no fundamentals, recorded as GBP, closes at 3361 (pence).
+    const relx = { ...series([['2026-12-29', 3361]]), s: 'REL.L' };
+    expect(computeQuote(relx, undefined, {}, 'GBP')?.ccy).toBe('GBp');
+    expect(computeQuote(s, undefined, {}, 'GBP')?.ccy).toBe('GBP');
+    expect(computeQuote(relx, { currency: 'GBp' }, {}, 'GBP')?.ccy).toBe('GBp');
+  });
+
   it('drops a target too far from the price to be a forecast', () => {
     // Shaped like 300502.SZ: a mean target of 559.8 against a close of 161.
     const q = computeQuote(s, { targetMean: 559.8, analysts: 12 }, {});

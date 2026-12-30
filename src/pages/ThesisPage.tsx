@@ -12,7 +12,7 @@ import { display, subjectLabel } from '../lib/views.ts';
 import { hiddenFieldsFor, recordLanguage, translationState } from '../lib/records.ts';
 import { renderMarkdown } from '../lib/markdown.ts';
 import { industryLink } from '../lib/nodes.ts';
-import { fmtDate, fmtPct, fmtPrice, relativeDays, STATUS_LABEL, todayISO } from '../lib/format.ts';
+import { fmtDate, fmtPct, fmtPrice, isPence, relativeDays, STATUS_LABEL, todayISO } from '../lib/format.ts';
 import type { Risk, Signal, ThesisRecord, ThesisStatus } from '../lib/types.ts';
 import { openEditor } from '../App.tsx';
 
@@ -60,7 +60,10 @@ export default function ThesisPage() {
   const label = subjectLabel(t, site, nodeName);
   const company = t.subject?.company ? site.companies[t.subject.company] : undefined;
   const benchName = site.benchmarks.find((b) => b.symbol === benchSymbol)?.name ?? benchSymbol;
-  const ccy = t.basePrice?.currency || (company?.tickers.find((x) => x.symbol === symbol)?.currency ?? (basket ? undefined : 'USD'));
+  const recordCcy = t.basePrice?.currency || (company?.tickers.find((x) => x.symbol === symbol)?.currency ?? (basket ? undefined : 'USD'));
+  // Prices of a London listing are in pence even where the record says GBP.
+  const quoteCcy = symbol ? quotes.quotes[symbol]?.ccy : undefined;
+  const ccy = isPence(quoteCcy) && recordCcy?.toUpperCase() === 'GBP' ? quoteCcy : recordCcy;
   const isZh = recordLanguage(raw) === 'zh';
   const tr = translationState(raw);
   const horizonEnd = t.targetDate || (t.horizonMonths ? addMonths(thesisDays(t, site.config.site.timezone).created, t.horizonMonths) : undefined);

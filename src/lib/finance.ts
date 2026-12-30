@@ -382,7 +382,9 @@ export function computeQuote(
   const n = series.c.length;
   if (!n) return undefined;
   const window = series.c.slice(Math.max(0, n - 252));
-  const ccy = fundamentals?.currency || fallbackCurrency;
+  // Without fundamentals the company record's currency is used. London listings are recorded as GBP but
+  // quoted in pence (RELX, REL.L, closes at 3361), so the price is labelled as pence.
+  const ccy = fundamentals?.currency || (series.s.endsWith('.L') && fallbackCurrency?.toUpperCase() === 'GBP' ? 'GBp' : fallbackCurrency);
   const q: Quote = {
     s: series.s,
     d: series.d[n - 1],

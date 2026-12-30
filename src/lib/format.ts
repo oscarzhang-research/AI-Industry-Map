@@ -31,13 +31,23 @@ function ccySymbol(ccy: string | undefined): string {
   return CCY_SYMBOL[code] ?? `${code} `;
 }
 
+/**
+ * London listings are quoted in pence: Yahoo's code for them is GBp (or GBX). Rolls-Royce's close of 1502.2 is
+ * 1,502p, not £1,502. Market values stay in pounds, so fmtCompact keeps the £.
+ */
+export function isPence(ccy: string | undefined): boolean {
+  return ccy === 'GBp' || ccy?.toUpperCase() === 'GBX';
+}
+
 export function fmtPrice(x: number | undefined | null, ccy?: string): string {
   if (x === undefined || x === null || !Number.isFinite(x)) return '—';
-  const sym = ccySymbol(ccy);
+  const pence = isPence(ccy);
+  const sym = pence ? '' : ccySymbol(ccy);
+  const unit = pence ? 'p' : '';
   const abs = Math.abs(x);
-  if (abs === 0) return `${sym}0`;
+  if (abs === 0) return `${sym}0${unit}`;
   const digits = abs >= 1000 ? 0 : abs >= 1 ? 2 : 3;
-  return `${sym}${nf({ minimumFractionDigits: digits, maximumFractionDigits: digits }).format(x)}`;
+  return `${sym}${nf({ minimumFractionDigits: digits, maximumFractionDigits: digits }).format(x)}${unit}`;
 }
 
 /** Compact money in a currency: $1.23T, $845B, ₩1,095T. */

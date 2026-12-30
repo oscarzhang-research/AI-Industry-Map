@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { benchmarkIdFor, marketOf, safeSymbol } from '../src/lib/symbols.ts';
 import { htmlToText, injectReaderShim, withReaderLang } from '../src/lib/reportShim.ts';
 import { periodFor, prune, uniqueId } from '../src/editor/util.ts';
-import { dayISO, fmtPct, fmtPrice } from '../src/lib/format.ts';
+import { dayISO, fmtCompact, fmtPct, fmtPrice } from '../src/lib/format.ts';
 import { setSiteFlag } from '../src/lib/configEdit.ts';
 import type { AnyRecord } from '../src/lib/types.ts';
 
@@ -75,6 +75,13 @@ describe('format', () => {
     expect(fmtPct(-0.0123)).toBe('−1.2%');
     expect(fmtPct(12.5)).toBe('+1,250%');
     expect(fmtPct(undefined)).toBe('—');
+  });
+
+  it('shows London prices quoted in pence as pence', () => {
+    expect(fmtPrice(1502.2, 'GBp')).toBe('1,502p'); // Rolls-Royce, RR.L
+    expect(fmtPrice(98.5, 'GBX')).toBe('98.50p');
+    expect(fmtPrice(15.02, 'GBP')).toBe('£15.02');
+    expect(fmtCompact(122.4e9, 'GBp')).toBe('£122B'); // market values are in pounds
   });
 });
 
