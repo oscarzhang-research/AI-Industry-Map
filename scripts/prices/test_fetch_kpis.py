@@ -430,6 +430,37 @@ class SecFilingIndexTests(unittest.TestCase):
         self.assertEqual((status["ok"], "lagging" in status), (1, False))
 
 
+class SecRetaggedCapexTests(unittest.TestCase):
+    """Equinix and Applied Optoelectronics moved their capex line to another concept in mid-2026."""
+    NEW = "PaymentsToAcquireOtherPropertyPlantAndEquipment"
+
+    def doc(self, symbol, old):
+        def row(start, end, val, accn, filed, fp):
+            return {"start": start, "end": end, "val": val, "accn": accn, "fy": 2026, "fp": fp, "form": "10-Q",
+                    "filed": filed}
+        return k.build_sec_doc({"entityName": "X", "facts": {"us-gaap": {
+            old: {"units": {"USD": [
+                row("2025-01-01", "2025-03-31", 750, "a-25-1", "2025-04-30", "Q1"),
+                row("2026-01-01", "2026-03-31", 1256, "a-26-1", "2026-04-29", "Q1")]}},
+            self.NEW: {"units": {"USD": [
+                # Before the change the new concept held a minor line next to the old one, or on its own.
+                row("2025-01-01", "2025-03-31", 9, "a-25-1", "2025-04-30", "Q1"),
+                row("2025-01-01", "2025-06-30", 1001, "a-25-2", "2025-07-30", "Q2"),
+                row("2026-01-01", "2026-06-30", 2700, "a-26-2", "2026-07-29", "Q2"),
+                row("2026-01-01", "2026-09-30", 4392, "a-26-3", "2026-10-28", "Q3")]}},
+        }}}, symbol, 1, None, NOW)
+
+    def test_the_new_concept_continues_the_old_line(self):
+        for symbol, old in (("EQIX", "PaymentsToAcquireProductiveAssets"),
+                            ("AAOI", "PaymentsToAcquirePropertyPlantAndEquipment")):
+            self.assertEqual([(q["end"], q["value"]) for q in self.doc(symbol, old)["capex"]],
+                             [("2025-03-31", 750), ("2026-03-31", 1256), ("2026-06-30", 1444), ("2026-09-30", 1692)])
+
+    def test_other_companies_do_not_get_it(self):
+        self.assertEqual([q["end"] for q in self.doc("EXU", "PaymentsToAcquireProductiveAssets")["capex"]],
+                         ["2025-03-31", "2026-03-31"])
+
+
 class SecInstanceTests(unittest.TestCase):
     """Combined reports that company facts lack, read from the filing's own XBRL instance."""
     PPE = "PaymentsToAcquirePropertyPlantAndEquipment"

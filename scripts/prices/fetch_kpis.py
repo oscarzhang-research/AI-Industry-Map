@@ -111,12 +111,24 @@ CAPEX_CONCEPTS = (
     "PaymentsToAcquirePropertyPlantAndEquipmentAndIntangibleAssets",
     "PaymentsForProceedsFromProductiveAssets",
 )
+# Companies that moved their capital-spending line to another concept: symbol -> (new concept, the one of
+# CAPEX_CONCEPTS it continues). Evidence, from sec.lagging in data/kpis/status.json of 2026-12-30: the
+# 10-Qs for 2026-09-30 have no capex concept we read, and their largest purchases line is
+# PaymentsToAcquireOtherPropertyPlantAndEquipment, 4,392M year to date at Equinix (first quarter 1,256M
+# under the old concept) and 702M at Applied Optoelectronics (58M). For other companies that concept
+# is often a minor line, so it is not in the list above.
+RETAGGED_CAPEX = {
+    "EQIX": ("PaymentsToAcquireOtherPropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets"),
+    "AAOI": ("PaymentsToAcquireOtherPropertyPlantAndEquipment", "PaymentsToAcquirePropertyPlantAndEquipment"),
+}
+RETAGGED_SINCE = "2026-07-01"  # filing date: both changed with their June 10-Q
 # Stored with each full SEC run: a run made with other concept lists does not hold off the next one,
 # so a newly added tag reaches the site on the next market-data run. SEC_RULES goes up when the way
 # quarters are derived changes, for the same reason.
 SEC_RULES = 3
 SEC_CONCEPTS = frozenset(REVENUE_CONCEPTS + CAPEX_CONCEPTS)
-SEC_CONCEPTS_KEY = format(zlib.crc32(json.dumps([REVENUE_CONCEPTS, CAPEX_CONCEPTS, SEC_RULES]).encode()), "08x")
+SEC_CONCEPTS_KEY = format(zlib.crc32(json.dumps(
+    [REVENUE_CONCEPTS, CAPEX_CONCEPTS, RETAGGED_CAPEX, RETAGGED_SINCE, SEC_RULES]).encode()), "08x")
 MAX_QUARTERS = 40
 # Filings read from their own XBRL instance per company and run; a longer backlog takes several runs.
 MAX_INSTANCES = 3
@@ -775,10 +787,24 @@ def merged_series(facts_by_concept: dict[str, list[Fact]], concepts, labels,
     return quarters[-limit:] if limit else quarters
 
 
+def continue_retagged_capex(facts: dict[str, list[Fact]], symbol: str, doc: dict,
+                            reports: dict[str, Report] | None = None) -> None:
+    """Add a re-tagged capex line (RETAGGED_CAPEX) to the concept it continues, so the first filing with
+    the new tag still pairs with the last one with the old: Q2 = six months (new) - Q1 (old). Only
+    filings since the change that have no value under the old concept count."""
+    if symbol not in RETAGGED_CAPEX:
+        return
+    new, old = RETAGGED_CAPEX[symbol]
+    has_old = {f.accn for f in facts[old]}
+    facts[old] = facts[old] + [f for f in concept_facts(doc, new, reports)
+                               if f.filed >= RETAGGED_SINCE and f.accn not in has_old]
+
+
 def build_sec_doc(doc: dict, symbol: str, cik: int, company: str | None, now: datetime,
                   reports: dict[str, Report] | None = None) -> dict | None:
     """The data/kpis/sec file for one company, or None when it has neither series."""
     facts = {c: concept_facts(doc, c, reports) for c in REVENUE_CONCEPTS + CAPEX_CONCEPTS}
+    continue_retagged_capex(facts, symbol, doc, reports)
     labels = period_labels([f for fs in facts.values() for f in fs])
     revenue_all = merged_series(facts, REVENUE_CONCEPTS, labels, limit=None)
     revenue = [q.to_json() for q in revenue_all[-MAX_QUARTERS:]]
@@ -1004,7 +1030,10 @@ def report_gaps(doc: dict, reports: dict[str, Report], out: dict | None, records
             continue
         gap = {"metric": metric, "through": last.isoformat() if last else None, "form": newest.form,
                "period": newest.period.isoformat(), "filed": newest.filed, "accn": newest.accn}
-        ours = sorted({name for name, _ in in_filing if name in concepts})
+        read = set(concepts)
+        if metric == "capex" and (out or {}).get("symbol") in RETAGGED_CAPEX:
+            read.add(RETAGGED_CAPEX[out["symbol"]][0])
+        ours = sorted({name for name, _ in in_filing if name in read})
         if not in_filing and record is None:
             gap["reason"] = "the filing is not in the SEC's company facts"
         elif ours:
