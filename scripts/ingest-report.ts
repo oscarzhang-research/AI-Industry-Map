@@ -54,7 +54,9 @@ const languages = isPdf ? [hasCJK(fileName) ? 'zh' : 'en'] : cjk > 200 && latin 
 
 // Personal details and broker research must not reach the public site. Flag likely ones and stop unless forced.
 if (!toVault && !flag('force-public')) {
-  const hits = reportConcerns(html, { privateTerms: privateTerms(vaultDir(false)) });
+  // The title and id come from the file name when the report has no usable <title>: scan them too.
+  const derived = [id, title, titleZh ?? '', basename(src)].join('\n');
+  const hits = reportConcerns(html, { meta: derived, privateTerms: privateTerms(vaultDir(false)) });
   if (hits.length) {
     console.error(`This report should not be public as it is: ${hits.join(', ')}.`);
     console.error('Use --private to keep it in the vault, or --force-public after a person has checked it is safe.');

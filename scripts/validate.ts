@@ -10,7 +10,7 @@ import { vaultDir } from './lib/vaultfs.ts';
 const content = loadContent();
 // Public reports are scanned again here, whichever way they arrived (ingest, the upload dialog, a commit by hand).
 // A hit is a warning for a person to look at: the scanner cannot tell a company's press contact from a private address.
-const terms = privateTerms(vaultDir(false));
+const terms = privateTerms(vaultDir(false), { quiet: true });
 for (const r of content.reports) {
   const file = join(r.dir, r.file);
   if (r.format !== 'html' || !existsSync(file)) continue;
