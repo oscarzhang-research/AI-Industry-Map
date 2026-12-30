@@ -84,3 +84,12 @@ export function syncPublicCopy(rec: AnyRecord, config: SiteConfig): 'published' 
   }
   return 'unchanged';
 }
+
+/**
+ * Records whose translation must be stored in the vault: every record except the examples, which live only
+ * in the public repository. A public copy of a vault record is rewritten from the vault on the next sync or
+ * save, so a translation stored only there is lost.
+ */
+export function needVault(recs: AnyRecord[]): string[] {
+  return recs.filter((r) => !r.example).map((r) => r.id);
+}

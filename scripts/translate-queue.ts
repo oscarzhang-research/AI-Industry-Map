@@ -12,7 +12,7 @@ import { join, relative } from 'node:path';
 import { makeTranslation, recordLanguage, serializeRecord, translatableFields, translationState } from '../src/lib/records.ts';
 import type { AnyRecord } from '../src/lib/types.ts';
 import { ROOT } from './lib/load.ts';
-import { arg, readRecords, siteConfig, syncPublicCopy, vaultDir, writeFile } from './lib/vaultfs.ts';
+import { arg, needVault, readRecords, siteConfig, syncPublicCopy, vaultDir, writeFile } from './lib/vaultfs.ts';
 
 const config = siteConfig();
 const vault = vaultDir(false);
@@ -27,8 +27,18 @@ for (const s of sources) if (!byId.has(s.rec.id) || s.where === 'vault') byId.se
 const pending = [...byId.values()].filter(({ rec }) => recordLanguage(rec) === 'zh' && translationState(rec) !== 'translated');
 
 const applyFile = arg('apply');
-if (applyFile) {
-  const input = JSON.parse(readFileSync(applyFile, 'utf8')) as Record<string, Record<string, string>>;
+const input = applyFile ? (JSON.parse(readFileSync(applyFile, 'utf8')) as Record<string, Record<string, string>>) : undefined;
+if (!vault && (input || arg('json'))) {
+  // Without the vault only example records can be translated: anything else would be written to its public
+  // copy alone and lost on the next sync or save.
+  const recs = input ? Object.keys(input).flatMap((id) => byId.get(id)?.rec ?? []) : pending.map((p) => p.rec);
+  const ids = needVault(recs);
+  if (ids.length) {
+    console.error(`Translations of ${ids.join(', ')} are stored in the vault, and no vault clone was found.`);
+    vaultDir(); // says where the clone is expected, and exits
+  }
+}
+if (input) {
   let n = 0;
   for (const [id, fields] of Object.entries(input)) {
     const entry = byId.get(id);
