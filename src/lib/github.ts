@@ -6,10 +6,17 @@ const API = 'https://api.github.com';
 
 export class GitHubError extends Error {
   status: number;
-  constructor(status: number, message: string) {
+  rateLimited: boolean; // GitHub answers 403 (or 429) for rate and secondary limits too
+  constructor(status: number, message: string, rateLimited = false) {
     super(message);
     this.status = status;
+    this.rateLimited = rateLimited;
   }
+}
+
+/** True when GitHub refused the token itself (expired or revoked), not when it is only limiting requests. */
+export function tokenRejected(e: unknown): boolean {
+  return e instanceof GitHubError && (e.status === 401 || (e.status === 403 && !e.rateLimited));
 }
 
 let expiryHeader: string | undefined;
@@ -39,7 +46,12 @@ async function call<T>(token: string, path: string, init: RequestInit = {}, acce
     } catch {
       /* not JSON */
     }
-    throw new GitHubError(res.status, `${res.status} ${msg}`);
+    const rateLimited =
+      res.status === 429 ||
+      res.headers.get('x-ratelimit-remaining') === '0' ||
+      res.headers.has('retry-after') ||
+      /rate limit|secondary limit/i.test(msg);
+    throw new GitHubError(res.status, `${res.status} ${msg}`, rateLimited);
   }
   if (accept === 'application/vnd.github.raw') return (await res.arrayBuffer()) as T;
   if (res.status === 204) return undefined as T;

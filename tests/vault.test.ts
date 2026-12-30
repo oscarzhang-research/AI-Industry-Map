@@ -1,7 +1,7 @@
 // Owner-mode storage against a small in-memory imitation of the GitHub Git Data API.
 import { createHash } from 'node:crypto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { commitFiles } from '../src/lib/github.ts';
+import { commitFiles, tokenRejected, whoami } from '../src/lib/github.ts';
 import { loadVault, saveRecordToGitHub, deleteRecordFromGitHub, uploadReport, VaultConflictError } from '../src/lib/vault.ts';
 import { serializeRecord } from '../src/lib/records.ts';
 import type { RepoRef, SiteConfig, ThesisRecord } from '../src/lib/types.ts';
@@ -291,5 +291,24 @@ describe('uploads', () => {
     expect(meta.origin).toBe('public');
     expect(read(repos['o/pub'], 'content/reports/2026-10-10-r/report.html')).toBe('<html></html>');
     expect(read(repos['o/pub'], 'content/reports/2026-10-10-r/meta.yaml')).toContain('title: R');
+  });
+});
+
+describe('a refused request', () => {
+  const answer = (status: number, message: string, headers: Record<string, string> = {}) =>
+    vi.stubGlobal('fetch', async () => new Response(JSON.stringify({ message }), { status, headers: { 'Content-Type': 'application/json', ...headers } }));
+  const refusal = () => whoami('t').then(() => undefined, (e: unknown) => e);
+
+  it('discards the token only when GitHub rejects it, not when it limits requests', async () => {
+    answer(401, 'Bad credentials');
+    expect(tokenRejected(await refusal())).toBe(true);
+    answer(403, 'Resource not accessible by personal access token');
+    expect(tokenRejected(await refusal())).toBe(true);
+    answer(403, 'API rate limit exceeded for user ID 1.', { 'x-ratelimit-remaining': '0' });
+    expect(tokenRejected(await refusal())).toBe(false);
+    answer(403, 'You have exceeded a secondary rate limit.');
+    expect(tokenRejected(await refusal())).toBe(false);
+    answer(403, 'Forbidden', { 'retry-after': '60' });
+    expect(tokenRejected(await refusal())).toBe(false);
   });
 });
