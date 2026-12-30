@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { alignQuote, earningsMove, epsSurprise, impliedShares, parseValuationCsv, parseValuationSnapshots, rebaseValuation, revenueSurprise, valuationNear } from '../src/lib/finance.ts';
+import { alignQuote, earningsMove, epsSurprise, impliedShares, parseValuationCsv, parseValuationSnapshots, rebaseValuation, revenueSurprise, smoothValuation, steadyMultiple, valuationNear } from '../src/lib/finance.ts';
 import { earningsFlag, fmtEps, recentReports, reportTimeLabel, upcomingReports, withMarketDates } from '../src/lib/earnings.ts';
 import type { EarningsFile, PriceSeries, Quote, SiteData } from '../src/lib/types.ts';
 
@@ -228,5 +228,26 @@ describe('valuation snapshots around a split', () => {
   it('leaves the same jump alone far from any split', () => {
     const v = rebaseValuation(parseValuationSnapshots(csv), { ...closes, splits: [['2026-06-01', 8]] });
     expect(v.pe[2]).not.toBeNull();
+  });
+});
+
+describe('multiples that flip for a day', () => {
+  const val = (fpe: (number | null)[]) => ({ d: fpe.map((_, i) => `2026-12-${String(i + 10).padStart(2, '0')}`), pe: fpe.map(() => null), fpe, ev: fpe, ps: fpe, tgt: fpe, hi: fpe, lo: fpe, n: fpe, rec: fpe.map(() => null) });
+
+  it('takes out a one-day spike and keeps the first point', () => {
+    // IREN's forward P/E: 46.9 on 2026-12-23 between 27.4 and 30.5.
+    const v = smoothValuation(val([30, 27.4, 46.9, 30.5, 31.0, 31.4]));
+    expect(v.fpe).toEqual([30, 30, 30.5, 31.0, 31.0, 31.4]);
+    expect(v.tgt).toEqual([30, 27.4, 46.9, 30.5, 31.0, 31.4]); // targets are not touched
+    expect(smoothValuation(val([60.8, 40.3, null, 39.8])).fpe).toEqual([60.8, 40.3, null, 39.8]);
+  });
+
+  it('shows the newest multiple unless it is far from the last five', () => {
+    expect(steadyMultiple([101, 103.5, 100.5, 101.2, 99.8])).toBe(99.8);
+    expect(steadyMultiple([92.2, 93.2, 99.5, 93.0, 54.9])).toBe(93.0); // Marvell's trailing P/E flipped to the other basis
+    expect(steadyMultiple([50, 92])).toBe(92); // too little to go on
+    expect(steadyMultiple([50, 51, null])).toBeNull();
+    // The chart's newest point is the same figure.
+    expect(smoothValuation(val([92.2, 93.2, 99.5, 93.0, 54.9])).fpe.at(-1)).toBe(93.0);
   });
 });

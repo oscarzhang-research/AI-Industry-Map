@@ -77,6 +77,41 @@ export function cleanValuation(val: ValuationSeries, mixed: boolean): ValuationS
   };
 }
 
+const median = (xs: number[]) => {
+  const s = [...xs].sort((a, b) => a - b);
+  return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
+};
+
+/**
+ * The multiple to show for today: the newest snapshot's, unless it is more than 30% from the median of the
+ * last five snapshots, in which case that median. Yahoo's trailing P/E for Marvell flipped between about 50
+ * and 100 from one day to the next in December 2026, and single days spike (IREN's forward P/E of 46.9 on
+ * 2026-12-23 between 27.4 and 30.5).
+ */
+export function steadyMultiple(xs: (number | null)[]): number | null {
+  const last = xs[xs.length - 1] ?? null;
+  if (last === null) return null;
+  const recent = xs.slice(-5).filter((x): x is number => x !== null);
+  if (recent.length < 3) return last;
+  const m = median(recent);
+  return Math.abs(last / m - 1) > 0.3 ? m : last;
+}
+
+/**
+ * A three-point median through each multiple, so that a value seen on one day only (Core Scientific's forward
+ * P/E of 60.8 on 2026-11-18 between 40.3 and 39.8) does not draw a spike. The first snapshot stays as it is and
+ * the newest takes steadyMultiple, the figure the company page shows next to the chart.
+ */
+export function smoothValuation(val: ValuationSeries): ValuationSeries {
+  const smooth = (xs: (number | null)[]) =>
+    xs.map((x, i) => {
+      if (i === xs.length - 1) return steadyMultiple(xs);
+      if (x === null || i === 0 || xs[i - 1] === null || xs[i + 1] === null) return x;
+      return median([xs[i - 1]!, x, xs[i + 1]!]);
+    });
+  return { ...val, pe: smooth(val.pe), fpe: smooth(val.fpe), ps: smooth(val.ps), ev: smooth(val.ev) };
+}
+
 /** The stored snapshots: the multiples plus the market value the feed showed with them (trading currency). */
 export interface ValuationSnapshots extends ValuationSeries {
   mcap: (number | null)[];

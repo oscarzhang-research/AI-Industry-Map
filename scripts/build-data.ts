@@ -3,7 +3,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadContent, printIssues, ROOT } from './lib/load.ts';
-import { alignQuote, basketIndex, capWeightIndex, cleanValuation, computeQuote, earningsMove, epsSurprise, impliedShares, mixedCurrency, parsePriceCsv, parseValuationSnapshots, rebaseValuation, revenueSurprise, AI_BASE_DATE, type Fundamentals } from '../src/lib/finance.ts';
+import { alignQuote, basketIndex, capWeightIndex, cleanValuation, computeQuote, earningsMove, epsSurprise, impliedShares, mixedCurrency, parsePriceCsv, parseValuationSnapshots, rebaseValuation, revenueSurprise, smoothValuation, AI_BASE_DATE, type Fundamentals } from '../src/lib/finance.ts';
 import { withMarketDates } from '../src/lib/earnings.ts';
 import { priceChunk, safeSymbol } from '../src/lib/symbols.ts';
 import { htmlToText, injectReaderShim } from '../src/lib/reportShim.ts';
@@ -95,7 +95,7 @@ if (existsSync(priceDir)) {
       const snap = parseValuationSnapshots(readFileSync(valFile, 'utf8'));
       if (snap.d.length) {
         // Snapshots are put on the close of their own date; the latest implied share count also aligns the quote.
-        s.val = cleanValuation(rebaseValuation(snap, s), mixedCurrency(fundamentals[symbol], currencyOf.get(symbol)));
+        s.val = smoothValuation(cleanValuation(rebaseValuation(snap, s), mixedCurrency(fundamentals[symbol], currencyOf.get(symbol))));
         const lastDay = s.d[s.d.length - 1];
         if (snap.d[snap.d.length - 1] >= addDaysISO(lastDay, -7)) sharesOf.set(symbol, impliedShares(snap, s).at(-1) ?? null);
       }
@@ -119,6 +119,15 @@ for (const [symbol, s] of series) {
   const raw = computeQuote(s, fundamentals[symbol], fx, currencyOf.get(symbol));
   if (!raw) continue;
   const q = alignQuote(raw, sharesOf.get(symbol));
+  // The multiples come from the same snapshot as the chart's newest point; take that point, which passes over
+  // a one-day flip of the feed's figures (steadyMultiple), so the page and the chart agree.
+  if (s.val && s.val.d.at(-1) === q.d) {
+    for (const k of ['pe', 'fpe', 'ps'] as const) {
+      const v = s.val[k].at(-1);
+      if (v === null || v === undefined) delete q[k];
+      else q[k] = v;
+    }
+  }
   quotes[symbol] = q;
   if (!asOf || q.d > asOf) asOf = q.d;
 }
