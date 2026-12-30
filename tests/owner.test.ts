@@ -65,6 +65,14 @@ describe('sell-side calls', () => {
     const stats = brokerSummary([{ report: call(), ...o }]);
     expect(stats[0]).toMatchObject({ broker: 'HSBC', calls: 1, reached: 0, hitRate: 0 });
   });
+
+  it('counts a split between the quoted price and the report for the price only', () => {
+    // Report dated the split day (2-for-1 on 01-05), quoting the 01-02 close as traded; its target is post-split.
+    const split: PriceSeries = { s: '000660.KS', d: ['2026-01-02', '2026-01-05', '2026-03-02'], c: [50, 52, 74], h: [], l: [], splits: [['2026-01-05', 2]] };
+    const o = callOutcome(call({ date: '2026-01-05', targetPrice: { value: 75, currency: 'KRW' } }), split, '2026-04-01');
+    expect(o.then).toBe(50);
+    expect(o.target).toBe(75);
+  });
 });
 
 describe('token reminder', () => {

@@ -492,7 +492,9 @@ export function thesisPerformance(
   const firstIdx = startIdx >= 0 ? startIdx : 0;
   const lastIdx = end ? Math.max(firstIdx, indexOnOrBefore(series.d, end)) : series.c.length - 1;
   const sign = t.direction === 'short' ? -1 : 1;
-  const base = t.basePrice?.price ? t.basePrice.price / factor : series.c[firstIdx];
+  // The base price is as traded on its own date, often the session before the view was written: a split
+  // between the two must be counted for it. Target and stop are entered at creation.
+  const base = t.basePrice?.price ? t.basePrice.price / splitFactorSince(series.splits, start) : series.c[firstIdx];
   perf.base = base;
   perf.start = series.d[firstIdx];
   perf.last = series.c[lastIdx];

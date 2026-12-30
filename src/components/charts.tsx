@@ -348,7 +348,7 @@ export function PriceChart({
       const { created, start: from } = thesisDays(th, timeZone);
       const f = splitFactorSince(series.splits, created);
       const to = th.closed?.date?.slice(0, 10) ?? last;
-      const base = th.basePrice?.price ? th.basePrice.price / f : undefined;
+      const base = th.basePrice?.price ? th.basePrice.price / splitFactorSince(series.splits, from) : undefined;
       if (base) markLines.push(seg(from, to, base, `Base ${fmtPrice(base, ccy)}`, t.ink2, 'solid', t.surface));
       if (showTarget && th.target?.price) markLines.push(seg(from, to, th.target.price / f, `Target ${fmtPrice(th.target.price / f, ccy)}`, t.up, 'dashed', t.surface));
       if (showTarget && th.stop?.price) markLines.push(seg(from, to, th.stop.price / f, `Stop ${fmtPrice(th.stop.price / f, ccy)}`, t.down, 'dashed', t.surface));

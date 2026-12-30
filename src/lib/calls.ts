@@ -36,10 +36,10 @@ export function callOutcome(r: ReportMeta, s: PriceSeries | undefined, today: st
   const ccy = r.targetPrice?.currency;
   if (!s?.c.length || !r.targetPrice?.value) return { ccy, status: 'no-price' };
   const date = (r.priceAtReport?.date ?? r.date).slice(0, 10);
-  const f = splitFactorSince(s.splits, date);
   const i0 = indexOnOrBefore(s.d, date);
-  const then = r.priceAtReport?.value ? r.priceAtReport.value / f : i0 >= 0 ? s.c[i0] : undefined;
-  const target = r.targetPrice.value / f;
+  // The price is as traded on its own date; the target is set on the report's date, which can be after a split.
+  const then = r.priceAtReport?.value ? r.priceAtReport.value / splitFactorSince(s.splits, date) : i0 >= 0 ? s.c[i0] : undefined;
+  const target = r.targetPrice.value / splitFactorSince(s.splits, r.date.slice(0, 10));
   const last = s.c[s.c.length - 1];
   const lastDate = s.d[s.d.length - 1];
   const dir = then === undefined || target >= then ? 1 : -1; // a target below the price is a call for a fall

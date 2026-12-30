@@ -169,6 +169,23 @@ describe('thesisPerformance', () => {
     expect(p.ret).toBeCloseTo(0.2);
   });
 
+  it('counts a split between the base price date and the day the view was written', () => {
+    // A 10-for-1 split on 06-10; the view is opened that morning with the 06-09 close as traded, 1010.
+    const adj = series(
+      [
+        ['2026-06-08', 100],
+        ['2026-06-09', 101],
+        ['2026-06-10', 102],
+        ['2026-06-11', 103],
+      ],
+      [['2026-06-10', 10]],
+    );
+    const p = thesisPerformance({ ...base, createdAt: '2026-06-10T14:00:00.000Z', basePrice: { price: 1010, date: '2026-06-09' }, target: { price: 120 } }, adj);
+    expect(p.base).toBeCloseTo(101);
+    expect(p.ret).toBeCloseTo(103 / 101 - 1);
+    expect(p.target).toBe(120); // entered after the split
+  });
+
   it('suggests expiry once the horizon has passed', () => {
     const p = thesisPerformance({ ...base, basePrice: { price: 100 }, horizonMonths: 1 }, s, undefined, '2026-03-01');
     expect(p.suggested).toBe('expired');
