@@ -157,6 +157,22 @@ class EarningsTests(unittest.TestCase):
         with mock.patch.object(fp, "EARN_CATCH_UP", 1):
             self.assertEqual(fp.earnings_due(symbols, fundamentals, previous, tiers, now), ["WIN", "SOON", "OLD"])
 
+    def test_a_report_without_revenue_is_asked_about_until_the_revenue_arrives(self):
+        # MU reported on 12-17; the day after, Yahoo had the EPS but not the quarter's income statement.
+        rows = [row("2027-03-18", 9.0), row("2026-12-17", 4.0, 4.6), row("2026-09-23", 3.0, 3.1)]
+        prev = {"checkedAt": "2026-12-16T21:50+00:00", "next": {"date": "2026-12-17", "epsEst": 4.0}, "history": [{"date": "2026-09-23", "epsEst": 3.0, "epsActual": 3.1, "revActual": 11.3}], "dates": "local"}
+        rec = fp.earnings_record(prev, rows, ESTIMATES, False, utc("2026-12-18 21:50"), NO_REVENUE)
+        self.assertNotIn("revActual", rec["history"][0])
+        self.assertEqual(rec["next"]["date"], "2027-03-18")  # outside the window
+        now = utc("2026-12-30 21:41")
+        self.assertEqual(fp.earnings_due(["MU"], {}, {"MU": rec}, {"MU": "core"}, now), ["MU"])
+        self.assertEqual(fp.earnings_due(["MU"], {}, {"MU": dict(rec, checkedAt="2026-12-30T19:41+00:00")}, {}, now), [])  # once per refresh
+        rec2 = fp.earnings_record(rec, rows, ESTIMATES, False, now, lambda day: (13.6, "2026-11-27") if day == "2026-12-17" else (None, None))
+        self.assertEqual([h["date"] for h in rec2["history"]], ["2026-12-17", "2026-09-23"])
+        self.assertEqual((rec2["history"][0]["revActual"], rec2["history"][0]["period"]), (13.6, "2026-11-27"))
+        self.assertEqual(fp.earnings_due(["MU"], {}, {"MU": rec2}, {}, now), [])  # nothing left to wait for
+        self.assertEqual(fp.earnings_due(["MU"], {}, {"MU": rec}, {}, utc("2027-01-17 21:41")), [])  # gives up after a month
+
     def test_names_checked_this_morning_do_not_fill_the_cap(self):
         # Earnings season: 200 names inside the window, the first 160 refreshed two hours ago.
         now = utc("2026-10-28 21:41")

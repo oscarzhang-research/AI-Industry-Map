@@ -61,6 +61,7 @@ EARN_PENDING_DAYS = 30  # keep asking for a report this long after its date
 EARN_STALE_DAYS = 100  # a record whose newest report is older has missed one
 EARN_CATCH_UP = 30  # names without a current record refreshed per run, core companies first
 EARN_RETRY_DAYS = 7  # ask again about a catch-up name that had nothing new
+EARN_REVENUE_DAYS = 30  # keep asking this long after a report for the revenue Yahoo posts days later
 START = "2022-10-01"  # a few weeks before ChatGPT's launch: covers the whole AI cycle
 ASIA_SUFFIXES = (".T", ".KS", ".KQ", ".HK", ".SS", ".SZ", ".TW", ".TWO", ".AX")
 ASIA_INDICES = {"^TWII", "^KS11", "^N225", "^HSI"}
@@ -496,7 +497,9 @@ def earnings_due(symbols: list[str], fundamentals: dict, previous: dict, tiers: 
     """Names to ask Yahoo about, most important first.
 
     First the names with a report inside the window (by Yahoo's next date or the one stored), and the
-    names whose report date has passed without results (`pending`), the nearest report first. Then a
+    names whose report date has passed without results (`pending`), the nearest report first. A report
+    whose EPS is in but whose revenue is not stays due for a month: Yahoo posts the quarter's income
+    statement days after the EPS, and the next quarter's date moves the name out of the window. Then a
     limited catch-up: names with no record, or whose newest stored report is old, which means a report
     was missed or the name was never inside the window. A catch-up name that still has nothing new is
     asked again a week later. Names refreshed in the last few hours are left out before the caps: in
@@ -527,6 +530,15 @@ def earnings_due(symbols: list[str], fundamentals: dict, previous: dict, tiers: 
             )
             if within(d, start, end)
         ]
+        newest_row = (prev.get("history") or [{}])[0]
+        reported = parse_day(newest_row.get("date"))
+        if (
+            reported is not None
+            and newest_row.get("epsActual") is not None
+            and newest_row.get("revActual") is None
+            and 0 <= (today - reported).days < EARN_REVENUE_DAYS
+        ):
+            days.append((today - reported).days)
         if days:
             distance[sym] = min(days)
             window.append(sym)
