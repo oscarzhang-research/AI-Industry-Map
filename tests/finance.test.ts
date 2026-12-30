@@ -123,6 +123,26 @@ describe('thesisPerformance', () => {
     ['2026-01-08', 115],
   ]);
 
+  it('never reports a level as hit on a day before the view was written', () => {
+    // The base price is dated a month before the view; the stock crossed the target in between.
+    const early = series([
+      ['2026-09-01', 100],
+      ['2026-09-02', 130],
+      ['2026-09-30', 110],
+      ['2026-10-01', 112],
+      ['2026-10-02', 114],
+    ]);
+    const view = { ...base, createdAt: '2026-10-01T15:00:00Z', basePrice: { price: 100, date: '2026-09-01' }, target: { price: 120 } };
+    expect(thesisPerformance(view, early).suggested).toBeUndefined();
+    // A close on or after the day it was written still counts.
+    const later = series([
+      ['2026-09-01', 100],
+      ['2026-09-30', 110],
+      ['2026-10-01', 121],
+    ]);
+    expect(thesisPerformance(view, later)).toMatchObject({ suggested: 'target-hit', suggestedOn: '2026-10-01' });
+  });
+
   it('scores a long from the base price and suggests target hit on the first close above it', () => {
     const p = thesisPerformance({ ...base, basePrice: { price: 100 }, target: { price: 120 }, stop: { price: 90 } }, s);
     expect(p.ret).toBeCloseTo(0.15);

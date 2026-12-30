@@ -64,6 +64,7 @@ EARN_RETRY_DAYS = 7  # ask again about a catch-up name that had nothing new
 EARN_REVENUE_DAYS = 30  # keep asking this long after a report for the revenue Yahoo posts days later
 EARN_REVENUE_LAG_DAYS = 100  # a report's quarter ended at most this long before it
 EARN_REPAIR = 30  # names per run whose newest report repeats the previous quarter's revenue
+EARN_FAILING_DAYS = 3  # a name whose calls failed this recently waits behind the other catch-up names
 START = "2022-10-01"  # a few weeks before ChatGPT's launch: covers the whole AI cycle
 ASIA_SUFFIXES = (".T", ".KS", ".KQ", ".HK", ".SS", ".SZ", ".TW", ".TWO", ".AX")
 ASIA_INDICES = {"^TWII", "^KS11", "^N225", "^HSI"}
@@ -489,15 +490,27 @@ def parse_day(text) -> date | None:
         return None
 
 
-def recently_checked(prev: dict, now: datetime) -> bool:
-    """Refreshed in the last EARN_REFRESH_HOURS, with no report due within a day either side."""
+def parse_time(value) -> datetime | None:
+    """A stored timestamp as an aware datetime; None for anything else (a missing, null or malformed value
+    in one record must not stop the whole earnings step)."""
+    if not isinstance(value, str):
+        return None
     try:
-        at = datetime.fromisoformat(prev.get("checkedAt", ""))
+        at = datetime.fromisoformat(value)
     except ValueError:
+        return None
+    return at if at.tzinfo is not None else at.replace(tzinfo=timezone.utc)
+
+
+def recently_checked(prev: dict, now: datetime) -> bool:
+    """Asked about in the last EARN_REFRESH_HOURS (answered or failed), with no report due or awaited
+    within a day either side."""
+    tried = [t for t in (parse_time(prev.get("checkedAt")), parse_time(prev.get("failedAt"))) if t is not None]
+    if not tried:
         return False
-    nxt = parse_day((prev.get("next") or {}).get("date"))
-    around = nxt is not None and abs((nxt - now.date()).days) <= 1
-    return not around and now - at < timedelta(hours=EARN_REFRESH_HOURS)
+    days = [parse_day((prev.get(k) or {}).get("date")) for k in ("next", "pending")]
+    around = any(d is not None and abs((d - now.date()).days) <= 1 for d in days)
+    return not around and now - max(tried) < timedelta(hours=EARN_REFRESH_HOURS)
 
 
 def split_since(splits: list | None, checked: datetime | None) -> date | None:
@@ -558,10 +571,7 @@ def earnings_due(symbols: list[str], fundamentals: dict, previous: dict, tiers: 
             )
             if within(d, start, end)
         ]
-        try:
-            checked_at = datetime.fromisoformat(prev.get("checkedAt", ""))
-        except ValueError:
-            checked_at = None
+        checked_at = parse_time(prev.get("checkedAt"))
         newest_row = (prev.get("history") or [{}])[0]
         reported = parse_day(newest_row.get("date"))
         age = (today - reported).days if reported is not None else None
@@ -590,16 +600,18 @@ def earnings_due(symbols: list[str], fundamentals: dict, previous: dict, tiers: 
         # Records of listings outside New York written before dates were local carry New York dates: redo them once.
         old_dates = bool(prev.get("history")) and prev.get("dates") != "local" and session_of(sym)[0] != "America/New_York"
         if newest is None or old_dates or (today - newest).days > EARN_STALE_DAYS:
-            try:
-                checked = datetime.fromisoformat(prev.get("checkedAt", ""))
-            except ValueError:
-                checked = None
-            if checked is None or old_dates or now - checked >= timedelta(days=EARN_RETRY_DAYS):
+            if checked_at is None or old_dates or now - checked_at >= timedelta(days=EARN_RETRY_DAYS):
                 catch_up.append(sym)
+
+    def failing(sym: str) -> bool:
+        """Yahoo's calls for this name failed in the last few days: it goes behind the names that answer."""
+        failed = parse_time((previous.get(sym) or {}).get("failedAt"))
+        return failed is not None and now - failed < timedelta(days=EARN_FAILING_DAYS)
+
     return (
         sorted(window, key=lambda s: (distance[s], *order(s)))[:EARN_MAX_SYMBOLS]
         + sorted(repair, key=order)[:EARN_REPAIR]
-        + sorted(catch_up, key=order)[:EARN_CATCH_UP]
+        + sorted(catch_up, key=lambda s: (failing(s), *order(s)))[:EARN_CATCH_UP]
     )
 
 
@@ -729,9 +741,10 @@ def fetch_earnings(symbols: list[str], fundamentals: dict, previous: dict, tiers
         except Exception as exc:
             print(f"  earnings {sym}: {exc}", file=sys.stderr)
             failed.append(sym)
-            # Mark the name as checked, or it would take a catch-up slot ahead of the others on every run;
-            # it is asked again on the usual schedule. A record with no report is not shown on the site.
-            result[sym] = {**prev, "checkedAt": now.isoformat(timespec="minutes")}
+            # Note the failure without calling the name checked: it is tried again at the next refresh and,
+            # among catch-up names, after the ones that answer. Stamping it as checked made one Yahoo
+            # outage push every catch-up name back a week. A record with no report is not shown on the site.
+            result[sym] = {**prev, "failedAt": now.isoformat(timespec="minutes")}
             time.sleep(1.0)
             continue
         estimated = bool((fundamentals.get(sym) or {}).get("earningsEstimated", False))

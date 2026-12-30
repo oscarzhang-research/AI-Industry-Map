@@ -68,7 +68,9 @@ if (input) {
     pending.map(({ rec }) => {
       const fields = translatableFields(rec);
       const old = rec.translation?.fields ?? {};
-      return [rec.id, Object.fromEntries(Object.entries(fields).map(([k, v]) => [k, { source: v, previous: old[k] }]))];
+      // The earlier English is offered as a starting point, except for list items named by position:
+      // after an item is deleted or inserted, `updates.1` may be another item's text.
+      return [rec.id, Object.fromEntries(Object.entries(fields).map(([k, v]) => [k, { source: v, previous: /^(updates|scenarios|related|versions)\.\d+\./.test(k) ? undefined : old[k] }]))];
     }),
   );
   const jsonFile = arg('json');

@@ -518,7 +518,9 @@ export function thesisPerformance(
     const move = sign * (close / base - 1);
     if (move > maxF) maxF = move;
     if (move < maxA) maxA = move;
-    if (series.d[i] <= start) continue;
+    // Levels are judged on closes after the base date, and never on a day before the view existed:
+    // a base price dated earlier by hand must not report a target as hit before it was written.
+    if (series.d[i] <= start || series.d[i] < created) continue;
     if (!hitTarget && perf.target && (sign > 0 ? close >= perf.target : close <= perf.target)) hitTarget = series.d[i];
     if (!hitStop && perf.stop && (sign > 0 ? close <= perf.stop : close >= perf.stop)) hitStop = series.d[i];
   }

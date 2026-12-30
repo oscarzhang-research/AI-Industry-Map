@@ -10,7 +10,7 @@ import os
 import sys
 import tempfile
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -216,7 +216,7 @@ class EarningsTests(unittest.TestCase):
         fundamentals["S199"] = {"nextEarnings": "2026-10-28"}  # reports today: first, ahead of core names
         self.assertEqual(fp.earnings_due(symbols, fundamentals, previous, tiers, now)[:2], ["S199", "S000"])
 
-    def test_a_failed_name_waits_like_one_with_nothing_new(self):
+    def test_a_failed_name_is_tried_again_at_the_next_refresh_behind_the_ones_that_answer(self):
         class Boom:
             def __init__(self, sym):
                 raise RuntimeError("Too Many Requests")
@@ -227,10 +227,37 @@ class EarningsTests(unittest.TestCase):
         with mock.patch.dict(sys.modules, {"yfinance": fake}), mock.patch.object(fp.time, "sleep"):
             result, failed = fp.fetch_earnings(["NEW", "OLD"], {}, {"OLD": old}, {})
         self.assertEqual(failed, ["NEW", "OLD"])
-        self.assertEqual(set(result["NEW"]), {"checkedAt"})
+        self.assertEqual(set(result["NEW"]), {"failedAt"})  # not stamped as checked
         self.assertEqual(result["OLD"]["history"], old["history"])
+        self.assertNotIn("checkedAt", result["OLD"])
         now = datetime.now(timezone.utc)
+        # Not again within the refresh interval, but at the next one: an outage must not cost a week.
         self.assertEqual(fp.earnings_due(["NEW", "OLD"], {}, result, {}, now), [])
+        later = now + timedelta(hours=10)
+        self.assertEqual(fp.earnings_due(["NEW", "OLD"], {}, result, {}, later), ["NEW", "OLD"])
+        # A name that has not failed is asked first, whatever the alphabet says.
+        self.assertEqual(fp.earnings_due(["NEW", "OLD", "ZED"], {}, result, {}, later), ["ZED", "NEW", "OLD"])
+        # After a few quiet days the failure no longer counts against it.
+        self.assertEqual(fp.earnings_due(["NEW", "ZED"], {}, result, {}, now + timedelta(days=4)), ["NEW", "ZED"])
+
+    def test_a_malformed_timestamp_in_one_record_does_not_stop_the_step(self):
+        now = datetime(2026, 12, 30, 12, 0, tzinfo=timezone.utc)
+        for bad in (None, 20261230, "yesterday", "2026-12-30T11:00"):  # the last one has no time zone
+            rec = {"checkedAt": bad, "history": [], "dates": "local"}
+            fp.recently_checked(rec, now)
+            fp.earnings_due(["X"], {}, {"X": rec}, {}, now)
+        self.assertIsNone(fp.parse_time(None))
+        self.assertEqual(fp.parse_time("2026-12-30T11:00"), datetime(2026, 12, 30, 11, 0, tzinfo=timezone.utc))
+        # A timestamp without a zone is read as UTC: an hour ago is recent.
+        self.assertTrue(fp.recently_checked({"checkedAt": "2026-12-30T11:00"}, now))
+
+    def test_a_report_still_awaited_is_not_skipped_as_recently_checked(self):
+        now = datetime(2026, 12, 30, 12, 0, tzinfo=timezone.utc)
+        hour_ago = "2026-12-30T11:00+00:00"
+        self.assertTrue(fp.recently_checked({"checkedAt": hour_ago, "next": {"date": "2027-02-10"}}, now))
+        self.assertFalse(fp.recently_checked({"checkedAt": hour_ago, "next": {"date": "2026-12-30"}}, now))
+        # The report date passed yesterday and the results have not come: keep asking on every run.
+        self.assertFalse(fp.recently_checked({"checkedAt": hour_ago, "pending": {"date": "2026-12-29"}, "next": {"date": "2027-03-01"}}, now))
 
 
 class Statement:
