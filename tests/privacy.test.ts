@@ -32,6 +32,34 @@ describe('privacy scan', () => {
     expect(privateTermsFrom('tokenExpires: 2027-10-10\n')).toEqual([]);
   });
 
+  it('finds private terms split by whitespace, tags or entities', () => {
+    const terms = ['Jane Doe', '张伟', 'Acme University'];
+    const flagged = [
+      '<p>Prepared for Jane Doe</p>',
+      '<p>Prepared for Jane\n    Doe</p>',
+      '<p>Prepared for Jane&nbsp;Doe</p>',
+      '<p><b>Jane</b> <b>Doe</b></p>',
+      '<p><span>张</span>伟</p>',
+      '<p>张\n伟</p>',
+      '<p>&#24352;&#20255;</p>',
+      '<p>&#x5f20;&#x4f1f;</p>',
+      '<p>Acme   University alumni</p>',
+    ];
+    for (const html of flagged) expect(reportConcerns(html, { privateTerms: terms }), html).toEqual(['a term from your private list']);
+    expect(reportConcerns('<p>Janet Doherty, a sleek design</p>', { privateTerms: [...terms, 'Lee'] })).toEqual([]);
+    expect(reportConcerns('<p>Plain &amp;nbsp; text</p>', { privateTerms: ['nbsp text'] })).toEqual([]); // decoded once only
+  });
+
+  it('decodes entities for the built-in checks without loosening them', () => {
+    expect(reportConcerns('<p>write to me&#64;example.org</p>')).toEqual(['an email address']);
+    expect(reportConcerns('<table><tr><td>+12</td><td>345</td><td>678</td><td>901</td></tr></table>')).toEqual([]);
+  });
+
+  it('reads quoted inline items that hold commas', () => {
+    expect(privateTermsFrom('privateTerms: ["Doe, Jane", Acme]\n')).toEqual(['Doe, Jane', 'Acme']);
+    expect(privateTermsFrom("privateTerms: ['O''Brien', 王小明]  # names\n")).toEqual(["O'Brien", '王小明']);
+  });
+
   it('recognises broker research by its boilerplate', () => {
     expect(looksLikeBrokerResearch('Analyst Certification … Important Disclosures …')).toBe(true);
     expect(looksLikeBrokerResearch('证券研究报告 … 分析师声明 …')).toBe(true);

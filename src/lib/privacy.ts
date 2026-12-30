@@ -2,6 +2,7 @@
 // One scanner for the browser (upload dialog) and the maintenance scripts (ingest, inbox, validate).
 // It errs on the side of "keep it private": a flagged report can still be published after a person has
 // looked at it (npm run ingest -- <file> --force-public).
+import { parse as parseYaml } from 'yaml';
 
 /** Visible text of an HTML document (scripts, styles, comments and tags removed). */
 export function htmlText(html: string): string {
@@ -23,13 +24,25 @@ export function scannableText(html: string): string {
   return parts.join('\n');
 }
 
+const ENTITIES: Record<string, string> = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"' };
+
+/** Decode the HTML entities a name could be hidden behind (&nbsp;, &amp;, &#24352;, &#x5f20;), in one pass. */
+export function decodeEntities(text: string): string {
+  return text.replace(/&(?:(nbsp|amp|lt|gt|quot)|#(\d{1,7})|#x([0-9a-f]{1,6}));/gi, (all, name: string | undefined, dec: string | undefined, hex: string | undefined) => {
+    if (name) return ENTITIES[name.toLowerCase()];
+    const code = dec ? Number(dec) : parseInt(hex!, 16);
+    return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : all;
+  });
+}
+
 const NOT_AN_ADDRESS = /\.(png|jpe?g|gif|svg|webp|avif|ico|css|js|mjs|json|map|woff2?|ttf|otf)$/i;
 
 /**
  * Kinds of personal detail found in a text. `privateTerms` are words the owner never wants published
  * (names, a school, an employer); they live in the private vault's settings, never in this repository.
  */
-export function privacyHits(text: string, privateTerms: string[] = []): string[] {
+export function privacyHits(rawText: string, privateTerms: string[] = []): string[] {
+  const text = decodeEntities(rawText);
   const hits = new Set<string>();
   // "name@2x.png" and "chart.js@4.4.1" are not addresses.
   for (const m of text.matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g)) {
@@ -45,12 +58,23 @@ export function privacyHits(text: string, privateTerms: string[] = []): string[]
     [/女朋友|男朋友|老婆|老公|写给|寫給/, 'personal terms in Chinese'],
   ];
   for (const [re, label] of checks) if (re.test(text)) hits.add(label);
-  const lower = text.toLowerCase();
+  // A name wrapped across lines or split by tags ("<b>Jane</b> <b>Doe</b>") is still the name. Whitespace is
+  // collapsed only here: the checks above are tuned on the text as written.
+  const lower = text.toLowerCase().replace(/\s+/g, ' ');
+  let joined: string | undefined;
   for (const raw of privateTerms) {
-    const term = String(raw ?? '').trim().toLowerCase();
+    const term = String(raw ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
     if (term.length < 2) continue;
-    // Latin terms match whole words ("Lee" must not match "sleek"); Chinese has no word breaks.
-    const found = /^[\x20-\x7e]+$/.test(term) ? new RegExp(`(?<![a-z0-9])${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![a-z0-9])`).test(lower) : lower.includes(term);
+    let found: boolean;
+    if (/^[\x20-\x7e]+$/.test(term)) {
+      // Latin terms match whole words ("Lee" must not match "sleek").
+      const words = term.split(' ').map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+      found = new RegExp(`(?<![a-z0-9])${words.join('\\s+')}(?![a-z0-9])`).test(lower);
+    } else {
+      found = lower.includes(term);
+      // Chinese has no word breaks, so a tag or line break inside a name leaves a space to ignore.
+      if (!found && !/[a-z]/.test(term)) found = (joined ??= lower.replace(/\s/g, '')).includes(term.replace(/\s/g, ''));
+    }
     if (found) hits.add('a term from your private list');
   }
   return [...hits];
@@ -99,7 +123,16 @@ export function reportConcerns(html: string, opts: { meta?: string; privateTerms
 export function privateTermsFrom(settingsYaml: string | undefined): string[] {
   if (!settingsYaml) return [];
   const inline = /^privateTerms:\s*\[(.*)\]\s*(#.*)?$/m.exec(settingsYaml);
-  if (inline) return inline[1].split(',').map((s) => s.trim().replace(/^["']|["']$/g, '')).filter(Boolean);
+  if (inline) {
+    // A quoted item can hold a comma ("Doe, Jane"), so read the list as YAML.
+    try {
+      const list = parseYaml(`[${inline[1]}]`) as unknown;
+      if (Array.isArray(list)) return list.map((x) => String(x ?? '').trim()).filter(Boolean);
+    } catch {
+      // fall through to a plain split
+    }
+    return inline[1].split(',').map((s) => s.trim().replace(/^["']|["']$/g, '')).filter(Boolean);
+  }
   const block = /^privateTerms:\s*(#.*)?\n((?:[ \t]+-[ \t]*.*\n?)+)/m.exec(settingsYaml);
   if (!block) return [];
   return block[2].split('\n').map((l) => l.replace(/^[ \t]+-[ \t]*/, '').replace(/\s+#.*$/, '').trim().replace(/^["']|["']$/g, '')).filter(Boolean);
