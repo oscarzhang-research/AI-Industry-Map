@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { alignQuote, earningsMove, epsSurprise, impliedShares, parseValuationCsv, parseValuationSnapshots, rebaseValuation, revenueSurprise, smoothValuation, steadyMultiple, valuationNear } from '../src/lib/finance.ts';
-import { dropDuplicateReports, earningsFlag, fmtEps, onTodaysBasis, recentReports, reportTimeLabel, upcomingReports, withMarketDates } from '../src/lib/earnings.ts';
+import { dropDuplicateReports, earningsFlag, fixUnsplitActuals, fmtEps, onTodaysBasis, recentReports, reportTimeLabel, upcomingReports, withMarketDates } from '../src/lib/earnings.ts';
 import type { EarningsFile, PriceSeries, Quote, SiteData } from '../src/lib/types.ts';
 
 const CSV = `date,pe,fpe,ev_ebitda,ps,mcap,tgt,tgt_hi,tgt_lo,analysts,rec
@@ -296,5 +296,27 @@ describe('duplicate report rows', () => {
     expect(dropDuplicateReports(distinct)).toBe(distinct);
     const apart = [later, { ...earlier, date: '2026-10-20' }]; // 17 days apart
     expect(dropDuplicateReports(apart)).toBe(apart);
+  });
+});
+
+describe('an actual EPS left on the pre-split basis', () => {
+  // Shaped like LS Electric: 5-for-1 split on 2026-04-13, and the next report's actual not divided by 5.
+  const splits: [string, number][] = [['2026-04-13', 5]];
+  const rows = [
+    { date: '2026-08-14', epsActual: 790, epsEst: 832.4 },
+    { date: '2026-05-14', epsActual: 4052, epsEst: 623.86 },
+    { date: '2026-03-18', epsActual: 560.2, epsEst: 485.53 },
+  ];
+
+  it('divides it by the split', () => {
+    expect(fixUnsplitActuals(rows, splits).map((h) => h.epsActual)).toEqual([790, 810.4, 560.2]);
+  });
+
+  it('leaves a real beat, an old split and other adjustments alone', () => {
+    // Twice the estimate after a 2-for-1 split, in line with the quarters around it: a real beat.
+    const beat = [{ date: '2026-05-14', epsActual: 1.2, epsEst: 0.6 }, { date: '2026-02-14', epsActual: 1.1, epsEst: 1 }];
+    expect(fixUnsplitActuals(beat, [['2026-04-13', 2]])).toBe(beat);
+    expect(fixUnsplitActuals(rows, [['2025-10-01', 5]])).toBe(rows); // more than 120 days before
+    expect(fixUnsplitActuals(rows, [['2026-04-13', 1.086]])).toBe(rows);
   });
 });

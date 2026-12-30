@@ -176,3 +176,36 @@ export function dropDuplicateReports(history: EarningsReport[]): EarningsReport[
   });
   return drop.size ? history.filter((_, i) => !drop.has(i)) : history;
 }
+
+/**
+ * Divide an actual EPS that the feed left on the pre-split basis by the split. LS Electric split 5-for-1 on
+ * 2026-04-13; its row of 2026-05-14 reads 4,052 against an estimate of 623.86, while the quarters around it
+ * are 560, 790 and 949. A row is changed when a split of ratio R (at least 1.5) took effect in the 120 days
+ * before it, actual / estimate is within a factor of 1.4 of R (LS Electric: 6.5 against 5, a beat on top of
+ * the split), and the actual divided by R is closer to the nearest other quarter's actual than the figure as
+ * given, so that a real beat soon after a split is not mistaken for one.
+ */
+export function fixUnsplitActuals(history: EarningsReport[], splits: [string, number][] | undefined): EarningsReport[] {
+  const big = (splits ?? []).filter(([, r]) => r >= 1.5);
+  if (!big.length) return history;
+  let changed = false;
+  const out = history.map((h, i) => {
+    const { epsActual: a, epsEst: e } = h;
+    if (a === undefined || e === undefined || !(a > 0) || !(e > 0)) return h;
+    const nearest = history
+      .filter((o, j) => j !== i && o.epsActual !== undefined && o.epsActual > 0)
+      .sort((x, y) => Math.abs(daysBetween(x.date, h.date)) - Math.abs(daysBetween(y.date, h.date)))[0]?.epsActual;
+    if (nearest === undefined) return h;
+    for (const [day, r] of big) {
+      const gap = daysBetween(day, h.date);
+      if (gap < 0 || gap > 120) continue;
+      const ratio = a / e;
+      if (ratio < r / 1.4 || ratio > r * 1.4) continue;
+      if (Math.abs(Math.log(a / r / nearest)) >= Math.abs(Math.log(a / nearest))) continue;
+      changed = true;
+      return { ...h, epsActual: a / r };
+    }
+    return h;
+  });
+  return changed ? out : history;
+}
