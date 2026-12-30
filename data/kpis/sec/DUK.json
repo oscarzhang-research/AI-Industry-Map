@@ -3,10 +3,8 @@
  "cik": "0001326160",
  "name": "Duke Energy CORP",
  "company": "duke",
- "updatedAt": "2026-10-14T06:41:33+00:00",
+ "updatedAt": "2026-12-30T01:49:26+00:00",
  "revenue": [
-  {"start": "2015-07-01", "end": "2015-09-30", "value": 6202000000, "fy": 2015, "fp": "Q3", "form": "10-K", "filed": "2017-02-24", "derived": false, "concept": "SalesRevenueNet"},
-  {"start": "2015-10-01", "end": "2015-12-31", "value": 5075000000, "fy": 2015, "fp": "Q4", "form": "10-K", "filed": "2017-02-24", "derived": false, "concept": "SalesRevenueNet"},
   {"start": "2016-01-01", "end": "2016-03-31", "value": 5377000000, "fy": 2016, "fp": "Q1", "form": "10-K", "filed": "2017-02-24", "derived": false, "concept": "SalesRevenueNet"},
   {"start": "2016-04-01", "end": "2016-06-30", "value": 5213000000, "fy": 2016, "fp": "Q2", "form": "10-Q", "filed": "2017-08-03", "derived": false, "concept": "Revenues"},
   {"start": "2016-07-01", "end": "2016-09-30", "value": 6576000000, "fy": 2016, "fp": "Q3", "form": "10-K", "filed": "2017-02-24", "derived": false, "concept": "SalesRevenueNet"},
@@ -41,14 +39,14 @@
   {"start": "2024-07-01", "end": "2024-09-30", "value": 8127000000, "fy": 2024, "fp": "Q3", "form": "10-Q", "filed": "2025-11-07", "derived": false, "concept": "RevenueFromContractWithCustomerIncludingAssessedTax"},
   {"start": "2024-10-01", "end": "2024-12-31", "value": 7240000000, "fy": 2024, "fp": "Q4", "form": "10-K", "filed": "2026-02-26", "derived": true, "concept": "RevenueFromContractWithCustomerIncludingAssessedTax"},
   {"start": "2025-01-01", "end": "2025-03-31", "value": 8218000000, "fy": 2025, "fp": "Q1", "form": "10-Q", "filed": "2026-05-05", "derived": false, "concept": "RevenueFromContractWithCustomerIncludingAssessedTax"},
-  {"start": "2025-04-01", "end": "2025-06-30", "value": 7373000000, "fy": 2025, "fp": "Q2", "form": "10-Q", "filed": "2025-08-05", "derived": false, "concept": "RevenueFromContractWithCustomerIncludingAssessedTax"},
-  {"start": "2025-07-01", "end": "2025-09-30", "value": 8377000000, "fy": 2025, "fp": "Q3", "form": "10-Q", "filed": "2025-11-07", "derived": false, "concept": "RevenueFromContractWithCustomerIncludingAssessedTax"},
-  {"start": "2025-10-01", "end": "2025-12-31", "value": 7773000000, "fy": 2025, "fp": "Q4", "form": "10-K", "filed": "2026-02-26", "derived": true, "concept": "RevenueFromContractWithCustomerIncludingAssessedTax"},
-  {"start": "2026-01-01", "end": "2026-03-31", "value": 8995000000, "fy": 2026, "fp": "Q1", "form": "10-Q", "filed": "2026-05-05", "derived": false, "concept": "RevenueFromContractWithCustomerIncludingAssessedTax"}
+  {"start": "2025-04-01", "end": "2025-06-30", "value": 7373000000, "fy": 2025, "fp": "Q2", "form": "10-Q", "filed": "2026-08-04", "derived": false, "concept": "RevenueFromContractWithCustomerIncludingAssessedTax"},
+  {"start": "2025-07-01", "end": "2025-09-30", "value": 8377000000, "fy": 2025, "fp": "Q3", "form": "10-Q", "filed": "2026-11-05", "derived": false, "concept": "RevenueFromContractWithCustomerIncludingAssessedTax"},
+  {"start": "2025-10-01", "end": "2025-12-31", "value": 7773000000, "fy": 2025, "fp": "Q4", "form": "10-Q", "filed": "2026-11-05", "derived": true, "concept": "RevenueFromContractWithCustomerIncludingAssessedTax"},
+  {"start": "2026-01-01", "end": "2026-03-31", "value": 8995000000, "fy": 2026, "fp": "Q1", "form": "10-Q", "filed": "2026-05-05", "derived": false, "concept": "RevenueFromContractWithCustomerIncludingAssessedTax"},
+  {"start": "2026-04-01", "end": "2026-06-30", "value": 7428000000, "fy": 2026, "fp": "Q2", "form": "10-Q", "filed": "2026-08-04", "derived": false, "concept": "RevenueFromContractWithCustomerIncludingAssessedTax"},
+  {"start": "2026-07-01", "end": "2026-09-30", "value": 9101000000, "fy": 2026, "fp": "Q3", "form": "10-Q", "filed": "2026-11-05", "derived": false, "concept": "RevenueFromContractWithCustomerIncludingAssessedTax"}
  ],
  "capex": [
-  {"start": "2016-04-01", "end": "2016-06-30", "value": 1748000000, "fy": 2016, "fp": "Q2", "form": "10-Q", "filed": "2017-08-03", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
-  {"start": "2016-07-01", "end": "2016-09-30", "value": 1859000000, "fy": 2016, "fp": "Q3", "form": "10-Q", "filed": "2017-11-03", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2016-10-01", "end": "2016-12-31", "value": 2649000000, "fy": 2016, "fp": "Q4", "form": "10-K", "filed": "2019-02-28", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2017-01-01", "end": "2017-03-31", "value": 2160000000, "fy": 2017, "fp": "Q1", "form": "10-Q", "filed": "2018-05-10", "derived": false, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2017-04-01", "end": "2017-06-30", "value": 1771000000, "fy": 2017, "fp": "Q2", "form": "10-Q", "filed": "2018-08-02", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
@@ -83,9 +81,15 @@
   {"start": "2024-07-01", "end": "2024-09-30", "value": 2987000000, "fy": 2024, "fp": "Q3", "form": "10-Q", "filed": "2025-11-07", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2024-10-01", "end": "2024-12-31", "value": 3089000000, "fy": 2024, "fp": "Q4", "form": "10-K", "filed": "2026-02-26", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2025-01-01", "end": "2025-03-31", "value": 3148000000, "fy": 2025, "fp": "Q1", "form": "10-Q", "filed": "2026-05-05", "derived": false, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
-  {"start": "2025-04-01", "end": "2025-06-30", "value": 3280000000, "fy": 2025, "fp": "Q2", "form": "10-Q", "filed": "2026-05-05", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
-  {"start": "2025-07-01", "end": "2025-09-30", "value": 3453000000, "fy": 2025, "fp": "Q3", "form": "10-Q", "filed": "2025-11-07", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
-  {"start": "2025-10-01", "end": "2025-12-31", "value": 4143000000, "fy": 2025, "fp": "Q4", "form": "10-K", "filed": "2026-02-26", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
-  {"start": "2026-01-01", "end": "2026-03-31", "value": 4088000000, "fy": 2026, "fp": "Q1", "form": "10-Q", "filed": "2026-05-05", "derived": false, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"}
+  {"start": "2025-04-01", "end": "2025-06-30", "value": 3280000000, "fy": 2025, "fp": "Q2", "form": "10-Q", "filed": "2026-08-04", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
+  {"start": "2025-07-01", "end": "2025-09-30", "value": 3453000000, "fy": 2025, "fp": "Q3", "form": "10-Q", "filed": "2026-11-05", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
+  {"start": "2025-10-01", "end": "2025-12-31", "value": 4143000000, "fy": 2025, "fp": "Q4", "form": "10-Q", "filed": "2026-11-05", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
+  {"start": "2026-01-01", "end": "2026-03-31", "value": 4088000000, "fy": 2026, "fp": "Q1", "form": "10-Q", "filed": "2026-05-05", "derived": false, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
+  {"start": "2026-04-01", "end": "2026-06-30", "value": 4152000000, "fy": 2026, "fp": "Q2", "form": "10-Q", "filed": "2026-08-04", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
+  {"start": "2026-07-01", "end": "2026-09-30", "value": 4326000000, "fy": 2026, "fp": "Q3", "form": "10-Q", "filed": "2026-11-05", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"}
+ ],
+ "filings": [
+  {"accn": "0001326160-26-000040", "form": "10-Q", "period": "2026-06-30", "filed": "2026-08-04", "rules": "603f0ad7", "fy": 2026, "fp": "Q2", "facts": [{"concept": "PaymentsToAcquirePropertyPlantAndEquipment", "start": "2025-01-01", "end": "2025-06-30", "val": 6428000000}, {"concept": "PaymentsToAcquirePropertyPlantAndEquipment", "start": "2026-01-01", "end": "2026-06-30", "val": 8240000000}, {"concept": "RevenueFromContractWithCustomerIncludingAssessedTax", "start": "2025-01-01", "end": "2025-06-30", "val": 15591000000}, {"concept": "RevenueFromContractWithCustomerIncludingAssessedTax", "start": "2025-04-01", "end": "2025-06-30", "val": 7373000000}, {"concept": "RevenueFromContractWithCustomerIncludingAssessedTax", "start": "2026-01-01", "end": "2026-06-30", "val": 16423000000}, {"concept": "RevenueFromContractWithCustomerIncludingAssessedTax", "start": "2026-04-01", "end": "2026-06-30", "val": 7428000000}], "candidates": {"revenue": {"RegulatedAndUnregulatedOperatingRevenue": 16770000000, "RegulatedOperatingRevenueElectricNonNuclear": 14906000000, "RegulatedOperatingRevenueGas": 1715000000, "RevenueNotFromContractWithCustomer": 347000000, "UnregulatedOperatingRevenue": 149000000}, "capex": {"PaymentsToAcquireInvestments": 10187000000, "CapitalExpendituresIncurredButNotYetPaid": 2574000000, "PublicUtilitiesAllowanceForFundsUsedDuringConstructionCapitalizedCostOfEquity": 182000000}}},
+  {"accn": "0001326160-26-000051", "form": "10-Q", "period": "2026-09-30", "filed": "2026-11-05", "rules": "603f0ad7", "fy": 2026, "fp": "Q3", "facts": [{"concept": "PaymentsToAcquirePropertyPlantAndEquipment", "start": "2025-01-01", "end": "2025-09-30", "val": 9881000000}, {"concept": "PaymentsToAcquirePropertyPlantAndEquipment", "start": "2026-01-01", "end": "2026-09-30", "val": 12566000000}, {"concept": "RevenueFromContractWithCustomerIncludingAssessedTax", "start": "2025-01-01", "end": "2025-09-30", "val": 23968000000}, {"concept": "RevenueFromContractWithCustomerIncludingAssessedTax", "start": "2025-07-01", "end": "2025-09-30", "val": 8377000000}, {"concept": "RevenueFromContractWithCustomerIncludingAssessedTax", "start": "2026-01-01", "end": "2026-09-30", "val": 25524000000}, {"concept": "RevenueFromContractWithCustomerIncludingAssessedTax", "start": "2026-07-01", "end": "2026-09-30", "val": 9101000000}], "candidates": {"revenue": {"RegulatedAndUnregulatedOperatingRevenue": 25874000000, "RegulatedOperatingRevenueElectricNonNuclear": 23583000000, "RegulatedOperatingRevenueGas": 2073000000, "RevenueNotFromContractWithCustomer": 350000000, "UnregulatedOperatingRevenue": 218000000}, "capex": {"PaymentsToAcquireInvestments": 12816000000, "CapitalExpendituresIncurredButNotYetPaid": 2606000000, "PublicUtilitiesAllowanceForFundsUsedDuringConstructionCapitalizedCostOfEquity": 286000000}}}
  ]
 }

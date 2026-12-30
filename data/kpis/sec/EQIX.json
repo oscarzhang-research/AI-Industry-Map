@@ -3,7 +3,7 @@
  "cik": "0001101239",
  "name": "EQUINIX INC",
  "company": "equinix",
- "updatedAt": "2026-10-29T01:20:10+00:00",
+ "updatedAt": "2026-12-30T01:49:26+00:00",
  "revenue": [
   {"start": "2016-10-01", "end": "2016-12-31", "value": 942647000, "fy": 2016, "fp": "Q4", "form": "10-K", "filed": "2019-02-22", "derived": true, "concept": "Revenues"},
   {"start": "2017-01-01", "end": "2017-03-31", "value": 949525000, "fy": 2017, "fp": "Q1", "form": "10-K", "filed": "2019-02-22", "derived": false, "concept": "Revenues"},
@@ -47,8 +47,6 @@
   {"start": "2026-07-01", "end": "2026-09-30", "value": 2571000000, "fy": 2026, "fp": "Q3", "form": "10-Q", "filed": "2026-10-28", "derived": false, "concept": "RevenueFromContractWithCustomerExcludingAssessedTax"}
  ],
  "capex": [
-  {"start": "2015-10-01", "end": "2015-12-31", "value": 232082000, "fy": 2015, "fp": "Q4", "form": "10-K", "filed": "2018-02-26", "derived": true, "concept": "PaymentsToAcquireProductiveAssets"},
-  {"start": "2016-01-01", "end": "2016-03-31", "value": 197700000, "fy": 2016, "fp": "Q1", "form": "10-Q", "filed": "2017-05-05", "derived": false, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2016-04-01", "end": "2016-06-30", "value": 249867000, "fy": 2016, "fp": "Q2", "form": "10-Q", "filed": "2017-08-04", "derived": false, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2016-07-01", "end": "2016-09-30", "value": 279477000, "fy": 2016, "fp": "Q3", "form": "10-Q", "filed": "2017-11-03", "derived": false, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2017-01-01", "end": "2017-03-31", "value": 277242000, "fy": 2017, "fp": "Q1", "form": "10-Q", "filed": "2018-05-04", "derived": false, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
@@ -85,7 +83,9 @@
   {"start": "2025-01-01", "end": "2025-03-31", "value": 750000000, "fy": 2025, "fp": "Q1", "form": "10-Q", "filed": "2026-04-29", "derived": false, "concept": "PaymentsToAcquireProductiveAssets"},
   {"start": "2025-04-01", "end": "2025-06-30", "value": 989000000, "fy": 2025, "fp": "Q2", "form": "10-Q", "filed": "2025-07-30", "derived": false, "concept": "PaymentsToAcquireProductiveAssets"},
   {"start": "2025-07-01", "end": "2025-09-30", "value": 1136000000, "fy": 2025, "fp": "Q3", "form": "10-Q", "filed": "2025-10-29", "derived": false, "concept": "PaymentsToAcquireProductiveAssets"},
-  {"start": "2025-10-01", "end": "2025-12-31", "value": 1436000000, "fy": 2025, "fp": "Q4", "form": "10-K", "filed": "2026-02-11", "derived": true, "concept": "PaymentsToAcquireProductiveAssets"},
-  {"start": "2026-01-01", "end": "2026-03-31", "value": 1256000000, "fy": 2026, "fp": "Q1", "form": "10-Q", "filed": "2026-04-29", "derived": false, "concept": "PaymentsToAcquireProductiveAssets"}
+  {"start": "2025-10-01", "end": "2025-12-31", "value": 1436000000, "fy": 2025, "fp": "Q4", "form": "10-Q", "filed": "2026-10-28", "derived": true, "concept": "PaymentsToAcquireProductiveAssets"},
+  {"start": "2026-01-01", "end": "2026-03-31", "value": 1256000000, "fy": 2026, "fp": "Q1", "form": "10-Q", "filed": "2026-04-29", "derived": false, "concept": "PaymentsToAcquireProductiveAssets"},
+  {"start": "2026-04-01", "end": "2026-06-30", "value": 1578000000, "fy": 2026, "fp": "Q2", "form": "10-Q", "filed": "2026-07-29", "derived": true, "concept": "PaymentsToAcquireProductiveAssets"},
+  {"start": "2026-07-01", "end": "2026-09-30", "value": 1558000000, "fy": 2026, "fp": "Q3", "form": "10-Q", "filed": "2026-10-28", "derived": true, "concept": "PaymentsToAcquireProductiveAssets"}
  ]
 }

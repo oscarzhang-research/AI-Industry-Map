@@ -3,7 +3,7 @@
  "cik": "0001158114",
  "name": "APPLIED OPTOELECTRONICS, INC.",
  "company": "aaoi",
- "updatedAt": "2026-12-30T01:37:03+00:00",
+ "updatedAt": "2026-12-30T01:49:26+00:00",
  "revenue": [
   {"start": "2016-10-01", "end": "2016-12-31", "value": 84900000, "fy": 2016, "fp": "Q4", "form": "10-K", "filed": "2018-02-28", "derived": false, "concept": "SalesRevenueNet"},
   {"start": "2017-01-01", "end": "2017-03-31", "value": 96224000, "fy": 2017, "fp": "Q1", "form": "10-Q", "filed": "2018-05-08", "derived": false, "concept": "Revenues"},
@@ -47,8 +47,6 @@
   {"start": "2026-07-01", "end": "2026-09-30", "value": 269875000, "fy": 2026, "fp": "Q3", "form": "10-Q", "filed": "2026-11-05", "derived": false, "concept": "RevenueFromContractWithCustomerExcludingAssessedTax"}
  ],
  "capex": [
-  {"start": "2016-01-01", "end": "2016-03-31", "value": 16215000, "fy": 2016, "fp": "Q1", "form": "10-Q", "filed": "2017-05-09", "derived": false, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
-  {"start": "2016-04-01", "end": "2016-06-30", "value": 17553000, "fy": 2016, "fp": "Q2", "form": "10-Q", "filed": "2017-08-08", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2016-07-01", "end": "2016-09-30", "value": 6565000, "fy": 2016, "fp": "Q3", "form": "10-Q", "filed": "2017-11-08", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2016-10-01", "end": "2016-12-31", "value": 9109000, "fy": 2016, "fp": "Q4", "form": "10-K", "filed": "2019-02-26", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2017-01-01", "end": "2017-03-31", "value": 7554000, "fy": 2017, "fp": "Q1", "form": "10-Q", "filed": "2018-05-08", "derived": false, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
@@ -83,9 +81,11 @@
   {"start": "2024-07-01", "end": "2024-09-30", "value": 6288000, "fy": 2024, "fp": "Q3", "form": "10-Q", "filed": "2025-11-06", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2024-10-01", "end": "2024-12-31", "value": 28379000, "fy": 2024, "fp": "Q4", "form": "10-K", "filed": "2026-02-26", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2025-01-01", "end": "2025-03-31", "value": 28389000, "fy": 2025, "fp": "Q1", "form": "10-Q", "filed": "2026-05-07", "derived": false, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
-  {"start": "2025-04-01", "end": "2025-06-30", "value": 25479000, "fy": 2025, "fp": "Q2", "form": "10-Q", "filed": "2026-05-07", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
-  {"start": "2025-07-01", "end": "2025-09-30", "value": 50245000, "fy": 2025, "fp": "Q3", "form": "10-Q", "filed": "2025-11-06", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
-  {"start": "2025-10-01", "end": "2025-12-31", "value": 75035000, "fy": 2025, "fp": "Q4", "form": "10-K", "filed": "2026-02-26", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
-  {"start": "2026-01-01", "end": "2026-03-31", "value": 58225000, "fy": 2026, "fp": "Q1", "form": "10-Q", "filed": "2026-05-07", "derived": false, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"}
+  {"start": "2025-04-01", "end": "2025-06-30", "value": 25479000, "fy": 2025, "fp": "Q2", "form": "10-Q", "filed": "2026-08-06", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
+  {"start": "2025-07-01", "end": "2025-09-30", "value": 50245000, "fy": 2025, "fp": "Q3", "form": "10-Q", "filed": "2026-11-05", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
+  {"start": "2025-10-01", "end": "2025-12-31", "value": 75035000, "fy": 2025, "fp": "Q4", "form": "10-Q", "filed": "2026-11-05", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
+  {"start": "2026-01-01", "end": "2026-03-31", "value": 58225000, "fy": 2026, "fp": "Q1", "form": "10-Q", "filed": "2026-05-07", "derived": false, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
+  {"start": "2026-04-01", "end": "2026-06-30", "value": 276907000, "fy": 2026, "fp": "Q2", "form": "10-Q", "filed": "2026-08-06", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
+  {"start": "2026-07-01", "end": "2026-09-30", "value": 367017000, "fy": 2026, "fp": "Q3", "form": "10-Q", "filed": "2026-11-05", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"}
  ]
 }

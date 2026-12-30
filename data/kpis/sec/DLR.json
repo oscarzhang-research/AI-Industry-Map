@@ -3,10 +3,8 @@
  "cik": "0001297996",
  "name": "DIGITAL REALTY TRUST, INC.",
  "company": "digital-realty",
- "updatedAt": "2026-10-14T06:41:33+00:00",
+ "updatedAt": "2026-12-30T01:49:26+00:00",
  "revenue": [
-  {"start": "2016-04-01", "end": "2016-06-30", "value": 514934000, "fy": 2016, "fp": "Q2", "form": "10-K", "filed": "2018-03-01", "derived": false, "concept": "Revenues"},
-  {"start": "2016-07-01", "end": "2016-09-30", "value": 546293000, "fy": 2016, "fp": "Q3", "form": "10-K", "filed": "2018-03-01", "derived": false, "concept": "Revenues"},
   {"start": "2016-10-01", "end": "2016-12-31", "value": 576787000, "fy": 2016, "fp": "Q4", "form": "10-K", "filed": "2018-03-01", "derived": false, "concept": "Revenues"},
   {"start": "2017-01-01", "end": "2017-03-31", "value": 550569000, "fy": 2017, "fp": "Q1", "form": "10-K", "filed": "2019-02-25", "derived": false, "concept": "Revenues"},
   {"start": "2017-04-01", "end": "2017-06-30", "value": 565989000, "fy": 2017, "fp": "Q2", "form": "10-K", "filed": "2019-02-25", "derived": false, "concept": "Revenues"},
@@ -41,10 +39,18 @@
   {"start": "2024-07-01", "end": "2024-09-30", "value": 1431214000, "fy": 2024, "fp": "Q3", "form": "10-Q", "filed": "2025-10-31", "derived": false, "concept": "Revenues"},
   {"start": "2024-10-01", "end": "2024-12-31", "value": 1435862000, "fy": 2024, "fp": "Q4", "form": "10-K", "filed": "2026-02-13", "derived": true, "concept": "Revenues"},
   {"start": "2025-01-01", "end": "2025-03-31", "value": 1407637000, "fy": 2025, "fp": "Q1", "form": "10-Q", "filed": "2026-05-01", "derived": false, "concept": "Revenues"},
-  {"start": "2025-04-01", "end": "2025-06-30", "value": 1493150000, "fy": 2025, "fp": "Q2", "form": "10-Q", "filed": "2025-08-01", "derived": false, "concept": "Revenues"},
-  {"start": "2025-07-01", "end": "2025-09-30", "value": 1577234000, "fy": 2025, "fp": "Q3", "form": "10-Q", "filed": "2025-10-31", "derived": false, "concept": "Revenues"},
-  {"start": "2025-10-01", "end": "2025-12-31", "value": 1634671000, "fy": 2025, "fp": "Q4", "form": "10-K", "filed": "2026-02-13", "derived": true, "concept": "Revenues"},
-  {"start": "2026-01-01", "end": "2026-03-31", "value": 1635173000, "fy": 2026, "fp": "Q1", "form": "10-Q", "filed": "2026-05-01", "derived": false, "concept": "Revenues"}
+  {"start": "2025-04-01", "end": "2025-06-30", "value": 1493150000, "fy": 2025, "fp": "Q2", "form": "10-Q", "filed": "2026-07-31", "derived": false, "concept": "Revenues"},
+  {"start": "2025-07-01", "end": "2025-09-30", "value": 1577234000, "fy": 2025, "fp": "Q3", "form": "10-Q", "filed": "2026-10-30", "derived": false, "concept": "Revenues"},
+  {"start": "2025-10-01", "end": "2025-12-31", "value": 1634671000, "fy": 2025, "fp": "Q4", "form": "10-Q", "filed": "2026-10-30", "derived": true, "concept": "Revenues"},
+  {"start": "2026-01-01", "end": "2026-03-31", "value": 1635173000, "fy": 2026, "fp": "Q1", "form": "10-Q", "filed": "2026-05-01", "derived": false, "concept": "Revenues"},
+  {"start": "2026-04-01", "end": "2026-06-30", "value": 1924040000, "fy": 2026, "fp": "Q2", "form": "10-Q", "filed": "2026-07-31", "derived": false, "concept": "Revenues"},
+  {"start": "2026-07-01", "end": "2026-09-30", "value": 1902418000, "fy": 2026, "fp": "Q3", "form": "10-Q", "filed": "2026-10-30", "derived": false, "concept": "Revenues"}
  ],
- "capex": []
+ "capex": [
+  {"start": "2026-07-01", "end": "2026-09-30", "value": 802800000, "fy": 2026, "fp": "Q3", "form": "10-Q", "filed": "2026-10-30", "derived": false, "concept": "PaymentsToAcquireProductiveAssets"}
+ ],
+ "filings": [
+  {"accn": "0001104659-26-089296", "form": "10-Q", "period": "2026-06-30", "filed": "2026-07-31", "rules": "603f0ad7", "fy": 2026, "fp": "Q2", "facts": [{"concept": "Revenues", "start": "2025-01-01", "end": "2025-06-30", "val": 2900787000}, {"concept": "Revenues", "start": "2025-04-01", "end": "2025-06-30", "val": 1493150000}, {"concept": "Revenues", "start": "2026-01-01", "end": "2026-06-30", "val": 3559213000}, {"concept": "Revenues", "start": "2026-04-01", "end": "2026-06-30", "val": 1924040000}], "candidates": {"capex": {"dlr:PaymentsToAcquireAssetOrBusinessesNetOfCashAcquired": 2170016000, "PaymentsToDevelopRealEstateAssets": 1784229000, "PaymentsToAcquireEquityMethodInvestments": 445405000}}},
+  {"accn": "0001104659-26-120710", "form": "10-Q", "period": "2026-09-30", "filed": "2026-10-30", "rules": "603f0ad7", "fy": 2026, "fp": "Q3", "facts": [{"concept": "PaymentsToAcquireProductiveAssets", "start": "2026-07-01", "end": "2026-09-30", "val": 802800000}, {"concept": "Revenues", "start": "2025-01-01", "end": "2025-09-30", "val": 4478021000}, {"concept": "Revenues", "start": "2025-07-01", "end": "2025-09-30", "val": 1577234000}, {"concept": "Revenues", "start": "2026-01-01", "end": "2026-09-30", "val": 5461631000}, {"concept": "Revenues", "start": "2026-07-01", "end": "2026-09-30", "val": 1902418000}], "candidates": {"capex": {"PaymentsToDevelopRealEstateAssets": 3166212000, "dlr:PaymentsToAcquireAssetOrBusinessesNetOfCashAcquired": 2943950000, "PaymentsToAcquireEquityMethodInvestments": 745350000}}}
+ ]
 }

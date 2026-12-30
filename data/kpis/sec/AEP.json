@@ -3,10 +3,8 @@
  "cik": "0000004904",
  "name": "American Electric Power Company, Inc.",
  "company": "aep",
- "updatedAt": "2026-12-30T01:37:03+00:00",
+ "updatedAt": "2026-12-30T01:49:26+00:00",
  "revenue": [
-  {"start": "2016-04-01", "end": "2016-06-30", "value": 3892900000, "fy": 2016, "fp": "Q2", "form": "10-K", "filed": "2018-02-23", "derived": false, "concept": "Revenues"},
-  {"start": "2016-07-01", "end": "2016-09-30", "value": 4652200000, "fy": 2016, "fp": "Q3", "form": "10-K", "filed": "2018-02-23", "derived": false, "concept": "Revenues"},
   {"start": "2016-10-01", "end": "2016-12-31", "value": 3790100000, "fy": 2016, "fp": "Q4", "form": "10-K", "filed": "2018-02-23", "derived": false, "concept": "Revenues"},
   {"start": "2017-01-01", "end": "2017-03-31", "value": 3933300000, "fy": 2017, "fp": "Q1", "form": "10-K", "filed": "2019-02-21", "derived": false, "concept": "Revenues"},
   {"start": "2017-04-01", "end": "2017-06-30", "value": 3576500000, "fy": 2017, "fp": "Q2", "form": "10-K", "filed": "2019-02-21", "derived": false, "concept": "Revenues"},
@@ -41,10 +39,16 @@
   {"start": "2024-07-01", "end": "2024-09-30", "value": 5420100000, "fy": 2024, "fp": "Q3", "form": "10-Q", "filed": "2025-10-29", "derived": false, "concept": "Revenues"},
   {"start": "2024-10-01", "end": "2024-12-31", "value": 4696000000, "fy": 2024, "fp": "Q4", "form": "10-K", "filed": "2026-02-12", "derived": true, "concept": "Revenues"},
   {"start": "2025-01-01", "end": "2025-03-31", "value": 5463000000, "fy": 2025, "fp": "Q1", "form": "10-Q", "filed": "2026-05-05", "derived": false, "concept": "Revenues"},
-  {"start": "2025-04-01", "end": "2025-06-30", "value": 5086900000, "fy": 2025, "fp": "Q2", "form": "10-Q", "filed": "2025-07-30", "derived": false, "concept": "Revenues"},
-  {"start": "2025-07-01", "end": "2025-09-30", "value": 6010400000, "fy": 2025, "fp": "Q3", "form": "10-Q", "filed": "2025-10-29", "derived": false, "concept": "Revenues"},
-  {"start": "2025-10-01", "end": "2025-12-31", "value": 5315300000, "fy": 2025, "fp": "Q4", "form": "10-K", "filed": "2026-02-12", "derived": true, "concept": "Revenues"},
-  {"start": "2026-01-01", "end": "2026-03-31", "value": 6020000000, "fy": 2026, "fp": "Q1", "form": "10-Q", "filed": "2026-05-05", "derived": false, "concept": "Revenues"}
+  {"start": "2025-04-01", "end": "2025-06-30", "value": 5087000000, "fy": 2025, "fp": "Q2", "form": "10-Q", "filed": "2026-07-30", "derived": false, "concept": "Revenues"},
+  {"start": "2025-07-01", "end": "2025-09-30", "value": 6011000000, "fy": 2025, "fp": "Q3", "form": "10-Q", "filed": "2026-10-28", "derived": false, "concept": "Revenues"},
+  {"start": "2025-10-01", "end": "2025-12-31", "value": 5315000000, "fy": 2025, "fp": "Q4", "form": "10-Q", "filed": "2026-10-28", "derived": true, "concept": "Revenues"},
+  {"start": "2026-01-01", "end": "2026-03-31", "value": 6020000000, "fy": 2026, "fp": "Q1", "form": "10-Q", "filed": "2026-05-05", "derived": false, "concept": "Revenues"},
+  {"start": "2026-04-01", "end": "2026-06-30", "value": 5445000000, "fy": 2026, "fp": "Q2", "form": "10-Q", "filed": "2026-07-30", "derived": false, "concept": "Revenues"},
+  {"start": "2026-07-01", "end": "2026-09-30", "value": 6832000000, "fy": 2026, "fp": "Q3", "form": "10-Q", "filed": "2026-10-28", "derived": false, "concept": "Revenues"}
  ],
- "capex": []
+ "capex": [],
+ "filings": [
+  {"accn": "0000004904-26-000059", "form": "10-Q", "period": "2026-06-30", "filed": "2026-07-30", "rules": "603f0ad7", "fy": 2026, "fp": "Q2", "facts": [{"concept": "PaymentsToAcquireProductiveAssets", "start": "2025-01-01", "end": "2025-06-30", "val": 1359000000}, {"concept": "PaymentsToAcquireProductiveAssets", "start": "2026-01-01", "end": "2026-06-30", "val": 1315000000}, {"concept": "RevenueFromContractWithCustomerExcludingAssessedTax", "start": "2025-01-01", "end": "2025-06-30", "val": 10470000000}, {"concept": "RevenueFromContractWithCustomerExcludingAssessedTax", "start": "2025-04-01", "end": "2025-06-30", "val": 5055000000}, {"concept": "RevenueFromContractWithCustomerExcludingAssessedTax", "start": "2026-01-01", "end": "2026-06-30", "val": 11382000000}, {"concept": "RevenueFromContractWithCustomerExcludingAssessedTax", "start": "2026-04-01", "end": "2026-06-30", "val": 5461000000}, {"concept": "Revenues", "start": "2025-01-01", "end": "2025-06-30", "val": 10550000000}, {"concept": "Revenues", "start": "2025-04-01", "end": "2025-06-30", "val": 5087000000}, {"concept": "Revenues", "start": "2026-01-01", "end": "2026-06-30", "val": 11465000000}, {"concept": "Revenues", "start": "2026-04-01", "end": "2026-06-30", "val": 5445000000}], "candidates": {"capex": {"PaymentsForConstructionInProcess": 5606000000, "ConstructionInProgressExpendituresIncurredButNotYetPaid": 2005000000, "PaymentsToAcquireInvestments": 1264000000, "ProceedsFromContributionInAidOfConstruction": 425000000, "PublicUtilitiesAllowanceForFundsUsedDuringConstructionCapitalizedCostOfEquity": 145000000}}},
+  {"accn": "0000004904-26-000072", "form": "10-Q", "period": "2026-09-30", "filed": "2026-10-28", "rules": "603f0ad7", "fy": 2026, "fp": "Q3", "facts": [{"concept": "PaymentsToAcquireProductiveAssets", "start": "2025-01-01", "end": "2025-09-30", "val": 1657000000}, {"concept": "PaymentsToAcquireProductiveAssets", "start": "2026-01-01", "end": "2026-09-30", "val": 2394000000}, {"concept": "RevenueFromContractWithCustomerExcludingAssessedTax", "start": "2025-01-01", "end": "2025-09-30", "val": 16433000000}, {"concept": "RevenueFromContractWithCustomerExcludingAssessedTax", "start": "2025-07-01", "end": "2025-09-30", "val": 5963000000}, {"concept": "RevenueFromContractWithCustomerExcludingAssessedTax", "start": "2026-01-01", "end": "2026-09-30", "val": 18175000000}, {"concept": "RevenueFromContractWithCustomerExcludingAssessedTax", "start": "2026-07-01", "end": "2026-09-30", "val": 6793000000}, {"concept": "Revenues", "start": "2025-01-01", "end": "2025-09-30", "val": 16561000000}, {"concept": "Revenues", "start": "2025-07-01", "end": "2025-09-30", "val": 6011000000}, {"concept": "Revenues", "start": "2026-01-01", "end": "2026-09-30", "val": 18297000000}, {"concept": "Revenues", "start": "2026-07-01", "end": "2026-09-30", "val": 6832000000}], "candidates": {"capex": {"PaymentsForConstructionInProcess": 9107000000, "PaymentsToAcquireInvestments": 2530000000, "ConstructionInProgressExpendituresIncurredButNotYetPaid": 1813000000, "ProceedsFromContributionInAidOfConstruction": 572000000, "PublicUtilitiesAllowanceForFundsUsedDuringConstructionCapitalizedCostOfEquity": 226000000}}}
+ ]
 }

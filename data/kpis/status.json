@@ -1,41 +1,24 @@
 {
  "sec": {
-  "at": "2026-12-30T01:37:03+00:00",
-  "concepts": "691be9bf",
+  "at": "2026-12-30T01:49:26+00:00",
+  "concepts": "603f0ad7",
   "failed": [],
   "lagging": {
-   "AAOI": [
-    {
-     "accn": "0001437749-26-035282",
-     "concepts": {
-      "PaymentsToAcquireIntangibleAssets": 444000,
-      "PaymentsToAcquireOtherPropertyPlantAndEquipment": 702149000
-     },
-     "filed": "2026-11-05",
-     "form": "10-Q",
-     "metric": "capex",
-     "period": "2026-09-30",
-     "reason": "the filing has no capex concept we read; it reports PaymentsToAcquireOtherPropertyPlantAndEquipment, PaymentsToAcquireIntangibleAssets",
-     "through": "2026-03-31"
-    }
-   ],
    "AEP": [
     {
      "accn": "0000004904-26-000072",
-     "filed": "2026-10-28",
-     "form": "10-Q",
-     "metric": "revenue",
-     "period": "2026-09-30",
-     "reason": "the filing is not in the SEC's company facts",
-     "through": "2026-03-31"
-    },
-    {
-     "accn": "0000004904-26-000072",
+     "concepts": {
+      "ConstructionInProgressExpendituresIncurredButNotYetPaid": 1813000000,
+      "PaymentsForConstructionInProcess": 9107000000,
+      "PaymentsToAcquireInvestments": 2530000000,
+      "ProceedsFromContributionInAidOfConstruction": 572000000,
+      "PublicUtilitiesAllowanceForFundsUsedDuringConstructionCapitalizedCostOfEquity": 226000000
+     },
      "filed": "2026-10-28",
      "form": "10-Q",
      "metric": "capex",
      "period": "2026-09-30",
-     "reason": "the filing is not in the SEC's company facts",
+     "reason": "the filing reports PaymentsToAcquireProductiveAssets, but no quarter could be derived from it (values given twice, a minor line, or no earlier figure to subtract)",
      "through": null
     }
    ],
@@ -50,122 +33,22 @@
      "through": "2023-12-31"
     }
    ],
-   "CEG": [
-    {
-     "accn": "0001868275-26-000119",
-     "filed": "2026-11-09",
-     "form": "10-Q",
-     "metric": "revenue",
-     "period": "2026-09-30",
-     "reason": "the filing is not in the SEC's company facts",
-     "through": "2026-06-30"
-    },
-    {
-     "accn": "0001868275-26-000119",
-     "filed": "2026-11-09",
-     "form": "10-Q",
-     "metric": "capex",
-     "period": "2026-09-30",
-     "reason": "the filing is not in the SEC's company facts",
-     "through": "2026-06-30"
-    }
-   ],
    "D": [
     {
      "accn": "0001193125-26-440697",
-     "filed": "2026-10-30",
-     "form": "10-Q",
-     "metric": "revenue",
-     "period": "2026-09-30",
-     "reason": "the filing is not in the SEC's company facts",
-     "through": "2026-03-31"
-    },
-    {
-     "accn": "0001193125-26-440697",
-     "filed": "2026-10-30",
-     "form": "10-Q",
-     "metric": "capex",
-     "period": "2026-09-30",
-     "reason": "the filing is not in the SEC's company facts",
-     "through": "2026-03-31"
-    }
-   ],
-   "DLR": [
-    {
-     "accn": "0001104659-26-120710",
-     "filed": "2026-10-30",
-     "form": "10-Q",
-     "metric": "revenue",
-     "period": "2026-09-30",
-     "reason": "the filing is not in the SEC's company facts",
-     "through": "2026-03-31"
-    },
-    {
-     "accn": "0001104659-26-120710",
-     "filed": "2026-10-30",
-     "form": "10-Q",
-     "metric": "capex",
-     "period": "2026-09-30",
-     "reason": "the filing is not in the SEC's company facts",
-     "through": null
-    }
-   ],
-   "DUK": [
-    {
-     "accn": "0001326160-26-000051",
-     "filed": "2026-11-05",
-     "form": "10-Q",
-     "metric": "revenue",
-     "period": "2026-09-30",
-     "reason": "the filing is not in the SEC's company facts",
-     "through": "2026-03-31"
-    },
-    {
-     "accn": "0001326160-26-000051",
-     "filed": "2026-11-05",
-     "form": "10-Q",
-     "metric": "capex",
-     "period": "2026-09-30",
-     "reason": "the filing is not in the SEC's company facts",
-     "through": "2026-03-31"
-    }
-   ],
-   "EQIX": [
-    {
-     "accn": "0001101239-26-000180",
      "concepts": {
-      "PaymentsToAcquireBusinessesNetOfCashAcquired": 0,
-      "PaymentsToAcquireEquityMethodInvestments": 1153000000,
-      "PaymentsToAcquireOtherPropertyPlantAndEquipment": 4392000000,
-      "PaymentsToAcquireRealEstate": 234000000,
-      "PaymentsToAcquireShortTermInvestments": 972000000
+      "CapitalExpendituresIncurredButNotYetPaid": 1320000000,
+      "PaymentsToAcquireMarketableSecurities": 2935000000,
+      "PaymentsToAcquireProjects": 17000000,
+      "d:CapitalExpenditures": 8593000000,
+      "d:PaymentsToAcquirePropertyPlantAndEquipmentIncludingNuclearFuel": 8576000000
      },
-     "filed": "2026-10-28",
+     "filed": "2026-10-30",
      "form": "10-Q",
      "metric": "capex",
      "period": "2026-09-30",
-     "reason": "the filing has no capex concept we read; it reports PaymentsToAcquireOtherPropertyPlantAndEquipment, PaymentsToAcquireEquityMethodInvestments, PaymentsToAcquireShortTermInvestments, PaymentsToAcquireRealEstate, PaymentsToAcquireBusinessesNetOfCashAcquired",
-     "through": "2026-03-31"
-    }
-   ],
-   "ETR": [
-    {
-     "accn": "0000065984-26-000325",
-     "filed": "2026-11-02",
-     "form": "10-Q",
-     "metric": "revenue",
-     "period": "2026-09-30",
-     "reason": "the filing is not in the SEC's company facts",
-     "through": "2026-03-31"
-    },
-    {
-     "accn": "0000065984-26-000325",
-     "filed": "2026-11-02",
-     "form": "10-Q",
-     "metric": "capex",
-     "period": "2026-09-30",
-     "reason": "the filing is not in the SEC's company facts",
-     "through": "2026-03-31"
+     "reason": "the filing has no capex concept we read; it reports d:CapitalExpenditures, d:PaymentsToAcquirePropertyPlantAndEquipmentIncludingNuclearFuel, PaymentsToAcquireMarketableSecurities, CapitalExpendituresIncurredButNotYetPaid, PaymentsToAcquireProjects",
+     "through": "2026-06-30"
     }
    ],
    "FCX": [
@@ -185,61 +68,19 @@
    "NEE": [
     {
      "accn": "0000753308-26-000081",
-     "filed": "2026-10-21",
-     "form": "10-Q",
-     "metric": "revenue",
-     "period": "2026-09-30",
-     "reason": "the filing is not in the SEC's company facts",
-     "through": "2026-03-31"
-    },
-    {
-     "accn": "0000753308-26-000081",
+     "concepts": {
+      "CapitalExpendituresIncurredButNotYetPaid": 7338000000,
+      "PublicUtilitiesAllowanceForFundsUsedDuringConstructionCapitalizedCostOfEquity": 176000000,
+      "nee:CapitalExpendituresIndependentPowerInvestmentsAndNuclearFuelPurchases": 27554000000,
+      "nee:CapitalExpendituresOfFPL": 8160000000,
+      "nee:ProceedsPaymentsFromOtherCapitalExpenditures": 9000000
+     },
      "filed": "2026-10-21",
      "form": "10-Q",
      "metric": "capex",
      "period": "2026-09-30",
-     "reason": "the filing is not in the SEC's company facts",
+     "reason": "the filing has no capex concept we read; it reports nee:CapitalExpendituresIndependentPowerInvestmentsAndNuclearFuelPurchases, nee:CapitalExpendituresOfFPL, CapitalExpendituresIncurredButNotYetPaid, PublicUtilitiesAllowanceForFundsUsedDuringConstructionCapitalizedCostOfEquity, nee:ProceedsPaymentsFromOtherCapitalExpenditures",
      "through": null
-    }
-   ],
-   "SO": [
-    {
-     "accn": "0000092122-26-000069",
-     "filed": "2026-11-05",
-     "form": "10-Q",
-     "metric": "revenue",
-     "period": "2026-09-30",
-     "reason": "the filing is not in the SEC's company facts",
-     "through": "2026-03-31"
-    },
-    {
-     "accn": "0000092122-26-000069",
-     "filed": "2026-11-05",
-     "form": "10-Q",
-     "metric": "capex",
-     "period": "2026-09-30",
-     "reason": "the filing is not in the SEC's company facts",
-     "through": "2026-03-31"
-    }
-   ],
-   "WMB": [
-    {
-     "accn": "0000107263-26-000036",
-     "filed": "2026-11-02",
-     "form": "10-Q",
-     "metric": "revenue",
-     "period": "2026-09-30",
-     "reason": "the filing is not in the SEC's company facts",
-     "through": "2026-06-30"
-    },
-    {
-     "accn": "0000107263-26-000036",
-     "filed": "2026-11-02",
-     "form": "10-Q",
-     "metric": "capex",
-     "period": "2026-09-30",
-     "reason": "the filing is not in the SEC's company facts",
-     "through": "2026-06-30"
     }
    ]
   },
@@ -247,7 +88,7 @@
   "skipped": 2,
   "targets": 123
  },
- "seconds": 101.5,
+ "seconds": 59.6,
  "tw": {
   "backfilled": 0,
   "failed": [],
@@ -255,5 +96,5 @@
   "ok": 25,
   "targets": 25
  },
- "updatedAt": "2026-12-30T01:37:03+00:00"
+ "updatedAt": "2026-12-30T01:49:26+00:00"
 }

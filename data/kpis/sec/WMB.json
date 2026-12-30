@@ -3,9 +3,8 @@
  "cik": "0000107263",
  "name": "WILLIAMS COMPANIES, INC.",
  "company": "williams",
- "updatedAt": "2026-10-14T06:41:33+00:00",
+ "updatedAt": "2026-12-30T01:49:26+00:00",
  "revenue": [
-  {"start": "2016-07-01", "end": "2016-09-30", "value": 1905000000, "fy": 2016, "fp": "Q3", "form": "10-Q", "filed": "2017-11-02", "derived": false, "concept": "Revenues"},
   {"start": "2016-10-01", "end": "2016-12-31", "value": 2198000000, "fy": 2016, "fp": "Q4", "form": "10-K", "filed": "2019-02-21", "derived": true, "concept": "Revenues"},
   {"start": "2017-01-01", "end": "2017-03-31", "value": 1988000000, "fy": 2017, "fp": "Q1", "form": "10-Q", "filed": "2018-05-03", "derived": false, "concept": "Revenues"},
   {"start": "2017-04-01", "end": "2017-06-30", "value": 1924000000, "fy": 2017, "fp": "Q2", "form": "10-Q", "filed": "2018-08-02", "derived": false, "concept": "Revenues"},
@@ -41,13 +40,13 @@
   {"start": "2024-10-01", "end": "2024-12-31", "value": 2743000000, "fy": 2024, "fp": "Q4", "form": "10-K", "filed": "2026-02-24", "derived": true, "concept": "Revenues"},
   {"start": "2025-01-01", "end": "2025-03-31", "value": 3048000000, "fy": 2025, "fp": "Q1", "form": "10-Q", "filed": "2026-05-04", "derived": false, "concept": "Revenues"},
   {"start": "2025-04-01", "end": "2025-06-30", "value": 2781000000, "fy": 2025, "fp": "Q2", "form": "10-Q", "filed": "2026-08-03", "derived": false, "concept": "Revenues"},
-  {"start": "2025-07-01", "end": "2025-09-30", "value": 2923000000, "fy": 2025, "fp": "Q3", "form": "10-Q", "filed": "2025-11-03", "derived": false, "concept": "Revenues"},
-  {"start": "2025-10-01", "end": "2025-12-31", "value": 3198000000, "fy": 2025, "fp": "Q4", "form": "10-K", "filed": "2026-02-24", "derived": true, "concept": "Revenues"},
+  {"start": "2025-07-01", "end": "2025-09-30", "value": 2923000000, "fy": 2025, "fp": "Q3", "form": "10-Q", "filed": "2026-11-02", "derived": false, "concept": "Revenues"},
+  {"start": "2025-10-01", "end": "2025-12-31", "value": 3198000000, "fy": 2025, "fp": "Q4", "form": "10-Q", "filed": "2026-11-02", "derived": true, "concept": "Revenues"},
   {"start": "2026-01-01", "end": "2026-03-31", "value": 3030000000, "fy": 2026, "fp": "Q1", "form": "10-Q", "filed": "2026-05-04", "derived": false, "concept": "Revenues"},
-  {"start": "2026-04-01", "end": "2026-06-30", "value": 3053000000, "fy": 2026, "fp": "Q2", "form": "10-Q", "filed": "2026-08-03", "derived": false, "concept": "Revenues"}
+  {"start": "2026-04-01", "end": "2026-06-30", "value": 3053000000, "fy": 2026, "fp": "Q2", "form": "10-Q", "filed": "2026-08-03", "derived": false, "concept": "Revenues"},
+  {"start": "2026-07-01", "end": "2026-09-30", "value": 3223000000, "fy": 2026, "fp": "Q3", "form": "10-Q", "filed": "2026-11-02", "derived": false, "concept": "Revenues"}
  ],
  "capex": [
-  {"start": "2016-07-01", "end": "2016-09-30", "value": 508000000, "fy": 2016, "fp": "Q3", "form": "10-Q", "filed": "2017-11-02", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2016-10-01", "end": "2016-12-31", "value": 474000000, "fy": 2016, "fp": "Q4", "form": "10-K", "filed": "2019-02-21", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2017-01-01", "end": "2017-03-31", "value": 511000000, "fy": 2017, "fp": "Q1", "form": "10-Q", "filed": "2018-05-03", "derived": false, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2017-04-01", "end": "2017-06-30", "value": 545000000, "fy": 2017, "fp": "Q2", "form": "10-Q", "filed": "2018-08-02", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
@@ -83,9 +82,13 @@
   {"start": "2024-10-01", "end": "2024-12-31", "value": 768000000, "fy": 2024, "fp": "Q4", "form": "10-K", "filed": "2026-02-24", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2025-01-01", "end": "2025-03-31", "value": 1012000000, "fy": 2025, "fp": "Q1", "form": "10-Q", "filed": "2026-05-04", "derived": false, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2025-04-01", "end": "2025-06-30", "value": 972000000, "fy": 2025, "fp": "Q2", "form": "10-Q", "filed": "2026-08-03", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
-  {"start": "2025-07-01", "end": "2025-09-30", "value": 954000000, "fy": 2025, "fp": "Q3", "form": "10-Q", "filed": "2026-08-03", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
-  {"start": "2025-10-01", "end": "2025-12-31", "value": 1955000000, "fy": 2025, "fp": "Q4", "form": "10-K", "filed": "2026-02-24", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
+  {"start": "2025-07-01", "end": "2025-09-30", "value": 954000000, "fy": 2025, "fp": "Q3", "form": "10-Q", "filed": "2026-11-02", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
+  {"start": "2025-10-01", "end": "2025-12-31", "value": 1955000000, "fy": 2025, "fp": "Q4", "form": "10-Q", "filed": "2026-11-02", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
   {"start": "2026-01-01", "end": "2026-03-31", "value": 1359000000, "fy": 2026, "fp": "Q1", "form": "10-Q", "filed": "2026-05-04", "derived": false, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
-  {"start": "2026-04-01", "end": "2026-06-30", "value": 1834000000, "fy": 2026, "fp": "Q2", "form": "10-Q", "filed": "2026-08-03", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"}
+  {"start": "2026-04-01", "end": "2026-06-30", "value": 1834000000, "fy": 2026, "fp": "Q2", "form": "10-Q", "filed": "2026-08-03", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"},
+  {"start": "2026-07-01", "end": "2026-09-30", "value": 2489000000, "fy": 2026, "fp": "Q3", "form": "10-Q", "filed": "2026-11-02", "derived": true, "concept": "PaymentsToAcquirePropertyPlantAndEquipment"}
+ ],
+ "filings": [
+  {"accn": "0000107263-26-000036", "form": "10-Q", "period": "2026-09-30", "filed": "2026-11-02", "rules": "603f0ad7", "fy": 2026, "fp": "Q3", "facts": [{"concept": "PaymentsToAcquirePropertyPlantAndEquipment", "start": "2025-01-01", "end": "2025-09-30", "val": 2938000000}, {"concept": "PaymentsToAcquirePropertyPlantAndEquipment", "start": "2026-01-01", "end": "2026-09-30", "val": 5682000000}, {"concept": "RevenueFromContractWithCustomerExcludingAssessedTax", "start": "2025-01-01", "end": "2025-09-30", "val": 11056000000}, {"concept": "RevenueFromContractWithCustomerExcludingAssessedTax", "start": "2025-07-01", "end": "2025-09-30", "val": 3491000000}, {"concept": "RevenueFromContractWithCustomerExcludingAssessedTax", "start": "2026-01-01", "end": "2026-09-30", "val": 12099000000}, {"concept": "RevenueFromContractWithCustomerExcludingAssessedTax", "start": "2026-07-01", "end": "2026-09-30", "val": 4002000000}, {"concept": "Revenues", "start": "2025-01-01", "end": "2025-09-30", "val": 8752000000}, {"concept": "Revenues", "start": "2025-07-01", "end": "2025-09-30", "val": 2923000000}, {"concept": "Revenues", "start": "2026-01-01", "end": "2026-09-30", "val": 9306000000}, {"concept": "Revenues", "start": "2026-07-01", "end": "2026-09-30", "val": 3223000000}], "candidates": {"revenue": {"wmb:RevenuesAdjustmentsForCertainRiskManagementActivitiesCosts": 4977000000, "RevenueNotFromContractWithCustomerOther": 2184000000, "ContractWithCustomerLiabilityRevenueRecognized": 223000000, "ContractWithCustomerAssetCumulativeCatchUpAdjustmentToRevenueChangeInMeasureOfProgress": 61000000}, "capex": {"PaymentsToAcquireBusinessesNetOfCashAcquired": 2816000000, "wmb:IncreaseDecreaseInAccountsPayableAndAccruedLiabilitiesRelatedToCapitalExpendituresIncurredButNotYetPaid": 331000000, "PaymentsToAcquireEquityMethodInvestments": 156000000}}}
  ]
 }
