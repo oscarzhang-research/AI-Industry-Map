@@ -38,6 +38,7 @@ When you change a fetcher or `content/news-sources.yaml`, also run its offline t
 | `scripts/` | `build-data.ts`, `validate.ts`, `ingest-report.ts`, `translate-queue.ts`, `sync-vault.ts`, `health.ts`, `prices/fetch_prices.py`, `prices/fetch_kpis.py`, `news/fetch_feeds.py`; owner tools that read the vault clone: `inbox.ts` (what to do with each inbox file), `fact-pack.ts` (weekly journal draft, facts only), `alerts.ts` (run by the vault's alerts workflow) |
 | `src/lib/` | Types, finance math (`finance.ts`), records and translation (`records.ts`), GitHub client, vault sync |
 | `src/pages/`, `src/components/`, `src/editor/` | The React app; editors are lazy-loaded |
+| `docs/` | `OWNER-GUIDE.zh-CN.md` (the owner's manual), `DESIGN.md` (why things are built this way), `routines/` (the work the daily routine hands to an agent) |
 
 Node paths: a node is `layer`, `layer/industry` or `layer/industry/segment` (for example `chips/memory/dram-hbm`).
 
@@ -128,9 +129,9 @@ Plain, specific English. Short sentences, active voice, real numbers with units 
 
 ## Routines
 
-Two Claude routines (claude.ai, Routines) keep the site current. Each fires into its own long-lived session, named like the routine, which keeps its clones between runs. A run does not rely on what earlier runs did, and follows this file.
+Two Claude routines (claude.ai, Routines) keep the site current. Each fires into its own session, named like the routine, which keeps its clones between runs.
 
-- **AI Industry Map morning update**, every day at about 6:48am New York time: adds sourced news for all five layers and the earnings items, translates the owner's new Chinese writing, files the vault's inbox, and on Saturdays writes the weekly fact pack. It commits to `main` in both repositories and ends with a short summary in Chinese, whose first line it also sends to the owner's phone as a notification.
+- **AI Industry Map morning update**, every day at about 6:48am New York time. The session prepares the clones and starts one agent that does the work in `docs/routines/morning-update.md`: news for all five layers, earnings items, translations, the vault's inbox and the Saturday fact pack. On Sundays a second agent does the "Weekly facts check" above. The session then checks that only allowed paths changed, pushes `main` in both repositories and ends with a short summary in Chinese, whose first line also goes to the owner's phone.
 - **AI Industry Map US close refresh**, weekdays at about 4:38pm New York time: starts `market-data.yml` on `main`. It was blocked from 1 to 11 December 2026 until the owner approved the action in that routine's conversation; the health check now reports a missed refresh the next morning.
 
-The prompts live with the routines, not in this repository. A change to how news, translations or the inbox are handled belongs in this file, where the next run reads it. The morning session's conversation grows every day; when it gets long (every month or two), set the routine up in a new session and disable the old one. A routine that starts a brand-new session on every run does not work here: such a session has no write access to the repositories and cannot read the vault (tested 2026-11-10).
+The work runs in an agent because a session re-reads its whole conversation at every step: done in the session itself, seven weeks of mornings had grown to 750,000 tokens and each run cost more than the last. The routines' prompts hold only the schedule, what may be published and the publishing steps; how the work is done belongs in `docs/routines/` and this file, where the next run reads it. A routine that starts a brand-new session on every run has no write access to the repositories and cannot read the vault (tested 2026-11-10 and 2026-12-30), unless the owner adds both repositories to it on claude.ai.
