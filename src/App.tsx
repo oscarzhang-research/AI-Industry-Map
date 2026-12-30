@@ -3,6 +3,7 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import { Footer, Header, PreviewRibbon, Toasts, TokenRibbon } from './components/Shell.tsx';
 import { CommandPalette } from './components/CommandPalette.tsx';
 import { useStore } from './lib/store.tsx';
+import { pagePreset } from './lib/views.ts';
 import Home from './pages/Home.tsx';
 
 const LayerPage = lazy(() => import('./pages/LayerPage.tsx'));
@@ -92,7 +93,7 @@ export default function App() {
     <>
       <TokenRibbon />
       <PreviewRibbon />
-      <Header onSearch={() => setSearchOpen(true)} onWrite={() => setEditor({ kind: 'thesis' })} />
+      <Header onSearch={() => setSearchOpen(true)} onWrite={() => setEditor({ kind: 'thesis', preset: pagePreset(loc.pathname, site) })} />
       <main id="main" style={{ flex: 1 }}>
         <Suspense fallback={<div className="page"><div className="wrap"><span className="spinner" /></div></div>}>
           <Routes>
@@ -121,7 +122,7 @@ export default function App() {
       </main>
       <Footer />
       {canEdit && !editor ? (
-        <button type="button" className="fab" onClick={() => setEditor({ kind: 'note' })}>
+        <button type="button" className="fab" onClick={() => setEditor({ kind: 'note', preset: pagePreset(loc.pathname, site) })}>
           <span aria-hidden="true">＋</span> Quick note
         </button>
       ) : null}

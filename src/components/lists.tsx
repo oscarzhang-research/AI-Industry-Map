@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { EventItem, NewsItem, Quote, ReportMeta, SiteData, ThesisRecord } from '../lib/types.ts';
 import { fmtDate, relativeDays, plural, todayISO } from '../lib/format.ts';
+import { nextReport } from '../lib/earnings.ts';
+import { useEarnings } from '../lib/hooks.ts';
 import { CompanyChip, LayerBadge, PrivateBadge } from './ui.tsx';
 import type { LayerId } from '../lib/types.ts';
 
@@ -130,6 +132,7 @@ export interface Catalyst {
 
 /** Upcoming earnings (from market data), industry events and thesis catalysts in one list. */
 export function useCatalysts(site: SiteData, quotes: Record<string, Quote>, theses: ThesisRecord[], days = 45, companyFilter?: Set<string>): Catalyst[] {
+  const earnings = useEarnings();
   return useMemo(() => {
     // The site's day, not UTC's: after 7pm in New York the UTC date is already tomorrow.
     const today = todayISO(site.config.site.timezone);
@@ -145,9 +148,9 @@ export function useCatalysts(site: SiteData, quotes: Record<string, Quote>, thes
     for (const c of Object.values(site.companies)) {
       if (c.listing !== 'listed' || !c.symbol || seenEarn.has(c.id)) continue;
       if (companyFilter ? !companyFilter.has(c.id) : c.tier !== 'core') continue;
-      const q = quotes[c.symbol];
-      if (!q?.earn || q.earn < today || q.earn > end) continue;
-      out.push({ date: q.earn, label: `${c.name} earnings`, kind: 'earnings', href: `/company/${c.id}`, tentative: q.earnEst });
+      const due = nextReport(earnings[c.symbol], quotes[c.symbol], today); // the date the calendar shows
+      if (!due || due.date < today || due.date > end) continue;
+      out.push({ date: due.date, label: `${c.name} earnings`, kind: 'earnings', href: `/company/${c.id}`, tentative: due.estimated });
     }
     for (const t of theses) {
       for (const k of t.catalysts ?? []) {
@@ -156,7 +159,7 @@ export function useCatalysts(site: SiteData, quotes: Record<string, Quote>, thes
       }
     }
     return out.sort((a, b) => (a.date < b.date ? -1 : 1));
-  }, [site, quotes, theses, days, companyFilter]);
+  }, [site, quotes, theses, days, companyFilter, earnings]);
 }
 
 export function CatalystList({ items, limit = 10, today }: { items: Catalyst[]; limit?: number; today: string }) {

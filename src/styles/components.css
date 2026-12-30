@@ -1120,6 +1120,38 @@ table.data.growth td.heat {
   font-variant-numeric: tabular-nums;
   min-width: 3.2em;
 }
+/* The table opens at its newest period, scrolled to the right on a phone: the company names stay put. */
+table.data.growth th:first-child,
+table.data.growth td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--sheet);
+}
+table.data.growth tbody tr:hover td:first-child {
+  background: var(--wash);
+}
+@media (max-width: 640px) {
+  table.data.growth th:first-child,
+  table.data.growth td:first-child {
+    max-width: 8.5rem;
+    white-space: normal;
+    box-shadow: 1px 0 0 var(--rule);
+  }
+}
 table.data.growth tbody tr:hover td.heat {
   filter: brightness(0.97);
+}
+/* Prices in the view editor that look like a slip: a hint, never a block on saving. */
+.level-warnings {
+  list-style: none;
+  margin: 0;
+  padding: 8px 12px;
+  display: grid;
+  gap: 4px;
+  border: 1px solid color-mix(in srgb, var(--warning) 60%, var(--rule));
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--warning) 10%, var(--sheet));
+  color: var(--warning-ink);
+  font-size: var(--step--1);
 }

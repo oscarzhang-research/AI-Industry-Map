@@ -19,6 +19,13 @@ function writeJson(path: string, obj: unknown) {
   writeFileSync(path, JSON.stringify(obj));
 }
 
+/** The value that occurs most often; undefined values do not count. */
+function mostCommon(values: (string | undefined)[]): string | undefined {
+  const counts = new Map<string, number>();
+  for (const v of values) if (v) counts.set(v, (counts.get(v) ?? 0) + 1);
+  return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0];
+}
+
 function readJson<T>(path: string, fallback: T): T {
   try {
     return JSON.parse(readFileSync(path, 'utf8')) as T;
@@ -234,7 +241,7 @@ writeJson(join(OUT, 'meta.json'), {
   priceChunks: PRICE_CHUNKS || undefined,
   dataUpdatedAt: status.updatedAt ?? null,
   pricesAsOf: asOf,
-  valuationSince: [...series.values()].map((x) => x.val?.d[0]).filter(Boolean).sort()[0] ?? null,
+  valuationSince: mostCommon([...series.values()].map((x) => x.val?.d[0])) ?? null, // the date the charts give for nearly every company
   counts: {
     companies: Object.keys(content.companies).length,
     listed: Object.values(content.companies).filter((c) => c.listing === 'listed').length,

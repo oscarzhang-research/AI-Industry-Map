@@ -9,6 +9,7 @@ import { useSeries } from '../lib/hooks.ts';
 import { indexOnOrBefore, scenarioStats, splitFactorSince } from '../lib/finance.ts';
 import { HIDEABLE_THESIS_FIELDS, materialChange, newRecordId } from '../lib/records.ts';
 import { thesisBenchmark, thesisSymbol } from '../lib/views.ts';
+import { levelWarnings } from '../lib/levels.ts';
 import { dayISO, fmtDate, fmtPct, fmtPrice, plural, todayISO } from '../lib/format.ts';
 import { prune, uniqueId } from './util.ts';
 import type { Catalyst, Direction, PriceSeries, Related, Risk, Scenario, Signal, SiteData, Subject, ThesisRecord, ThesisStatus, TrackingUpdate, QuotesFile } from '../lib/types.ts';
@@ -61,6 +62,18 @@ export default function ThesisEditor({ id, preset, onClose }: { id?: string; pre
   const up = base && form.target?.price ? sign * (form.target.price / base - 1) : undefined;
   const down = base && form.stop?.price ? sign * (form.stop.price / base - 1) : undefined;
   const sc = scenarioStats(form.scenarios, base, form.direction);
+  // The typed prices are as traded when the view was opened, so today's close is put on that basis (splits since).
+  const closeThen = q ? q.c * splitFactorSince(series?.splits, createdDay) : undefined;
+  const warnings = levelWarnings({
+    direction: form.direction,
+    base,
+    close: closeThen,
+    target: form.target?.price,
+    stop: form.stop?.price,
+    horizonMonths: form.targetDate ? undefined : form.horizonMonths,
+    ccy,
+    fresh: !existing && !form.backfilled,
+  });
 
   const reportOptions = useMemo(() => {
     const needle = reportFilter.trim().toLowerCase();
@@ -314,6 +327,13 @@ export default function ThesisEditor({ id, preset, onClose }: { id?: string; pre
             <NumberInput id="th-stop" className="input num" inputMode="decimal" value={form.stop?.price} onChange={(v) => set({ stop: { ...form.stop, price: v as number } })} />
             <input className="input" style={{ marginTop: 6 }} placeholder="Why this level" value={form.stop?.note ?? ''} onChange={(e) => set({ stop: { ...form.stop, price: form.stop?.price as number, note: e.target.value || undefined } })} aria-label="Stop note" />
           </Field>
+          {warnings.length ? (
+            <ul className="full level-warnings" role="status">
+              {warnings.map((w) => (
+                <li key={w}>{w}</li>
+              ))}
+            </ul>
+          ) : null}
           <div className="full price-hint" aria-live="polite">
             {up !== undefined ? (
               <span>

@@ -113,8 +113,10 @@ export function relativeDays(iso: string, today = new Date().toISOString().slice
   if (days === 0) return 'today';
   if (days === 1) return 'tomorrow';
   if (days === -1) return 'yesterday';
-  if (days > 0) return days < 45 ? `in ${days} days` : `in ${Math.round(days / 30)} months`;
-  return -days < 45 ? `${-days} days ago` : `${Math.round(-days / 30)} months ago`;
+  const n = Math.abs(days);
+  // Weeks between six and twelve of them: calling 45 days "2 months" puts a date two weeks off.
+  const span = n < 45 ? `${n} days` : n < 84 ? `${Math.round(n / 7)} weeks` : n < 730 ? `${Math.round(n / 30.44)} months` : `${Math.round(n / 365.25)} years`;
+  return days > 0 ? `in ${span}` : `${span} ago`;
 }
 
 export function todayISO(timeZone = 'America/New_York'): string {

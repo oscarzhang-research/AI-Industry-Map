@@ -1,5 +1,5 @@
 // Helpers for theses and other records as the UI uses them.
-import type { AnyRecord, Direction, JournalRecord, NoteRecord, OutlookRecord, SiteData, ThesisRecord } from './types.ts';
+import type { AnyRecord, Direction, JournalRecord, NoteRecord, OutlookRecord, SiteData, Subject, ThesisRecord } from './types.ts';
 import { benchmarkIdFor } from './symbols.ts';
 import { withTranslation } from './records.ts';
 
@@ -7,6 +7,20 @@ export const isThesis = (r: AnyRecord): r is ThesisRecord => r.type === 'thesis'
 export const isNote = (r: AnyRecord): r is NoteRecord => r.type === 'note';
 export const isJournal = (r: AnyRecord): r is JournalRecord => r.type === 'journal';
 export const isOutlook = (r: AnyRecord): r is OutlookRecord => r.type === 'outlook';
+
+/**
+ * What a view or note opened from the header starts with: the company, industry, layer or theme of the page
+ * it is opened on, as the pages' own "add" buttons do. Undefined on every other page.
+ */
+export function pagePreset(pathname: string, site: Pick<SiteData, 'companies' | 'layers' | 'themes'>): { subject: Subject } | undefined {
+  const [kind, a, b] = pathname.split('/').filter(Boolean).map((x) => decodeURIComponent(x));
+  if (kind === 'company' && a && site.companies[a]) return { subject: { kind: 'company', company: a } };
+  const layer = site.layers.find((l) => l.id === a);
+  if (kind === 'layer' && layer) return { subject: { kind: 'node', node: layer.id } };
+  if (kind === 'industry' && layer?.industries.some((i) => i.path === `${a}/${b}`)) return { subject: { kind: 'node', node: `${a}/${b}` } };
+  if (kind === 'theme' && site.themes.some((t) => t.id === a)) return { subject: { kind: 'theme', theme: a } };
+  return undefined;
+}
 
 export function theses(records: AnyRecord[], showExamples = true): ThesisRecord[] {
   return records.filter(isThesis).filter((t) => showExamples || !t.example);

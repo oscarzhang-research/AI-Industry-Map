@@ -172,8 +172,9 @@ export default function CompanyPage() {
 
         {company.listing !== 'listed' ? <PrivateBlock company={company} acquirer={acquirer} /> : null}
 
-        <div className="thesis-grid" style={{ marginTop: 24 }}>
-          <div className="min0">
+        {/* Only listed companies have charts for the wide column; the others show the two cards side by side. */}
+        <div className={company.listing === 'listed' ? 'thesis-grid' : undefined} style={{ marginTop: 24 }}>
+          <div className="min0" hidden={company.listing !== 'listed'}>
             {company.listing === 'listed' ? (
               <div className="card">
                 <div className="row" style={{ justifyContent: 'space-between' }}>
@@ -219,7 +220,7 @@ export default function CompanyPage() {
             {company.listing === 'listed' && series ? <ValuationHistory series={series} ccy={q?.ccy} /> : null}
           </div>
 
-          <aside className="stack" style={{ '--gap': '16px' } as React.CSSProperties}>
+          <aside className={company.listing === 'listed' ? 'stack' : 'grid cols-2'} style={{ '--gap': '16px' } as React.CSSProperties}>
             <div className="card">
               <div className="eyebrow">Where it sits</div>
               <ul className="list" style={{ marginTop: 6, listStyle: 'none', padding: 0 }}>
