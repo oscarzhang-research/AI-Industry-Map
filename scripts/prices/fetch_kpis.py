@@ -5,7 +5,8 @@ filers from SEC XBRL company facts, and monthly revenue of Taiwan-listed compani
 Runs in GitHub Actions after fetch_prices.py (see .github/workflows/market-data.yml). Writes, under
 data/kpis/:
   sec/<SAFE_SYMBOL>.json  {symbol, cik, name, company, updatedAt, revenue: [...], capex: [...]}
-                          quarterly USD values sorted by end date, at most the last 40 quarters
+                          quarterly USD values sorted by end date, at most the last 40 quarters;
+                          `filings` holds the figures read from filings that company facts lack
   sec/_tickers.json       ticker -> CIK map from sec.gov for the symbols we use, refreshed weekly
   tw/<code>.csv           month,revenue,yoy,mom  (revenue in NT$ thousand; yoy and mom in percent)
   tw/_absent.json         months a code was missing from a full MOPS page, so they are not fetched
@@ -17,6 +18,8 @@ Sources:
   SEC   https://www.sec.gov/files/company_tickers.json            ticker -> CIK
         https://data.sec.gov/api/xbrl/companyfacts/CIK##########.json
         https://data.sec.gov/submissions/CIK##########.json       filing index (10-Q and 10-K list)
+        https://www.sec.gov/Archives/edgar/data/<cik>/<accession>/<document>_htm.xml
+                                                                  a filing's own XBRL instance
   TWSE  https://openapi.twse.com.tw/v1/opendata/t187ap05_L          latest month, listed companies
   TPEx  https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O       latest month, OTC companies
   MOPS  https://mopsov.twse.com.tw/nas/t21/{sii|otc}/t21sc03_{rocYear}_{month}_{0|1}.html
@@ -40,6 +43,7 @@ import csv
 import glob
 import gzip
 import http.client
+import io
 import json
 import math
 import os
@@ -50,6 +54,7 @@ import traceback
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 import zlib
 from collections import defaultdict
 from dataclasses import dataclass
@@ -69,6 +74,7 @@ TW_USER_AGENT = (
 SEC_TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
 SEC_FACTS_URL = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"
 SEC_SUBMISSIONS_URL = "https://data.sec.gov/submissions/CIK{cik}.json"
+SEC_ARCHIVE_URL = "https://www.sec.gov/Archives/edgar/data/{cik}/{accn}/{name}"
 TWSE_REVENUE_URL = "https://openapi.twse.com.tw/v1/opendata/t187ap05_L"
 TPEX_REVENUE_URL = "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O"
 # The legacy archive moved to mopsov; the old host is kept as a fallback.
@@ -108,9 +114,12 @@ CAPEX_CONCEPTS = (
 # Stored with each full SEC run: a run made with other concept lists does not hold off the next one,
 # so a newly added tag reaches the site on the next market-data run. SEC_RULES goes up when the way
 # quarters are derived changes, for the same reason.
-SEC_RULES = 2
+SEC_RULES = 3
+SEC_CONCEPTS = frozenset(REVENUE_CONCEPTS + CAPEX_CONCEPTS)
 SEC_CONCEPTS_KEY = format(zlib.crc32(json.dumps([REVENUE_CONCEPTS, CAPEX_CONCEPTS, SEC_RULES]).encode()), "08x")
 MAX_QUARTERS = 40
+# Filings read from their own XBRL instance per company and run; a longer backlog takes several runs.
+MAX_INSTANCES = 3
 # A series that ends this many days or fewer before the period of the newest 10-Q or 10-K is current
 # (fiscal quarters of 13 weeks end a few days off the period date the filing index gives).
 LAG_DAYS = 14
@@ -550,6 +559,7 @@ class Report(NamedTuple):
     form: str
     period: date
     filed: str
+    document: str = ""  # file name of the primary document, e.g. duk-20260930.htm
 
 
 def parse_reports(payload) -> dict[str, Report]:
@@ -563,6 +573,10 @@ def parse_reports(payload) -> dict[str, Report]:
         when = parse_date(period)
         if accn and form in SEC_FORMS and when:
             out[str(accn)] = Report(str(accn), str(form), when, str(filed or ""))
+    # Kept apart from the zip above: a missing name only costs one more request (see fetch_instance).
+    for accn, name in zip(columns[0], recent.get("primaryDocument") or []):
+        if str(accn) in out and isinstance(name, str):
+            out[str(accn)] = out[str(accn)]._replace(document=name)
     return out
 
 
@@ -779,14 +793,198 @@ def build_sec_doc(doc: dict, symbol: str, cik: int, company: str | None, now: da
     return out
 
 
-def report_gaps(doc: dict, reports: dict[str, Report], out: dict | None) -> list[dict]:
+# ---- Filings that company facts lack, read from their own XBRL instance ---------------------------
+XBRLI = "{http://www.xbrl.org/2003/instance}"
+XBRLDI = "{http://xbrl.org/2006/xbrldi}"
+XSI_NIL = "{http://www.w3.org/2001/XMLSchema-instance}nil"
+GAAP_RE = re.compile(r"https?://fasb\.org/us-gaap/")
+DEI_RE = re.compile(r"https?://xbrl\.sec\.gov/dei/")
+
+
+def one_value(rows: list[tuple[float, float]]) -> list[float]:
+    """The value of one concept and period from its (value, decimals) duplicates in a filing. A figure
+    is often tagged again in the text, rounded (8.9 billion for 8,945 million): when every duplicate
+    is the most exact one rounded to its own decimals, that one stands. Otherwise all values are
+    returned, and quarterly_series does not use the filing for that period."""
+    exact, _ = max(rows, key=lambda r: r[1])
+    for value, decimals in rows:
+        slack = 0.5 * 10 ** -decimals if math.isfinite(decimals) else 0.0
+        if abs(value - exact) > slack * 1.001:
+            return sorted({v for v, _ in rows})
+    return [exact]
+
+
+def parse_instance(raw: bytes, cik: int, period: date, concepts) -> dict:
+    """Figures of one filing from its XBRL instance: {fy, fp, facts, candidates}.
+
+    facts are the USD values of the us-gaap `concepts` with a start and end date, including the prior-year
+    comparatives. Only contexts of this company without a segment or scenario count: a combined
+    report gives the parent's consolidated figures without dimensions and each subsidiary's with
+    a dei:LegalEntityAxis member. candidates are the largest other figures per metric for the filing's
+    own period that look like revenue or capex, the filer's own concepts included, for the log.
+
+    The files run to 20 MB, so elements are dropped as soon as they are read. Facts may come before
+    the contexts and units they point to, so they are matched at the end."""
+    contexts: dict[str, tuple[date, date]] = {}
+    usd: set[str] = set()
+    rows: list[tuple[str, str, str, str, float, float]] = []  # taxonomy, name, prefix:name, context, value, decimals
+    units: list[str] = []
+    focus: dict[str, str] = {}
+    prefixes: dict[str, str] = {}
+    root = None
+    depth = 0
+    for event, item in ET.iterparse(io.BytesIO(raw), events=("start", "end", "start-ns")):
+        if event == "start-ns":
+            prefixes[item[1]] = item[0]
+            continue
+        if event == "start":
+            if root is None:
+                root = item
+                if root.tag != XBRLI + "xbrl":
+                    raise ValueError(f"not an XBRL instance (root element {root.tag[:80]})")
+            depth += 1
+            continue
+        depth -= 1
+        if depth != 1:
+            continue
+        uri, _, name = item.tag[1:].rpartition("}") if item.tag.startswith("{") else ("", "", item.tag)
+        if item.tag == XBRLI + "context":
+            start, end = parse_date(item.findtext(f".//{XBRLI}startDate")), parse_date(item.findtext(f".//{XBRLI}endDate"))
+            who = (item.findtext(f".//{XBRLI}identifier") or "").strip()
+            plain = not any(item.find(f".//{tag}") is not None for tag in (
+                XBRLI + "segment", XBRLI + "scenario", XBRLDI + "explicitMember", XBRLDI + "typedMember"))
+            if plain and start and end and who.isdigit() and int(who) == int(cik):
+                contexts[item.get("id") or ""] = (start, end)
+        elif item.tag == XBRLI + "unit":
+            measures = [(m.text or "").strip() for m in item.iter(XBRLI + "measure")]
+            if len(measures) == 1 and measures[0].rpartition(":")[2] == "USD":
+                usd.add(item.get("id") or "")
+        elif DEI_RE.match(uri):
+            if name in ("DocumentFiscalYearFocus", "DocumentFiscalPeriodFocus") and name not in focus:
+                focus[name] = (item.text or "").strip()
+        elif item.get("contextRef") and item.get("unitRef") and item.get(XSI_NIL) not in ("true", "1"):
+            taxonomy = "us-gaap" if GAAP_RE.match(uri) else ""
+            if (taxonomy and name in concepts) or any(h.search(name) for h in HINTS.values()):
+                value = parse_number(item.text)
+                try:
+                    decimals = float(item.get("decimals") or "-inf")  # "INF" is exact
+                except ValueError:
+                    decimals = -math.inf
+                if value is not None:
+                    label = name if taxonomy else f"{prefixes.get(uri, '?')}:{name}"
+                    rows.append((taxonomy, name, label, item.get("contextRef"), value, decimals))
+                    units.append(item.get("unitRef"))
+        root.clear()
+    found: dict[tuple[str, date, date], list[tuple[float, float]]] = defaultdict(list)
+    seen: dict[str, dict[str, float]] = {metric: {} for metric in HINTS}
+    for (taxonomy, name, label, context, value, decimals), unit in zip(rows, units):
+        if context not in contexts or unit not in usd:
+            continue
+        start, end = contexts[context]
+        if taxonomy and name in concepts:
+            found[(name, start, end)].append((value, decimals))
+        elif end == period and value > 0:
+            for metric, hint in HINTS.items():
+                if hint.search(name):
+                    seen[metric][label] = max(value, seen[metric].get(label, value))
+    fy = focus.get("DocumentFiscalYearFocus", "")
+    return {
+        "fy": int(fy) if fy.isdigit() else None,
+        "fp": focus.get("DocumentFiscalPeriodFocus", ""),
+        "facts": [{"concept": name, "start": start.isoformat(), "end": end.isoformat(), "val": plain_number(value)}
+                  for (name, start, end), dup in sorted(found.items()) for value in one_value(dup)],
+        "candidates": {metric: {n: plain_number(v) for n, v in sorted(c.items(), key=lambda x: (-x[1], x[0]))[:5]}
+                       for metric, c in seen.items() if c},
+    }
+
+
+def fetch_instance(http: Http, cik: int, report: Report) -> bytes:
+    """The XBRL instance the SEC extracts from an inline-XBRL filing: the primary document's name with
+    _htm.xml for .htm, or else the file the folder's index lists with that ending."""
+    url = lambda name: SEC_ARCHIVE_URL.format(cik=int(cik), accn=report.accn.replace("-", ""), name=name)  # noqa: E731
+    if re.fullmatch(r"[\w.\-]+\.htm", report.document):
+        try:
+            return http.get(url(report.document[: -len(".htm")] + "_htm.xml"), group="sec")
+        except HttpError as exc:
+            if exc.status != 404:
+                raise
+    index = json.loads(http.get(url("index.json"), group="sec"))
+    items = ((index.get("directory") or {}).get("item") or []) if isinstance(index, dict) else []
+    names = [str(i.get("name") or "") for i in items if isinstance(i, dict)]
+    names = [n for n in names if re.fullmatch(r"[\w.\-]+_htm\.xml", n)]
+    if not names:
+        raise ValueError("its folder has no _htm.xml instance")
+    return http.get(url(names[0]), group="sec")
+
+
+def facts_accessions(doc: dict) -> dict[str, tuple[str, str]]:
+    """(form, filed) by accession number of every filing company facts have a figure from."""
+    out: dict[str, tuple[str, str]] = {}
+    for concepts in (doc.get("facts") or {}).values():
+        for node in (concepts or {}).values():
+            for rows in ((node or {}).get("units") or {}).values():
+                for f in rows or []:
+                    if isinstance(f, dict) and f.get("accn"):
+                        out[str(f["accn"])] = (str(f.get("form") or ""), str(f.get("filed") or ""))
+    return out
+
+
+def missing_filings(
+    doc: dict, reports: dict[str, Report] | None, stored, http: Http, cik: int, log: Log = print,
+) -> tuple[list[dict], dict[str, str]]:
+    """Figures of the 10-Qs and 10-Ks that company facts lack, as (records, errors by accession).
+
+    From mid-2026 the SEC's company facts miss the combined reports of a parent and its subsidiaries
+    (Duke, Southern, Dominion, AEP, Entergy, NextEra, Digital Realty, later Constellation and Williams).
+    A record is kept in the company's file under `filings`, so each instance is downloaded once; it is
+    read again when the concept lists or rules change, and dropped when company facts catch up. The
+    oldest filings come first: cash flows are year to date, so the September quarter needs the
+    June filing. Amendments are left out, since most carry no financial statements."""
+    known = facts_accessions(doc)
+    records = {r["accn"]: r for r in stored if isinstance(r, dict) and isinstance(r.get("facts"), list)
+               and r.get("accn") and r["accn"] not in known} if isinstance(stored, list) else {}
+    errors: dict[str, str] = {}
+    filed = [reports[a].filed if a in (reports or {}) else day for a, (form, day) in known.items()
+             if (reports[a].form if a in (reports or {}) else form) in ("10-Q", "10-K")]
+    if reports and filed:
+        wanted = sorted((r for r in reports.values() if r.form in ("10-Q", "10-K") and r.accn not in known
+                         and r.filed > max(filed) and records.get(r.accn, {}).get("rules") != SEC_CONCEPTS_KEY),
+                        key=lambda r: (r.period, r.filed))
+        for report in wanted[:MAX_INSTANCES]:
+            try:
+                parsed = parse_instance(fetch_instance(http, cik, report), cik, report.period, SEC_CONCEPTS)
+            except (HttpError, ValueError, ET.ParseError, AttributeError) as exc:
+                errors[report.accn] = str(exc) or type(exc).__name__  # an earlier copy, if any, stays in use
+                continue
+            records[report.accn] = {"accn": report.accn, "form": report.form, "period": report.period.isoformat(),
+                                    "filed": report.filed, "rules": SEC_CONCEPTS_KEY, **parsed}
+            log(f"  read {report.accn} ({report.form}, period {report.period}) from its XBRL instance: "
+                f"{len(parsed['facts'])} figures")
+    return sorted(records.values(), key=lambda r: (str(r.get("period")), str(r.get("filed")))), errors
+
+
+def add_filings(doc: dict, records: list[dict]) -> None:
+    """Add the figures of `records` (see missing_filings) to company facts, in their format."""
+    if not records:
+        return
+    gaap = doc.setdefault("facts", {}).setdefault("us-gaap", {})
+    for r in records:
+        for f in r["facts"]:
+            rows = gaap.setdefault(f["concept"], {}).setdefault("units", {}).setdefault("USD", [])
+            rows.append({"start": f["start"], "end": f["end"], "val": f["val"], "accn": r["accn"], "fy": r.get("fy"),
+                         "fp": r.get("fp"), "form": r.get("form"), "filed": r.get("filed")})
+
+
+def report_gaps(doc: dict, reports: dict[str, Report], out: dict | None, records: list[dict] | None = None,
+                errors: dict[str, str] | None = None) -> list[dict]:
     """Series that end before the newest 10-Q or 10-K in the SEC's filing index, each with what
     company facts hold for that filing, so the log and status.json say why a series is behind.
 
     In October 2026 Duke's, Dominion's and NextEra's company facts had no 10-Q or 10-K figure after
     2026-03-31 at all, months after their June 10-Qs were filed, while Equinix's and Freeport's had
     their newer 10-Qs but no value for any capex concept we read. Company facts show neither case by
-    themselves: the filing index is the reference."""
+    themselves: the filing index is the reference. `records` and `errors` are the filings read from
+    their own instance and those that could not be (see missing_filings)."""
     originals = [r for r in reports.values() if not r.form.endswith("/A")]
     if not originals:
         return []
@@ -796,6 +994,8 @@ def report_gaps(doc: dict, reports: dict[str, Report], out: dict | None) -> list
         for name, node in (concepts or {}).items():
             for rows in ((node or {}).get("units") or {}).values():
                 in_filing += [(name, f) for f in rows or [] if isinstance(f, dict) and f.get("accn") == newest.accn]
+    record = next((r for r in records or [] if r["accn"] == newest.accn), None)
+    unread = "; ".join(f"could not read {accn}: {why}" for accn, why in sorted((errors or {}).items()))
     gaps = []
     for metric, concepts in (("revenue", REVENUE_CONCEPTS), ("capex", CAPEX_CONCEPTS)):
         series = (out or {}).get(metric) or []
@@ -805,7 +1005,7 @@ def report_gaps(doc: dict, reports: dict[str, Report], out: dict | None) -> list
         gap = {"metric": metric, "through": last.isoformat() if last else None, "form": newest.form,
                "period": newest.period.isoformat(), "filed": newest.filed, "accn": newest.accn}
         ours = sorted({name for name, _ in in_filing if name in concepts})
-        if not in_filing:
+        if not in_filing and record is None:
             gap["reason"] = "the filing is not in the SEC's company facts"
         elif ours:
             gap["reason"] = (f"the filing reports {', '.join(ours)}, but no quarter could be derived from it "
@@ -817,12 +1017,17 @@ def report_gaps(doc: dict, reports: dict[str, Report], out: dict | None) -> list
                 if (HINTS[metric].search(name) and f.get("start") and parse_date(f.get("end")) == newest.period
                         and isinstance(f.get("val"), (int, float))):
                     seen[name] = max(seen.get(name, f["val"]), f["val"])
+            seen.update(((record or {}).get("candidates") or {}).get(metric) or {})
             hints = sorted(seen, key=lambda n: -seen[n])[:5]
             gap["reason"] = (f"the filing has no {metric} concept we read"
                              + (f"; it reports {', '.join(hints)}" if hints else
                                 "; its figure is probably under the company's own XBRL concept"))
             if hints:
                 gap["concepts"] = {n: plain_number(seen[n]) for n in hints}
+        if ours and record and (record.get("candidates") or {}).get(metric):
+            gap["concepts"] = record["candidates"][metric]  # AEP: the main line may be its own concept
+        if unread:
+            gap["reason"] += f"; {unread}"
         gaps.append(gap)
     return gaps
 
@@ -958,13 +1163,22 @@ def run_sec(
                 http.get(SEC_SUBMISSIONS_URL.format(cik=f"{int(entry['cik']):010d}"), group="sec")))
         except (HttpError, ValueError) as exc:
             log(f"  {target.symbol}: no filing index ({exc})")
+        path = os.path.join(sec_dir, safe_symbol(target.symbol) + ".json")
         try:
+            stored = load_json(path, {})
+            records, errors = missing_filings(doc, reports, stored.get("filings") if isinstance(stored, dict) else None,
+                                              http, int(entry["cik"]), lambda line: log(f"  {target.symbol}:{line[1:]}"))
+            add_filings(doc, records)
             out = build_sec_doc(doc, target.symbol, entry["cik"], target.company, now, reports)
-            gaps = report_gaps(doc, reports, out) if reports else []
+            if out is not None and records:
+                out["filings"] = records
+            gaps = report_gaps(doc, reports, out, records, errors) if reports else []
         except Exception as exc:  # malformed facts must not stop the run
             failed.append(target.symbol)
             log(f"  ! {target.symbol}: could not build series ({type(exc).__name__}: {exc})")
             continue
+        for accn, why in errors.items():
+            log(f"  ! {target.symbol}: could not read {accn} from its XBRL instance ({why})")
         for gap in gaps:
             log(f"  ! {target.symbol} {gap['metric']} ends {gap['through'] or '(none)'}; newest {gap['form']} "
                 f"(period {gap['period']}, filed {gap['filed']}, {gap['accn']}): {gap['reason']}")
@@ -975,7 +1189,7 @@ def run_sec(
             log(f"  {target.symbol}: no quarterly revenue or capex facts")
             continue
         ok += 1
-        if write_sec_doc(os.path.join(sec_dir, safe_symbol(target.symbol) + ".json"), out):
+        if write_sec_doc(path, out):
             changed += 1
     log(f"  sec done: {ok} ok ({changed} changed), {len(failed)} failed, {len(skipped)} skipped, "
         f"{len(lagging)} behind their filings")

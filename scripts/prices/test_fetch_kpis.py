@@ -5,6 +5,7 @@
 The fixtures in scripts/prices/fixtures/ are hand-made samples in the real formats, with synthetic
 values: companyfacts_fiscal_july.json (SEC companyfacts for a company with a July-June fiscal year),
 companyfacts_combined_utility.json (a utility filing a combined report, with a minor capex line),
+instance_combined_10q_htm.xml (the XBRL instance of a combined 10-Q, parent and subsidiary),
 twse_t187ap05_L.json (TWSE OpenAPI monthly revenue) and mops_t21sc03_115_8_0.html (a MOPS monthly
 summary page for 2026-08, Big5-encoded). No test touches the network.
 """
@@ -427,6 +428,146 @@ class SecFilingIndexTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             status, _ = k.run_sec([k.SecTarget("EXU")], FakeHttp(routes), tmp, NOW, log=quiet)
         self.assertEqual((status["ok"], "lagging" in status), (1, False))
+
+
+class SecInstanceTests(unittest.TestCase):
+    """Combined reports that company facts lack, read from the filing's own XBRL instance."""
+    PPE = "PaymentsToAcquirePropertyPlantAndEquipment"
+    Q1 = ("0000555555-26-000010", "10-Q", "2026-03-31", "2026-05-05")
+    Q2 = ("0000555555-26-000020", "10-Q", "2026-06-30", "2026-08-05")
+    Q3 = ("0000555555-26-000030", "10-Q", "2026-09-30", "2026-11-05")
+    FOLDER = "https://www.sec.gov/Archives/edgar/data/555555/"
+
+    def setUp(self):
+        self.june = fixture("instance_combined_10q_htm.xml")
+        # The September report: the same document three months on, nine months of capex 3.9B.
+        text = self.june.decode()
+        for old, new in (("2026-04-01", "2026-07-01"), ("2026-06-30", "2026-09-30"), ("2025-06-30", "2025-09-30"),
+                         (">Q2<", ">Q3<"), (">2500000000<", ">3900000000<"), (">2200000000<", ">3400000000<"),
+                         (">3512000000<", ">3812000000<"), (">3500000000<", ">3800000000<"),
+                         (">6712000000<", ">10524000000<")):
+            text = text.replace(old, new)
+        self.september = text.encode()
+
+    def company_facts(self, concept=PPE, capex=1_200_000_000):
+        def row(val):
+            return {"start": "2026-01-01", "end": "2026-03-31", "val": val, "accn": self.Q1[0], "fy": 2026,
+                    "fp": "Q1", "form": "10-Q", "filed": self.Q1[3]}
+        return {"cik": 555555, "entityName": "EXAMPLE UTILITY", "facts": {"us-gaap": {
+            "Revenues": {"units": {"USD": [row(3_200_000_000)]}}, concept: {"units": {"USD": [row(capex)]}}}}}
+
+    def routes(self, *filings, facts=None):
+        index = submissions(*filings)
+        index["filings"]["recent"]["primaryDocument"] = [f"exu-{f[2].replace('-', '')}.htm" for f in filings]
+        return {
+            k.SEC_TICKERS_URL: json.dumps({"0": {"cik_str": 555555, "ticker": "EXU", "title": "X"}}).encode(),
+            k.SEC_FACTS_URL.format(cik="0000555555"): json.dumps(facts or self.company_facts()).encode(),
+            k.SEC_SUBMISSIONS_URL.format(cik="0000555555"): json.dumps(index).encode(),
+            self.FOLDER + "000055555526000020/exu-20260630_htm.xml": self.june,
+            self.FOLDER + "000055555526000030/exu-20260930_htm.xml": self.september,
+        }
+
+    def run_once(self, tmp, routes):
+        http, lines = FakeHttp(routes), []
+        status, _ = k.run_sec([k.SecTarget("EXU")], http, tmp, NOW, log=lines.append)
+        return (status, load(os.path.join(tmp, "sec", "EXU.json")),
+                [c for c in http.calls if "/Archives/" in c], lines)
+
+    @staticmethod
+    def values(doc, metric):
+        return [(q["end"], q["value"] / B, q["fp"]) for q in doc[metric]]
+
+    def test_only_the_parents_own_usd_figures_are_read(self):
+        out = k.parse_instance(self.june, 555555, date(2026, 6, 30), k.SEC_CONCEPTS)
+        self.assertEqual((out["fy"], out["fp"]), (2026, "Q2"))
+        self.assertEqual([(f["concept"], f["start"], f["end"], f["val"]) for f in out["facts"]], [
+            (self.PPE, "2025-01-01", "2025-06-30", 2_200_000_000),  # the prior-year comparative
+            (self.PPE, "2026-01-01", "2026-06-30", 2_500_000_000),  # not the subsidiary's 0.9B
+            ("Revenues", "2026-01-01", "2026-06-30", 6_712_000_000),
+            ("Revenues", "2026-04-01", "2026-06-30", 3_512_000_000)])  # not the rounded 3.5B, nor euros
+        self.assertEqual(out["candidates"], {"capex": {"exu:ConstructionExpendituresIncludingFuel": 2_600_000_000}})
+        self.assertEqual(k.parse_instance(self.june, 777, date(2026, 6, 30), k.SEC_CONCEPTS)["facts"], [])
+        with self.assertRaises(ValueError):
+            k.parse_instance(b"<html><body>Request rate exceeded</body></html>", 555555, date(2026, 6, 30), k.SEC_CONCEPTS)
+
+    def test_duplicates_must_agree_within_their_rounding(self):
+        self.assertEqual(k.one_value([(8.9e9, -8), (8_945e6, -6)]), [8_945e6])
+        self.assertEqual(k.one_value([(3.3e9, -6), (0.9e9, -6)]), [0.9e9, 3.3e9])  # left to quarterly_series to drop
+        self.assertEqual(k.one_value([(5.0, float("inf")), (5.0, float("inf"))]), [5.0])
+
+    def test_missing_quarters_come_from_the_filings_and_each_is_downloaded_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            routes = self.routes(self.Q3, self.Q2, self.Q1)
+            status, doc, archive, _ = self.run_once(tmp, routes)
+            self.assertEqual([c.rsplit("/", 1)[1] for c in archive], ["exu-20260630_htm.xml", "exu-20260930_htm.xml"])
+            self.assertEqual(self.values(doc, "revenue"),
+                             [("2026-03-31", 3.2, "Q1"), ("2026-06-30", 3.512, "Q2"), ("2026-09-30", 3.812, "Q3")])
+            # Capex is year to date: 2.5 - 1.2, then 3.9 - 2.5. 2025 has nine and six months, so its Q3 too.
+            self.assertEqual(self.values(doc, "capex"),
+                             [("2025-09-30", 1.2, "Q3"), ("2026-03-31", 1.2, "Q1"), ("2026-06-30", 1.3, "Q2"),
+                              ("2026-09-30", 1.4, "Q3")])
+            self.assertNotIn("lagging", status)
+            self.assertEqual([f["accn"] for f in doc["filings"]], [self.Q2[0], self.Q3[0]])
+
+            _, again, archive, _ = self.run_once(tmp, routes)
+            self.assertEqual((archive, again), ([], doc))
+            # Without the filing index the stored figures still count.
+            del routes[k.SEC_SUBMISSIONS_URL.format(cik="0000555555")]
+            self.assertEqual(self.run_once(tmp, routes)[1], doc)
+            # New concept lists or rules read the filings again.
+            with mock.patch.object(k, "SEC_CONCEPTS_KEY", "other"):
+                self.assertEqual(len(self.run_once(tmp, self.routes(self.Q3, self.Q2, self.Q1))[2]), 2)
+
+            # Company facts catch up with June: that record goes, September's stays.
+            facts = self.company_facts()
+            facts["facts"]["us-gaap"][self.PPE]["units"]["USD"].append(
+                {"start": "2026-01-01", "end": "2026-06-30", "val": 2_500_000_000, "accn": self.Q2[0], "fy": 2026,
+                 "fp": "Q2", "form": "10-Q", "filed": self.Q2[3]})
+            _, caught, _, _ = self.run_once(tmp, self.routes(self.Q3, self.Q2, self.Q1, facts=facts))
+            self.assertEqual([f["accn"] for f in caught["filings"]], [self.Q3[0]])
+            self.assertEqual(self.values(caught, "capex")[-1], ("2026-09-30", 1.4, "Q3"))
+
+    def test_a_backlog_is_read_three_filings_a_run_oldest_first(self):
+        more = [(f"0000555555-27-0000{n}0", "10-Q", f"2027-0{n}-28", f"2027-0{n}-28") for n in (1, 2)]
+        with tempfile.TemporaryDirectory() as tmp:
+            routes = self.routes(*more, self.Q3, self.Q2, self.Q1)
+            _, _, archive, _ = self.run_once(tmp, routes)
+        periods = [c.split("/")[-2] for c in archive if c.endswith("_htm.xml")]
+        self.assertEqual(periods, ["000055555526000020", "000055555526000030", "000055555527000010"])
+
+    def test_the_folder_index_names_the_instance_when_the_usual_name_is_missing(self):
+        routes = self.routes(self.Q2, self.Q1)
+        folder = self.FOLDER + "000055555526000020/"
+        del routes[folder + "exu-20260630_htm.xml"]
+        routes[folder + "index.json"] = json.dumps({"directory": {"item": [
+            {"name": "exu-20260630.htm"}, {"name": "../x_htm.xml"}, {"name": "form10-q_htm.xml"}]}}).encode()
+        routes[folder + "form10-q_htm.xml"] = self.june
+        with tempfile.TemporaryDirectory() as tmp:
+            _, doc, _, _ = self.run_once(tmp, routes)
+        self.assertEqual(doc["revenue"][-1]["end"], "2026-06-30")
+
+    def test_an_unreadable_filing_is_noted_and_tried_again(self):
+        routes = self.routes(self.Q2, self.Q1)
+        url = self.FOLDER + "000055555526000020/exu-20260630_htm.xml"
+        for bad in (k.HttpError(url, 503), self.june[:3000]):  # an outage; a file cut short
+            with tempfile.TemporaryDirectory() as tmp:
+                status, doc, _, _ = self.run_once(tmp, {**routes, url: bad})
+                self.assertEqual((status["ok"], doc["revenue"][-1]["end"], "filings" in doc), (1, "2026-03-31", False))
+                self.assertIn(f"could not read {self.Q2[0]}: ", status["lagging"]["EXU"][0]["reason"])
+                self.assertEqual(self.run_once(tmp, routes)[1]["revenue"][-1]["end"], "2026-06-30")
+
+    def test_a_minor_line_stays_out_and_the_main_line_is_named(self):
+        # AEP: the concept we read is zero in two quarters; construction is under the company's own concept.
+        minor = "PaymentsToAcquireProductiveAssets"
+        june = self.june.replace(self.PPE.encode(), minor.encode()).replace(b">2500000000<", b">0<")
+        routes = self.routes(self.Q2, self.Q1, facts=self.company_facts(minor, 0))
+        routes[self.FOLDER + "000055555526000020/exu-20260630_htm.xml"] = june
+        with tempfile.TemporaryDirectory() as tmp:
+            status, doc, _, _ = self.run_once(tmp, routes)
+        self.assertEqual(doc["capex"], [])
+        gap = status["lagging"]["EXU"][0]
+        self.assertEqual((gap["metric"], gap["concepts"]),
+                         ("capex", {"exu:ConstructionExpendituresIncludingFuel": 2_600_000_000}))
 
 
 class SecRunTests(unittest.TestCase):
