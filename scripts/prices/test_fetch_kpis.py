@@ -570,6 +570,24 @@ class UniverseTests(unittest.TestCase):
                          ["BETA", "GAMM", "DELT"])
         self.assertEqual(k.sec_universe(self.companies)[0], k.SecTarget("BETA", "beta"))
 
+    def test_indicator_members_and_stored_files_stay_beyond_the_cap(self):
+        with open(os.path.join(self.root, "content", "kpis.yaml"), "w", encoding="utf-8") as f:
+            f.write("indicators:\n"
+                    "  - {id: a, kind: stack, metric: capex, companies: [delta, tsmc, startup, nobody]}\n"
+                    "  - {id: b, kind: growth-table, frequency: month, companies: [alpha]}\n")
+        members = k.load_indicator_symbols(self.companies, self.root)
+        self.assertEqual(members, ["DELT", "TSM"])  # Taiwan growth tables and private companies add nothing
+        sec_dir = os.path.join(self.root, "data", "kpis", "sec")
+        os.makedirs(sec_dir)
+        for symbol in ("ALPH", "GONE"):  # GONE no longer belongs to any company
+            with open(os.path.join(sec_dir, f"{symbol}.json"), "w", encoding="utf-8") as f:
+                json.dump({"symbol": symbol}, f)
+        stored = k.stored_sec_symbols(sec_dir)
+        self.assertEqual(stored, ["ALPH", "GONE"])
+        targets = k.sec_universe(self.companies, cap=1, always=members + stored)
+        self.assertEqual(targets, [k.SecTarget("BETA", "beta"), k.SecTarget("DELT", "delta"),
+                                   k.SecTarget("TSM", "tsmc"), k.SecTarget("ALPH", "alpha")])
+
     def test_allow_list_replaces_the_default_universe(self):
         self.assertIsNone(k.load_allow_list(self.root))
         with open(os.path.join(self.root, "content", "kpis.yaml"), "w", encoding="utf-8") as f:

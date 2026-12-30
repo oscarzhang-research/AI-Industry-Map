@@ -343,6 +343,45 @@ def load_allow_list(root: str = ROOT) -> list[str] | None:
     return [str(s).strip() for s in symbols if str(s).strip()]
 
 
+def us_symbol(rec: dict) -> str | None:
+    """The listing whose SEC filings describe a company: its first plain US ticker (as usSymbol in
+    scripts/lib/kpis.ts picks it)."""
+    for t in tickers_of(rec):
+        symbol = str(t["symbol"])
+        if re.fullmatch(r"[A-Z][A-Z0-9\-]*", symbol):
+            return symbol
+    return None
+
+
+def load_indicator_symbols(companies: list[tuple[str, dict]], root: str = ROOT) -> list[str]:
+    """US symbols of the companies named by the SEC-based indicators in content/kpis.yaml (stack and
+    quarterly growth-table kinds), in file order."""
+    path = os.path.join(root, "content", "kpis.yaml")
+    indicators = load_yaml(path).get("indicators") if os.path.exists(path) else None
+    by_id = dict(companies)
+    out: list[str] = []
+    for k in indicators if isinstance(indicators, list) else []:
+        if not isinstance(k, dict) or k.get("kind") not in ("stack", "growth-table") or not k.get("metric"):
+            continue
+        for cid in k.get("companies") or []:
+            symbol = us_symbol(by_id.get(str(cid)) or {})
+            if symbol and symbol not in out:
+                out.append(symbol)
+    return out
+
+
+def stored_sec_symbols(sec_dir: str) -> list[str]:
+    """Symbols that already have a data/kpis/sec file."""
+    out = []
+    for path in sorted(glob.glob(os.path.join(sec_dir, "*.json"))):
+        if os.path.basename(path).startswith("_"):
+            continue
+        symbol = (load_json(path, {}) or {}).get("symbol")
+        if isinstance(symbol, str) and symbol:
+            out.append(symbol)
+    return out
+
+
 def load_market_caps(root: str = ROOT) -> dict[str, float]:
     fundamentals = load_json(os.path.join(root, "data", "fundamentals.json"), {})
     caps = {}
@@ -358,10 +397,16 @@ def sec_universe(
     allow: list[str] | None = None,
     market_caps: dict[str, float] | None = None,
     cap: int = SEC_CAP,
+    always: list[str] | None = None,
 ) -> list[SecTarget]:
     """US filers to fetch. With an allow-list, exactly those symbols (any 10-K/10-Q filer works).
     Otherwise companies with country US whose first ticker trades on NASDAQ, NYSE or NYSE American,
-    ordered core, focus, watch and then by market cap, capped at `cap`."""
+    ordered core, focus, watch and then by market cap, capped at `cap`; then the `always` symbols
+    still missing (indicator members and companies that already have a file), outside the cap.
+
+    Without them, a company that slips below the cap as others are added keeps its last file for good:
+    Applied Optoelectronics dropped out in October 2026 and its figures stopped at mid-2026 while
+    status.json counted every target as fetched."""
     owner = {}
     for cid, rec in companies:
         for t in tickers_of(rec):
@@ -386,7 +431,14 @@ def sec_universe(
         rank = TIER_ORDER.get(str(rec.get("tier")), len(TIER_ORDER))
         picks.append((rank, -caps.get(symbol, 0.0), order, SecTarget(symbol, cid)))
     picks.sort(key=lambda p: p[:3])
-    return [p[3] for p in picks[:cap]]
+    out = [p[3] for p in picks[:cap]]
+    chosen = {t.symbol for t in out}
+    for symbol in always or []:
+        # Only symbols that still belong to a listed company: a delisted or renamed one is left alone.
+        if symbol not in chosen and symbol in owner:
+            chosen.add(symbol)
+            out.append(SecTarget(symbol, owner[symbol]))
+    return out
 
 
 def sec_cache_symbols(companies: list[tuple[str, dict]], allow: list[str] | None) -> list[str]:
@@ -1209,8 +1261,9 @@ def main(argv: list[str] | None = None) -> int:
     companies = load_companies(ROOT)
     allow = load_allow_list(ROOT)
     only = [s.strip() for s in args.only.split(",") if s.strip()]
+    always = load_indicator_symbols(companies, ROOT) + stored_sec_symbols(os.path.join(KPIS, "sec"))
     sec_targets, tw_targets = select_only(
-        sec_universe(companies, allow, load_market_caps(ROOT)), tw_universe(companies), only)
+        sec_universe(companies, allow, load_market_caps(ROOT), always=always), tw_universe(companies), only)
     if only:  # a source with nothing selected keeps its previous status
         do_sec, do_tw = do_sec and bool(sec_targets), do_tw and bool(tw_targets)
         if not (do_sec or do_tw):
