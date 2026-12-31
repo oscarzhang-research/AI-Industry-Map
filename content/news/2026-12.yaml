@@ -1,5 +1,93 @@
 month: 2026-12
 items:
+  - id: 2026-12-31-tencent-year-end-letter-ai-2027
+    date: 2026-12-31
+    title: "Tencent tells staff all core businesses will move to the front lines of AI in 2027"
+    summary: "In a year-end letter signed by CEO Pony Ma and President Martin Lau, Tencent said it will bring every core business to the front lines of AI in 2027 and break down internal silos, the South China Morning Post reported. The letter urged mature businesses to rethink what they do rather than use AI only to do existing work faster."
+    source: { name: "South China Morning Post", url: "https://www.scmp.com/tech/tech-trends/article/3379927/tencent-vows-company-wide-ai-overhaul-2027-keep-pace-rivals" }
+    companies: [tencent]
+    nodes: [applications/assistants/chat-assistants, applications/ads-commerce-content/content-video]
+    themes: [china-ai, agents]
+    impact: neutral
+    importance: 2
+
+  - id: 2026-12-30-sk-hynix-asml-duv-order
+    date: 2026-12-30
+    title: "SK hynix orders 6.53 billion euros of DUV lithography tools from ASML"
+    summary: "SK hynix disclosed a purchase of DUV scanners from ASML worth 9.31 trillion won (6.53 billion euros, about $7 billion), including installation and modification costs, to expand memory output. It will pay in installments, with the purchase due to complete by Dec. 31, 2028; the filing gives no number of machines."
+    source: { name: "SK hynix (SEC 6-K)", url: "https://www.sec.gov/Archives/edgar/data/2120882/000119312526513909/d525747d6k.htm" }
+    companies: [sk-hynix, asml]
+    nodes: [chips/memory/dram-hbm, chips/equipment/lithography]
+    themes: [memory-cycle, capex]
+    impact: positive
+    importance: 3
+
+  - id: 2026-12-30-nrg-hyperscaler-ppa-texas-gas
+    date: 2026-12-30
+    title: "NRG signs a 15-year hyperscaler power deal and will build 1.2 GW of gas plants in Texas"
+    summary: "NRG signed a power purchase agreement with an unnamed investment-grade cloud and AI company for about 1 GW of new data center load. It will build two combined-cycle gas units near Donie, Texas, for about $3.2 billion, using equipment secured through its venture with GE Vernova and Kiewit's TIC; the first is due in late 2029 and full contracted capacity by early 2030."
+    source: { name: "NRG Energy", url: "https://www.nrg.com/en/about/newsroom/2026/46251" }
+    companies: [nrg, ge-vernova]
+    nodes: [energy/power-producers/ipps, energy/power-producers/to-data-centers, energy/generation-equipment/gas-turbines]
+    themes: [power-bottleneck, data-centers]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-30-xcel-hyperscaler-electric-service-agreement
+    date: 2026-12-30
+    title: "Xcel Energy signs a 20-year hyperscaler deal backed by 4.4 GW of new generation"
+    summary: "Xcel Energy said in an 8-K that it signed a 20-year electric service agreement for a hyperscaler's data center, supported by about 3,000 MW of company-owned generation and 1,400 MW of purchased power. It puts the added capital investment at about $8 billion; the customer covers the incremental costs of its load, and Xcel expects to seek regulatory approval in 2027."
+    source: { name: "Xcel Energy (SEC 8-K)", url: "https://www.sec.gov/Archives/edgar/data/72903/000007290326000195/xel-20261230.htm" }
+    companies: []
+    nodes: [energy/power-producers/utilities, energy/power-producers/to-data-centers]
+    themes: [power-bottleneck, data-centers, capex]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-30-sharon-ai-920m-contract-330m-financing
+    date: 2026-12-30
+    title: "Sharon AI signs a $920 million GPU contract and a $330 million financing"
+    summary: "Sharon AI signed a 4.75-year contract with an unnamed US AI company for about 10.6 MW of GPU compute, with 25% (about $230 million) prepaid, and said it and other new or amended deals replace contracts ended after US export rule changes. A $330 million financing anchored by Oaktree-managed funds, for equipment at its site in Albury, Australia, is expected to close in early January."
+    source: { name: "Sharon AI (SEC 8-K)", url: "https://www.sec.gov/Archives/edgar/data/2068385/000149315226058705/ex99-1.htm" }
+    companies: []
+    nodes: [infrastructure/cloud/neoclouds]
+    themes: [data-centers, export-controls]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-30-spacex-claude-grok-training-report
+    date: 2026-12-30
+    title: "SpaceX engineers used Claude to help train Grok, report says; Musk disputes it"
+    summary: "The New York Times reported that SpaceX engineers used outputs from Anthropic's Claude to help train Grok for more than a year, and that SpaceX and Tesla staff lost Claude access in November after Anthropic complained, with Tesla's restored within days. Elon Musk called the report half-truths and lies, and said he made the cutoff himself over \"tainted data\"."
+    source: { name: "AOL", url: "https://www.aol.com/articles/spacex-covertly-used-anthropic-ai-165400000.html" }
+    companies: [xai, anthropic, tesla]
+    nodes: [models/frontier-labs/closed-frontier]
+    themes: [coding]
+    impact: negative
+    importance: 2
+
+  - id: 2026-12-30-openai-hardware-chief-chip-fab
+    date: 2026-12-30
+    title: "OpenAI's hardware chief does not rule out building its own chip fab"
+    summary: "Richard Ho, OpenAI's vice president of hardware, told Semafor he would not put building a fab \"out of the question\" as AI speeds up chip and data center design. He announced no plan, and said OpenAI is working with AMD on new chips and would not rule out working with Nvidia or Google."
+    source: { name: "Semafor", url: "https://www.semafor.com/article/12/30/2026/openais-chip-guru-considers-going-full-vertical" }
+    companies: [openai]
+    nodes: [models/frontier-labs/closed-frontier, chips/compute/custom-asic]
+    themes: [custom-asic]
+    impact: neutral
+    importance: 1
+
+  - id: 2026-12-30-thailand-us-talks-ai-chip-shipments
+    date: 2026-12-30
+    title: "Thailand prepares US talks after suppliers pause advanced AI chip deliveries"
+    summary: "Thailand is preparing talks with Washington after suppliers suspended deliveries of advanced AI chips ordered by Thai buyers, The Nation reported. The head of the state planning agency said prospective data center projects are already affected but expects a limited overall effect on investment; US rules in force since Nov. 19 require licenses for some shipments to Thailand and four other countries."
+    source: { name: "The Nation (Thailand)", url: "https://www.nationthailand.com/news/general/40075222" }
+    companies: []
+    nodes: [chips/compute/gpus]
+    themes: [export-controls, data-centers]
+    impact: negative
+    importance: 2
+
   - id: 2026-12-30-oracle-broadcom-loan-openai-chips
     date: 2026-12-30
     title: "Broadcom is the lender behind Oracle's $15.7 billion supplier loan for OpenAI chips, report says"
@@ -20,6 +108,17 @@ items:
     nodes: [chips/compute/china-accelerators]
     themes: [china-ai, export-controls]
     impact: positive
+    importance: 2
+
+  - id: 2026-12-29-optical-transceiver-price-increases
+    date: 2026-12-29
+    title: "Some optical transceiver makers raise 1.6T prices by 25-30% as DSP chips run short, report says"
+    summary: "Some makers have raised prices by about 10% for 800G transceivers and 25-30% for 1.6T modules, TrendForce reported, citing China Securities Net. The increases are far from universal and are steepest for urgent spot orders; the main bottleneck is high-end DSP chips, where Marvell holds 60-70% of the market and Broadcom 20-30%."
+    source: { name: "TrendForce", url: "https://www.trendforce.com/news/2026/12/29/news-optical-transceiver-prices-climb-as-dsp-supply-tightens-with-1-6t-modules-reportedly-up-to-30-higher" }
+    companies: [marvell, broadcom]
+    nodes: [infrastructure/networking/optical-transceivers, infrastructure/networking/optical-components]
+    themes: [optical]
+    impact: mixed
     importance: 2
 
   - id: 2026-12-29-google-gemini-model-code-stolen
