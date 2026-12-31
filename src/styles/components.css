@@ -226,12 +226,25 @@
   background: var(--sheet);
   padding-block: 8px 14px;
 }
+/* The menu sits inside the header, whose .wrap is a fixed-height row: here it is a two-column list that
+   scrolls when the screen is too short for it. */
+.site-header .mobile-nav .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 20px;
+  height: auto;
+  max-height: calc(100dvh - var(--header-h) - 60px);
+  overflow-y: auto;
+}
 .mobile-nav a {
   display: block;
   padding: 10px 2px;
   color: var(--ink);
   border-bottom: 1px solid var(--rule);
   font-weight: 500;
+}
+.mobile-nav a:last-child {
+  grid-column: 1 / -1;
 }
 
 /* ---- Footer ------------------------------------------------------------------ */
