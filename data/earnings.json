@@ -12490,7 +12490,7 @@
   "updatedAt": "2026-12-30"
  },
  "FCX": {
-  "checkedAt": "2026-12-31T01:58+00:00",
+  "checkedAt": "2026-12-31T11:55+00:00",
   "dates": "local",
   "history": [
    {
@@ -16422,7 +16422,7 @@
   "updatedAt": "2026-12-25"
  },
  "NFLX": {
-  "checkedAt": "2026-12-31T01:58+00:00",
+  "checkedAt": "2026-12-31T11:55+00:00",
   "dates": "local",
   "history": [
    {
@@ -16446,10 +16446,10 @@
    {
     "date": "2026-04-16",
     "epsActual": 1.23,
-    "epsEst": 1.32,
+    "epsEst": 1.25,
     "period": "2026-03-31",
     "revActual": 12249757000.0,
-    "surprise": -6.93,
+    "surprise": -1.4,
     "time": "amc"
    },
    {
@@ -16473,24 +16473,24 @@
    {
     "date": "2025-07-17",
     "epsActual": 0.72,
-    "epsEst": 0.71,
+    "epsEst": 0.7,
     "period": "2025-06-30",
     "revActual": 11079166000.0,
-    "surprise": 1.95,
+    "surprise": 2.24,
     "time": "amc"
    },
    {
     "date": "2025-04-17",
     "epsActual": 0.66,
     "epsEst": 0.57,
-    "surprise": 16.37,
+    "surprise": 16.82,
     "time": "amc"
    },
    {
     "date": "2025-01-21",
     "epsActual": 0.43,
     "epsEst": 0.42,
-    "surprise": 1.78,
+    "surprise": 1.41,
     "time": "amc"
    }
   ],
