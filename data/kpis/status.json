@@ -1,6 +1,6 @@
 {
  "sec": {
-  "at": "2026-12-31T21:43:13+00:00",
+  "at": "2027-01-01T21:42:57+00:00",
   "concepts": "cf5e9ab3",
   "failed": [],
   "lagging": {
@@ -52,7 +52,7 @@
   "skipped": 2,
   "targets": 123
  },
- "seconds": 8.5,
+ "seconds": 160.3,
  "tw": {
   "backfilled": 0,
   "failed": [],
@@ -60,5 +60,5 @@
   "ok": 25,
   "targets": 25
  },
- "updatedAt": "2027-01-01T11:56:06+00:00"
+ "updatedAt": "2027-01-01T21:42:57+00:00"
 }
