@@ -2644,7 +2644,7 @@
   "financialCurrency": "EUR",
   "forwardPE": 17.897982,
   "high52": 1092.5,
-  "low52": 517.6,
+  "low52": 523.4,
   "marketCap": 30486525952,
   "nextEarnings": "2027-02-23",
   "priceToSales": 8.1878195,
@@ -2653,7 +2653,7 @@
   "targetHigh": 1400.0,
   "targetLow": 690.0,
   "targetMean": 1080.4,
-  "trailingPE": 30.864197
+  "trailingPE": 30.77302
  },
  "ASML": {
   "analysts": 17,
@@ -2792,11 +2792,11 @@
   "forwardPE": 10.090347,
   "high52": 165.3,
   "low52": 57.33,
-  "marketCap": 19821774848,
+  "marketCap": 19821012992,
   "nextEarnings": "2027-02-25",
-  "priceToSales": 0.15614213,
+  "priceToSales": 0.15613613,
   "recommendation": "buy",
-  "sharesOutstanding": 276193312,
+  "sharesOutstanding": 276180187,
   "targetHigh": 208.02971,
   "targetLow": 58.28192,
   "targetMean": 113.83709,
@@ -2821,7 +2821,7 @@
   "targetHigh": 250.0,
   "targetLow": 132.64,
   "targetMean": 194.50932,
-  "trailingPE": 33.975307
+  "trailingPE": 33.808353
  },
  "CARR": {
   "analysts": 23,
@@ -3090,7 +3090,7 @@
   "targetHigh": 310.0,
   "targetLow": 105.0,
   "targetMean": 197.01237,
-  "trailingPE": 27.4
+  "trailingPE": 27.572327
  },
  "CRM": {
   "analysts": 53,
@@ -4150,7 +4150,7 @@
   "targetHigh": 43.0,
   "targetLow": 32.0,
   "targetMean": 37.45455,
-  "trailingPE": 20.224241
+  "trailingPE": 20.598764
  },
  "LEU": {
   "analysts": 21,
@@ -5936,7 +5936,7 @@
   "targetHigh": 270.0,
   "targetLow": 109.0,
   "targetMean": 198.92174,
-  "trailingPE": 18.247368
+  "trailingPE": 18.74054
  },
  "WDAY": {
   "analysts": 37,
