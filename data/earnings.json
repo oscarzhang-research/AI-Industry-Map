@@ -3329,10 +3329,10 @@
   "updatedAt": "2026-11-11"
  },
  "300364.SZ": {
-  "checkedAt": "2026-12-25T01:47+00:00",
+  "checkedAt": "2027-01-01T02:08+00:00",
   "dates": "local",
   "history": [],
-  "updatedAt": "2026-12-25"
+  "updatedAt": "2027-01-01"
  },
  "300394.SZ": {
   "checkedAt": "2026-11-11T09:20+00:00",
@@ -3407,7 +3407,7 @@
   "updatedAt": "2026-11-11"
  },
  "300418.SZ": {
-  "checkedAt": "2026-12-25T01:47+00:00",
+  "checkedAt": "2027-01-01T02:08+00:00",
   "dates": "local",
   "history": [
    {
@@ -3452,7 +3452,7 @@
     "time": "amc"
    }
   ],
-  "updatedAt": "2026-12-25"
+  "updatedAt": "2027-01-01"
  },
  "300476.SZ": {
   "checkedAt": "2026-11-11T09:20+00:00",
@@ -5649,10 +5649,10 @@
   "updatedAt": "2026-11-11"
  },
  "6082.HK": {
-  "checkedAt": "2026-12-25T01:47+00:00",
+  "checkedAt": "2027-01-01T02:08+00:00",
   "dates": "local",
   "history": [],
-  "updatedAt": "2026-12-25"
+  "updatedAt": "2027-01-01"
  },
  "6146.T": {
   "checkedAt": "2026-11-10T23:00+00:00",
@@ -6856,10 +6856,10 @@
   "updatedAt": "2026-11-11"
  },
  "688795.SS": {
-  "checkedAt": "2026-12-25T01:47+00:00",
+  "checkedAt": "2027-01-01T02:08+00:00",
   "dates": "local",
   "history": [],
-  "updatedAt": "2026-12-25"
+  "updatedAt": "2027-01-01"
  },
  "688802.SS": {
   "checkedAt": "2026-11-11T21:43+00:00",
@@ -8899,18 +8899,18 @@
   "updatedAt": "2026-12-30"
  },
  "APX.AX": {
-  "checkedAt": "2026-12-25T01:47+00:00",
+  "checkedAt": "2027-01-01T02:08+00:00",
   "dates": "local",
   "history": [],
   "next": {
-   "asOf": "2026-12-25",
+   "asOf": "2027-01-01",
    "date": "2027-02-25",
    "estimated": true,
    "revEst": 0.0,
    "revN": 0,
    "time": "amc"
   },
-  "updatedAt": "2026-12-25"
+  "updatedAt": "2027-01-01"
  },
  "ARM": {
   "checkedAt": "2026-12-30T01:33+00:00",
@@ -16409,17 +16409,17 @@
   "updatedAt": "2026-11-15"
  },
  "NEX.PA": {
-  "checkedAt": "2026-12-25T01:47+00:00",
+  "checkedAt": "2027-01-01T02:08+00:00",
   "dates": "local",
   "history": [],
   "next": {
-   "asOf": "2026-12-25",
+   "asOf": "2027-01-01",
    "date": "2027-02-24",
    "estimated": false,
    "revEst": 1812523800.0,
    "revN": 1
   },
-  "updatedAt": "2026-12-25"
+  "updatedAt": "2027-01-01"
  },
  "NFLX": {
   "checkedAt": "2026-12-31T21:42+00:00",
@@ -18572,7 +18572,7 @@
   "updatedAt": "2026-12-30"
  },
  "RELX": {
-  "checkedAt": "2026-12-25T01:47+00:00",
+  "checkedAt": "2027-01-01T02:08+00:00",
   "dates": "local",
   "history": [
    {
@@ -18584,14 +18584,14 @@
    }
   ],
   "next": {
-   "asOf": "2026-12-25",
+   "asOf": "2027-01-01",
    "date": "2027-02-11",
    "estimated": false,
    "revEst": 0.0,
    "revN": 0,
    "time": "bmo"
   },
-  "updatedAt": "2026-12-25"
+  "updatedAt": "2027-01-01"
  },
  "RMBS": {
   "checkedAt": "2026-12-30T01:48+00:00",
@@ -18762,7 +18762,7 @@
   "updatedAt": "2026-12-30"
  },
  "RR.L": {
-  "checkedAt": "2026-12-25T01:47+00:00",
+  "checkedAt": "2027-01-01T02:08+00:00",
   "dates": "local",
   "history": [
    {
@@ -18779,13 +18779,13 @@
    }
   ],
   "next": {
-   "asOf": "2026-12-25",
+   "asOf": "2027-01-01",
    "date": "2027-02-25",
    "estimated": false,
    "revEst": 0.0,
    "revN": 0
   },
-  "updatedAt": "2026-12-25"
+  "updatedAt": "2027-01-01"
  },
  "RXRX": {
   "checkedAt": "2026-11-14T01:46+00:00",
@@ -21396,7 +21396,7 @@
   "updatedAt": "2026-12-30"
  },
  "UMC": {
-  "checkedAt": "2026-12-25T01:47+00:00",
+  "checkedAt": "2027-01-01T02:08+00:00",
   "dates": "local",
   "history": [
    {
@@ -21467,7 +21467,7 @@
    }
   ],
   "next": {
-   "asOf": "2026-12-25",
+   "asOf": "2027-01-01",
    "date": "2027-01-27",
    "epsEst": 0.22,
    "epsN": 2,
@@ -21476,20 +21476,20 @@
    "revN": 16,
    "time": "bmo"
   },
-  "updatedAt": "2026-12-25"
+  "updatedAt": "2027-01-01"
  },
  "VACN.SW": {
-  "checkedAt": "2026-12-25T01:47+00:00",
+  "checkedAt": "2027-01-01T02:08+00:00",
   "dates": "local",
   "history": [],
   "next": {
-   "asOf": "2026-12-25",
+   "asOf": "2027-01-01",
    "date": "2027-03-02",
    "estimated": false,
    "revEst": 0.0,
    "revN": 0
   },
-  "updatedAt": "2026-12-25"
+  "updatedAt": "2027-01-01"
  },
  "VICR": {
   "checkedAt": "2026-10-28T02:25+00:00",
@@ -21990,7 +21990,7 @@
   "updatedAt": "2026-12-30"
  },
  "WKL.AS": {
-  "checkedAt": "2026-12-25T01:47+00:00",
+  "checkedAt": "2027-01-01T02:08+00:00",
   "dates": "local",
   "history": [
    {
@@ -22051,13 +22051,13 @@
    }
   ],
   "next": {
-   "asOf": "2026-12-25",
+   "asOf": "2027-01-01",
    "date": "2027-02-24",
    "estimated": false,
    "revEst": 0.0,
    "revN": 0
   },
-  "updatedAt": "2026-12-25"
+  "updatedAt": "2027-01-01"
  },
  "WMB": {
   "checkedAt": "2026-12-30T01:33+00:00",
