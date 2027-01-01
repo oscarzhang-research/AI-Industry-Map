@@ -1,5 +1,60 @@
 month: 2026-12
 items:
+  - id: 2026-12-31-anthropic-claude-titles-shared-with-sift
+    date: 2026-12-31
+    title: "Anthropic says it wrongly sent Claude chat titles to a fraud vendor since June 2024"
+    summary: "Anthropic said it unintentionally sent chat, project and artifact titles from Claude on the web and desktop to Sift, its fraud-detection vendor, from June 2024 to December 2026, and in limited cases mobile location data. Titles can quote prompts word for word; full conversations and API traffic were not shared. Sift is deleting the data and Anthropic is auditing what it shares with other vendors."
+    source: { name: "Anthropic", url: "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider" }
+    companies: [anthropic]
+    nodes: [applications/assistants/chat-assistants, models/frontier-labs/closed-frontier]
+    themes: []
+    impact: negative
+    importance: 2
+
+  - id: 2026-12-31-china-draft-ai-law-public-comment
+    date: 2026-12-31
+    title: "China publishes its first draft AI law for public comment"
+    summary: "China opened the draft Artificial Intelligence Law to public comment on December 31, three days after it went to the national legislature's standing committee for a first reading, Science and Technology Daily reported. The draft has 81 articles in six chapters. It regulates AI by tier and category and adds special rules for what it calls key AI."
+    source: { name: "Science and Technology Daily", url: "https://www.stdaily.com/web/gdxw/2027-01/01/content_639523.html" }
+    companies: []
+    nodes: [models/china-models/china-bigtech, models/china-models/china-startups]
+    themes: [china-ai]
+    impact: neutral
+    importance: 2
+
+  - id: 2026-12-31-river-ai-river-1-base
+    date: 2026-12-31
+    title: "River AI releases River-1-Base, a 2.66-trillion-parameter open-weight model"
+    summary: "River AI, led by xAI co-founder Igor Babuschkin, published the weights of a base model that activates 52.8 billion of its 2.66 trillion parameters per token. The company says four people trained it in about 60 days on 2,304 Nvidia GB300 GPUs, and puts the cost at about $7.5 million at an example rental rate. The figures are River's own."
+    source: { name: "River AI", url: "https://river.ai/river-1-base" }
+    companies: [nvidia]
+    nodes: [models/frontier-labs/open-labs]
+    themes: []
+    impact: neutral
+    importance: 1
+
+  - id: 2026-12-31-trendforce-optical-component-shortages
+    date: 2026-12-31
+    title: "TrendForce says about two-thirds of demand for indium phosphide substrates is unmet"
+    summary: "TrendForce said shortages of indium phosphide substrates, lasers, DSP chips and circuit boards are raising the cost of 1.6T optical transceivers. Three-inch indium phosphide substrates reached $1,600 per wafer in the fourth quarter, about 3.56 times the price a year earlier, partly because of China's export licensing. It expects broader price increases to come with next-generation products."
+    source: { name: "TrendForce (LEDinside)", url: "https://www.ledinside.com/intelligence/2026/12/2026_12_31_02" }
+    companies: []
+    nodes: [infrastructure/networking/optical-components, infrastructure/networking/optical-transceivers]
+    themes: [optical]
+    impact: mixed
+    importance: 2
+
+  - id: 2026-12-31-virginia-cyber-state-of-emergency
+    date: 2026-12-31
+    title: "Virginia declares a state of emergency over cyberattacks it says AI is speeding up"
+    summary: "Governor Abigail Spanberger signed a 45-day emergency order that lets state agencies buy cybersecurity services without normal procurement and activates National Guard members for cyber operations. The order says AI is making attacks faster, larger and better optimized."
+    source: { name: "Governor of Virginia", url: "https://www.governor.virginia.gov/media/governorvirginiagov/governor-of-virginia/pdf/eo/eo-27-declaration-of-a-state-of-emergency-due-to-escalating-cyber-threats.pdf" }
+    companies: []
+    nodes: [applications/security/security-platforms]
+    themes: []
+    impact: neutral
+    importance: 1
+
   - id: 2026-12-31-tencent-year-end-letter-ai-2027
     date: 2026-12-31
     title: "Tencent tells staff all core businesses will move to the front lines of AI in 2027"
@@ -9,6 +64,28 @@ items:
     nodes: [applications/assistants/chat-assistants, applications/ads-commerce-content/content-video]
     themes: [china-ai, agents]
     impact: neutral
+    importance: 2
+
+  - id: 2026-12-30-judge-pauses-oracle-michigan-tax-break
+    date: 2026-12-30
+    title: "Michigan judge pauses the tax break for the $43 billion Oracle and OpenAI data center"
+    summary: "An Ingham County judge temporarily suspended an exemption that would halve qualifying local property taxes for 12 years at the Saline Township campus, WEMU reported. A nearby property owner argues the township did not follow the legal steps to create the tax district. Construction continues, and a hearing is set for January 5."
+    source: { name: "WEMU", url: "https://www.wemu.org/wemu-news/2026-12-30/judge-puts-saline-township-data-center-tax-break-on-hold" }
+    companies: [oracle, openai]
+    nodes: [infrastructure/data-centers/ai-campuses, infrastructure/cloud/hyperscalers]
+    themes: [data-centers]
+    impact: negative
+    importance: 2
+
+  - id: 2026-12-30-supermicro-investor-suit-whistleblowers
+    date: 2026-12-30
+    title: "Investor suit cites whistleblowers on chip smuggling to China at Supermicro"
+    summary: "An amended shareholder complaint against Supermicro, filed December 22, cites former employees who say middlemen offered staff $50,000 to $100,000 to move restricted servers to China and that an Nvidia inspector was paid off, CBS News reported. The claims are unproven. Supermicro denies wrongdoing, and its CEO, a defendant in the suit, has not been charged in the related criminal case."
+    source: { name: "CBS News", url: "https://www.cbsnews.com/news/smugglers-nvidia-scheme-china-chips-lawsuit/" }
+    companies: [supermicro, nvidia]
+    nodes: [infrastructure/servers/oem]
+    themes: [export-controls]
+    impact: negative
     importance: 2
 
   - id: 2026-12-30-sk-hynix-asml-duv-order
@@ -198,6 +275,17 @@ items:
     impact: positive
     importance: 1
 
+  - id: 2026-12-28-akkuyu-1-physical-startup
+    date: 2026-12-28
+    title: "Türkiye's first nuclear plant begins physical start-up"
+    summary: "Akkuyu Nuclear said physical start-up has begun at Unit 1, with staff handling the first fuel assemblies before they are loaded into the reactor. Rosatom's chief executive expects first power to the grid in late March or early April 2027, POWER magazine reported."
+    source: { name: "Akkuyu Nuclear", url: "https://akkuyu.com/en/news/rosatom-begins-physical-start-up-of-akkuyu-npp-unit-1-" }
+    companies: []
+    nodes: [energy/generation-equipment/nuclear-smr]
+    themes: [nuclear]
+    impact: positive
+    importance: 1
+
   - id: 2026-12-28-terawulf-closes-kentucky-notes
     date: 2026-12-28
     title: "TeraWulf closes $5.25 billion of notes for Anthropic's Kentucky data center campus"
@@ -317,6 +405,17 @@ items:
     nodes: [models/frontier-labs/closed-frontier]
     impact: neutral
     importance: 1
+
+  - id: 2026-12-23-sk-hynix-10b-ai-chip-fund
+    date: 2026-12-23
+    title: "SK hynix to put $10 billion into an outside AI and semiconductor fund in 2027"
+    summary: "SK hynix's board approved a cash contribution of 13.4 trillion won ($10 billion) to a newly established external fund for AI and semiconductor investments, to be made between January and December 2027. The Korean press reported that outside managers, not yet chosen, will pick the investments and that the size and timing may change."
+    source: { name: "SK hynix (SEC Form 6-K)", url: "https://www.sec.gov/Archives/edgar/data/2120882/000119312526508936/d157104d6k.htm" }
+    companies: [sk-hynix]
+    nodes: [chips/memory/dram-hbm]
+    themes: [capex]
+    impact: neutral
+    importance: 2
 
   - id: 2026-12-23-doe-proposed-rule-foreign-grid-equipment
     date: 2026-12-23

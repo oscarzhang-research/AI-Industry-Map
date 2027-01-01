@@ -1,0 +1,12 @@
+month: 2027-01
+items:
+  - id: 2027-01-01-korea-december-chip-exports-record
+    date: 2027-01-01
+    title: "South Korea's chip exports rise 258% in December to a record $74.45 billion"
+    summary: "Semiconductors made up more than half of South Korea's record $141.3 billion of December exports, which rose 103.3% from a year earlier, the Korea Times reported, citing preliminary trade ministry data. For 2026 as a whole, chip exports rose 208% to $534.2 billion and total exports rose 68.2% to $1.19 trillion."
+    source: { name: "The Korea Times", url: "https://www.koreatimes.co.kr/economy/20270101/koreas-monthly-exports-hit-1413-bil-in-dec-on-record-chip-sales" }
+    companies: [samsung-electronics, sk-hynix]
+    nodes: [chips/memory/dram-hbm, chips/memory/nand-ssd]
+    themes: [memory-cycle, hbm]
+    impact: positive
+    importance: 2
