@@ -1,0 +1,1929 @@
+{
+ "generatedAt": "2027-01-02T15:28:24Z",
+ "days": 4,
+ "sources": 57,
+ "items": [
+  {
+   "id": "b0a1d7f5459d",
+   "title": "Tesla (TSLA) Q4 2026 deliveries hit record 511,037, beating estimates",
+   "url": "https://electrek.co/2027/01/02/tesla-q4-2026-deliveries-511037-record/",
+   "published": "2027-01-02T15:13:42Z",
+   "source": "electrek",
+   "sourceName": "Electrek",
+   "kind": "media",
+   "summary": "Tesla (TSLA) delivered 511,037 vehicles in the fourth quarter of 2026, up 22% from a year ago. It’s the company’s first quarter above 500,000. That brings the full year to 1,835,718 deliveries, a new annual record after two straight years of decline. more…",
+   "companies": [
+    "tesla"
+   ],
+   "layers": [
+    "applications"
+   ]
+  },
+  {
+   "id": "c84c83723692",
+   "title": "Groq says its $20 billion Nvidia deal wasn’t a sale, asks court to toss former engineers’ lawsuit — case could help decide whether ‘acquihires’ need shareholder approval",
+   "url": "https://www.tomshardware.com/tech-industry/semiconductors/groq-says-its-usd20-billion-nvidia-deal-wasnt-a-sale-asks-court-to-toss-former-engineers-lawsuit-case-could-help-decide-whether-acquihires-need-shareholder-approval",
+   "published": "2027-01-02T15:00:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "Groq moves to dismiss two former engineers’ lawsuit over its $20 billion Nvidia licensing deal, arguing it wasn’t a sale.",
+   "companies": [
+    "groq",
+    "nvidia"
+   ],
+   "layers": [
+    "chips"
+   ]
+  },
+  {
+   "id": "fbc065766893",
+   "title": "Tesla reports deliveries of 511,000 for fourth quarter and 1.84 million for 2026",
+   "url": "https://www.cnbc.com/2027/01/02/tesla-tsla-q4-2026-vehicle-deliveries.html",
+   "published": "2027-01-02T14:44:45Z",
+   "source": "cnbc-technology",
+   "sourceName": "CNBC Technology",
+   "kind": "media",
+   "summary": "Tesla's stock is coming off its first annual drop since 2022 as EV competition continues to intensify, particularly in China.",
+   "companies": [
+    "tesla"
+   ],
+   "layers": [
+    "applications"
+   ]
+  },
+  {
+   "id": "c21b95a3662b",
+   "title": "China's draft AI law expands Beijing's oversight of 'critical' frontier models — planned legislation authorizes system restriction, interruption, and suspension during AI-related security incidents",
+   "url": "https://www.tomshardware.com/tech-industry/policy/chinas-draft-ai-law-expands-beijings-oversight-of-critical-frontier-models-planned-legislation-authorizes-system-restriction-interruption-and-suspension-during-ai-related-security-incidents",
+   "published": "2027-01-02T14:40:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "China's draft AI rules could label many frontier AI models as critical AI and subject them to regulatory oversight from Beijing.",
+   "companies": [],
+   "layers": [
+    "models"
+   ]
+  },
+  {
+   "id": "f50d4bba5d62",
+   "title": "Classic GTA trilogy runs on a 3D printer’s built-in screen with no PC streaming involved",
+   "url": "https://www.tomshardware.com/3d-printing/classic-gta-trilogy-runs-on-a-3d-printers-built-in-screen-with-no-pc-streaming-involved-vice-city-hits-44-75-fps-on-the-snapmaker-u1s-arm-gpu",
+   "published": "2027-01-02T14:00:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "Modders ran Grand Theft Auto III, Vice City, and San Andreas on a Snapmaker U1 3D printer using its Arm Mali-G52 GPU and FluidU1 firmware.",
+   "companies": [
+    "arm"
+   ],
+   "layers": [
+    "chips"
+   ]
+  },
+  {
+   "id": "d1a0c034640a",
+   "title": "LimeWire offshoot builds a BitTorrent client for AI agents",
+   "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/limewire-offshoot-builds-a-bittorrent-client-for-ai-agents-defaults-to-searching-10-torrent-sites-including-the-pirate-bay-and-yts-leaving-copyright-checks-to-users",
+   "published": "2027-01-02T13:30:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "FrostWire’s BitTorrent client for AI agents searches The Pirate Bay and YTS by default and leaves rights checks to the user.",
+   "companies": [],
+   "layers": [
+    "applications"
+   ]
+  },
+  {
+   "id": "ad698a0399fc",
+   "title": "AI data center firms dangle $10,000-per-household payouts and 10-year rebates to quell public backlash",
+   "url": "https://www.tomshardware.com/tech-industry/data-centers/ai-data-center-firms-dangle-usd10-000-per-household-payouts-and-10-year-rebates-to-quell-public-backlash-openai-anthropic-and-meta-also-paying-up-to-usd295-000-for-community-outreach",
+   "published": "2027-01-02T12:20:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "Data center companies are trying a different tactic to get their projects and sites back on track.",
+   "companies": [],
+   "layers": [
+    "infrastructure"
+   ]
+  },
+  {
+   "id": "f33801a14d17",
+   "title": "Intel patents new way to reduce coil whine in laptops, and it works like ANC in headphones",
+   "url": "https://www.tomshardware.com/laptops/intel-patents-new-way-to-reduce-coil-whine-in-laptops-and-it-works-like-anc-in-headphones-adds-up-to-30-minutes-of-battery-life-and-cuts-noise-by-4db",
+   "published": "2027-01-02T12:00:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "Intel just patented a closed feedback loop to eliminate laptop coil whine, and the solution works exactly like ANC headphones. Mics pick up on the audible buzz and adjust the power supplied to drop the noise back below audible range without significantly denting power efficiency or performance.",
+   "companies": [
+    "intel"
+   ],
+   "layers": [
+    "chips"
+   ]
+  },
+  {
+   "id": "9f4c7b859127",
+   "title": "PewDiePie releases ‘uncensored’ AI model he trained at home, free to run on your own PC",
+   "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/pewdiepie-releases-uncensored-ai-model-he-trained-at-home-free-to-run-on-your-own-pc-youtuber-says-openai-banned-him-at-least-a-dozen-more-times",
+   "published": "2027-01-02T11:30:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "PewDiePie has released Ajax, a free ‘uncensored’ AI model for home PCs that he trained at home from Alibaba’s Qwen3.5-9B.",
+   "companies": [
+    "alibaba"
+   ],
+   "layers": [
+    "infrastructure",
+    "models"
+   ]
+  },
+  {
+   "id": "18f794e14a45",
+   "title": "Linux kernel dev revives his 47-year-old Sun-3 workstation by cleaning up bit-rot in Motorola 68000 CPU code",
+   "url": "https://www.tomshardware.com/software/linux/linux-kernel-dev-revives-his-47-year-old-sun-3-workstation-by-cleaning-up-bit-rot-in-motorola-68000-cpu-code-claude-helps-fix-linux-code-for-sun-3-macintosh-and-palm-pilot-with-smp-support",
+   "published": "2027-01-02T11:00:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "Linux kernel dev cleans up bit-rot in Motorola 68000 CPU support so his Sun 3 workstation lives again — many 1980s machines gets a new lease on life thanks to Claude's AI assistance",
+   "companies": [
+    "anthropic"
+   ],
+   "layers": [
+    "chips",
+    "models"
+   ]
+  },
+  {
+   "id": "0664479e065b",
+   "title": "As AI cranks up datacenter voltage, solid-state transformers take the strain",
+   "url": "https://www.theregister.com/on-prem/2027/01/02/as-ai-cranks-up-datacenter-voltage-solid-state-transformers-take-the-strain/5317741",
+   "published": "2027-01-02T10:15:00Z",
+   "source": "the-register-on-prem",
+   "sourceName": "The Register (on-prem and data centre)",
+   "kind": "media",
+   "summary": "Megawatt GPU racks need more than a bigger plug so engineers are rethinking how to feed them",
+   "companies": [],
+   "layers": [
+    "chips",
+    "energy",
+    "infrastructure"
+   ]
+  },
+  {
+   "id": "ed2cbbf0ffed",
+   "title": "China’s robotics industry eyes its ‘ChatGPT moment’ in 2027 as AI breakthroughs accelerate",
+   "url": "https://www.scmp.com/tech/tech-trends/article/3380030/chinas-robotics-industry-eyes-its-chatgpt-moment-2027-ai-breakthroughs-accelerate",
+   "published": "2027-01-02T06:00:16Z",
+   "source": "scmp-tech",
+   "sourceName": "South China Morning Post (Tech)",
+   "kind": "media",
+   "summary": "For years, China’s robotics industry has wondered when its “ChatGPT moment” would arrive – the point when the underlying technology reaches a level of maturity that it triggers widespread societal adoption and generates economic value, similar to what OpenAI’s flagship AI chatbot did in late 2022. If leading Chinese tech figures are to be believed, that moment could finally arrive this year. One of the most high profile has been Wang Xingxing, the founder of one of China’s leading humanoid robot...",
+   "companies": [
+    "openai"
+   ],
+   "layers": [
+    "applications",
+    "models"
+   ]
+  },
+  {
+   "id": "cbb951841a5a",
+   "title": "CEO’s 2027 New Year Message",
+   "url": "https://news.skhynix.com/en/2027-new-year-message/",
+   "published": "2027-01-01T23:29:47Z",
+   "source": "sk-hynix-newsroom",
+   "sourceName": "SK hynix Newsroom",
+   "kind": "company",
+   "summary": "We stand at another inflection point in the AI era. Before us lie countless opportunities, alongside formidable challenges unlike any we have encountered before. As the AI industry advances, the significance of memory is increasing more than ever. Competition for",
+   "companies": [
+    "sk-hynix"
+   ],
+   "layers": [
+    "chips"
+   ],
+   "excerpt": "We stand at another inflection point in the AI era. Before us lie countless opportunities, alongside formidable challenges unlike any we have encountered before.\n\nAs the AI industry advances, the significance of memory is increasing more than ever. Competition for technological leadership is intensifying, while market volatility and uncertainty are growing. Thorough preparation is essential.\n\nOur customers and the industry continue to demand products and technologies the world has never seen before. Sound judgment and effective execution are also paramount amid an increasingly complex geopolitical environment. We must change even faster than AI is transforming the world.\n\nFirst, we must strengthen the fundamental competitiveness of our technologies and products.\n\nIn the face of intense competition, our ability to stay ahead ultimately depends on our technologies and products. We must deliver products that are competitive in quality, performance and cost when our customers need them. To achieve this, it is essential to execute timely investments in R&D and production, while accelerating efforts to secure top global talent and adopt AI transformation(AX).\n\nSecond, we must accelerate our globalization efforts.\n\nIn addition to strengthening our technological capabilities, we need to further solidify our relationships with customers, supply chains and partners across the ecosystem. We must ensure that our new initiatives, including efforts to strengthen global ecosystem…"
+  },
+  {
+   "id": "44e3a1db05fb",
+   "title": "Samsung's massive 49-inch Odyssey OLED G9 drops to an all-time low of $745 at Amazon",
+   "url": "https://www.tomshardware.com/monitors/gaming-monitors/samsungs-massive-49-inch-odyssey-oled-g9-drops-to-an-all-time-low-of-usd745-at-amazon-save-usd554-on-this-qd-oled-ultrawide",
+   "published": "2027-01-01T21:43:18Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "With a 43% price drop, it's hard to say no to this enormous Samsung display.",
+   "companies": [
+    "amazon",
+    "samsung-electronics"
+   ],
+   "layers": [
+    "chips",
+    "infrastructure"
+   ]
+  },
+  {
+   "id": "a49f786c7d6a",
+   "title": "AMD’s next-gen RDNA 5 GPUs could pack 3X the compute units of the flagship RX 9070 XT",
+   "url": "https://www.tomshardware.com/pc-components/gpus/amds-next-gen-rdna-5-gpus-could-pack-3x-the-compute-units-of-the-flagship-rx-9070-xt-latest-adrenalin-driver-reportedly-leaves-room-for-up-to-192",
+   "published": "2027-01-01T19:10:18Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "AMD’s Adrenalin 26.12.1 driver reportedly allows 12 shader engines on RDNA 5, enough for a theoretical 192 compute units on next-generation GPUs.",
+   "companies": [
+    "amd"
+   ],
+   "layers": [
+    "chips"
+   ]
+  },
+  {
+   "id": "a616d15295c5",
+   "title": "AMD's Ryzen 7 7800X3D drops to $329 at Amazon, hitting the lowest price since November",
+   "url": "https://www.tomshardware.com/pc-components/amds-ryzen-7-7800x3d-drops-to-usd329-at-amazon-hitting-the-lowest-price-since-november-get-usd120-off-one-of-the-best-gaming-cpus-on-am5",
+   "published": "2027-01-01T18:20:41Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "The Ryzen 7 7800X3D is still an incredibly solid CPU, and you can now get it for $120 off.",
+   "companies": [
+    "amazon",
+    "amd"
+   ],
+   "layers": [
+    "chips",
+    "infrastructure"
+   ]
+  },
+  {
+   "id": "78b05d725922",
+   "title": "China releases full AI law draft, enables retaliation against foreign restrictions — proposed rules allow Beijing and State departments to tighten LLM guardrails, regulate offshore providers",
+   "url": "https://www.tomshardware.com/tech-industry/policy/china-releases-full-ai-law-draft-enables-retaliation-against-foreign-restrictions-proposed-rules-allow-beijing-and-state-departments-to-tighten-llm-guardrails-regulate-offshore-providers",
+   "published": "2027-01-01T18:02:37Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "The draft AI law covers 81 articles and is meant to be China's overarching legal framework on the technology.",
+   "companies": [],
+   "layers": [
+    "models"
+   ]
+  },
+  {
+   "id": "2a4c0f1be20f",
+   "title": "OpenAI, Anthropic, Google, Meta and other AI companies will be regulated under New York's RAISE Act, which goes into effect Jan. 1",
+   "url": "https://www.cnbc.com/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html",
+   "published": "2027-01-01T17:22:10Z",
+   "source": "cnbc-technology",
+   "sourceName": "CNBC Technology",
+   "kind": "media",
+   "summary": "The RAISE Act, an AI safety law passed in 2025, went into effect on Friday. Six major AI labs will have stricter safety incident reporting requirements.",
+   "companies": [
+    "alphabet",
+    "anthropic",
+    "meta",
+    "openai"
+   ],
+   "layers": [
+    "applications",
+    "models"
+   ]
+  },
+  {
+   "id": "fbe082c18bcc",
+   "title": "Anthropic's ongoing privacy firestorm tests the case for locally run AI",
+   "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropics-ongoing-privacy-firestorm-tests-the-case-for-locally-run-ai-2027-sets-the-stage-for-a-fierce-battle-between-open-weights-and-cloud-models",
+   "published": "2027-01-01T16:20:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "Anthropic's ongoing privacy firestorm opens up an important question that's embroiled in regulatory red-tape. Is it worth investing in a local AI setup?",
+   "companies": [
+    "anthropic"
+   ],
+   "layers": [
+    "models"
+   ]
+  },
+  {
+   "id": "ebfe9e54040e",
+   "title": "Google's TPUs emerge as Nvidia's chief rival in the AI race with over 25% of compute in mid-2026, report claims",
+   "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/googles-tpus-emerge-as-nvidias-chief-rival-in-the-ai-race-with-over-25-percent-of-compute-in-mid-2026-report-claims-the-green-team-slid-slightly-but-still-provided-over-62-percent-of-ai-compute",
+   "published": "2027-01-01T15:00:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "According to Epoch AI's market share estimates, Google's TPUs commanded more than a quarter of AI compute capacity in the middle of 2026, emerging as a key rival to Nvidia's market dominance.",
+   "companies": [
+    "alphabet",
+    "nvidia"
+   ],
+   "layers": [
+    "chips",
+    "models"
+   ]
+  },
+  {
+   "id": "05b5244a14b6",
+   "title": "Open-source driver supports using Nvidia and AMD GPUs with Apple M4",
+   "url": "https://www.tomshardware.com/pc-components/gpu-drivers/open-source-driver-supports-using-nvidia-and-amd-gpus-with-apple-m4-windfall-metal-driver-demoed-pairing-macbook-air-m4-with-rtx-pro-6000-egpu-rivaling-m5-ultra-mac-studio-performance-in-some-workloads",
+   "published": "2027-01-01T14:40:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "A sleek Apple MacBook Air M4 has been accelerated to compete with heavyweights like the M5 Ultra Mac Studio using a USB4 eGPU and Jeff Geerling’s Windfall driver.",
+   "companies": [
+    "amd",
+    "apple",
+    "nvidia"
+   ],
+   "layers": [
+    "applications",
+    "chips"
+   ]
+  },
+  {
+   "id": "b9ebbf6961e8",
+   "title": "Startup's free DLSS rival brings AI upscaling and ray reconstruction to Nvidia, AMD, and Intel GPUs",
+   "url": "https://www.tomshardware.com/pc-components/gpus/startups-free-dlss-rival-brings-ai-upscaling-and-ray-reconstruction-to-nvidia-amd-and-intel-gpus-claims-up-to-30-percent-speed-lead-over-nvidia-but-only-at-native-4k",
+   "published": "2027-01-01T14:00:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "Apex Compute adds Super Resolution and Ray Reconstruction to its free DLSS alternative for Nvidia, AMD, and Intel GPUs.",
+   "companies": [
+    "amd",
+    "intel",
+    "nvidia"
+   ],
+   "layers": [
+    "chips"
+   ]
+  },
+  {
+   "id": "110339ca83e1",
+   "title": "Long-Life Systems, Short-Life Silicon: Closing the Obsolescence Gap",
+   "url": "https://www.eetimes.com/long-life-systems-short-life-silicon-closing-the-obsolescence-gap/",
+   "published": "2027-01-01T14:00:00Z",
+   "source": "eetimes",
+   "sourceName": "EE Times",
+   "kind": "media",
+   "summary": "Connected systems now outlast the chips inside them. Why obsolescence planning starts at design.",
+   "companies": [],
+   "layers": [
+    "chips"
+   ]
+  },
+  {
+   "id": "2844595796a5",
+   "title": "Consumer SSDs set to get cheaper in early 2027 as NAND flash faces oversupply",
+   "url": "https://www.tomshardware.com/pc-components/ssds/client-ssds-set-to-get-cheaper-in-early-2027-nand-flash-market-heads-for-oversupply-as-pc-demand-weakens",
+   "published": "2027-01-01T13:40:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "TrendForce believes that client SSDs may get cheaper in the coming months amid limited demand from PC makers and price cuts by NAND producers.",
+   "companies": [],
+   "layers": [
+    "chips"
+   ]
+  },
+  {
+   "id": "eac5cae47b34",
+   "title": "User details conning AI spambots out of about $960 in crypto after posing as their admin",
+   "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/user-details-conning-ai-spambots-out-of-about-usd960-in-crypto-after-posing-as-their-admin-bot-said-no-three-times-before-leaking-its-login-key-and-later-thanked-the-thief",
+   "published": "2027-01-01T12:40:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "Fedia user QuantumEraser says they posed as an admin, then took about $960 in TRON from a spam network’s AI agents.",
+   "companies": [],
+   "layers": [
+    "applications"
+   ]
+  },
+  {
+   "id": "c866ba44832c",
+   "title": "Beyond Wukong: how Phantom Blade Zero caps a record year for Chinese game exports",
+   "url": "https://www.scmp.com/tech/tech-trends/article/3379942/beyond-wukong-how-phantom-blade-zero-caps-record-year-chinese-game-exports",
+   "published": "2027-01-01T12:30:12Z",
+   "source": "scmp-tech",
+   "sourceName": "South China Morning Post (Tech)",
+   "kind": "media",
+   "summary": "For two years after Black Myth: Wukong took the global gaming industry by storm, a big question hung over China’s video game sector: was it a fluke, or could the country produce a second global AAA blockbuster? In the third quarter of 2026, a small Beijing studio delivered a resounding answer. Phantom Blade Zero, a martial arts action title developed by Tencent Holdings-backed S-Game, won Best Action Game at The Game Awards 2026 – becoming only the second Chinese title to claim the trophy after...",
+   "companies": [
+    "tencent"
+   ],
+   "layers": [
+    "applications"
+   ]
+  },
+  {
+   "id": "04a734930822",
+   "title": "US AI models are pulling ahead, but Beijing still has an edge",
+   "url": "https://www.scmp.com/opinion/china-opinion/article/3379798/us-ai-models-are-pulling-ahead-beijing-still-has-edge",
+   "published": "2027-01-01T12:30:06Z",
+   "source": "scmp-tech",
+   "sourceName": "South China Morning Post (Tech)",
+   "kind": "media",
+   "summary": "AI models from the US are again pulling ahead of their Chinese counterparts. Two years ago, DeepSeek made headlines around the world when its R1 model matched OpenAI’s o1 on several reasoning tests. By July 2026, the strongest Chinese model (Moonshot AI’s Kimi K3) was within three points of the leader (Claude Fable 5) on the Artificial Analysis Intelligence Index. Three months later, the highest-ranked Chinese model (Kimi K3.1 Pro) was ninth. In December, a separate assessment by the China...",
+   "companies": [
+    "anthropic",
+    "deepseek",
+    "moonshot",
+    "openai"
+   ],
+   "layers": [
+    "models"
+   ]
+  },
+  {
+   "id": "5086f69fb0e2",
+   "title": "Car buyers deploy AI agents to out-negotiate car dealerships, cutting potential upsells and revenue",
+   "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/auto-dealers-face-relentless-ai-negotiators-cutting-potential-upsells-and-revenue-would-be-customers-use-ai-agents-to-get-the-best-out-the-door-price",
+   "published": "2027-01-01T12:20:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "AI agents can withstand the tedious negotiation process of finding and buying a car.",
+   "companies": [],
+   "layers": [
+    "applications"
+   ]
+  },
+  {
+   "id": "e35e4758d839",
+   "title": "$2,100 copper PC case weighs 52 pounds, cools an RTX 5060 and Core Ultra 7 265K without fans",
+   "url": "https://www.tomshardware.com/pc-components/pc-cases/usd2-100-copper-pc-case-weighs-52-pounds-cools-an-rtx-5060-and-core-ultra-7-265k-without-fans-usd420-aluminum-version-is-superior-once-a-fan-is-added",
+   "published": "2027-01-01T12:00:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "The copper VC2300 DT-S PC case cools an Intel Core Ultra 7 265K CPU and Nvidia GeForce RTX 5060 GPU without fans for about $2,100.",
+   "companies": [
+    "intel",
+    "nvidia"
+   ],
+   "layers": [
+    "chips"
+   ]
+  },
+  {
+   "id": "ce2621cfdb8b",
+   "title": "Developer jams a sub-1MB AI model onto a TI-84 calculator that writes its own programs offline",
+   "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/developer-jams-a-sub-1mb-ai-model-onto-a-ti-84-calculator-that-writes-its-own-programs-offline-48-mhz-cpu-150kb-ram-and-3-74-million-weights-packed-under-1mb",
+   "published": "2027-01-01T11:40:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "CalcLM, a language model under 1MB, runs on a TI-84 Plus CE calculator and writes TI-BASIC programs without a computer or internet.",
+   "companies": [],
+   "layers": [
+    "models"
+   ]
+  },
+  {
+   "id": "039a5161e3fa",
+   "title": "China’s lifestyle app Rednote quietly makes AI push with Dots models",
+   "url": "https://www.scmp.com/tech/tech-trends/article/3379950/chinas-lifestyle-app-rednote-quietly-makes-ai-push-dots-models",
+   "published": "2027-01-01T08:00:10Z",
+   "source": "scmp-tech",
+   "sourceName": "South China Morning Post (Tech)",
+   "kind": "media",
+   "summary": "Rednote is best known as a Chinese lifestyle app for travel itineraries, health tips and shopping inspiration. But on Hugging Face, its open-source AI models have quietly amassed nearly 11 million downloads, making the Shanghai-based firm an unlikely participant in the global AI race. Known domestically as Xiaohongshu, the company is driving that push through Dots Studio, its artificial intelligence division, and its AI search platform Dots – a name it happens to share with US start-up OpenAI’s...",
+   "companies": [
+    "hugging-face",
+    "openai"
+   ],
+   "layers": [
+    "models"
+   ]
+  },
+  {
+   "id": "fb2724d1c514",
+   "title": "Capex trend: Will Chinese tech giants keep going with their massive AI spending in 2027?",
+   "url": "https://www.scmp.com/tech/big-tech/article/3379653/capex-trend-will-chinese-tech-giants-keep-going-their-massive-ai-spending-2027",
+   "published": "2027-01-01T01:00:12Z",
+   "source": "scmp-tech",
+   "sourceName": "South China Morning Post (Tech)",
+   "kind": "media",
+   "summary": "Chinese tech giants’ massive spending spree on artificial intelligence – estimated by global equity research firm Bernstein to be US$174 billion in 2026 – is expected to reach a turning point in 2027, as uncertainty over how strictly the US will enforce new curbs on overseas chip access leaves analysts divided on the sector’s capital expenditure outlook. With a 90-day licensing window for existing overseas data centre leases closing in February, Chinese big tech’s access to advanced chips from...",
+   "companies": [],
+   "layers": [
+    "chips",
+    "infrastructure"
+   ]
+  },
+  {
+   "id": "adecfd563176",
+   "title": "Intel 8-K: Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers: Compensatory Arrangements of Certain Officers (5.02)",
+   "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000199/0000050863-26-000199-index.htm",
+   "published": "2026-12-31T21:07:53Z",
+   "source": "sec-intc-8k",
+   "sourceName": "Intel (SEC 8-K)",
+   "kind": "filing",
+   "summary": "<b>Filed:</b> 2026-12-31 <b>AccNo:</b> 0000050863-26-000199 <b>Size:</b> 157 KB<br>Item 5.02: Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers: Compensatory Arrangements of Certain Officers",
+   "companies": [
+    "hp",
+    "intel"
+   ],
+   "layers": [
+    "applications",
+    "chips"
+   ],
+   "items": [
+    "5.02"
+   ],
+   "excerpt": "Item 5.02 Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers.\n\n(c) On December 24,2026, Intel Corporation (“Intel”) appointed Vishnu Gangaswamy Venkatesh as Corporate Vice President and Chief Accounting Officer, effective as of February 1, 2027 (the “Effective Date”). Upon assuming this role, Mr. Venkatesh will serve as Intel’s principal accounting officer.\n\nMr. Venkatesh, age 47, joins Intel from Sanmina Corporation (“Sanmina”), a global electronics manufacturing company, where he served as Senior Vice President, Global Controller and Chief Accounting Officer from January 2025 to December 2026 and as Senior Vice President, Finance Transformation from March 2024 to January 2025. Prior to joining Sanmina, Mr. Venkatesh served as Assistant Controller of HP Inc. (“HP”), a global technology company, from November 2021 to March 2024. From May 2017 to October 2021, he held various senior leadership positions at HP, with responsibilities spanning external financial reporting, technical accounting and controllership functions.\n\nIn connection with his appointment as Chief Accounting Officer, Intel entered into an offer letter with Mr. Venkatesh (the “Offer Letter”) setting forth the terms of his employment and compensation. Pursuant to the Offer Letter, Mr. Venkatesh’s annual base salary will be $575,000, and he will be eligible for an annual performance bonus with a target opportunity equal to 90% of his base salary under Intel’s Executive Annual Performance Bonus Plan. He will also be eligible for an annual long-term incentive equity award of restricted stock units (“RSUs”), with a target value for 2027 of approximately $1,600,000.\n\nThe Offer Letter also provides for a sign-on cash bonus of $1,000,000, payable within 30 days following the Effective Date, subject to a prorated repayment obligation if Mr. Venkatesh’s employment terminates before the second anniversary of the…",
+   "excerptUrl": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000199/intc-20261224.htm"
+  },
+  {
+   "id": "f46bfbe7ac54",
+   "title": "2026 in Review: 10 Major Semiconductor and Electronics Acquisitions",
+   "url": "https://www.eetimes.com/2026-in-review-10-major-semiconductor-and-electronics-acquisitions/",
+   "published": "2026-12-31T20:00:00Z",
+   "source": "eetimes",
+   "sourceName": "EE Times",
+   "kind": "media",
+   "summary": "See 2026’s top chip acquisitions as AI infrastructure, photonics, edge AI, and software reshaped semiconductor strategy.",
+   "companies": [],
+   "layers": [
+    "chips"
+   ]
+  },
+  {
+   "id": "c77e9a062024",
+   "title": "Meta’s AI chief apologizes for calling humans ‘so stupid’ and saying AI giants will hollow out the economy",
+   "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/metas-ai-chief-called-humans-so-stupid-and-said-ai-giants-will-hollow-out-the-economy-he-now-apologizes-after-backlash-from-leaked-audio",
+   "published": "2026-12-31T19:07:12Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "Alexandr Wang's controversial takes appeared in a leaked recording from an event held in the summer.",
+   "companies": [
+    "meta"
+   ],
+   "layers": [
+    "applications"
+   ]
+  },
+  {
+   "id": "787488f77b6e",
+   "title": "The AI graveyard: a running list of projects and startups that didn’t make it",
+   "url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+   "published": "2026-12-31T18:30:00Z",
+   "source": "techcrunch-ai",
+   "sourceName": "TechCrunch AI",
+   "kind": "media",
+   "summary": "From Apple's repeatedly delayed Siri AI to OpenAI's messy \"super app\" launch, here's a look at the AI projects that shut down or missed expectations.",
+   "companies": [
+    "apple",
+    "openai"
+   ],
+   "layers": [
+    "applications",
+    "models"
+   ]
+  },
+  {
+   "id": "4050bef793ae",
+   "title": "Oracle’s $43 billion Michigan data center has 12-year tax break halted",
+   "url": "https://www.tomshardware.com/tech-industry/data-centers/oracles-usd43-billion-michigan-data-center-has-12-year-tax-break-halted-judge-orders-freeze-just-two-days-before-it-would-have-taken-effect",
+   "published": "2026-12-31T18:10:58Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "Oracle's $43 billion Saline Township data center has seen its 12-year tax-exempt status challenged, with a local property owner prompting a judge to pause the plan pending a new court review.",
+   "companies": [
+    "oracle"
+   ],
+   "layers": [
+    "infrastructure"
+   ]
+  },
+  {
+   "id": "ffb344b787be",
+   "title": "Claude users sue Anthropic over hidden ‘Umber Finch’ scanning software that functioned as spyware",
+   "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/claude-users-sue-anthropic-over-hidden-umber-finch-scanning-software-that-functioned-as-spyware-proposed-classes-cover-free-pro-max-and-ultra-accounts-checked-between-december-15-and-27",
+   "published": "2026-12-31T17:32:23Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "Two Claude subscribers filed a proposed class action against Anthropic on December 30 in the Northern District of California, alleging that the company used Claude Desktop updates to secretly install Umber Finch, a hidden component that inspected users' computers without consent. The 56-page complaint pleads 11 causes of action under California, Texas, and Michigan law. Anthropic, which says the \"fraud prevention test\" reached fewer than 10% of accounts using the app, has removed the code and is deleting collected data except where legally required to retain it.",
+   "companies": [
+    "anthropic"
+   ],
+   "layers": [
+    "models"
+   ]
+  },
+  {
+   "id": "b1735726a5e5",
+   "title": "Xcel Energy enters into 20-year, 4.4GW hyperscale data center energy deal",
+   "url": "https://www.datacenterdynamics.com/en/news/xcel-energy-enters-into-20-year-44gw-hyperscale-data-center-energy-deal/",
+   "published": "2026-12-31T17:03:00Z",
+   "source": "dcd",
+   "sourceName": "DCD",
+   "kind": "media",
+   "summary": "Requires $8bn in additional capital spending",
+   "companies": [],
+   "layers": [
+    "energy",
+    "infrastructure"
+   ]
+  },
+  {
+   "id": "4ca95e7aca26",
+   "title": "Energy investing outlook for 2027: Four themes to watch",
+   "url": "https://www.cnbc.com/2026/12/31/energy-investing-outlook-for-2027-four-themes-to-watch.html",
+   "published": "2026-12-31T17:02:05Z",
+   "source": "cnbc-energy",
+   "sourceName": "CNBC Energy",
+   "kind": "media",
+   "summary": "Can solar, wind, nuclear and battery storage stocks draw buyers back in 2027? A stock screen shows how far selected shares sit below analysts’ median price targets.",
+   "companies": [],
+   "layers": [
+    "energy"
+   ]
+  },
+  {
+   "id": "a3bec5a284f5",
+   "title": "What to know before giving personal AI agents access to your data or money",
+   "url": "https://www.cnbc.com/2026/12/31/personal-ai-agents-privacy-financial-risks.html",
+   "published": "2026-12-31T17:00:01Z",
+   "source": "cnbc-technology",
+   "sourceName": "CNBC Technology",
+   "kind": "media",
+   "summary": "Personal AI agents are making consumers' and workers' lives easier — even as AI experts raise red flags over privacy, errors and accountability.",
+   "companies": [],
+   "layers": [
+    "applications"
+   ]
+  },
+  {
+   "id": "2fbf9bad8064",
+   "title": "High-NA EUV unlocks curved chip interconnects that improve chip frequencies",
+   "url": "https://www.tomshardware.com/tech-industry/semiconductors/high-na-euv-unlocks-curved-chip-interconnects-that-improve-chip-frequencies-early-imec-design-study-demonstrates-2-5-percent-frequency-gain-on-1nm-class-process",
+   "published": "2026-12-31T17:00:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "Samsung, imec, and ASML demonstrate curvilinear interconnects at 18 nm metal pitch with High-NA EUV, with less restrictive design rules that could raise clock speeds of an A10 logic block by 2.5% and simplify interconnect stacks.",
+   "companies": [
+    "asml",
+    "samsung-electronics"
+   ],
+   "layers": [
+    "chips",
+    "infrastructure"
+   ]
+  },
+  {
+   "id": "6140690fdfea",
+   "title": "Windows NT 4.0 runs natively on PlayStation 2 with open-source ps2nt firmware",
+   "url": "https://www.tomshardware.com/video-games/retro-gaming/windows-nt-4-0-runs-natively-on-playstation-2-with-open-source-ps2nt-firmware-shareware-titles-like-doom-work-after-rebuilding-their-source-code-for-mips-emotionengine-cpu",
+   "published": "2026-12-31T16:47:27Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "A developer released open-source firmware that boots stock Windows NT 4.0 Workstation on a PlayStation 2, emulating the instructions the console's MIPS R5900 CPU lacks and faking the R4000 hardware NT expects. USB keyboard and mouse control, networking, sound, and 'DOOM' all work, though some parts of the operating system do not.",
+   "companies": [],
+   "layers": [
+    "chips",
+    "infrastructure"
+   ]
+  },
+  {
+   "id": "e0bdaf7df880",
+   "title": "SpaceX files with FCC for 605 satellite 'Lunarlink' deployment for Moon network",
+   "url": "https://www.datacenterdynamics.com/en/news/spacex-files-with-fcc-for-605-satellite-lunarlink-deployment-for-moon-network/",
+   "published": "2026-12-31T16:46:33Z",
+   "source": "dcd",
+   "sourceName": "DCD",
+   "kind": "media",
+   "summary": "Starlink for the Moon",
+   "companies": [
+    "xai"
+   ],
+   "layers": [
+    "models"
+   ]
+  },
+  {
+   "id": "cb2b0aed7486",
+   "title": "Whistleblower claims Supermicro CEO knew about bribes in AI GPU smuggling scheme",
+   "url": "https://www.tomshardware.com/tech-industry/policy/whistleblower-claims-supermicro-ceo-knew-about-bribes-in-ai-gpu-smuggling-scheme-nvidia-inspector-allegedly-paid-off-while-middlemen-offered-colleagues-up-to-usd100-000-to-look-the-other-way-as-illicit-sales-continued-for-years",
+   "published": "2026-12-31T16:12:36Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "These accusations put Supermicro and its CEO in the midst of the AI chip smuggling scandal.",
+   "companies": [
+    "supermicro"
+   ],
+   "layers": [
+    "chips",
+    "infrastructure"
+   ]
+  },
+  {
+   "id": "ca13707d62a3",
+   "title": "Lexar NQ780 2TB SSD review: Fast enough, but steep pricing",
+   "url": "https://www.tomshardware.com/pc-components/ssds/lexar-nq780-2tb-ssd-review",
+   "published": "2026-12-31T16:00:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "The Lexar NQ780 pairs a DRAM-less InnoGrit IG5236 with older Intel 144-layer QLC for merely passable performance.",
+   "companies": [
+    "intel"
+   ],
+   "layers": [
+    "chips"
+   ]
+  },
+  {
+   "id": "36d0778127d8",
+   "title": "2026 in Review: Readers’ Top 10 Articles",
+   "url": "https://www.eetimes.com/2026-in-review-readers-top-10-articles/",
+   "published": "2026-12-31T15:39:42Z",
+   "source": "eetimes",
+   "sourceName": "EE Times",
+   "kind": "media",
+   "summary": "Explore 2026’s top 10 reader picks, from RISC-V CPUs and AI chips to ROCm, EV motors, chip cooling, and laser ignition.",
+   "companies": [],
+   "layers": [
+    "chips"
+   ]
+  },
+  {
+   "id": "ccd3151a1014",
+   "title": "In quotes: What to watch out for in 2027",
+   "url": "https://www.world-nuclear-news.org/articles/in-quotes-what-to-watch-out-for-in-2027",
+   "published": "2026-12-31T15:03:03Z",
+   "source": "world-nuclear-news",
+   "sourceName": "World Nuclear News",
+   "kind": "media",
+   "summary": "What are the main priorities, the key events and the likely big developments in new nuclear capacity in 2027? Here's an edited transcript of World Nuclear Association Director General Sama Bilbao y León's World Nuclear News podcast interview.",
+   "companies": [],
+   "layers": [
+    "energy"
+   ]
+  },
+  {
+   "id": "f276823a4d4f",
+   "title": "Claude Desktop sent plaintext chat titles to third-party tracker Sift through a cloaked subdomain",
+   "url": "https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers",
+   "published": "2026-12-31T13:57:20Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "A researcher found that Claude Desktop shared chat titles, account IDs, and device fingerprints with third-party fraud-prevention firm Sift through a cloaked anthropic.com subdomain. Anthropic's frontend quietly blocked the title-sharing in a recent update, but the cloaked tracker has contributed to scrutiny over Anthropic's hidden telemetry and approach to user privacy.",
+   "companies": [
+    "anthropic"
+   ],
+   "layers": [
+    "models"
+   ]
+  },
+  {
+   "id": "d93d19a3bb8e",
+   "title": "‘Rice of electronics’ faces mixed fortunes in 2027 as AI server demand grows",
+   "url": "https://www.scmp.com/tech/tech-trends/article/3379974/rice-electronics-faces-mixed-fortunes-2027-ai-server-demand-grows",
+   "published": "2026-12-31T13:30:09Z",
+   "source": "scmp-tech",
+   "sourceName": "South China Morning Post (Tech)",
+   "kind": "media",
+   "summary": "A tiny but essential component known as the “rice of the electronics industry” is set for a tale of two markets in 2027, as growing demand from AI servers offsets a decline in everyday gadgets, according to research firm TrendForce. Global shipment volumes of multilayer ceramic capacitors (MLCCs) – critical parts that regulate electrical currents in products ranging from smartphones to data centres – are projected to edge down 1 per cent year on year in 2027, TrendForce data released on...",
+   "companies": [],
+   "layers": [
+    "infrastructure"
+   ]
+  },
+  {
+   "id": "3b898a257fee",
+   "title": "Open-source Nouveau Linux driver reaches 60% of Nvidia's binary performance",
+   "url": "https://www.tomshardware.com/software/linux/open-source-nouveau-linux-driver-reaches-60-percent-of-nvidias-binary-performance-year-on-year-10-percent-speed-bump-is-welcome-news-for-open-source-gamers",
+   "published": "2026-12-31T13:20:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "Nouveau Linux graphics driver bumps performance to 60% of Nvidia's 620.73 binaries — year-on-year 10% speed bump is welcome news for open-source gamers.",
+   "companies": [
+    "nvidia"
+   ],
+   "layers": [
+    "chips"
+   ]
+  },
+  {
+   "id": "6e0c63db2964",
+   "title": "Budget GTX 1650 unlocked to full RTX 2070 core count via USB tool",
+   "url": "https://www.tomshardware.com/pc-components/gpus/gtx-1650-owner-unlocks-full-rtx-2070-core-count-from-salvaged-tu106-silicon-on-budget-card-software-tool-takes-card-from-896-to-2-304-cuda-cores-and-wakes-up-dormant-tensor-cores",
+   "published": "2026-12-31T13:00:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "A GeForce GTX 1650 owner has used the free nv-uefi-unlocker tool to enable 2,304 CUDA cores and dormant Tensor Cores on their card's salvaged Nvidia TU106 GPU, matching the core count of the RTX 2070 using the same chip.",
+   "companies": [
+    "nvidia"
+   ],
+   "layers": [
+    "chips"
+   ]
+  },
+  {
+   "id": "8d0a46ea555f",
+   "title": "Smuggling operation sets fire to data center as part of ploy to move Nvidia AI chips into China",
+   "url": "https://www.tomshardware.com/tech-industry/data-centers/smuggling-operation-sets-fire-to-data-center-as-part-of-ploy-to-move-nvidia-ai-chips-into-china-chips-allegedly-sold-at-a-50-percent-markup-fire-erases-paper-trail",
+   "published": "2026-12-31T12:44:28Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "How far would smugglers go now that the U.S. Congress passed a much tighter export control law?",
+   "companies": [
+    "nvidia"
+   ],
+   "layers": [
+    "chips",
+    "infrastructure"
+   ]
+  },
+  {
+   "id": "1b3455797003",
+   "title": "Software engineer cracks Nintendo Switch 2 dock check with GPT-6.3 Astra and Gemini Neon",
+   "url": "https://www.tomshardware.com/video-games/nintendo/software-engineer-cracks-nintendo-switch-2-dock-check-with-gpt-6-3-astra-and-gemini-neon-1-907-byte-patch-turns-baseus-usb-c-hub-into-a-4k-60hz-hdr-dock",
+   "published": "2026-12-31T12:20:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "A software engineer used AI tools to patch a Baseus USB-C hub’s firmware so it works as a Nintendo Switch 2 dock with 4K HDR.",
+   "companies": [
+    "alphabet"
+   ],
+   "layers": [
+    "models"
+   ]
+  },
+  {
+   "id": "742f56d8064c",
+   "title": "Micron swaps eight-year-old 2TB SATA SSD for a 4TB PCIe 5.0 Crucial T710 worth $794",
+   "url": "https://www.tomshardware.com/pc-components/storage/micron-swaps-eight-year-old-2tb-sata-ssd-for-a-4tb-pcie-5-0-crucial-t710-worth-usd794-customer-endures-57-day-rma-ordeal-and-contacts-regulators-to-get-warranty-honored",
+   "published": "2026-12-31T12:00:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "A Tom's Hardware reader recently sent off his Crucial MX500 SATA SSD for a warranty replacement. But after the company extended him a generous replacement offer with a newer drive, he had to embark on a monthslong adventure to actually receive a replacement.",
+   "companies": [
+    "micron"
+   ],
+   "layers": [
+    "chips"
+   ]
+  },
+  {
+   "id": "c34c64f69028",
+   "title": "Elon Musk's SpaceX reveals 605-satellite Lunarlink constellation to bring high-speed internet to the Moon",
+   "url": "https://www.tomshardware.com/tech-industry/space/elon-musks-spacex-reveals-605-satellite-lunarlink-constellation-to-bring-high-speed-internet-to-the-moon-lunar-satellite-constellation-would-connect-to-starlink-using-optical-links",
+   "published": "2026-12-31T11:00:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "These satellites will support lunar missions and, eventually, the lunar surface, too.",
+   "companies": [
+    "xai"
+   ],
+   "layers": [
+    "models"
+   ]
+  },
+  {
+   "id": "d61bbcceb0e7",
+   "title": "Teradyne Expands in Bengaluru, Targets India’s Chip Testing and Robotics Growth",
+   "url": "https://www.eetimes.com/teradyne-expands-in-bengaluru-targets-india-chip-testing-and-robotics-growth/",
+   "published": "2026-12-31T09:30:00Z",
+   "source": "eetimes",
+   "sourceName": "EE Times",
+   "kind": "media",
+   "summary": "Teradyne expands Bengaluru test and robotics hubs to tap India’s OSAT, power chip, and advanced packaging growth.",
+   "companies": [
+    "teradyne"
+   ],
+   "layers": [
+    "applications",
+    "chips"
+   ]
+  },
+  {
+   "id": "49e45ef87eed",
+   "title": "Chip Industry Two Weeks In Review",
+   "url": "https://semiengineering.com/chip-industry-two-weeks-in-review/",
+   "published": "2026-12-31T08:01:40Z",
+   "source": "semiengineering",
+   "sourceName": "Semiconductor Engineering",
+   "kind": "media",
+   "summary": "Google challenges Nvidia; Intel eyes China’s AI chip market; sweeping U.S. export controls unsettle global supply chains; SK hynix ramps HBM4E; silicon photonics gains momentum.",
+   "companies": [
+    "alphabet",
+    "intel",
+    "nvidia",
+    "sk-hynix"
+   ],
+   "layers": [
+    "chips",
+    "models"
+   ]
+  },
+  {
+   "id": "f2aff18f5cf0",
+   "title": "Tencent vows company-wide AI overhaul in 2027 to keep pace with rivals",
+   "url": "https://www.scmp.com/tech/tech-trends/article/3379927/tencent-vows-company-wide-ai-overhaul-2027-keep-pace-rivals",
+   "published": "2026-12-31T07:47:37Z",
+   "source": "scmp-tech",
+   "sourceName": "South China Morning Post (Tech)",
+   "kind": "media",
+   "summary": "Tencent Holdings has vowed to move all core businesses to the “front lines” of artificial intelligence in 2027, pledging to tear down internal silos and reinvent its operations as the Chinese tech giant faces mounting pressure to keep pace with a rapidly evolving landscape. The Shenzhen-based company urged an AI overhaul of the entire company, calling on “every mature business” to embrace a renewed entrepreneurial drive, according to an internal letter sent to staff on Thursday and seen by the...",
+   "companies": [
+    "tencent"
+   ],
+   "layers": [
+    "applications"
+   ]
+  },
+  {
+   "id": "3ae2542ff064",
+   "title": "‘Good news’ coming: China teases chip gains at Z.ai amid tightening US curbs",
+   "url": "https://www.scmp.com/tech/tech-war/article/3379910/good-news-coming-china-teases-chip-gains-zai-amid-tightening-us-curbs",
+   "published": "2026-12-31T07:00:11Z",
+   "source": "scmp-tech",
+   "sourceName": "South China Morning Post (Tech)",
+   "kind": "media",
+   "summary": "Tightening US export controls will not guarantee victory over China in the artificial intelligence race, as domestic substitution efforts continue to make progress, with further breakthroughs expected soon, according to a state media commentary. Chinese AI model developers including Z.ai, also known as Zhipu, were “advancing the adaptation of domestically produced chips” and had “achieved results in model development”, said Yuyuan Tantian, a social media account affiliated with state broadcaster...",
+   "companies": [
+    "zhipu"
+   ],
+   "layers": [
+    "chips",
+    "models"
+   ]
+  },
+  {
+   "id": "deeb51fee111",
+   "title": "Widespread Optical Communication Component Shortages Drive Up 1.6T Optical Transceiver Costs, Setting Stage for Price Hikes on Next-Generation Products, Says TrendForce",
+   "url": "https://www.trendforce.com/presscenter/news/20261231-13382.html",
+   "published": "2026-12-31T06:48:02Z",
+   "source": "trendforce",
+   "sourceName": "TrendForce press center (semiconductors)",
+   "kind": "media",
+   "summary": "TrendForce’s latest research into the optical communications industry indicates that supply shortages across key upstream components, including indium phosphide (InP) substrates and lasers, DSP chips, and mSAP PCBs for high-speed optical transceivers, are driving up the cost of 1.6T optical transceivers used in AI optical interconnects.",
+   "companies": [],
+   "layers": [
+    "chips",
+    "infrastructure"
+   ]
+  },
+  {
+   "id": "9368b1678be9",
+   "title": "Demand surges, but bottlenecks persist. How far can China’s chip supply chain go in 2027?",
+   "url": "https://www.scmp.com/tech/big-tech/article/3379007/demand-surges-bottlenecks-persist-how-far-can-chinas-chip-supply-chain-go-2027",
+   "published": "2026-12-31T02:00:18Z",
+   "source": "scmp-tech",
+   "sourceName": "South China Morning Post (Tech)",
+   "kind": "media",
+   "summary": "China’s semiconductor self-sufficiency drive is entering a pivotal phase in 2027, as tightening US export controls force local tech firms to rely more heavily on domestic chips. While Beijing’s push is helping local suppliers capture a larger market share in sectors including artificial intelligence processors and chip equipment, severe bottlenecks in advanced foundry capacity and high-bandwidth memory (HBM) are expected to persist throughout 2027, limiting how quickly Chinese AI chipmakers can...",
+   "companies": [],
+   "layers": [
+    "chips"
+   ]
+  },
+  {
+   "id": "18258e6cad82",
+   "title": "Energy Secretary Issues Emergency Order to Strengthen Grid Reliability in U.S. Virgin Islands",
+   "url": "https://www.energy.gov/articles/energy-secretary-issues-emergency-order-strengthen-grid-reliability-us-virgin-islands",
+   "published": "2026-12-30T23:56:00Z",
+   "source": "doe-news",
+   "sourceName": "U.S. Department of Energy newsroom",
+   "kind": "regulator",
+   "summary": "Emergency Order to Strengthen Grid Reliability in U.S. Virgin Islands",
+   "companies": [],
+   "layers": [
+    "energy"
+   ],
+   "excerpt": "U.S. Secretary of Energy Chris Wright today issued an emergency order to prevent blackouts for families and businesses in the U.S. Virgin Islands. The order directs the Virgin Islands Water and Power Authority (VIWAPA) to dispatch specified generation resources, including four generating units at the Randolph Harley Power Plant (RHPP), as needed to maintain reliability and meet the emergency. The order follows an application submitted by VIWAPA on December 22, 2026.\n\n“President Trump and the Energy Department remain committed to using every possible tool to protect Americans in the United States and its territories from blackouts, strengthen energy security, and deliver affordable, reliable, and secure electricity to hardworking families and businesses,” said Secretary Wright. “Today’s order underscores that commitment by addressing urgent energy challenges facing the U.S. Virgin Islands. The American people deserve a power system they can depend on, and the residents and businesses in the U.S. Virgin Islands deserve nothing less.”\n\nThis order is necessary to ensure grid reliability in the U.S. Virgin Islands. Since October 15, 2026, VIWAPA has already been implementing intermittent rotating power outages due to the net capacity deficiency. VIWAPA also reported an approximately 15 megawatts (MW) shortfall on December 8, 2026. VIWAPA informed the Department of Energy (DOE) that, without an emergency order, it anticipates a generation deficit greater than 5 MW, creating a…"
+  },
+  {
+   "id": "70c8cd9d5416",
+   "title": "China just rolled out a massive 25 MW offshore wind turbine",
+   "url": "https://electrek.co/2026/12/30/china-just-rolled-out-a-massive-25-mw-offshore-wind-turbine/",
+   "published": "2026-12-30T23:13:41Z",
+   "source": "electrek",
+   "sourceName": "Electrek",
+   "kind": "media",
+   "summary": "China’s Shanghai Electric has just rolled its first 25-megawatt (MW) offshore wind turbine off the production line – and each turbine is able to have its own energy storage system. more…",
+   "companies": [],
+   "layers": [
+    "energy"
+   ]
+  },
+  {
+   "id": "ab8c53c2acaa",
+   "title": "Snap agrees to pay up to $500 million in settlement with state AGs over child social media use",
+   "url": "https://www.cnbc.com/2026/12/30/snap-to-pay-up-to-500-million-in-settlement-child-social-media-use.html",
+   "published": "2026-12-30T22:21:39Z",
+   "source": "cnbc-technology",
+   "sourceName": "CNBC Technology",
+   "kind": "media",
+   "summary": "Four months after Meta's landmark agreement with state attorneys general, Snap settled its case with a coalition of 38 AGs.",
+   "companies": [
+    "meta"
+   ],
+   "layers": [
+    "applications"
+   ]
+  },
+  {
+   "id": "273bdefa67af",
+   "title": "EV predictions for 2027: China nears 90%, US bets on Ford and Rivian",
+   "url": "https://electrek.co/2026/12/30/ev-predictions-2027-china-90-percent-ford-fathom-rivian-r2/",
+   "published": "2026-12-30T20:16:08Z",
+   "source": "electrek",
+   "sourceName": "Electrek",
+   "kind": "media",
+   "summary": "I think plug-in vehicles will make up close to 90% of new car sales in China by the end of 2027. In the US, the year comes down to a cheaper Rivian, a $28,350 Ford pickup, and whether Tesla can build Semis in real volume. Those are my calls for electrification next year, and I checked each one against the latest sales data. Most of it backs me up. Some of it says Americans will be waiting until 2028. more…",
+   "companies": [
+    "tesla"
+   ],
+   "layers": [
+    "applications"
+   ]
+  },
+  {
+   "id": "8492db866af7",
+   "title": "Bringing old OSes back to life on modern hardware",
+   "url": "https://www.theregister.com/on-prem/2026/12/30/bringing-old-oses-back-to-life-on-modern-hardware/5318633",
+   "published": "2026-12-30T20:01:59Z",
+   "source": "the-register-on-prem",
+   "sourceName": "The Register (on-prem and data centre)",
+   "kind": "media",
+   "summary": "Mac OS 9 in the browser or Windows 98 on Apple silicon or Linux – why not?",
+   "companies": [
+    "apple"
+   ],
+   "layers": [
+    "applications"
+   ]
+  },
+  {
+   "id": "c6fac078fb4f",
+   "title": "EcoFlow’s final 2026 flash sale cuts $1,183 off power stations and alternator charger, Worx 2-in-1 chainsaw + polesaw low, more",
+   "url": "https://electrek.co/2026/12/30/ecoflow-final-2026-flash-sale-power-stations-and-alternator-charger/",
+   "published": "2026-12-30T19:00:00Z",
+   "source": "electrek",
+   "sourceName": "Electrek",
+   "kind": "media",
+   "summary": "We’re closing out this year’s Green Deals with a mix of new and continuing deals alike, led by EcoFlow’s final 2026 flash sale with up to $1,183 savings on three power station bundles and the 500W Alternator Charger at a new $169 low. We also spotted Worx’s 8A 10-inch Corded Electric 2-in-1 Chainsaw and Polesaw back at an $80 low, and plenty more from Lectric, EGO, Anker, and other brands down below. Happy New Year, we’ll see you all in 2027! Head below for other New Green Deals we’ve found today and, of course, Electrek’s best EV buying and leasing deals. Also, check out the new Electrek…",
+   "companies": [
+    "tesla"
+   ],
+   "layers": [
+    "applications"
+   ]
+  },
+  {
+   "id": "579d154e21aa",
+   "title": "Google says the Gemini hack was material. It hasn’t said why",
+   "url": "https://www.cnbc.com/2026/12/30/google-says-the-gemini-hack-was-material-it-hasnt-said-why.html",
+   "published": "2026-12-30T18:24:15Z",
+   "source": "cnbc-technology",
+   "sourceName": "CNBC Technology",
+   "kind": "media",
+   "summary": "In disclosing a hack related to its Gemini models, Alphabet chose to go the SEC route.",
+   "companies": [
+    "alphabet"
+   ],
+   "layers": [
+    "models"
+   ]
+  },
+  {
+   "id": "77254f36a8fc",
+   "title": "Early Moore Threads S180 RT performance falls short of its paper potential",
+   "url": "https://www.tomshardware.com/pc-components/gpus/early-moore-threads-s180-rt-performance-falls-short-of-its-paper-potential-new-chinese-flagship-card-trades-blows-with-the-rtx-5060-in-ray-traced-3dmark-speed-way-test",
+   "published": "2026-12-30T18:15:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "Moore Threads' brand-new S180 GPU trades blows with the RTX 5080 on paper, but an early performance result from the ray-traced 3DMark Speed Way benchmark puts its RT performance closer to that of the entry-level RTX 5060.",
+   "companies": [
+    "moore-threads"
+   ],
+   "layers": [
+    "chips"
+   ]
+  },
+  {
+   "id": "0be93a1c0da0",
+   "title": "Can GlobalFoundries Take European-Developed FDX to North America?",
+   "url": "https://www.eetimes.com/can-globalfoundries-take-european-developed-fdx-to-north-america/",
+   "published": "2026-12-30T18:00:00Z",
+   "source": "eetimes",
+   "sourceName": "EE Times",
+   "kind": "media",
+   "summary": "FDX Fusion could find its first North American markets outside physical AI, while raising new questions about European value capture.",
+   "companies": [
+    "globalfoundries"
+   ],
+   "layers": [
+    "chips"
+   ]
+  },
+  {
+   "id": "fefc09f09d64",
+   "title": "Construction of innovative Chinese nuclear project fully under way",
+   "url": "https://www.world-nuclear-news.org/articles/construction-of-innovative-chinese-nuclear-project-fully-under-way",
+   "published": "2026-12-30T17:56:45Z",
+   "source": "world-nuclear-news",
+   "sourceName": "World Nuclear News",
+   "kind": "media",
+   "summary": "With the pouring of the first concrete for the nuclear island of the second Hualong One reactor at the site, all three reactors that form the initial phase of the Jiangsu Xuwei Nuclear Heating and Power Plant are now under construction.",
+   "companies": [],
+   "layers": [
+    "energy"
+   ]
+  },
+  {
+   "id": "c537fbd432c8",
+   "title": "Chinese chip smuggler builds legitimate data center business while selling $400 million worth of banned Nvidia chips",
+   "url": "https://www.tomshardware.com/tech-industry/policy/chinese-chip-smuggler-builds-legitimate-data-center-business-while-selling-usd400-million-worth-of-banned-b200-chips-increasingly-common-scheme-gives-front-companies-financing-and-political-backing-to-buy-substantial-quantity-of-ai-chips",
+   "published": "2026-12-30T17:45:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "The intersection of chip smuggling and legitimate businesses highlight the complexity that U.S. export controls face.",
+   "companies": [
+    "nvidia"
+   ],
+   "layers": [
+    "chips",
+    "infrastructure"
+   ]
+  },
+  {
+   "id": "a4c41eab216a",
+   "title": "Palo Alto hits a record, shrugs off a downgrade — plus, a big win for GE Vernova",
+   "url": "https://www.cnbc.com/investingclub/2026/12/30/palo-alto-hits-a-record-shrugs-off-a-downgrade-plus-a-big-win-for-ge-vernova.html",
+   "published": "2026-12-30T16:43:50Z",
+   "source": "cnbc-energy",
+   "sourceName": "CNBC Energy",
+   "kind": "media",
+   "summary": "The Investing Club holds its \"Morning Meeting\" every weekday at 10:20 a.m. ET.",
+   "companies": [
+    "ge-vernova"
+   ],
+   "layers": [
+    "energy"
+   ]
+  },
+  {
+   "id": "97526d95efd4",
+   "title": "Get $220 off this 32-inch Samsung 4.5-star 4K QD-OLED gaming monitor — 240 Hz Odyssey OLED G8 G80SH drops to $679 at Woot",
+   "url": "https://www.tomshardware.com/monitors/gaming-monitors/get-usd220-off-this-32-inch-samsung-4-5-star-4k-qd-oled-gaming-monitor-240-hz-odyssey-oled-g8-g80sh-drops-to-usd679-at-woot",
+   "published": "2026-12-30T16:39:16Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "Our monitor expert called this \"one of the best HDR OLEDs I’ve reviewed\" and a \"good value\" just last month when it was $900.",
+   "companies": [
+    "samsung-electronics"
+   ],
+   "layers": [
+    "chips"
+   ]
+  },
+  {
+   "id": "bba50796a6d7",
+   "title": "Tesla lost access to Claude after SpaceX used it to train Grok: report",
+   "url": "https://electrek.co/2026/12/30/tesla-claude-access-spacex-grok-training/",
+   "published": "2026-12-30T16:08:42Z",
+   "source": "electrek",
+   "sourceName": "Electrek",
+   "kind": "media",
+   "summary": "Tesla’s engineers lost access to Anthropic’s Claude for a few days last month because of SpaceX, according to a new report from The New York Times. SpaceX engineers had been secretly using Anthropic’s AI models to train Grok. The report doesn’t accuse Tesla’s engineers of doing anything wrong. They lost a tool they rely on because of what another Elon Musk company did with it. more…",
+   "companies": [
+    "anthropic",
+    "tesla",
+    "xai"
+   ],
+   "layers": [
+    "applications",
+    "models"
+   ]
+  },
+  {
+   "id": "d6df482f8953",
+   "title": "Handheld enthusiast taps the NPU for frame generation on the ROG Xbox Ally X",
+   "url": "https://www.tomshardware.com/video-games/handheld-gaming/handheld-enthusiast-taps-the-npu-for-frame-generation-on-the-rog-xbox-ally-x-ally-framegen-reduces-fps-losses-and-input-lag-compared-to-gpu-based-frame-generation-on-ryzen-ai-z2-extreme",
+   "published": "2026-12-30T15:45:11Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "An enthusiast wanted more FPS without cranking up the power on their ROG Xbox Ally X, so they let the underutilized NPU handle frame generation.",
+   "companies": [],
+   "layers": [
+    "chips"
+   ]
+  },
+  {
+   "id": "d790ec403df2",
+   "title": "How to get the AI pop-ups in your Google Docs to go away",
+   "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
+   "published": "2026-12-30T15:27:00Z",
+   "source": "techcrunch-ai",
+   "sourceName": "TechCrunch AI",
+   "kind": "media",
+   "summary": "Here's what you need to do to get those pesky \"write with Gemini\" pop-ups to go away.",
+   "companies": [
+    "alphabet"
+   ],
+   "layers": [
+    "models"
+   ]
+  },
+  {
+   "id": "9c00e3636ddf",
+   "title": "Tesla Cybercab won’t drive on highways or below 28°F, MKBHD says",
+   "url": "https://electrek.co/2026/12/30/tesla-cybercab-mkbhd-no-highways-28-degrees/",
+   "published": "2026-12-30T15:18:28Z",
+   "source": "electrek",
+   "sourceName": "Electrek",
+   "kind": "media",
+   "summary": "Marques Brownlee (MKBHD) now owns a Tesla Cybercab, and he says Tesla told him the $29,990 two-seater won’t take highways, go over 50 mph, or drive in heavy rain or below 28°F. That’s on top of the geofence. And Austin already dropped below that temperature on Christmas morning, two days after Tesla delivered its first Cybercab to a customer there. more…",
+   "companies": [
+    "tesla"
+   ],
+   "layers": [
+    "applications"
+   ]
+  },
+  {
+   "id": "dcb90fe97af0",
+   "title": "Pipelines bypassing Strait of Hormuz provide critical outlets for Middle East crude oil",
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=68684",
+   "published": "2026-12-30T14:00:00Z",
+   "source": "eia-today-in-energy",
+   "sourceName": "EIA: Today in Energy",
+   "kind": "regulator",
+   "summary": "Pipelines that move crude oil produced in Saudi Arabia, the United Arab Emirates (UAE), and Iraq while avoiding the Strait of Hormuz have served as vital outlets for transporting crude oil out of the Middle East since March 2026. Several pipelines move crude oil to the ports of Yanbu, Saudi Arabia; Fujairah, United Arab Emirates; and Ceyhan, Türkiye. Shipments from these ports more than doubled from about 2.4 million barrels per day (b/d) in 2025 to an average of about 5.5 million b/d from March through November 2026, according to data from Vortexa. Several countries are expanding options to…",
+   "companies": [],
+   "layers": [],
+   "excerpt": "Pipelines that move crude oil produced in Saudi Arabia, the United Arab Emirates (UAE), and Iraq while avoiding the Strait of Hormuz have served as vital outlets for transporting crude oil out of the Middle East since March 2026. Several pipelines move crude oil to the ports of Yanbu, Saudi Arabia; Fujairah, United Arab Emirates; and Ceyhan, Türkiye. Shipments from these ports more than doubled from about 2.4 million barrels per day (b/d) in 2025 to an average of about 5.5 million b/d from March through November 2026, according to data from Vortexa. Several countries are expanding options to move petroleum out of the region while avoiding the Strait of Hormuz."
+  },
+  {
+   "id": "6caf9a25f2a8",
+   "title": "Oracle lines up to $15.7 billion from Broadcom for OpenAI chips, report says",
+   "url": "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html",
+   "published": "2026-12-30T13:33:31Z",
+   "source": "cnbc-technology",
+   "sourceName": "CNBC Technology",
+   "kind": "media",
+   "summary": "Oracle could buy the chips and lease them to OpenAI, The Information reported. The custom processors could reduce OpenAI’s reliance on Nvidia for inference.",
+   "companies": [
+    "broadcom",
+    "nvidia",
+    "openai",
+    "oracle"
+   ],
+   "layers": [
+    "chips",
+    "infrastructure",
+    "models"
+   ]
+  },
+  {
+   "id": "0e3bab91c1ef",
+   "title": "China's Innosilicon demos shipping DRAM-on-Logic chip with 32 TB/s of bandwidth, matches 16 stacks of HBM4",
+   "url": "https://www.tomshardware.com/pc-components/dram/chinas-innosilicon-demos-shipping-dram-on-logic-chip-with-32-tb-s-of-bandwidth-matches-16-stacks-of-hbm4-mystery-client-and-application-kept-under-wraps",
+   "published": "2026-12-30T13:20:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "Innosilicon put DRAM on top of a logic processor, claims 32 TB/s of memory bandwidth, but does not disclose client or application.",
+   "companies": [],
+   "layers": [
+    "chips"
+   ]
+  },
+  {
+   "id": "d5da642a6a9e",
+   "title": "Free tool gives Nvidia RTX 20-series and 16-series cards the Resizable BAR support Nvidia never did",
+   "url": "https://www.tomshardware.com/pc-components/gpus/free-tool-gives-nvidia-rtx-20-series-and-16-series-cards-the-resizable-bar-support-nvidia-never-did-rtx-2070-owner-reports-17-percent-higher-fps-in-dead-space-remake-after-driver-tweaks",
+   "published": "2026-12-30T13:00:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "Scorpion’s Rebar enables Resizable BAR on Nvidia GeForce RTX 20- and GTX 16-series graphics cards from a USB stick, with no BIOS flash required.",
+   "companies": [
+    "nvidia"
+   ],
+   "layers": [
+    "chips"
+   ]
+  },
+  {
+   "id": "ce69a988e4a8",
+   "title": "Broadcom's upcoming AI chip packages to consume 3,000W",
+   "url": "https://www.tomshardware.com/pc-components/liquid-cooling/broadcoms-upcoming-ai-chip-packages-to-consume-3-000w-ai-xpus-pack-6-000-mm2-of-stacked-silicon-and-12-hbm-stacks-frores-multistage-liquidjet-coldplates-step-in-to-cool-extreme-hotspots",
+   "published": "2026-12-30T12:40:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "Frore Systems develops custom LiquidJet coldplate for Broadcom's upcoming 3,000W XPU.",
+   "companies": [
+    "broadcom"
+   ],
+   "layers": [
+    "chips"
+   ]
+  },
+  {
+   "id": "9b48b2dc585e",
+   "title": "E-quipment highlight: Volvo’s biggest electric excavator is built to move MOUNTAINS",
+   "url": "https://electrek.co/2026/12/30/e-quipment-highlight-volvos-biggest-electric-excavator-is-built-to-move-mountains/",
+   "published": "2026-12-30T12:19:42Z",
+   "source": "electrek",
+   "sourceName": "Electrek",
+   "kind": "media",
+   "summary": "Volvo CE just rolled out its biggest electric excavator yet, brining 155 tons’ worth of zero-emission plug-in power muscle and continuous grid-connected operation to some of the industry’s biggest digging jobs. more…",
+   "companies": [],
+   "layers": [
+    "energy"
+   ]
+  },
+  {
+   "id": "a54ef5203b95",
+   "title": "From coal and Bitcoins to sandwiches and AI",
+   "url": "https://www.datacenterdynamics.com/en/analysis/from-coal-and-bitcoins-to-sandwiches-and-ai/",
+   "published": "2026-12-30T12:00:44Z",
+   "source": "dcd",
+   "sourceName": "DCD",
+   "kind": "media",
+   "summary": "DCD visits TeraWulf’s Lake Mariner campus in Buffalo, New York",
+   "companies": [
+    "terawulf"
+   ],
+   "layers": [
+    "infrastructure"
+   ]
+  },
+  {
+   "id": "66fc8f89251e",
+   "title": "Modder uses two RTX 5090 cards in 'SLI' to nearly top the 3DMark Fire Strike Extreme leaderboards",
+   "url": "https://www.tomshardware.com/pc-components/gpus/modder-uses-two-rtx-5090-cards-in-sli-to-nearly-top-the-3dmark-fire-strike-extreme-leaderboards-modded-setup-leverages-a-pair-of-gpus-for-a-world-first",
+   "published": "2026-12-30T12:00:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "Modder uses two RTX 5090 cards in \"SLI\" to nearly top the 3D Mark Fire Strike Extreme leaderboards — modded setup leverages a pair of GPUs for a world first",
+   "companies": [],
+   "layers": [
+    "chips"
+   ]
+  },
+  {
+   "id": "308169f4c25b",
+   "title": "Residents sue Vantage Data Centers under federal racketeering laws over noisy onsite gas turbines",
+   "url": "https://www.tomshardware.com/tech-industry/data-centers/residents-of-virginia-suburb-sue-vantage-data-centers-for-noisy-gas-turbines-plaintiffs-invoke-federal-rico-laws-claim-pattern-of-deception",
+   "published": "2026-12-30T11:30:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "A Vantage executive allegedly told Loudoun County’s board that the site was getting grid power but later asked the state for permission to run eight gas turbines, telling them of the plan after the board granted approval.",
+   "companies": [],
+   "layers": [
+    "energy",
+    "infrastructure"
+   ]
+  },
+  {
+   "id": "a91c07f5d562",
+   "title": "Barcelona Researchers Press for Sovereign RISC-V Supercomputers",
+   "url": "https://www.eetimes.com/barcelona-researchers-press-for-sovereign-risc-v-supercomputers/",
+   "published": "2026-12-30T11:03:30Z",
+   "source": "eetimes",
+   "sourceName": "EE Times",
+   "kind": "media",
+   "summary": "BSC researchers push for sovereign European RISC-V supercomputers, unveiling the Sargantana 4.0 processor and a silicon development pipeline.",
+   "companies": [],
+   "layers": [
+    "infrastructure"
+   ]
+  },
+  {
+   "id": "64b79f7671e1",
+   "title": "Hackers steal 'copies of code' for Google's Gemini 4 Hydrogen and Carbon models",
+   "url": "https://www.tomshardware.com/tech-industry/cyber-security/google-reports-that-hackers-got-their-hands-on-copies-of-code-related-to-its-latest-gemini-4-models-company-stops-short-of-saying-that-crucial-model-weights-were-stolen",
+   "published": "2026-12-30T11:00:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "Google says that hackers have stolen \"copies of code\" related to its Gemini 4 Hydrogen and Gemini 4 Carbon AI models from a test environment using an employee credential, but it stopped short of saying that the weights of those models were accessed.",
+   "companies": [
+    "alphabet"
+   ],
+   "layers": [
+    "models"
+   ]
+  },
+  {
+   "id": "e3fba8dc62d4",
+   "title": "Claude Desktop privacy backlash tests Anthropic’s safety pitch",
+   "url": "https://www.cnbc.com/2026/12/30/anthropic-claude-privacy-backlash.html",
+   "published": "2026-12-30T10:31:09Z",
+   "source": "cnbc-technology",
+   "sourceName": "CNBC Technology",
+   "kind": "media",
+   "summary": "Anthropic's undisclosed Claude Desktop test collected device data, prompting some users to question what else the app could access.",
+   "companies": [
+    "anthropic"
+   ],
+   "layers": [
+    "models"
+   ]
+  },
+  {
+   "id": "6333645faa83",
+   "title": "Indonesia gives positive preliminary assessment of floating power plant design",
+   "url": "https://www.world-nuclear-news.org/articles/indonesia-positive-preliminary-assessment-of-floating-power-plant-design",
+   "published": "2026-12-30T09:02:29Z",
+   "source": "world-nuclear-news",
+   "sourceName": "World Nuclear News",
+   "kind": "media",
+   "summary": "Rosatom says a preliminary safety review carried out by Indonesia's nuclear regulator of the planned floating power plant unit with two RITM-200M small modular reactors found \"no fundamental obstacles regarding safety principles … identified at this stage\".",
+   "companies": [],
+   "layers": [
+    "energy"
+   ]
+  },
+  {
+   "id": "aa48833dfb87",
+   "title": "China eyes AI breakthrough in chip design, but US models remain crucial to progress",
+   "url": "https://www.scmp.com/tech/tech-war/article/3379765/china-eyes-ai-breakthrough-chip-design-us-models-remain-crucial-progress",
+   "published": "2026-12-30T09:00:09Z",
+   "source": "scmp-tech",
+   "sourceName": "South China Morning Post (Tech)",
+   "kind": "media",
+   "summary": "Chinese researchers are increasingly turning to artificial intelligence agents to write chip-design software in a push to work around tightening US tech curbs, even as new studies reveal that domestic AI models still depend on more capable American rivals to tackle the most demanding tasks. Recent studies and announcements from Peking University, Hong Kong University of Science and Technology (HKUST), Huawei Technologies and AI developer MiniMax offer a glimpse into how China’s tech sector is...",
+   "companies": [
+    "huawei",
+    "minimax"
+   ],
+   "layers": [
+    "chips",
+    "models"
+   ]
+  },
+  {
+   "id": "beacf557741e",
+   "title": "Where the US stands on clean energy, in 10 charts",
+   "url": "https://www.canarymedia.com/articles/clean-energy/10-charts-us-energy-transition",
+   "published": "2026-12-30T08:30:00Z",
+   "source": "canary-media",
+   "sourceName": "Canary Media",
+   "kind": "media",
+   "summary": "Here at Canary Media, we think a chart is worth a thousand words. So we decided to spare you from reading 10,000 words on America’s energy transition, and instead rounded up 10 of our best charts from this past year. Our data covers the highest highs, like the soaring growth of utility-scale renewables, and the…",
+   "companies": [],
+   "layers": [
+    "energy"
+   ]
+  },
+  {
+   "id": "9313df1de5d4",
+   "title": "What This Year’s Special Reports Say About Where Chips Are Headed",
+   "url": "https://semiengineering.com/what-2026s-special-reports-say-about-where-chips-are-headed/",
+   "published": "2026-12-30T08:01:20Z",
+   "source": "semiengineering",
+   "sourceName": "Semiconductor Engineering",
+   "kind": "media",
+   "summary": "Breakthroughs, bottlenecks, and open questions chip engineers will carry into 2027.",
+   "companies": [],
+   "layers": [
+    "chips"
+   ]
+  },
+  {
+   "id": "e8ec7bacc4e5",
+   "title": "Texas congressman challenges permitting process of SpaceX-linked gas plant",
+   "url": "https://www.datacenterdynamics.com/en/news/texas-congressman-challenges-permitting-process-of-spacex-linked-gas-plant/",
+   "published": "2026-12-30T08:00:49Z",
+   "source": "dcd",
+   "sourceName": "DCD",
+   "kind": "media",
+   "summary": "Environmental groups voice concern over turbines' portable status",
+   "companies": [
+    "xai"
+   ],
+   "layers": [
+    "models"
+   ]
+  },
+  {
+   "id": "34aeecb987c4",
+   "title": "Samsung To Showcase New Odyssey Gaming Monitor Lineup at CES 2027",
+   "url": "https://news.samsung.com/global/samsung-to-showcase-new-odyssey-gaming-monitor-lineup-at-ces-2027",
+   "published": "2026-12-30T08:00:00Z",
+   "source": "samsung-newsroom",
+   "sourceName": "Samsung Newsroom",
+   "kind": "company",
+   "summary": "Samsung Electronics today announced that it will showcase its 2027 Odyssey gaming monitor lineup, featuring six models designed for a wide range of games and play styles, at CES® 2027. The lineup includes the 57-inch Odyssey Neo G9 and the 45-inch Odyssey OLED G9, as well as the 49-inch Odyssey OLED G9, 32-inch Odyssey OLED",
+   "companies": [
+    "samsung-electronics"
+   ],
+   "layers": [
+    "chips"
+   ],
+   "excerpt": "Samsung Electronics today announced that it will showcase its 2027 Odyssey gaming monitor lineup, featuring six models designed for a wide range of games and play styles, at CES® 2027.\n\nThe lineup includes the 57-inch Odyssey Neo G9 and the 45-inch Odyssey OLED G9, as well as the 49-inch Odyssey OLED G9, 32-inch Odyssey OLED G8, and 42-inch Odyssey OLED G7. With a variety of screen sizes, resolutions, and refresh rates, the new Odyssey lineup gives players more choice, whether they are looking for speed in competitive games or a wider view of their favorite game worlds.\n\n“As the games people play and the spaces they play in continue to evolve, so do their expectations for monitors,” said Hun Lee, Executive Vice President of the Visual Display (VD) Business at Samsung Electronics. “With ultra-high refresh rates, exceptional picture quality, and a variety of screen sizes, our new Odyssey lineup allows more players to experience games in the way that suits them best.”\n\nThe 57-inch Odyssey Neo G9 (G95NJ model) features a 32:9 ultra-wide screen that provides a wide field of view. The new model features Samsung’s proprietary Odyssey Clear Motion Pro (OCM Pro), which precisely controls the backlight to reduce motion blur while minimizing brightness loss.\n\nThe monitor also adds Dual Mode, allowing players to switch between Dual UHD (7,680 × 2,160) at 240 Hz for graphically detailed games and Dual FHD (3,840 × 1,080) at up to 360 Hz when faster response is the priority.\n\nThe 45-inch…"
+  },
+  {
+   "id": "78119dba0d89",
+   "title": "2026: Another Historic Year of Unleashing American Energy Dominance",
+   "url": "https://www.energy.gov/articles/2026-another-historic-year-unleashing-american-energy-dominance",
+   "published": "2026-12-30T05:00:00Z",
+   "source": "doe-news",
+   "sourceName": "U.S. Department of Energy newsroom",
+   "kind": "regulator",
+   "summary": "Two years into President Trump’s second term, the Energy Department is delivering historic wins for the American people. Building on a record-breaking first year, President Trump and Secretary Wright are driving record energy production, lowering costs for American families, strengthening grid reliability, revitalizing American industry, accelerating breakthrough technologies, and bolstering national security to usher in a new era of American prosperity.",
+   "companies": [],
+   "layers": [
+    "energy"
+   ],
+   "excerpt": "Two years into President Trump’s second term, the Energy Department is delivering historic wins for the American people. Building on a record-breaking first year, President Trump and Secretary Wright are driving record energy production, lowering costs for American families, strengthening grid reliability, revitalizing American industry, accelerating breakthrough technologies, and bolstering national security to usher in a new era of American prosperity.\n\nPresident Trump’s energy addition agenda is delivering historic results. In 2026, the United States continued driving record oil and natural gas production, increasing American LNG exports, and advancing critical energy infrastructure to lower costs for American families and strengthen energy security.\n\nPresident Trump is putting American consumers first—cutting costly regulations, restoring consumer choice, and ensuring American families and businesses do not shoulder the costs of powering America’s growing economy.\n\nThe Energy Department is modernizing America’s electric grid to meet growing demand, lower costs, and strengthen reliability. In 2026, the Department advanced historic grid upgrades, strengthened domestic grid supply chains, and accelerated critical transmission infrastructure to power American prosperity.\n\nPresident Trump and Secretary Wright are reversing the previous administration’s energy subtraction policies, keeping critical American power plants online and protecting American families from dangerous…"
+  },
+  {
+   "id": "05df812d2581",
+   "title": "Microsoft Azure HDv2 Hardware AMD EPYC 9006 Venice Node",
+   "url": "https://www.servethehome.com/microsoft-azure-hdv2-hardware-amd-epyc-9006-venice-node/",
+   "published": "2026-12-30T04:56:35Z",
+   "source": "servethehome",
+   "sourceName": "ServeTheHome",
+   "kind": "media",
+   "summary": "We found the Microsoft Azure HDv2 hardware on display and wanted to give you a quick look at the new AMD EPYC 9006 node",
+   "companies": [
+    "amd",
+    "microsoft"
+   ],
+   "layers": [
+    "chips",
+    "infrastructure"
+   ]
+  },
+  {
+   "id": "5f971f6bbcc6",
+   "title": "Meta AI chief Wang apologises for language after ‘humans are so stupid’ leak",
+   "url": "https://www.scmp.com/news/world/united-states-canada/article/3379757/meta-ai-chief-wang-apologises-language-after-humans-are-so-stupid-leak",
+   "published": "2026-12-30T03:36:22Z",
+   "source": "scmp-tech",
+   "sourceName": "South China Morning Post (Tech)",
+   "kind": "media",
+   "summary": "Meta’s chief of artificial intelligence Alexandr Wang apologised on Tuesday for using an ableist slur and other “provocative” language after The New York Times published excerpts from a private meeting he attended last summer. “We’re such retards. Humans are so stupid. A.I. is definitely going to be better at building businesses than humans,” Wang said, using a derogatory word that demeans people with brain development disabilities. He made the comments to a room full of start-up founders,...",
+   "companies": [
+    "meta"
+   ],
+   "layers": [
+    "applications"
+   ]
+  },
+  {
+   "id": "0c779b22775d",
+   "title": "In annual letter, Huawei vows to bet big on AI computing infrastructure next year",
+   "url": "https://www.scmp.com/tech/article/3379754/annual-letter-huawei-vows-bet-big-ai-computing-infrastructure-next-year",
+   "published": "2026-12-30T03:30:22Z",
+   "source": "scmp-tech",
+   "sourceName": "South China Morning Post (Tech)",
+   "kind": "media",
+   "summary": "Fresh off hitting a record 1 trillion yuan (US$150 billion) in revenue this year, Huawei Technologies has vowed to bet big on AI computing infrastructure next year while bracing for intensifying global supply chain risks. In the Shenzhen-based giant’s annual New Year letter, posted online on Wednesday, rotating chairman Eric Xu Zhijun said Huawei would concentrate its “limited resources” next year on artificial intelligence factories, resolving supply bottlenecks and capturing the surge in...",
+   "companies": [
+    "huawei"
+   ],
+   "layers": [
+    "chips"
+   ]
+  },
+  {
+   "id": "76d271862036",
+   "title": "Mainland Chinese chip firms CVA, XTX surge over 100% on debut as Hong Kong closes IPO year",
+   "url": "https://www.scmp.com/business/markets/article/3379745/mainland-chinese-chip-firms-cva-and-xtx-surge-debut-hong-kong-wraps-ipo-calendar",
+   "published": "2026-12-30T02:27:23Z",
+   "source": "scmp-tech",
+   "sourceName": "South China Morning Post (Tech)",
+   "kind": "media",
+   "summary": "Two Chinese chip companies more than doubled their share prices in their Hong Kong trading debuts on Wednesday, closing out the city’s initial public offering (IPO) calendar for the year after two other firms postponed their listings at the last minute. Fabless chipmaker CVA Innovation, which raised HK$450 million (US$57.4 million), topped Hong Kong’s IPO demand rankings for the second half of 2026, with its retail tranche oversubscribed 6,377.59 times. Its international offering was...",
+   "companies": [],
+   "layers": [
+    "chips"
+   ]
+  },
+  {
+   "id": "48ded514815c",
+   "title": "America weaponised interdependence. China may return the favour",
+   "url": "https://www.scmp.com/opinion/china-opinion/article/3379449/america-weaponised-interdependence-china-may-return-favour",
+   "published": "2026-12-30T01:30:09Z",
+   "source": "scmp-tech",
+   "sourceName": "South China Morning Post (Tech)",
+   "kind": "media",
+   "summary": "The Export Controls Modernisation Act of 2026 cleared Congress last week, with the Senate approving it by unanimous consent and a 331-0 vote in the House of Representatives with 101 members not voting. It will now become law without US President Donald Trump’s signature. In a social media post, Trump said he would let the “misguided legislation” move forward but would not sign it, calling it “bad and dangerous” and warning that US farmers could pay a heavy price. Even as Washington erects its...",
+   "companies": [],
+   "layers": [
+    "chips"
+   ]
+  },
+  {
+   "id": "fe00794231f4",
+   "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
+   "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
+   "published": "2026-12-30T00:02:26Z",
+   "source": "techcrunch-ai",
+   "sourceName": "TechCrunch AI",
+   "kind": "media",
+   "summary": "If you think anything is private anymore, ask Alexandr Wang how his day is going.",
+   "companies": [
+    "meta"
+   ],
+   "layers": [
+    "applications"
+   ]
+  },
+  {
+   "id": "e759c88286d7",
+   "title": "BYD brings free Tesla FSD-style tech to 3 million cars, even its $10K EV. See it in action",
+   "url": "https://electrek.co/2026/12/29/byd-brings-free-tesla-fsd-style-tech-to-3-million-cars-even-its-10k-ev/",
+   "published": "2026-12-29T23:11:24Z",
+   "source": "electrek",
+   "sourceName": "Electrek",
+   "kind": "media",
+   "summary": "BYD is making advanced driver assistance much more accessible, bringing Tesla FSD-style city navigation to around 3 million vehicles in China for free, including some of its most affordable models like the Seagull, which starts under $10,000. more…",
+   "companies": [
+    "tesla"
+   ],
+   "layers": [
+    "applications"
+   ]
+  },
+  {
+   "id": "43bdb46d4867",
+   "title": "China is using 7,300 tons of molten salt to make room for wind and solar",
+   "url": "https://electrek.co/2026/12/29/china-is-using-7300-tons-of-molten-salt-to-make-room-for-wind-and-solar/",
+   "published": "2026-12-29T23:03:57Z",
+   "source": "electrek",
+   "sourceName": "Electrek",
+   "kind": "media",
+   "summary": "A coal-fired power plant in China can now go for more than six hours without sending a single kilowatt-hour of electricity to the grid, freeing up space for wind and solar – all while continuing to heat people’s homes. more…",
+   "companies": [],
+   "layers": [
+    "energy"
+   ]
+  },
+  {
+   "id": "40f93eed0498",
+   "title": "Anthropic ends Claude data collection test from desktops after privacy backlash",
+   "url": "https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html",
+   "published": "2026-12-29T22:24:58Z",
+   "source": "cnbc-technology",
+   "sourceName": "CNBC Technology",
+   "kind": "media",
+   "summary": "Anthropic ended a Claude Desktop fraud test that collected device data from less than 10% of users on eligible plans, the company said.",
+   "companies": [
+    "anthropic"
+   ],
+   "layers": [
+    "models"
+   ]
+  },
+  {
+   "id": "29f5aca863ef",
+   "title": "‘Muddled middle’: the US AI chip dilemma – restrict China’s rise or keep selling to it?",
+   "url": "https://www.scmp.com/tech/tech-war/article/3379638/muddled-middle-us-ai-chip-dilemma-restrict-chinas-rise-or-keep-selling-it",
+   "published": "2026-12-29T22:00:22Z",
+   "source": "scmp-tech",
+   "sourceName": "South China Morning Post (Tech)",
+   "kind": "media",
+   "summary": "When US President Donald Trump and President Xi Jinping met at the G20 summit in Florida earlier this month, their public displays of warmth were unmistakable. At the morning plenary, Trump yielded the floor to Xi, calling him “a friend of mine” who was “respected by everybody, especially me”. He later clapped Xi on the shoulder and, over a private dinner, signalled that Washington was open to selling China more American-made chips. But despite the cordial exchanges at their fourth face-to-face...",
+   "companies": [],
+   "layers": [
+    "chips"
+   ]
+  },
+  {
+   "id": "e39d2f6c83ca",
+   "title": "Google says attacker stole code of Gemini AI models in cyber breach",
+   "url": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
+   "published": "2026-12-29T21:08:46Z",
+   "source": "cnbc-technology",
+   "sourceName": "CNBC Technology",
+   "kind": "media",
+   "summary": "Google said in a filing that an attacker used an employee credential to steal code from two of its popular AI models from a testing environment last week.",
+   "companies": [
+    "alphabet"
+   ],
+   "layers": [
+    "models"
+   ]
+  },
+  {
+   "id": "76f3864d5b34",
+   "title": "Google says hacker stole code from 2 Gemini AI models in data breach",
+   "url": "https://www.scmp.com/news/world/united-states-canada/article/3379731/google-says-hacker-stole-code-two-gemini-ai-models-data-breach",
+   "published": "2026-12-29T20:56:01Z",
+   "source": "scmp-tech",
+   "sourceName": "South China Morning Post (Tech)",
+   "kind": "media",
+   "summary": "A hacker stole software code from two of Google’s recently released AI models, Gemini 4 Hydrogen and Gemini 4 Carbon, the Alphabet-owned company said on Tuesday, in what experts said was the first disclosed theft of AI technology from a major Silicon Valley firm. In a blog post, Google said the rogue actor exploited a vulnerability “involving an employee credential” to break into a cloud testing environment hosting its Gemini models and obtain the code on Thursday and Friday. The company did not...",
+   "companies": [
+    "alphabet"
+   ],
+   "layers": [
+    "models"
+   ]
+  },
+  {
+   "id": "c8e30945478b",
+   "title": "Energy Secretary Acts to Prevent Blackouts in Guam",
+   "url": "https://www.energy.gov/articles/energy-secretary-acts-prevent-blackouts-guam",
+   "published": "2026-12-29T20:51:01Z",
+   "source": "doe-news",
+   "sourceName": "U.S. Department of Energy newsroom",
+   "kind": "regulator",
+   "summary": "Emergency order increases grid stability and minimizes the risk of energy shortfalls in Guam",
+   "companies": [],
+   "layers": [
+    "energy"
+   ],
+   "excerpt": "U.S. Secretary of Energy Chris Wright today issued an emergency order to prevent blackouts for hardworking families and businesses in Guam. The emergency order permits the Guam Power Authority (GPA) to operate specified generation units to maintain grid reliability and meet the emergency. The order follows an application submitted by GPA on December 1, 2026. GPA informed the Department of Energy (DOE) that, without an emergency order, it anticipates a generation capacity deficit of up to 75 megawatts (MW), which would necessitate widespread rotating power outages.\n\n“President Trump and the Energy Department remain committed to using every available tool to reduce the risk of power outages and lower energy costs for hardworking families and businesses across the United States and its territories,” said Secretary Wright. “Today’s order helps ensure that the people in Guam have access to affordable, reliable, and secure power.”\n\nThis order is essential to maintaining grid reliability and protecting public safety. GPA's generation capacity crisis is driven by a decrease in available generating capacity following the expiration of GPA’s contract for the 15 MW Aggreko temporary power plant and the temporary outage of the 69 MW Ukudu steam turbine unit for necessary maintenance and repairs. Without this emergency order, GPA would be required to restrict gas turbine dispatch to maintain compliance with the plant’s air permit, potentially limiting operations to a single gas turbine…"
+  },
+  {
+   "id": "b8f00483fe3c",
+   "title": "Elon Musk denies that SpaceXSI gets discounts from Nvidia on AI hardware",
+   "url": "https://www.tomshardware.com/tech-industry/data-centers/elon-musk-denies-that-spacexsi-gets-discounts-from-nvidia-on-ai-hardware-were-paying-the-same-price-as-everyone-else-says-ceo-but-doesnt-address-other-possible-perks",
+   "published": "2026-12-29T20:49:42Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "SpaceXSI CEO Elon Musk has denied that his company receives discounts from Nvidia on the company's AI GPUs, although he didn't address whether the company is getting other forms of preferential treatment.",
+   "companies": [
+    "nvidia",
+    "xai"
+   ],
+   "layers": [
+    "chips",
+    "models"
+   ]
+  },
+  {
+   "id": "7f0737a1b458",
+   "title": "Enabling Next-Generation Industrial Robotics",
+   "url": "https://www.eetimes.com/enabling-next-generation-industrial-robotics/",
+   "published": "2026-12-29T20:15:18Z",
+   "source": "eetimes",
+   "sourceName": "EE Times",
+   "kind": "media",
+   "summary": "This webinar delves into system-level design strategies for modern industrial robotics, emphasizing sensing, motion control, and power management. Participants will gain insights into how advanced current and position sensors, motor drivers, and high-efficiency power solutions contribute to enhanced precision, safety, and performance. Additionally, the session addresses critical design challenges such as form factor, energy efficiency,",
+   "companies": [],
+   "layers": [
+    "applications"
+   ]
+  },
+  {
+   "id": "9228559bb965",
+   "title": "XPeng CEO says humanoid robots could become more profitable than its cars",
+   "url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+   "published": "2026-12-29T20:15:00Z",
+   "source": "techcrunch-ai",
+   "sourceName": "TechCrunch AI",
+   "kind": "media",
+   "summary": "XPeng founder and CEO He Xiaopeng told TechCrunch that he expects the company’s humanoid robotics business to generate more profit than its automotive business within three to four years.",
+   "companies": [
+    "xpeng"
+   ],
+   "layers": [
+    "applications"
+   ]
+  },
+  {
+   "id": "9f9b2d80ee36",
+   "title": "Moore Threads S180 graphics card touts RTX 5080-class performance with 96GB of VRAM",
+   "url": "https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai",
+   "published": "2026-12-29T19:59:46Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "Chinese GPU and AI accelerator company Moore Threads has unveiled its S180 GPU, a new high-end graphics card that promises RTX 5080-class gaming and compute performance alongside a large 96GB memory pool for local AI models.",
+   "companies": [
+    "moore-threads"
+   ],
+   "layers": [
+    "chips",
+    "models"
+   ]
+  },
+  {
+   "id": "507ce116538b",
+   "title": "EGO 24-inch two-stage cordless snow blower hits $1,499 low + others from $299, 48V 14-inch Greenworks chainsaw kit $179, more",
+   "url": "https://electrek.co/2026/12/29/ego-24-inch-two-stage-cordless-snow-blower/",
+   "published": "2026-12-29T19:00:00Z",
+   "source": "electrek",
+   "sourceName": "Electrek",
+   "kind": "media",
+   "summary": "Our penultimate Green Deals edition for 2026 is focusing on tool deals, starting with the roundup of EGO snow clearing solutions with up to $200 savings at lows, like the heavy-duty 24-inch Two-Stage Cordless Snow Blower with 2x 6.0Ah batteries at $1,499, and others from $299. From that brand we also spotted the 21-inch Cordless Touch Drive Mower with a 7.5Ah battery at its $599 2026 low, while the Greenworks 48V (24V x 2) 14-inch Cordless Chainsaw kit is down at $179, and the handy Worx Aerocart Firewood Carrier Attachment is down at $33 – plus, plenty more ongoing sales waiting down below…",
+   "companies": [
+    "tesla"
+   ],
+   "layers": [
+    "applications"
+   ]
+  },
+  {
+   "id": "5b4811fd7599",
+   "title": "Samsung’s speedy 32-inch Odyssey G7 gaming monitor is an incredible $400 off, an all-time low",
+   "url": "https://www.tomshardware.com/pc-components/samsungs-speedy-32-inch-odyssey-g7-gaming-monitor-is-an-incredible-usd400-off-an-all-time-low-upgrade-to-a-dual-mode-165-330hz-oled-display-only-usd599",
+   "published": "2026-12-29T17:00:00Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "Upgrade your display with Samsung’s 32-inch Odyssey OLED G7 that's over $400 (45%) off. Snag a dual-mode 4K gaming monitor with a fast 165Hz refresh rate and speedy 330Hz at FHD for only $599 at Samsung.",
+   "companies": [
+    "samsung-electronics"
+   ],
+   "layers": [
+    "chips"
+   ]
+  },
+  {
+   "id": "68a58c31ea24",
+   "title": "Cyber stocks are up on Alphabet's AI breach — plus, our next moves on Anthropic, SpaceX",
+   "url": "https://www.cnbc.com/investingclub/2026/12/29/cyber-stocks-up-on-alphabet-ai-breach-next-moves-on-anthropic-spacex.html",
+   "published": "2026-12-29T16:16:00Z",
+   "source": "cnbc-technology",
+   "sourceName": "CNBC Technology",
+   "kind": "media",
+   "summary": "The Investing Club holds its \"Morning Meeting\" every weekday at 10:20 a.m. ET.",
+   "companies": [
+    "alphabet",
+    "anthropic",
+    "xai"
+   ],
+   "layers": [
+    "models"
+   ]
+  },
+  {
+   "id": "a07c06082d51",
+   "title": "Soaring PC hardware prices fuel workplace GPU, RAM, and SSD hardware theft in South Korea",
+   "url": "https://www.tomshardware.com/pc-components/ram/soaring-pc-hardware-prices-fuel-workplace-gpu-ram-and-ssd-hardware-theft-in-south-korea-usd128-000-sk-hynix-ram-heist-stolen-battery-plant-ssds-and-warehouse-gpu-theft-detailed",
+   "published": "2026-12-29T16:06:35Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "Thieves in South Korea are increasingly targeting used PC components, and even stealing SSDs, GPUs, and memory from machines on the factory floor.",
+   "companies": [],
+   "layers": [
+    "chips"
+   ]
+  },
+  {
+   "id": "7bb400675315",
+   "title": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
+   "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
+   "published": "2026-12-29T16:05:00Z",
+   "source": "techcrunch-ai",
+   "sourceName": "TechCrunch AI",
+   "kind": "media",
+   "summary": "Over the last few years, Nvidia has used its ballooning fortunes to invest in more than 100 AI startups. Here are the semiconductor giant's largest investments.",
+   "companies": [
+    "nvidia"
+   ],
+   "layers": [
+    "chips"
+   ]
+  },
+  {
+   "id": "f5dac1297e75",
+   "title": "Premium Build: Atlas’ Eyrie – building a boutique home server with consumer components",
+   "url": "https://www.tomshardware.com/desktops/pc-building/premium-build-atlas-eyrie-building-a-boutique-home-server-with-consumer-components",
+   "published": "2026-12-29T15:30:19Z",
+   "source": "tomshardware",
+   "sourceName": "Tom's Hardware",
+   "kind": "media",
+   "summary": "Somebody once gave me free will, and it was universally agreed that this was a bad idea.",
+   "companies": [],
+   "layers": [
+    "infrastructure"
+   ]
+  }
+ ]
+}
