@@ -1,5 +1,27 @@
 month: 2026-12
 items:
+  - id: 2026-12-31-nvidia-samsung-electro-mechanics-substrates
+    date: 2026-12-31
+    title: "Nvidia to put about $6.8 billion into Samsung Electro-Mechanics' substrate capacity, report says"
+    summary: "Nvidia is set to invest about 9 trillion won ($6.8 billion) to expand Samsung Electro-Mechanics' output of advanced packaging substrates, including a new facility at Sejong, KED Global reported. No company confirmation of the amount was found. They announced joint investment in dedicated substrate lines in October without giving terms."
+    source: { name: "KED Global", url: "https://www.kedglobal.com/corporate-investment/newsView/ked202612310010" }
+    companies: [nvidia]
+    nodes: [chips/materials/substrates]
+    themes: [capex]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-31-fcc-starcloud-orbital-data-centers
+    date: 2026-12-31
+    title: "FCC clears Starcloud to launch up to 88,000 orbital data center satellites"
+    summary: "The FCC's Space Bureau approved Starcloud's low-Earth-orbit constellation, its second such grant after SpaceX's. Starcloud must have one satellite operating by December 30, 2033, 10% of the fleet by the end of 2035 and all of it by December 30, 2040."
+    source: { name: "FCC", url: "https://docs.fcc.gov/public/attachments/DA-26-1400A1.pdf" }
+    companies: []
+    nodes: [infrastructure/data-centers/ai-campuses]
+    themes: [data-centers]
+    impact: positive
+    importance: 1
+
   - id: 2026-12-31-anthropic-claude-titles-shared-with-sift
     date: 2026-12-31
     title: "Anthropic says it wrongly sent Claude chat titles to a fraud vendor since June 2024"
@@ -64,6 +86,28 @@ items:
     nodes: [applications/assistants/chat-assistants, applications/ads-commerce-content/content-video]
     themes: [china-ai, agents]
     impact: neutral
+    importance: 2
+
+  - id: 2026-12-30-fermi-605-mw-hyperscaler-sublease
+    date: 2026-12-30
+    title: "Fermi signs a 605 MW sublease with an unnamed hyperscaler in Texas"
+    summary: "Fermi will deliver 605 MW of power capacity, building pads, water and connectivity at its Project Matador campus near Amarillo from the third quarter of 2027 through the second quarter of 2028. Its SEC filing says the tenant can walk away if the two sides do not agree on additional terms by March 31, 2027."
+    source: { name: "Fermi (Business Wire)", url: "https://www.businesswire.com/news/home/20261228384639/en/Fermi-Signs-Amended-and-Restated-Ground-Lease-with-The-Texas-Tech-University-System-for-Project-Matador-in-Amarillo-Texas" }
+    companies: []
+    nodes: [infrastructure/data-centers/ai-campuses, energy/power-producers/to-data-centers]
+    themes: [data-centers, power-bottleneck]
+    impact: positive
+    importance: 2
+
+  - id: 2026-12-30-anthropic-claude-desktop-class-action
+    date: 2026-12-30
+    title: "Claude users file a proposed class action over Anthropic's desktop fraud test"
+    summary: "Two subscribers sued Anthropic in federal court in Northern California, alleging that Claude Desktop updates installed a hidden component that inspected users' computers without consent, Tom's Hardware reported. Anthropic says the fraud prevention test reached fewer than 10% of accounts using the app and that it has removed the code. The claims have not been tested in court."
+    source: { name: "Tom's Hardware", url: "https://www.tomshardware.com/tech-industry/artificial-intelligence/claude-users-sue-anthropic-over-hidden-umber-finch-scanning-software-that-functioned-as-spyware-proposed-classes-cover-free-pro-max-and-ultra-accounts-checked-between-december-15-and-27" }
+    companies: [anthropic]
+    nodes: [applications/assistants/chat-assistants]
+    themes: []
+    impact: negative
     importance: 2
 
   - id: 2026-12-30-judge-pauses-oracle-michigan-tax-break

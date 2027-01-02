@@ -1,5 +1,71 @@
 month: 2027-01
 items:
+  - id: 2027-01-01-new-york-raise-act-in-effect
+    date: 2027-01-01
+    title: "New York's RAISE Act takes effect for frontier AI developers"
+    summary: "Frontier AI developers operating in New York must now register with the state and report a critical safety incident within 72 hours of determining that one occurred. The state lists six large developers as registered: Anthropic, Google, Meta, Microsoft, OpenAI and SpaceX Super Intelligence. Civil penalties run up to $1 million for a first violation and $3 million for later ones."
+    source: { name: "New York Department of Financial Services", url: "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20270101" }
+    companies: [anthropic, alphabet, meta, microsoft, openai, xai]
+    nodes: [models/frontier-labs/closed-frontier]
+    themes: []
+    impact: neutral
+    importance: 2
+
+  - id: 2027-01-01-gemini-flash-api-price-doubles
+    date: 2027-01-01
+    title: "Gemini 3.8 Flash API prices double as Google's introductory rate ends"
+    summary: "Google's standard price for Gemini 3.8 Flash is now $1.50 per million input tokens and $7.50 per million output tokens, up from introductory rates of $0.75 and $3.75 that ran through December 31. Google had announced the change in advance, and it also applies to Gemini 3.6 Flash and 3.7 Flash."
+    source: { name: "Google AI for Developers", url: "https://ai.google.dev/gemini-api/docs/pricing" }
+    companies: [alphabet]
+    nodes: [models/frontier-labs/closed-frontier]
+    themes: [inference]
+    impact: mixed
+    importance: 2
+
+  - id: 2027-01-01-duke-north-carolina-data-center-rate-class
+    date: 2027-01-01
+    title: "Duke Energy's separate rate class for large data centers starts in North Carolina"
+    summary: "A rate class that North Carolina regulators approved in November took effect January 1 for data centers of at least 50 MW. They pay demand charges on at least 75% of contracted demand and sign for at least 10 years, or 15 years at 100 MW or more."
+    source: { name: "WRAL News", url: "https://www.wral.com/news/state/data-centers-north-carolina-electric-bill-requirements-november-2026/" }
+    companies: [duke]
+    nodes: [energy/power-producers/utilities, energy/power-producers/to-data-centers]
+    themes: [power-bottleneck, data-centers]
+    impact: mixed
+    importance: 2
+
+  - id: 2027-01-01-china-nuclear-zero-carbon-certificates
+    date: 2027-01-01
+    title: "China starts issuing zero-carbon certificates for nuclear power"
+    summary: "Under a notice from China's planning and energy agencies that took effect January 1, nuclear plants receive one certificate per 1,000 kWh generated, valid for two years. Buyers can use them to claim non-fossil electricity use. They cannot be traded for now and are counted separately from renewable certificates."
+    source: { name: "National Development and Reform Commission", url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261217_1410678.html" }
+    companies: []
+    nodes: [energy/generation-equipment/nuclear-smr, energy/power-producers/utilities]
+    themes: [nuclear]
+    impact: positive
+    importance: 1
+
+  - id: 2027-01-01-california-automated-decision-rules
+    date: 2027-01-01
+    title: "California's rules on automated decisions reach their compliance date"
+    summary: "From January 1, businesses covered by California's privacy law must give notice and an opt-out, with limited exceptions, before using automated technology to decide on a consumer's employment, housing, education, financial services or healthcare. They must also answer requests about how the technology was used."
+    source: { name: "California Privacy Protection Agency", url: "https://privacy.ca.gov/2026/12/new-year-new-protections-blog/" }
+    companies: []
+    nodes: [applications/enterprise/workflow-agents, applications/vertical/finance-legal]
+    themes: []
+    impact: neutral
+    importance: 1
+
+  - id: 2027-01-01-epoch-google-tpu-share
+    date: 2027-01-01
+    title: "Google's TPUs reached about 25% of AI chip supply in mid-2026, Epoch AI estimates"
+    summary: "Epoch AI estimates that Google's TPUs made up 25.4% of AI computing power sold or shipped in the second quarter of 2026, up from 18.5% in the first, while Nvidia supplied 62.5%, Tom's Hardware reported. The shares cover only the chip designers Epoch tracks."
+    source: { name: "Tom's Hardware", url: "https://www.tomshardware.com/tech-industry/artificial-intelligence/googles-tpus-emerge-as-nvidias-chief-rival-in-the-ai-race-with-over-25-percent-of-compute-in-mid-2026-report-claims-the-green-team-slid-slightly-but-still-provided-over-62-percent-of-ai-compute" }
+    companies: [alphabet, nvidia]
+    nodes: [chips/compute/hyperscaler-silicon, chips/compute/gpus]
+    themes: [custom-asic]
+    impact: mixed
+    importance: 1
+
   - id: 2027-01-01-korea-december-chip-exports-record
     date: 2027-01-01
     title: "South Korea's chip exports rise 258% in December to a record $74.45 billion"
