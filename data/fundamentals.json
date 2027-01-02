@@ -1,7 +1,7 @@
 {
  "000660.KS": {
   "analysts": 39,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "KRW",
   "dividendYield": 2.01,
   "earningsEstimated": true,
@@ -21,7 +21,7 @@
  },
  "000938.SZ": {
   "analysts": 6,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.23,
   "evToEbitda": 21.19,
@@ -40,7 +40,7 @@
  },
  "000977.SZ": {
   "analysts": 9,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.09,
   "evToEbitda": 11.908,
@@ -59,7 +59,7 @@
  },
  "002028.SZ": {
   "analysts": 10,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.85,
   "evToEbitda": 17.465,
@@ -78,7 +78,7 @@
  },
  "002050.SZ": {
   "analysts": 17,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 1.14,
   "evToEbitda": 21.525,
@@ -97,7 +97,7 @@
  },
  "002156.SZ": {
   "analysts": 3,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.21,
   "evToEbitda": 12.068,
@@ -116,7 +116,7 @@
  },
  "002230.SZ": {
   "analysts": 10,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.27,
   "evToEbitda": -159.679,
@@ -135,7 +135,7 @@
  },
  "002241.SZ": {
   "analysts": 5,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 1.61,
   "evToEbitda": 13.874,
@@ -154,7 +154,7 @@
  },
  "002281.SZ": {
   "analysts": 6,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.41,
   "evToEbitda": 31.529,
@@ -173,7 +173,7 @@
  },
  "002371.SZ": {
   "analysts": 21,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.15,
   "evToEbitda": 47.167,
@@ -192,7 +192,7 @@
  },
  "002463.SZ": {
   "analysts": 8,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.74,
   "evToEbitda": 15.338,
@@ -211,7 +211,7 @@
  },
  "002475.SZ": {
   "analysts": 19,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.96,
   "evToEbitda": 16.721,
@@ -230,7 +230,7 @@
  },
  "002837.SZ": {
   "analysts": 11,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.42,
   "evToEbitda": 50.251,
@@ -249,7 +249,7 @@
  },
  "002851.SZ": {
   "analysts": 5,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.05,
   "evToEbitda": 66.097,
@@ -268,7 +268,7 @@
  },
  "002916.SZ": {
   "analysts": 14,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 1.33,
   "evToEbitda": 17.08,
@@ -287,7 +287,7 @@
  },
  "005930.KS": {
   "analysts": 36,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "KRW",
   "dividendYield": 10.45,
   "earningsEstimated": true,
@@ -307,7 +307,7 @@
  },
  "007660.KS": {
   "analysts": 15,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "KRW",
   "dividendYield": 0.31,
   "evToEbitda": 16.181,
@@ -325,7 +325,7 @@
  },
  "0100.HK": {
   "analysts": 27,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "HKD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -345,7 +345,7 @@
  },
  "010120.KS": {
   "analysts": 25,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "KRW",
   "dividendYield": 0.38,
   "earningsEstimated": true,
@@ -365,7 +365,7 @@
  },
  "034020.KS": {
   "analysts": 22,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "KRW",
   "dividendYield": 0.0,
   "evToEbitda": 27.926,
@@ -383,7 +383,7 @@
  },
  "042700.KS": {
   "analysts": 7,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "KRW",
   "dividendYield": 0.49,
   "earningsEstimated": true,
@@ -403,7 +403,7 @@
  },
  "0522.HK": {
   "analysts": 18,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "HKD",
   "dividendYield": 2.46,
   "earningsEstimated": true,
@@ -424,7 +424,7 @@
  },
  "0700.HK": {
   "analysts": 41,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "HKD",
   "dividendYield": 1.52,
   "earningsEstimated": true,
@@ -445,7 +445,7 @@
  },
  "0981.HK": {
   "analysts": 21,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "HKD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -466,7 +466,7 @@
  },
  "0992.HK": {
   "analysts": 18,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "HKD",
   "dividendYield": 2.2,
   "earningsEstimated": true,
@@ -486,7 +486,7 @@
  },
  "1024.HK": {
   "analysts": 30,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "HKD",
   "dividendYield": 3.12,
   "earningsEstimated": true,
@@ -507,7 +507,7 @@
  },
  "1347.HK": {
   "analysts": 15,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "HKD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -528,7 +528,7 @@
  },
  "1810.HK": {
   "analysts": 27,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "HKD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -549,7 +549,7 @@
  },
  "2059.TW": {
   "analysts": 14,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "TWD",
   "dividendYield": 0.82,
   "earningsEstimated": true,
@@ -570,7 +570,7 @@
  },
  "2228.HK": {
   "analysts": 6,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "HKD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -590,7 +590,7 @@
  },
  "2301.TW": {
   "analysts": 12,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "TWD",
   "dividendYield": 4.36,
   "earningsEstimated": true,
@@ -611,7 +611,7 @@
  },
  "2308.TW": {
   "analysts": 21,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "TWD",
   "dividendYield": 1.04,
   "earningsEstimated": true,
@@ -632,7 +632,7 @@
  },
  "2317.TW": {
   "analysts": 20,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "TWD",
   "dividendYield": 3.19,
   "earningsEstimated": true,
@@ -653,7 +653,7 @@
  },
  "2345.TW": {
   "analysts": 14,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "TWD",
   "dividendYield": 0.8,
   "earningsEstimated": true,
@@ -674,7 +674,7 @@
  },
  "2368.TW": {
   "analysts": 9,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "TWD",
   "dividendYield": 1.58,
   "earningsEstimated": true,
@@ -695,7 +695,7 @@
  },
  "2382.TW": {
   "analysts": 20,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "TWD",
   "dividendYield": 5.5,
   "earningsEstimated": true,
@@ -716,7 +716,7 @@
  },
  "2383.TW": {
   "analysts": 19,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "TWD",
   "dividendYield": 0.74,
   "earningsEstimated": true,
@@ -737,7 +737,7 @@
  },
  "2408.TW": {
   "analysts": 14,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "TWD",
   "dividendYield": 0.49,
   "earningsEstimated": false,
@@ -758,7 +758,7 @@
  },
  "2449.TW": {
   "analysts": 17,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "TWD",
   "dividendYield": 0.59,
   "earningsEstimated": true,
@@ -779,7 +779,7 @@
  },
  "2454.TW": {
   "analysts": 27,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "TWD",
   "dividendYield": 1.43,
   "earningsEstimated": true,
@@ -800,7 +800,7 @@
  },
  "2513.HK": {
   "analysts": 28,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "HKD",
   "dividendYield": 0.0,
   "evToEbitda": -37.707,
@@ -818,7 +818,7 @@
  },
  "267260.KS": {
   "analysts": 24,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "KRW",
   "dividendYield": 1.58,
   "earningsEstimated": true,
@@ -838,7 +838,7 @@
  },
  "2802.T": {
   "analysts": 14,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "JPY",
   "dividendYield": 1.21,
   "earningsEstimated": false,
@@ -859,7 +859,7 @@
  },
  "285A.T": {
   "analysts": 15,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "JPY",
   "dividendYield": 0.66,
   "earningsEstimated": false,
@@ -879,7 +879,7 @@
  },
  "298040.KS": {
   "analysts": 23,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "KRW",
   "dividendYield": 0.34,
   "evToEbitda": 21.894,
@@ -897,7 +897,7 @@
  },
  "300124.SZ": {
   "analysts": 20,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 1.3,
   "evToEbitda": 22.739,
@@ -916,7 +916,7 @@
  },
  "300274.SZ": {
   "analysts": 15,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 2.09,
   "evToEbitda": 10.283,
@@ -935,7 +935,7 @@
  },
  "300308.SZ": {
   "analysts": 19,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.6,
   "evToEbitda": 11.043,
@@ -954,7 +954,7 @@
  },
  "300364.SZ": {
   "analysts": 1,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.0,
   "evToEbitda": -131.054,
@@ -972,7 +972,7 @@
  },
  "300394.SZ": {
   "analysts": 9,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.79,
   "evToEbitda": 41.129,
@@ -991,7 +991,7 @@
  },
  "300418.SZ": {
   "analysts": 4,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.0,
   "evToEbitda": -20.775,
@@ -1009,7 +1009,7 @@
  },
  "300476.SZ": {
   "analysts": 8,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 1.89,
   "evToEbitda": 13.084,
@@ -1028,7 +1028,7 @@
  },
  "300502.SZ": {
   "analysts": 6,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.46,
   "evToEbitda": 11.405,
@@ -1047,7 +1047,7 @@
  },
  "300750.SZ": {
   "analysts": 22,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.66,
   "evToEbitda": 6.394,
@@ -1066,7 +1066,7 @@
  },
  "3017.TW": {
   "analysts": 19,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "TWD",
   "dividendYield": 0.75,
   "earningsEstimated": true,
@@ -1087,7 +1087,7 @@
  },
  "3037.TW": {
   "analysts": 18,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "TWD",
   "dividendYield": 0.32,
   "earningsEstimated": true,
@@ -1108,7 +1108,7 @@
  },
  "3110.T": {
   "analysts": 9,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "JPY",
   "dividendYield": 1.5,
   "earningsEstimated": false,
@@ -1129,7 +1129,7 @@
  },
  "3231.TW": {
   "analysts": 17,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "TWD",
   "dividendYield": 3.65,
   "evToEbitda": 6.592,
@@ -1148,7 +1148,7 @@
  },
  "3324.TWO": {
   "analysts": 16,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "TWD",
   "dividendYield": 1.54,
   "evToEbitda": 12.857,
@@ -1167,7 +1167,7 @@
  },
  "3436.T": {
   "analysts": 14,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "JPY",
   "dividendYield": 0.83,
   "earningsEstimated": false,
@@ -1187,7 +1187,7 @@
  },
  "3443.TW": {
   "analysts": 20,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "TWD",
   "dividendYield": 0.29,
   "earningsEstimated": true,
@@ -1208,7 +1208,7 @@
  },
  "3661.TW": {
   "analysts": 17,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "TWD",
   "dividendYield": 0.82,
   "earningsEstimated": true,
@@ -1229,7 +1229,7 @@
  },
  "3690.HK": {
   "analysts": 36,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "HKD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -1249,7 +1249,7 @@
  },
  "373220.KS": {
   "analysts": 29,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "KRW",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -1269,7 +1269,7 @@
  },
  "4004.T": {
   "analysts": 10,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "JPY",
   "dividendYield": 0.45,
   "earningsEstimated": false,
@@ -1290,7 +1290,7 @@
  },
  "4062.T": {
   "analysts": 18,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "JPY",
   "dividendYield": 0.36,
   "earningsEstimated": true,
@@ -1311,7 +1311,7 @@
  },
  "4063.T": {
   "analysts": 15,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "JPY",
   "dividendYield": 2.08,
   "earningsEstimated": false,
@@ -1332,7 +1332,7 @@
  },
  "4186.T": {
   "analysts": 10,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "JPY",
   "dividendYield": 1.09,
   "earningsEstimated": false,
@@ -1353,7 +1353,7 @@
  },
  "5016.T": {
   "analysts": 11,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "JPY",
   "dividendYield": 1.72,
   "earningsEstimated": false,
@@ -1373,7 +1373,7 @@
  },
  "5274.TWO": {
   "analysts": 17,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "TWD",
   "dividendYield": 0.73,
   "earningsEstimated": true,
@@ -1394,7 +1394,7 @@
  },
  "5706.T": {
   "analysts": 8,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "JPY",
   "dividendYield": 2.73,
   "earningsEstimated": false,
@@ -1415,7 +1415,7 @@
  },
  "5801.T": {
   "analysts": 8,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "JPY",
   "dividendYield": 1.06,
   "earningsEstimated": false,
@@ -1436,7 +1436,7 @@
  },
  "5802.T": {
   "analysts": 9,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "JPY",
   "dividendYield": 2.83,
   "earningsEstimated": false,
@@ -1457,7 +1457,7 @@
  },
  "5803.T": {
   "analysts": 11,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "JPY",
   "dividendYield": 2.42,
   "earningsEstimated": true,
@@ -1478,7 +1478,7 @@
  },
  "600089.SS": {
   "analysts": 4,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 1.99,
   "evToEbitda": 9.957,
@@ -1497,7 +1497,7 @@
  },
  "600183.SS": {
   "analysts": 12,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 1.42,
   "evToEbitda": 13.404,
@@ -1516,7 +1516,7 @@
  },
  "600584.SS": {
   "analysts": 12,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.3,
   "evToEbitda": 14.238,
@@ -1535,7 +1535,7 @@
  },
  "601138.SS": {
   "analysts": 10,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 2.75,
   "evToEbitda": 10.384,
@@ -1554,7 +1554,7 @@
  },
  "601689.SS": {
   "analysts": 15,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.96,
   "evToEbitda": 17.625,
@@ -1573,7 +1573,7 @@
  },
  "601869.SS": {
   "analysts": 7,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.48,
   "evToEbitda": 19.494,
@@ -1592,7 +1592,7 @@
  },
  "603019.SS": {
   "analysts": 3,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.55,
   "evToEbitda": 37.54,
@@ -1611,12 +1611,12 @@
  },
  "6082.HK": {
   "analysts": 8,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "HKD",
   "dividendYield": 0.0,
   "evToEbitda": -36.84,
   "financialCurrency": "CNY",
-  "forwardPE": 10.179208,
+  "forwardPE": 10.177999,
   "high52": 70.75,
   "low52": 11.63,
   "marketCap": 32979312640,
@@ -1629,7 +1629,7 @@
  },
  "6146.T": {
   "analysts": 18,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "JPY",
   "dividendYield": 1.21,
   "earningsEstimated": false,
@@ -1650,7 +1650,7 @@
  },
  "6268.T": {
   "analysts": 10,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "JPY",
   "dividendYield": 1.85,
   "earningsEstimated": true,
@@ -1671,7 +1671,7 @@
  },
  "6324.T": {
   "analysts": 10,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "JPY",
   "dividendYield": 0.46,
   "earningsEstimated": false,
@@ -1692,7 +1692,7 @@
  },
  "6488.TWO": {
   "analysts": 15,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "TWD",
   "dividendYield": 1.94,
   "evToEbitda": 23.551,
@@ -1711,7 +1711,7 @@
  },
  "6501.T": {
   "analysts": 15,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "JPY",
   "dividendYield": 0.98,
   "earningsEstimated": true,
@@ -1732,7 +1732,7 @@
  },
  "6506.T": {
   "analysts": 17,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "JPY",
   "dividendYield": 1.61,
   "earningsEstimated": false,
@@ -1753,7 +1753,7 @@
  },
  "6525.T": {
   "analysts": 11,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "JPY",
   "dividendYield": 1.39,
   "earningsEstimated": false,
@@ -1774,7 +1774,7 @@
  },
  "6669.TW": {
   "analysts": 19,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "TWD",
   "dividendYield": 3.06,
   "earningsEstimated": true,
@@ -1795,7 +1795,7 @@
  },
  "6857.T": {
   "analysts": 19,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "JPY",
   "dividendYield": 0.36,
   "earningsEstimated": false,
@@ -1816,7 +1816,7 @@
  },
  "688008.SS": {
   "analysts": 12,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.43,
   "evToEbitda": 49.429,
@@ -1835,7 +1835,7 @@
  },
  "688012.SS": {
   "analysts": 17,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.14,
   "evToEbitda": 113.046,
@@ -1854,7 +1854,7 @@
  },
  "688017.SS": {
   "analysts": 12,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.06,
   "evToEbitda": 309.784,
@@ -1873,7 +1873,7 @@
  },
  "688041.SS": {
   "analysts": 8,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.12,
   "evToEbitda": 76.153,
@@ -1892,7 +1892,7 @@
  },
  "688072.SS": {
   "analysts": 5,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.14,
   "evToEbitda": 100.229,
@@ -1911,7 +1911,7 @@
  },
  "688120.SS": {
   "analysts": 4,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.19,
   "evToEbitda": 69.664,
@@ -1930,7 +1930,7 @@
  },
  "688256.SS": {
   "analysts": 9,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.12,
   "evToEbitda": 116.623,
@@ -1949,7 +1949,7 @@
  },
  "688498.SS": {
   "analysts": 6,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.24,
   "evToEbitda": 70.216,
@@ -1968,7 +1968,7 @@
  },
  "688795.SS": {
   "analysts": 2,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.0,
   "evToEbitda": -638.959,
@@ -1986,7 +1986,7 @@
  },
  "688802.SS": {
   "analysts": 7,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.0,
   "evToEbitda": -4407.723,
@@ -2005,7 +2005,7 @@
  },
  "688825.SS": {
   "analysts": 16,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.0,
   "evToEbitda": 9.095,
@@ -2024,7 +2024,7 @@
  },
  "688836.SS": {
   "analysts": 10,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CNY",
   "dividendYield": 0.0,
   "evToEbitda": 439.742,
@@ -2043,7 +2043,7 @@
  },
  "6920.T": {
   "analysts": 14,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "JPY",
   "dividendYield": 1.12,
   "earningsEstimated": false,
@@ -2064,7 +2064,7 @@
  },
  "6954.T": {
   "analysts": 19,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "JPY",
   "dividendYield": 2.04,
   "earningsEstimated": true,
@@ -2085,7 +2085,7 @@
  },
  "7011.T": {
   "analysts": 15,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "JPY",
   "dividendYield": 0.85,
   "earningsEstimated": false,
@@ -2106,7 +2106,7 @@
  },
  "7735.T": {
   "analysts": 14,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "JPY",
   "dividendYield": 3.32,
   "earningsEstimated": false,
@@ -2127,7 +2127,7 @@
  },
  "8035.T": {
   "analysts": 20,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "JPY",
   "dividendYield": 1.91,
   "earningsEstimated": false,
@@ -2148,7 +2148,7 @@
  },
  "8046.TW": {
   "analysts": 14,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "TWD",
   "dividendYield": 0.41,
   "evToEbitda": 18.541,
@@ -2167,7 +2167,7 @@
  },
  "8299.TWO": {
   "analysts": 13,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "TWD",
   "dividendYield": 4.2,
   "evToEbitda": 5.195,
@@ -2186,7 +2186,7 @@
  },
  "9660.HK": {
   "analysts": 21,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "HKD",
   "dividendYield": 0.0,
   "evToEbitda": -13.052,
@@ -2204,7 +2204,7 @@
  },
  "9880.HK": {
   "analysts": 11,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "HKD",
   "dividendYield": 0.0,
   "evToEbitda": -71.493,
@@ -2222,7 +2222,7 @@
  },
  "9984.T": {
   "analysts": 16,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "JPY",
   "dividendYield": 0.25,
   "earningsEstimated": true,
@@ -2243,7 +2243,7 @@
  },
  "AAOI": {
   "analysts": 6,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -2263,7 +2263,7 @@
  },
  "AAPL": {
   "analysts": 38,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.32,
   "earningsEstimated": true,
@@ -2284,7 +2284,7 @@
  },
  "ABBN.SW": {
   "analysts": 27,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CHF",
   "dividendYield": 1.33,
   "earningsEstimated": false,
@@ -2305,7 +2305,7 @@
  },
  "ACMR": {
   "analysts": 10,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -2326,7 +2326,7 @@
  },
  "ADBE": {
   "analysts": 33,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -2347,7 +2347,7 @@
  },
  "ADSK": {
   "analysts": 34,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -2364,11 +2364,11 @@
   "targetHigh": 370.0,
   "targetLow": 215.0,
   "targetMean": 306.9497,
-  "trailingPE": 24.3534
+  "trailingPE": 24.823862
  },
  "AEP": {
   "analysts": 21,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 3.13,
   "earningsEstimated": false,
@@ -2389,7 +2389,7 @@
  },
  "ALAB": {
   "analysts": 24,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -2410,7 +2410,7 @@
  },
  "AMAT": {
   "analysts": 35,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.74,
   "earningsEstimated": true,
@@ -2431,13 +2431,13 @@
  },
  "AMD": {
   "analysts": 48,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
   "evToEbitda": 68.054,
   "financialCurrency": "USD",
-  "forwardPE": 26.418919,
+  "forwardPE": 26.395159,
   "high52": 658.52,
   "low52": 188.22,
   "marketCap": 771872915456,
@@ -2452,7 +2452,7 @@
  },
  "AMKR": {
   "analysts": 10,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 1.15,
   "earningsEstimated": true,
@@ -2473,7 +2473,7 @@
  },
  "AMZN": {
   "analysts": 61,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -2494,7 +2494,7 @@
  },
  "ANET": {
   "analysts": 29,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -2515,7 +2515,7 @@
  },
  "ANT": {
   "analysts": 45,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "evToEbitda": -124.457,
@@ -2533,7 +2533,7 @@
  },
  "APH": {
   "analysts": 19,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.79,
   "earningsEstimated": false,
@@ -2554,7 +2554,7 @@
  },
  "APLD": {
   "analysts": 17,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -2574,7 +2574,7 @@
  },
  "APP": {
   "analysts": 34,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -2595,7 +2595,7 @@
  },
  "APX.AX": {
   "analysts": 3,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "AUD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -2615,7 +2615,7 @@
  },
  "ARM": {
   "analysts": 40,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -2636,7 +2636,7 @@
  },
  "ASM.AS": {
   "analysts": 20,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "EUR",
   "dividendYield": 0.52,
   "earningsEstimated": false,
@@ -2657,7 +2657,7 @@
  },
  "ASML": {
   "analysts": 17,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.69,
   "earningsEstimated": false,
@@ -2671,14 +2671,14 @@
   "priceToSales": 13.223236,
   "recommendation": "strong_buy",
   "sharesOutstanding": 385417742,
-  "targetHigh": 2773.6257,
-  "targetLow": 816.33435,
-  "targetMean": 1939.3341,
+  "targetHigh": 2771.5781,
+  "targetLow": 815.73175,
+  "targetMean": 1937.9025,
   "trailingPE": 33.324066
  },
  "ASX": {
   "analysts": 3,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 1.37,
   "earningsEstimated": true,
@@ -2699,7 +2699,7 @@
  },
  "AVGO": {
   "analysts": 46,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.74,
   "earningsEstimated": false,
@@ -2720,7 +2720,7 @@
  },
  "BABA": {
   "analysts": 40,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 1.28,
   "earningsEstimated": true,
@@ -2741,7 +2741,7 @@
  },
  "BE": {
   "analysts": 25,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -2762,7 +2762,7 @@
  },
  "BESI.AS": {
   "analysts": 21,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "EUR",
   "dividendYield": 1.12,
   "earningsEstimated": false,
@@ -2783,7 +2783,7 @@
  },
  "BIDU": {
   "analysts": 31,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 1.52,
   "earningsEstimated": true,
@@ -2804,7 +2804,7 @@
  },
  "BWXT": {
   "analysts": 15,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.78,
   "earningsEstimated": true,
@@ -2825,7 +2825,7 @@
  },
  "CARR": {
   "analysts": 23,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 2.11,
   "earningsEstimated": true,
@@ -2845,7 +2845,7 @@
  },
  "CAT": {
   "analysts": 26,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 1.15,
   "earningsEstimated": false,
@@ -2866,7 +2866,7 @@
  },
  "CBRS": {
   "analysts": 14,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -2886,7 +2886,7 @@
  },
  "CCJ": {
   "analysts": 9,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.25,
   "earningsEstimated": false,
@@ -2907,7 +2907,7 @@
  },
  "CDNS": {
   "analysts": 24,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -2928,7 +2928,7 @@
  },
  "CEG": {
   "analysts": 24,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.64,
   "earningsEstimated": true,
@@ -2949,7 +2949,7 @@
  },
  "CIEN": {
   "analysts": 21,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -2970,7 +2970,7 @@
  },
  "CIFR": {
   "analysts": 22,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -2990,7 +2990,7 @@
  },
  "CLS": {
   "analysts": 21,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -3011,7 +3011,7 @@
  },
  "CMI": {
   "analysts": 20,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 1.99,
   "earningsEstimated": true,
@@ -3032,7 +3032,7 @@
  },
  "COHR": {
   "analysts": 26,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -3053,7 +3053,7 @@
  },
  "CORZ": {
   "analysts": 22,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -3073,7 +3073,7 @@
  },
  "CRDO": {
   "analysts": 21,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -3094,7 +3094,7 @@
  },
  "CRM": {
   "analysts": 53,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 1.15,
   "earningsEstimated": true,
@@ -3115,7 +3115,7 @@
  },
  "CRWD": {
   "analysts": 51,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -3136,7 +3136,7 @@
  },
  "CRWV": {
   "analysts": 41,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -3156,7 +3156,7 @@
  },
  "CSCO": {
   "analysts": 24,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 1.25,
   "earningsEstimated": false,
@@ -3177,7 +3177,7 @@
  },
  "D": {
   "analysts": 12,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 4.07,
   "earningsEstimated": true,
@@ -3198,7 +3198,7 @@
  },
  "DDOG": {
   "analysts": 48,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -3219,7 +3219,7 @@
  },
  "DELL": {
   "analysts": 26,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.7,
   "earningsEstimated": true,
@@ -3240,7 +3240,7 @@
  },
  "DLR": {
   "analysts": 33,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 2.91,
   "earningsEstimated": true,
@@ -3261,7 +3261,7 @@
  },
  "DSY.PA": {
   "analysts": 19,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "EUR",
   "dividendYield": 1.13,
   "earningsEstimated": false,
@@ -3282,7 +3282,7 @@
  },
  "DUK": {
   "analysts": 19,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 3.42,
   "earningsEstimated": true,
@@ -3303,7 +3303,7 @@
  },
  "DUOL": {
   "analysts": 18,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -3324,7 +3324,7 @@
  },
  "EL.PA": {
   "analysts": 23,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "EUR",
   "dividendYield": 2.55,
   "earningsEstimated": true,
@@ -3345,7 +3345,7 @@
  },
  "EME": {
   "analysts": 10,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.24,
   "earningsEstimated": true,
@@ -3366,7 +3366,7 @@
  },
  "ENR.DE": {
   "analysts": 28,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "EUR",
   "dividendYield": 0.5,
   "earningsEstimated": false,
@@ -3387,7 +3387,7 @@
  },
  "ENTG": {
   "analysts": 15,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.29,
   "earningsEstimated": true,
@@ -3408,7 +3408,7 @@
  },
  "EQIX": {
   "analysts": 32,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 1.97,
   "earningsEstimated": true,
@@ -3429,7 +3429,7 @@
  },
  "EQT": {
   "analysts": 24,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 1.45,
   "earningsEstimated": true,
@@ -3450,7 +3450,7 @@
  },
  "ESTC": {
   "analysts": 26,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -3471,7 +3471,7 @@
  },
  "ETN": {
   "analysts": 26,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 1.36,
   "earningsEstimated": true,
@@ -3492,7 +3492,7 @@
  },
  "ETR": {
   "analysts": 21,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 2.6,
   "earningsEstimated": true,
@@ -3513,7 +3513,7 @@
  },
  "EXE": {
   "analysts": 30,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 2.78,
   "earningsEstimated": true,
@@ -3534,7 +3534,7 @@
  },
  "FCX": {
   "analysts": 22,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 1.07,
   "earningsEstimated": true,
@@ -3555,7 +3555,7 @@
  },
  "FIG": {
   "analysts": 12,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -3575,7 +3575,7 @@
  },
  "FIX": {
   "analysts": 13,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.35,
   "earningsEstimated": true,
@@ -3596,7 +3596,7 @@
  },
  "FLNC": {
   "analysts": 20,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -3616,7 +3616,7 @@
  },
  "FN": {
   "analysts": 10,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -3637,7 +3637,7 @@
  },
  "FSLR": {
   "analysts": 30,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -3658,7 +3658,7 @@
  },
  "FTNT": {
   "analysts": 37,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -3679,7 +3679,7 @@
  },
  "GDS": {
   "analysts": 16,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -3700,7 +3700,7 @@
  },
  "GEV": {
   "analysts": 33,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.5,
   "earningsEstimated": false,
@@ -3721,7 +3721,7 @@
  },
  "GFS": {
   "analysts": 22,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 1.28,
   "earningsEstimated": true,
@@ -3742,7 +3742,7 @@
  },
  "GLW": {
   "analysts": 18,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 1.09,
   "earningsEstimated": false,
@@ -3763,7 +3763,7 @@
  },
  "GLXY": {
   "analysts": 16,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -3783,7 +3783,7 @@
  },
  "GNRC": {
   "analysts": 18,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -3804,7 +3804,7 @@
  },
  "GOOGL": {
   "analysts": 56,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.31,
   "earningsEstimated": true,
@@ -3825,7 +3825,7 @@
  },
  "GTLB": {
   "analysts": 24,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -3845,7 +3845,7 @@
  },
  "HPE": {
   "analysts": 21,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 1.4,
   "earningsEstimated": true,
@@ -3866,7 +3866,7 @@
  },
  "HPQ": {
   "analysts": 17,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 3.9,
   "earningsEstimated": true,
@@ -3887,7 +3887,7 @@
  },
  "HUBB": {
   "analysts": 13,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 1.42,
   "earningsEstimated": true,
@@ -3908,7 +3908,7 @@
  },
  "HUBS": {
   "analysts": 27,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -3929,7 +3929,7 @@
  },
  "HWM": {
   "analysts": 21,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.23,
   "earningsEstimated": true,
@@ -3950,7 +3950,7 @@
  },
  "IFX.DE": {
   "analysts": 25,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "EUR",
   "dividendYield": 0.71,
   "earningsEstimated": false,
@@ -3971,7 +3971,7 @@
  },
  "INOD": {
   "analysts": 4,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -3992,7 +3992,7 @@
  },
  "INTC": {
   "analysts": 41,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4012,7 +4012,7 @@
  },
  "INTU": {
   "analysts": 32,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 2.01,
   "earningsEstimated": true,
@@ -4033,7 +4033,7 @@
  },
  "IREN": {
   "analysts": 22,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4053,7 +4053,7 @@
  },
  "JBL": {
   "analysts": 9,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.11,
   "earningsEstimated": true,
@@ -4074,7 +4074,7 @@
  },
  "JCI": {
   "analysts": 21,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 1.15,
   "earningsEstimated": false,
@@ -4095,7 +4095,7 @@
  },
  "KAP.L": {
   "analysts": 14,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 4.72,
   "financialCurrency": "KZT",
@@ -4112,7 +4112,7 @@
  },
  "KLAC": {
   "analysts": 26,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.69,
   "earningsEstimated": true,
@@ -4133,7 +4133,7 @@
  },
  "KMI": {
   "analysts": 22,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 3.57,
   "earningsEstimated": true,
@@ -4154,7 +4154,7 @@
  },
  "LEU": {
   "analysts": 21,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4175,7 +4175,7 @@
  },
  "LITE": {
   "analysts": 25,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4195,7 +4195,7 @@
  },
  "LR.PA": {
   "analysts": 18,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "EUR",
   "dividendYield": 1.72,
   "earningsEstimated": false,
@@ -4216,7 +4216,7 @@
  },
  "LRCX": {
   "analysts": 30,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.77,
   "earningsEstimated": true,
@@ -4237,7 +4237,7 @@
  },
  "MBLY": {
   "analysts": 24,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4257,7 +4257,7 @@
  },
  "MDB": {
   "analysts": 37,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4278,7 +4278,7 @@
  },
  "META": {
   "analysts": 59,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.3,
   "earningsEstimated": true,
@@ -4299,7 +4299,7 @@
  },
  "MKSI": {
   "analysts": 14,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.54,
   "earningsEstimated": true,
@@ -4320,7 +4320,7 @@
  },
  "MOD": {
   "analysts": 6,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4341,7 +4341,7 @@
  },
  "MPWR": {
   "analysts": 14,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.58,
   "earningsEstimated": true,
@@ -4362,7 +4362,7 @@
  },
  "MRVL": {
   "analysts": 38,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.15,
   "earningsEstimated": true,
@@ -4383,7 +4383,7 @@
  },
  "MSFT": {
   "analysts": 54,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.86,
   "earningsEstimated": true,
@@ -4404,7 +4404,7 @@
  },
  "MTZ": {
   "analysts": 23,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4425,7 +4425,7 @@
  },
  "MU": {
   "analysts": 45,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.09,
   "earningsEstimated": true,
@@ -4446,7 +4446,7 @@
  },
  "NBIS": {
   "analysts": 22,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4466,7 +4466,7 @@
  },
  "NEE": {
   "analysts": 19,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 3.03,
   "earningsEstimated": true,
@@ -4487,7 +4487,7 @@
  },
  "NET": {
   "analysts": 34,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4507,7 +4507,7 @@
  },
  "NEX.PA": {
   "analysts": 12,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "EUR",
   "dividendYield": 2.81,
   "earningsEstimated": false,
@@ -4527,7 +4527,7 @@
  },
  "NFLX": {
   "analysts": 44,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -4548,7 +4548,7 @@
  },
  "NKT.CO": {
   "analysts": 12,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "DKK",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -4566,7 +4566,7 @@
  },
  "NOK": {
   "analysts": 12,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 1.65,
   "earningsEstimated": false,
@@ -4587,7 +4587,7 @@
  },
  "NOW": {
   "analysts": 45,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4608,7 +4608,7 @@
  },
  "NRG": {
   "analysts": 17,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 1.81,
   "earningsEstimated": true,
@@ -4629,7 +4629,7 @@
  },
  "NTAP": {
   "analysts": 15,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 1.03,
   "earningsEstimated": true,
@@ -4650,7 +4650,7 @@
  },
  "NVDA": {
   "analysts": 59,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.74,
   "earningsEstimated": true,
@@ -4671,7 +4671,7 @@
  },
  "NVMI": {
   "analysts": 8,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4692,7 +4692,7 @@
  },
  "NVT": {
   "analysts": 18,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.79,
   "earningsEstimated": true,
@@ -4713,7 +4713,7 @@
  },
  "NVTS": {
   "analysts": 8,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4733,7 +4733,7 @@
  },
  "NXE": {
   "analysts": 2,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4752,7 +4752,7 @@
  },
  "OKLO": {
   "analysts": 23,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4772,7 +4772,7 @@
  },
  "ONTO": {
   "analysts": 12,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4793,7 +4793,7 @@
  },
  "ORCL": {
   "analysts": 41,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 1.8,
   "earningsEstimated": true,
@@ -4814,7 +4814,7 @@
  },
  "P": {
   "analysts": 18,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4835,7 +4835,7 @@
  },
  "PANW": {
   "analysts": 53,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4856,7 +4856,7 @@
  },
  "PATH": {
   "analysts": 16,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4877,7 +4877,7 @@
  },
  "PDD": {
   "analysts": 33,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4898,7 +4898,7 @@
  },
  "PINS": {
   "analysts": 37,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4919,7 +4919,7 @@
  },
  "PLTR": {
   "analysts": 33,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4940,7 +4940,7 @@
  },
  "PONY": {
   "analysts": 17,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -4960,7 +4960,7 @@
  },
  "PRY.MI": {
   "analysts": 21,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "EUR",
   "dividendYield": 0.85,
   "earningsEstimated": true,
@@ -4981,7 +4981,7 @@
  },
  "PTC": {
   "analysts": 14,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5002,7 +5002,7 @@
  },
  "PWR": {
   "analysts": 31,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.08,
   "earningsEstimated": true,
@@ -5023,7 +5023,7 @@
  },
  "QCOM": {
   "analysts": 29,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 2.33,
   "earningsEstimated": true,
@@ -5044,7 +5044,7 @@
  },
  "RDDT": {
   "analysts": 30,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5065,7 +5065,7 @@
  },
  "RELX": {
   "analysts": 3,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 2.15,
   "earningsEstimated": false,
@@ -5086,7 +5086,7 @@
  },
  "RMBS": {
   "analysts": 7,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5107,7 +5107,7 @@
  },
  "ROK": {
   "analysts": 25,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 1.48,
   "earningsEstimated": true,
@@ -5128,7 +5128,7 @@
  },
  "RR.L": {
   "analysts": 20,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "GBp",
   "dividendYield": 0.81,
   "earningsEstimated": false,
@@ -5149,7 +5149,7 @@
  },
  "RXRX": {
   "analysts": 8,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5169,7 +5169,7 @@
  },
  "SAP": {
   "analysts": 12,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 1.43,
   "earningsEstimated": false,
@@ -5190,7 +5190,7 @@
  },
  "SHOP": {
   "analysts": 50,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5211,7 +5211,7 @@
  },
  "SIE.DE": {
   "analysts": 22,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "EUR",
   "dividendYield": 2.06,
   "earningsEstimated": false,
@@ -5232,7 +5232,7 @@
  },
  "SIMO": {
   "analysts": 11,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 1.5,
   "earningsEstimated": true,
@@ -5253,7 +5253,7 @@
  },
  "SMCI": {
   "analysts": 15,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5274,7 +5274,7 @@
  },
  "SMR": {
   "analysts": 17,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5294,7 +5294,7 @@
  },
  "SNDK": {
   "analysts": 25,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": false,
@@ -5315,7 +5315,7 @@
  },
  "SNOW": {
   "analysts": 47,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5335,7 +5335,7 @@
  },
  "SNPS": {
   "analysts": 25,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5356,7 +5356,7 @@
  },
  "SO": {
   "analysts": 20,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 3.28,
   "earningsEstimated": true,
@@ -5377,7 +5377,7 @@
  },
  "SOUN": {
   "analysts": 6,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5397,7 +5397,7 @@
  },
  "SPCX": {
   "analysts": 40,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5418,7 +5418,7 @@
  },
  "SPOT": {
   "analysts": 39,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5432,14 +5432,14 @@
   "priceToSales": 6.8182883,
   "recommendation": "buy",
   "sharesOutstanding": 205525454,
-  "targetHigh": 741.37384,
-  "targetLow": 432.5272,
-  "targetMean": 633.03613,
+  "targetHigh": 740.8266,
+  "targetLow": 432.20792,
+  "targetMean": 632.56885,
   "trailingPE": 38.050003
  },
  "STRL": {
   "analysts": 8,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5460,7 +5460,7 @@
  },
  "STX": {
   "analysts": 24,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.51,
   "earningsEstimated": true,
@@ -5481,7 +5481,7 @@
  },
  "SU.PA": {
   "analysts": 23,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "EUR",
   "dividendYield": 1.77,
   "earningsEstimated": false,
@@ -5502,7 +5502,7 @@
  },
  "TEAM": {
   "analysts": 32,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5523,7 +5523,7 @@
  },
  "TEL": {
   "analysts": 19,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 1.48,
   "earningsEstimated": true,
@@ -5544,7 +5544,7 @@
  },
  "TEM": {
   "analysts": 19,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5564,7 +5564,7 @@
  },
  "TER": {
   "analysts": 16,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.24,
   "earningsEstimated": true,
@@ -5585,7 +5585,7 @@
  },
  "TLN": {
   "analysts": 20,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5605,7 +5605,7 @@
  },
  "TRI": {
   "analysts": 13,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 2.59,
   "earningsEstimated": true,
@@ -5626,7 +5626,7 @@
  },
  "TSEM": {
   "analysts": 10,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5647,7 +5647,7 @@
  },
  "TSLA": {
   "analysts": 43,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5668,7 +5668,7 @@
  },
  "TSM": {
   "analysts": 19,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 1.19,
   "earningsEstimated": false,
@@ -5689,7 +5689,7 @@
  },
  "TT": {
   "analysts": 23,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 1.1,
   "earningsEstimated": true,
@@ -5710,7 +5710,7 @@
  },
  "TTD": {
   "analysts": 31,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5731,7 +5731,7 @@
  },
  "TTMI": {
   "analysts": 5,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5752,7 +5752,7 @@
  },
  "TXN": {
   "analysts": 29,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 2.14,
   "earningsEstimated": true,
@@ -5773,7 +5773,7 @@
  },
  "UBER": {
   "analysts": 46,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5794,7 +5794,7 @@
  },
  "UCTT": {
   "analysts": 7,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5815,7 +5815,7 @@
  },
  "UMC": {
   "analysts": 5,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 3.26,
   "earningsEstimated": true,
@@ -5836,7 +5836,7 @@
  },
  "VACN.SW": {
   "analysts": 17,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "CHF",
   "dividendYield": 1.48,
   "earningsEstimated": false,
@@ -5857,7 +5857,7 @@
  },
  "VICR": {
   "analysts": 3,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5878,7 +5878,7 @@
  },
  "VNET": {
   "analysts": 15,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5898,7 +5898,7 @@
  },
  "VRT": {
   "analysts": 30,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.16,
   "earningsEstimated": true,
@@ -5919,7 +5919,7 @@
  },
  "VST": {
   "analysts": 23,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.67,
   "earningsEstimated": true,
@@ -5940,7 +5940,7 @@
  },
  "WDAY": {
   "analysts": 37,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -5961,7 +5961,7 @@
  },
  "WDC": {
   "analysts": 24,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.2,
   "earningsEstimated": true,
@@ -5982,7 +5982,7 @@
  },
  "WKL.AS": {
   "analysts": 16,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "EUR",
   "dividendYield": 2.66,
   "earningsEstimated": false,
@@ -6003,7 +6003,7 @@
  },
  "WMB": {
   "analysts": 24,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 2.89,
   "earningsEstimated": true,
@@ -6024,7 +6024,7 @@
  },
  "WRD": {
   "analysts": 11,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -6044,7 +6044,7 @@
  },
  "WRT1V.HE": {
   "analysts": 18,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "EUR",
   "dividendYield": 2.0,
   "earningsEstimated": false,
@@ -6065,7 +6065,7 @@
  },
  "WULF": {
   "analysts": 25,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -6085,7 +6085,7 @@
  },
  "XPEV": {
   "analysts": 25,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
@@ -6105,7 +6105,7 @@
  },
  "ZS": {
   "analysts": 39,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "currency": "USD",
   "dividendYield": 0.0,
   "earningsEstimated": true,
